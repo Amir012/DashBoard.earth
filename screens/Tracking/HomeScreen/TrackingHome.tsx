@@ -10,7 +10,6 @@ import {
   ScrollView,
   Keyboard,
   TextInput,
-  TouchableOpacity,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -378,8 +377,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const scrollToItem = (itemIndex: number) => {
-    const items = getTabs(currentNeighborhood);
-    const ITEM_WIDTH = Dimensions.get("window").width / items.length;
+    const ITEM_WIDTH = Dimensions.get("window").width / 3;
     if (scrollTabsRef.current) {
       const xOffset = itemIndex * ITEM_WIDTH; // Calculate the offset based on your item width
       scrollTabsRef.current.scrollTo({ x: xOffset, animated: true });
@@ -423,59 +421,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const getTabs = useCallback((userNeighborhood: string) => {
-    const neighborhoodTab = userNeighborhood
-      ? { id: 1, text: userNeighborhood }
-      : { id: 1, translationText: LanguageTranslation("HOME_NEIGHBORHOOD_TAB",language) };
-
-    return [
-      { id: 0, translationText: LanguageTranslation("HOME_YOUR_IMPACT_TAB",language) },
-      neighborhoodTab,
-      { id: 2, translationText: LanguageTranslation("HOME_LA_TAB",language) },
-    ];
-  }, []);
-
-  const parseHeaderText = useCallback((text?: string) => {
-    if (!text) return text;
-
-    return text.length < 23 ? text : `${text?.substring(0, 22)}...`;
-  }, []);
-
-  const renderTabs = (selectedItem: number, userNeighborhood: string) => {
-    const items = getTabs(userNeighborhood);
-
-    return (
-      <View style={styles.CompostContainer}>
-        {items.map((item) => {
-          const title = item.translationText
-            ? LanguageTranslation(item.translationText, language)
-            : parseHeaderText(item?.text) ?? "Tab name missing";
-          return (
-            <TouchableOpacity
-              key={item.id}
-              onPress={() => handleItemClick(item.id)}
-              style={[
-                styles.item,
-                selectedItem === item.id && styles.selectedItem,
-                { paddingRight: item?.id === 3 ? 30 : 16 },
-              ]}
-            >
-              <Text
-                numberOfLines={1}
-                ellipsizeMode="tail"
-                style={[
-                  styles.itemText,
-                  { opacity: selectedItem === item?.id ? 1 : 0.5 },
-                ]}
-              >
-                {title}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-    );
-  };
 
   const renderSelectedTab = (selectedIndex?: number) => {
     switch (selectedIndex) {
@@ -834,19 +779,15 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 "Angelenos have been logged this week"}
                 />
             </View>
-            <View>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                style={[styles.scrollView]}
-                ref={scrollTabsRef}
-              >
-                <View style={styles.scrollChildView}>
-                  {renderTabs(selectedItem, currentNeighborhood)}
-                </View>
-              </ScrollView>
-              <View style={styles.underline}></View>
-            </View>
+                <RenderTabs
+                    scrollTabsRef={scrollTabsRef}
+                    selectedItem={selectedItem}
+                    userNeighborhood={currentNeighborhood}
+                    handleItemClick={handleItemClick}
+                    neighborhoodText={LanguageTranslation("HOME_NEIGHBORHOOD_TAB",language)}
+                    ImpactText={LanguageTranslation("HOME_YOUR_IMPACT_TAB",language)}
+                    LAText={LanguageTranslation("HOME_LA_TAB",language)}
+                  />
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
