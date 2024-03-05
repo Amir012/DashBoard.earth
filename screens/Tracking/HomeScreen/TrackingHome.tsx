@@ -775,8 +775,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               <WeeklyLoggedText
                 filteredData={filteredData}
                 compostCount={compostCount?.getCurrentActionWeek?.length}
-                Description={LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language) ||
-                "Angelenos have been logged this week"}
+                Description={LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
+                "Angelenos have logged this week"}
                 />
             </View>
                 <RenderTabs
@@ -784,9 +784,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     selectedItem={selectedItem}
                     userNeighborhood={currentNeighborhood}
                     handleItemClick={handleItemClick}
-                    neighborhoodText={LanguageTranslation("HOME_NEIGHBORHOOD_TAB",language)}
-                    ImpactText={LanguageTranslation("HOME_YOUR_IMPACT_TAB",language)}
-                    LAText={LanguageTranslation("HOME_LA_TAB",language)}
+                    neighborhoodText={LanguageTranslation("HOME_NEIGHBORHOOD_IMPACT",language)}
+                    ImpactText={LanguageTranslation("HOME_INDIVIDUAL_IMPACT",language)}
+                    LAText={LanguageTranslation("HOME_LA_IMPACT",language)}
                   />
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
