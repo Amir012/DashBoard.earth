@@ -6,7 +6,7 @@ import { ScrollView, View } from "react-native";
 import SproutsHeader from "../../../../components/SproutsHeader";
 import MenuIconHeader from "../../../../components/MenuIconHeader";
 import CompostHeader from "../../../../components/CompostHeader";
-
+import EmptyStateComponent from "../../../../screens/Tracking/HomeScreen/components/EmptyImpactCard";
 export default {
   title: "Tracking/Screens",
 };
@@ -77,6 +77,11 @@ export const HomeStoryComplete = {
           ImpactText={"Your Impact"}
           handleItemClick={handleItemClick}
         />
+      {selectedItemId===0 &&
+      ( <EmptyStateComponent
+        headerText={"Log for the first time to see your impact and earn rewards."}
+        bodyText={"Earn 1 sprout every time you log your compost. Collect sprouts to increase your odds in our weekly raffle."}
+      />)}
     </ScrollView>
   )},
 };
