@@ -2,14 +2,16 @@ import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import ArrowCircleRight from "../../../../assets/svg/ArrowCircleRight.svg";
+import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 
 interface TrackStackBodyProps {
     onPress: () => void;
     titleText: string;
     subTitleText: string;
+    icon: React.ReactNode;
 }
 
-const TrackStackBody = ({ onPress, titleText, subTitleText }: TrackStackBodyProps) => {
+const TrackStackBody = ({ onPress, titleText, subTitleText, icon }: TrackStackBodyProps) => {
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -33,7 +35,7 @@ const TrackStackBody = ({ onPress, titleText, subTitleText }: TrackStackBodyProp
         <View
           style={styles.arrow}
         >
-          <ArrowCircleRight />
+          {icon}
         </View>
       </View>
     </TouchableOpacity>
@@ -56,6 +58,7 @@ const TrackStackButton = ({ completed, titleText, subTitleText, onPress }: Props
         onPress={onPress}
         titleText={titleText}
         subTitleText={subTitleText}
+        icon={<CheckboxCircle />}
       />
     </View>
   ) : (
@@ -69,6 +72,7 @@ const TrackStackButton = ({ completed, titleText, subTitleText, onPress }: Props
         onPress={onPress}
         titleText={titleText}
         subTitleText={subTitleText}
+        icon={<ArrowCircleRight />}
       />
     </LinearGradient>
   );
