@@ -4,13 +4,6 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import ArrowCircleRight from "../../../../assets/svg/ArrowCircleRight.svg";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 
-interface TrackStackBodyProps {
-  onPress: () => void;
-  titleText: string;
-  subTitleText: string;
-  icon: React.ReactNode;
-}
-
 interface Props {
   completed: boolean;
   titleText: string;

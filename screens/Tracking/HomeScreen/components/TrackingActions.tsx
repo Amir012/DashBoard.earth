@@ -5,6 +5,8 @@ import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import CircleImageView from "./CompleteionImageForTrack";
+import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
+import TrackStackButton from "./TrackStackButton";
 
 interface Props {
   onPressCompostAction: () => void;
@@ -20,14 +22,14 @@ interface Props {
   CompostCompleteionText2?: String;
   EWasteCompleteionText?: String;
   EWasteCompleteionText2?: String;
-  CompostLoading?:boolean;
-  DailyAction?:any;
-  OneTimeActionText?:any;
-  ElectricityCompletion?:boolean,
-  Electricitytitle?:String;
-  Electricitydesc?:String;
-  ElectricityCompletionTitle?:String;
-  ElectricityCompletiondesc?:String;
+  CompostLoading?: boolean;
+  DailyAction?: any;
+  OneTimeActionText?: any;
+  ElectricityCompletion?: boolean;
+  Electricitytitle?: String;
+  Electricitydesc?: String;
+  ElectricityCompletionTitle?: String;
+  ElectricityCompletiondesc?: String;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -51,7 +53,7 @@ const TrackingActions: React.FC<Props> = ({
   Electricitytitle,
   Electricitydesc,
   ElectricityCompletionTitle,
-  ElectricityCompletiondesc
+  ElectricityCompletiondesc,
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
@@ -66,62 +68,30 @@ const TrackingActions: React.FC<Props> = ({
         {CompostActionHeading}
       </Text>
       <View style={styles.container}>
-        <View
-          style={styles.action}
-        >
-           <Text style={[styles.dailyActionText,{paddingBottom:7}]}>{DailyAction||"Daily actions"}</Text>
-          {trackingComplete ? (
-            <CircleImageView
-              completionHeading={CompostCompleteionText}
-              completionText={CompostCompleteionText2}
-            />
-          ) : (
-             <TrackingAction
-              CompostLoading={CompostLoading}
-              onPressAction={onPressCompostAction}
-              titleText={titleCompostText}
-              descriptionText={descriptionCompostText}
-            />
-          )}
-        </View>
-        <View
-          style={[styles.action]}
-        >
-           <Text style={[styles.dailyActionText,{paddingTop:10,paddingBottom:5}]}>{OneTimeActionText||"One time actions"}</Text>
-          {EWasteComplete ? (
-            <CircleImageView
-              completionHeading={EWasteCompleteionText}
-              completionText={EWasteCompleteionText2}
-              EWasteComplete={EWasteComplete}
-            />
-          ) : (
-            <View style={{flex:1}}>
-            <TrackingAction
-              onPressAction={onPressEWasteAction}
-              titleText={titleEWasteText}
-              descriptionText={descriptionEWasteText}
-            />
-           </View>
-          )}
-        </View>
-        <View style={[styles.action]}>
-        {
-            ElectricityCompletion?(
-              <CircleImageView
-                completionHeading={ElectricityCompletionTitle}
-                completionText={ElectricityCompletiondesc}
-              />
-            ) : (
-              <View style={{paddingTop:11}}>
-              <TrackingAction
-                onPressAction={onPressEWasteAction}
-                titleText={Electricitytitle}
-                descriptionText={Electricitydesc}
-              />
-             </View>
-            )
-          }
-        </View>
+        <TrackButtonsSection titleText={DailyAction}>
+          <TrackStackButton
+            titleText={titleCompostText}
+            subTitleText={titleCompostText}
+            completed={trackingComplete ?? false}
+            onPress={onPressCompostAction}
+          />
+          <SectionSeparator />
+        </TrackButtonsSection>
+        <TrackButtonsSection titleText={OneTimeActionText}>
+          <TrackStackButton
+            titleText={titleEWasteText}
+            subTitleText={descriptionEWasteText}
+            completed={EWasteComplete ?? false}
+            onPress={onPressEWasteAction}
+          />
+          <SectionSeparator />
+          <TrackStackButton
+            titleText={"Lower your energy bill"}
+            subTitleText={"+1 sprout daily"}
+            completed={true}
+            onPress={() => {}}
+          />
+        </TrackButtonsSection>
       </View>
     </View>
   );
@@ -138,6 +108,7 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     marginTop: 28,
+    paddingHorizontal: 15,
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
   featuredforsmallDevice: {
@@ -158,9 +129,9 @@ const styles = StyleSheet.create({
     textAlign: "center",
     ...Typography.gilroy_semibold28,
   },
-  dailyActionText:{
-    paddingHorizontal:19,
+  dailyActionText: {
+    paddingHorizontal: 19,
     ...Typography.giloryRegular_16_line20,
-    color:Colors.primaryGround900,
-  }
+    color: Colors.primaryGround900,
+  },
 });
