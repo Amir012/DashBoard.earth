@@ -2,61 +2,43 @@ import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import ArrowCircleRight from "../../../../assets/svg/ArrowCircleRight.svg";
+import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 
 interface TrackStackBodyProps {
-    onPress: () => void;
-    titleText: string;
-    subTitleText: string;
+  onPress: () => void;
+  titleText: string;
+  subTitleText: string;
+  icon: React.ReactNode;
 }
-
-const TrackStackBody = ({ onPress, titleText, subTitleText }: TrackStackBodyProps) => {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={styles.buttonBody}
-    >
-      <View style={styles.description}>
-        <View>
-          <Text
-            style={styles.title}
-          >
-            {titleText}
-          </Text>
-          <Text
-            style={styles.subTitle}
-          >
-            {subTitleText}
-          </Text>
-        </View>
-      </View>
-      <View style={styles.rightAction}>
-        <View
-          style={styles.arrow}
-        >
-          <ArrowCircleRight />
-        </View>
-      </View>
-    </TouchableOpacity>
-  );
-};
 
 interface Props {
-    completed: boolean;
-    titleText: string;
-    subTitleText: string;
-    onPress: () => void;
+  completed: boolean;
+  titleText: string;
+  subTitleText: string;
+  onPress?: () => void;
 }
 
-const TrackStackButton = ({ completed, titleText, subTitleText, onPress }: Props) => {
+const TrackStackButton = ({
+  completed,
+  titleText,
+  subTitleText,
+  onPress,
+}: Props) => {
   return completed ? (
-    <View
-      style={styles.completedButton}
-    >
-      <TrackStackBody
-        onPress={onPress}
-        titleText={titleText}
-        subTitleText={subTitleText}
-      />
+    <View style={styles.completedButton}>
+      <View style={styles.buttonBody}>
+        <View style={styles.description}>
+          <View>
+            <Text style={styles.title}>{titleText}</Text>
+            <Text style={styles.subTitle}>{subTitleText}</Text>
+          </View>
+        </View>
+        <View style={styles.rightAction}>
+          <View style={styles.arrow}>
+            <CheckboxCircle />
+          </View>
+        </View>
+      </View>
     </View>
   ) : (
     <LinearGradient
@@ -65,11 +47,19 @@ const TrackStackButton = ({ completed, titleText, subTitleText, onPress }: Props
       colors={["#89c6b4", "#a3dbf4"]}
       end={{ x: 1, y: 0 }}
     >
-      <TrackStackBody
-        onPress={onPress}
-        titleText={titleText}
-        subTitleText={subTitleText}
-      />
+      <TouchableOpacity onPress={onPress} style={styles.buttonBody}>
+        <View style={styles.description}>
+          <View>
+            <Text style={styles.title}>{titleText}</Text>
+            <Text style={styles.subTitle}>{subTitleText}</Text>
+          </View>
+        </View>
+        <View style={styles.rightAction}>
+          <View style={styles.arrow}>
+            <ArrowCircleRight />
+          </View>
+        </View>
+      </TouchableOpacity>
     </LinearGradient>
   );
 };
@@ -90,7 +80,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     borderWidth: 3,
     borderColor: "#8DC9BC",
-    borderStyle: 'dashed',
+    borderStyle: "dashed",
   },
   arrow: {
     width: 32,
@@ -124,4 +114,4 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
   },
-})
+});

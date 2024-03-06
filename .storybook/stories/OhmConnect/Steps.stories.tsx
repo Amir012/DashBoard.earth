@@ -11,7 +11,7 @@ export const OhmConnectStepsStory = {
   render: () => (
     <View style={{ flex: 1 }}>
       <OhmConnectSteps
-        title="Earn 20 sprouts by signing up for OhmConnect!"
+        title="Lower your energy bill"
         step1NameText="Step 1"
         step1TitleText="Sign up for OhmConnect"
         step1BodyText="You’ll enter your zip code, link your SCE or SDG&E account to OhmConnect, and answer a few questions about your energy usage."

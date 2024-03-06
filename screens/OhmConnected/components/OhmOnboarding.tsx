@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 12,
     width: '100%',
-    height: 56,
+    height: 75,
   },
   body: {
     color: "#253837",
@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     lineHeight: 28,
     fontWeight: "600",
+    paddingTop: 10,
   },
   title: {
     color: "#253837",
