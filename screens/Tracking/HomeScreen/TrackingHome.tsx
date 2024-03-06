@@ -66,6 +66,7 @@ import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
 import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
+import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 
 interface Props {
   navigation: any;
@@ -100,9 +101,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [
-    updateCompostUserAction,
-  ] = useMutation(UPDATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
 
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
@@ -421,7 +420,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-
   const renderSelectedTab = (selectedIndex?: number) => {
     switch (selectedIndex) {
       case 0:
@@ -433,30 +431,16 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           );
         } else {
           return (
-            <View style={{ flex: 1 }}>
-              <View style={[styles.mainContainer, { height: 324 }]}>
-                <View style={styles.ImageContainer}>
-                  <Image
-                    style={styles.Image}
-                    source={require("../../../assets/images/PottedPlant.png")}
-                  />
-                </View>
-                <View style={{ marginTop: 30 }}>
-                  <Text style={styles.first_card}>
-                    {LanguageTranslation(
-                      "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
-                      language
-                    )}
-                  </Text>
-                  <Text style={styles.first_card_text_1}>
-                    {LanguageTranslation(
-                      "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
-                      language
-                    )}
-                  </Text>
-                </View>
-              </View>
-            </View>
+            <EmptyStateComponent
+              headerText={LanguageTranslation(
+                "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
+                language
+              )}
+              bodyText={LanguageTranslation(
+                "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
+                language
+              )}
+            />
           );
         }
       case 1:
@@ -562,7 +546,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           userActionId: compostId,
           actionCompleteDate: dateIs,
         },
-        refetchQueries:[GET_USER_ACTION_COUNT]
+        refetchQueries: [GET_USER_ACTION_COUNT],
       });
 
       if (compostUserActionWeek && compostUserActionWeek?.length > 0) {
@@ -715,12 +699,18 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{flex:1}}>
+            <View style={{ flex: 1 }}>
               <TrackingActions
                 CompostLoading={CompostLoading}
                 ElectricityCompletion={OHMComplete}
-                DailyAction={LanguageTranslation("DAILY_ACTIONS_HEADER",language)}
-                OneTimeActionText={LanguageTranslation("ONE_TIME_ACTIONS_HEADER",language)}
+                DailyAction={LanguageTranslation(
+                  "DAILY_ACTIONS_HEADER",
+                  language
+                )}
+                OneTimeActionText={LanguageTranslation(
+                  "ONE_TIME_ACTIONS_HEADER",
+                  language
+                )}
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
                   language
@@ -757,8 +747,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "TRACK_OHMCONNECT_COMPLETED",
                   language
                 )}
-                Electricitytitle={LanguageTranslation("TRACK_OHMCONNECT_BUTTON",language)}
-                Electricitydesc={LanguageTranslation("TRACK_OHMCONNECT_SPROUTS",language)}
+                Electricitytitle={LanguageTranslation(
+                  "TRACK_OHMCONNECT_BUTTON",
+                  language
+                )}
+                Electricitydesc={LanguageTranslation(
+                  "TRACK_OHMCONNECT_SPROUTS",
+                  language
+                )}
                 descriptionCompostText={LanguageTranslation(
                   "TRACK_COMPOST_SPROUT",
                   language
@@ -775,19 +771,27 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               <WeeklyLoggedText
                 filteredData={filteredData}
                 compostCount={compostCount?.getCurrentActionWeek?.length}
-                Description={LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
-                "Angelenos have logged this week"}
-                />
+                Description={
+                  LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
+                  "Angelenos have logged this week"
+                }
+              />
             </View>
-                <RenderTabs
-                    scrollTabsRef={scrollTabsRef}
-                    selectedItem={selectedItem}
-                    userNeighborhood={currentNeighborhood}
-                    handleItemClick={handleItemClick}
-                    neighborhoodText={LanguageTranslation("HOME_NEIGHBORHOOD_IMPACT",language)}
-                    ImpactText={LanguageTranslation("HOME_INDIVIDUAL_IMPACT",language)}
-                    LAText={LanguageTranslation("HOME_LA_IMPACT",language)}
-                  />
+            <RenderTabs
+              scrollTabsRef={scrollTabsRef}
+              selectedItem={selectedItem}
+              userNeighborhood={currentNeighborhood}
+              handleItemClick={handleItemClick}
+              neighborhoodText={LanguageTranslation(
+                "HOME_NEIGHBORHOOD_IMPACT",
+                language
+              )}
+              ImpactText={LanguageTranslation(
+                "HOME_INDIVIDUAL_IMPACT",
+                language
+              )}
+              LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
+            />
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>

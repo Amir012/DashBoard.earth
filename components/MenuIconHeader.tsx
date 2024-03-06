@@ -7,7 +7,7 @@ interface Props{
 const MenuIconHeader:React.FC<Props> = ({onPress}) => {
   
   return (
-    <TouchableOpacity onPress={() => {onPress}}>
+    <TouchableOpacity onPress={onPress}>
       <PersonMenu />
     </TouchableOpacity>
   );
