@@ -1,4 +1,4 @@
-import { View, Image, Text } from "react-native";
+import { View, Image, Text, StyleSheet } from "react-native";
 import CustomHeader from "../../Tracking/components/HeaderComponent";
 import PrimaryButton from "components/PrimaryButton";
 
@@ -20,41 +20,29 @@ const OhmOnboarding1 = ({
   onNextPress,
 }: OhmOnboarding1Props) => {
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.container}>
       <CustomHeader onBackPress={onBackPress} />
-      <View style={{ flex: 1, paddingHorizontal: 15, paddingTop: 10 }}>
+      <View style={styles.imageContainer}>
         <View>
           <Image
             source={imageSource}
-            style={{ width: "100%", height: null, aspectRatio: 1.9 }}
+            style={styles.image}
           />
         </View>
-        <View style={{ paddingTop: 35 }}>
+        <View style={styles.bodyContainer}>
           <Text
-            style={{
-              color: "#253837",
-              fontSize: 15,
-              fontFamily: "gilroy-medium",
-              fontWeight: "500",
-              lineHeight: 22,
-            }}
+            style={styles.title}
           >
             {titleText}
           </Text>
           <Text
-            style={{
-              color: "#253837",
-              fontFamily: "gilroy-semibold",
-              fontSize: 24,
-              lineHeight: 28,
-              fontWeight: "600",
-            }}
+            style={styles.body}
           >
             {bodyText}
           </Text>
         </View>
       </View>
-      <View style={{ paddingHorizontal: 15, width: '100%', height: 56 }}>
+      <View style={styles.actionContainer}>
         <PrimaryButton titleText={continueText} onPress={onNextPress} />
       </View>
     </View>
@@ -62,3 +50,42 @@ const OhmOnboarding1 = ({
 };
 
 export default OhmOnboarding1;
+
+const styles = StyleSheet.create({
+  actionContainer: {
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+    width: '100%',
+    height: 56,
+  },
+  body: {
+    color: "#253837",
+    fontFamily: "gilroy-semibold",
+    fontSize: 24,
+    lineHeight: 28,
+    fontWeight: "600",
+  },
+  title: {
+    color: "#253837",
+    fontSize: 15,
+    fontFamily: "gilroy-medium",
+    fontWeight: "500",
+    lineHeight: 22,
+  },
+  bodyContainer: {
+    paddingTop: 35,
+  },
+  image: {
+    width: "100%",
+    height: null,
+    aspectRatio: 1.9,
+  },
+  imageContainer: {
+    flex: 1,
+    paddingHorizontal: 15,
+    paddingTop: 10,
+  },
+  container: {
+    flex: 1,
+  },
+})
