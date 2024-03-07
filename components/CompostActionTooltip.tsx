@@ -18,6 +18,7 @@ export enum TooltipStep {
   SPROUTS = "sprouts",
   COMPOST = "compost",
   E_WASTE = "e-waste",
+  OHM = "ohm",
   COMPOST_ONBOARDING = "compost_onboarding",
 }
 
@@ -54,6 +55,13 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const onCloseEWasteTooltip = () => {
     analyticsService.track({
       event: "clicked_tooltip_3",
+      userId: loggedInUserId,
+    });
+    setCurrentStep(TooltipStep.OHM);
+  };
+  const onCloseOHMTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_4",
       userId: loggedInUserId,
     });
     onTooltipClose();
@@ -95,12 +103,10 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           />
         </View>
 
-        <View style={styles.actionContainer}>
           <View style={styles.actions}>
             <View
               style={{
                 flex: 1,
-                flexDirection: "row",
                 justifyContent: "center",
                 zIndex:
                   currentStep === TooltipStep.COMPOST ||
@@ -123,12 +129,10 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
               />
             </View>
             <View
-              style={{
-                flex: 1,
-                flexDirection: "row",
-                justifyContent: "center",
-                zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,
-              }}
+              style={
+               [styles.EWasteView,
+                {zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,}]
+              }
             >
               <TrackingAction
                 isInsideTooltip={true}
@@ -145,12 +149,30 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
             </View>
             <View
               style={[
+                styles.OHMView,{flexDirection: "row",
+                zIndex: currentStep === TooltipStep.OHM ? 2 : 1,}
+              ]}
+            >
+              <TrackingAction
+                isInsideTooltip={true}
+                onPressAction={() => {}}
+                titleText={
+                  LanguageTranslation("TRACK_OHMCONNECT_BUTTON", language) ||
+                  "Lower your energy bill"
+                }
+                descriptionText={
+                  LanguageTranslation("TRACK_OHMCONNECT_SPROUTS", language) ||
+                  "+20 Sprouts"
+                }
+              />
+            </View>
+            <View
+              style={[
                 StyleSheet.absoluteFill,
                 { backgroundColor: "rgba(128, 128, 128, 0.5)", zIndex: 1 },
               ]}
             />
           </View>
-        </View>
         {currentStep === TooltipStep.SPROUTS && (
           <View style={styles.tooltipSprouts}>
             <TrackTooltip
@@ -206,7 +228,26 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
                 LanguageTranslation("TOOLTIP_EWASTE_CTA", language) || "Next"
               }
               onClose={onCloseEWasteTooltip}
-              arrowPosition={TooltipArrowPosition.RIGHT}
+              arrowPosition={TooltipArrowPosition.LEFT}
+            />
+          </View>
+        )}
+        {currentStep === TooltipStep.OHM && (
+          <View style={styles.tooltipOHM}>
+            <TrackTooltip
+              title={
+                LanguageTranslation("TOOLTIP_OHMCONNECT_HEADER", language) ||
+                "Lower your energy bill"
+              }
+              body={
+                LanguageTranslation("TOOLTIP_OHMCONNECT_BODY", language) ||
+                "Save energy and money by being alerted when the grid is expensive and be rewarded for using less energy."
+              }
+              buttonText={
+                LanguageTranslation("TOOLTIP_OHMCONNECT", language) || "Done"
+              }
+              onClose={onCloseOHMTooltip}
+              arrowPosition={TooltipArrowPosition.LEFT}
             />
           </View>
         )}
@@ -241,12 +282,24 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     width: "100%",
-    paddingTop: isTallScreen ? 23 : 28,
+    paddingTop: isTallScreen ? 50 : 55,
+  },
+  EWasteView:{
+    width: "100%",
+    position: "absolute",
+    top: isTallScreen?150:155,
   },
   actionContainer: {
-    flexDirection: "row",
+    // flexDirection: "row",
     width: "100%",
     zIndex: 1,
+    flex:1,
+    backgroundColor:'red',
+  },
+  OHMView:{
+    width: "100%",
+    position: "absolute",
+    top: isTallScreen?223:228,
   },
   footer: {
     flex: 1,
@@ -254,15 +307,21 @@ const styles = StyleSheet.create({
   },
   tooltipEWaste: {
     position: "absolute",
-    right: 45,
-    top: 280,
-    zIndex: 1,
+    left: 25,
+    top: 310,
+    zIndex: 3,
+  },
+  tooltipOHM: {
+    position: "absolute",
+    left: 25,
+    top: 380,
+    zIndex: 3,
   },
   tooltipCompost: {
     position: "absolute",
-    left: 45,
-    top: 280,
-    zIndex: 2,
+    left: 25,
+    top: 210,
+    zIndex: 3,
   },
   tooltipSprouts: {
     position: "absolute",
