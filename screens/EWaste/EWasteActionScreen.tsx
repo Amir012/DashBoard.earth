@@ -120,11 +120,10 @@ const EWasteActionScreen = ({ route }: Props) => {
       });
       setUserActionCreated(true);
       setTrackingState({
-        trackId: trackingStateData.trackId,
-        actionId: "",
-        userActionid: result?.data?.createUserAction?.userAction?.id,
-        userActionExists: true,
-        userAction: result?.data?.createUserAction?.userAction,
+        mvpTrackId: trackingStateData.mvpTrackId,
+        eWasteActionId: "",
+        eWasteUserActionid: result?.data?.createUserAction?.userAction?.id,
+        eWasteUserActionExists: true,
         mvpTrackExists: true,
       });
       setCurrentUserAction(result?.data?.createUserAction?.userAction);

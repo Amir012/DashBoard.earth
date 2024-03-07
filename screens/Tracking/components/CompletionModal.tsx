@@ -12,6 +12,7 @@ interface Props {
     handleCompostModal?:()=>void;
     loading?:boolean;
   }
+  
 const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWasteModal, EWasteActionCompletion, meTabModal, handleCompostModal }) => {
     const language = useRecoilValue(LanguageData);
     return (

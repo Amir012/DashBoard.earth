@@ -80,7 +80,7 @@ import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThird
 import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
 import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 import throttle from "lodash.throttle";
-import ImageUploadScreen from '../screens/EWaste/ImageUploadScreen'
+import ImageUploadScreen from "../screens/EWaste/ImageUploadScreen";
 import EWasteActionScreen from "screens/EWaste/EWasteActionScreen";
 import FullScreenMap from "screens/EWaste/components/MapScreen";
 import CompostOnboardingForkScreen from "screens/OnboardingScreens/CompostOnboardingForkScreen";
@@ -96,6 +96,12 @@ import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardin
 import WebViewEWaste from "screens/EWaste/components/WebView";
 import EWasteMapScreen from "screens/EWaste/EWasteMapScreen";
 import { remoteConfigService } from "services/remoteConfig";
+import OhmOnboarding1Screen from "screens/OhmConnected/Onboarding/OhmOnboarding1Screen";
+import OhmOnboarding2Screen from "screens/OhmConnected/Onboarding/OhmOnboarding2Screen";
+import OhmOnboarding3Screen from "screens/OhmConnected/Onboarding/OhmOnboarding3Screen";
+import OhmConnectStepsScreen from "screens/OhmConnected/OhmConnectStepsScreen";
+import OhmConnectWebviewScreen from "screens/OhmConnected/OhmConnectWebviewScreen";
+import OhmImageUploadScreen from "screens/OhmConnected/OhmImageUploadScreen";
 
 const Stack = createStackNavigator();
 
@@ -112,10 +118,7 @@ const RootNavigator = () => {
 
       const userId: any = await storageService.getUserId();
 
-      if (
-        latestAppState.current == "background" &&
-        nextAppState === "active"
-      ) {
+      if (latestAppState.current == "background" && nextAppState === "active") {
         analyticsService.track({ event: "session_started", userId });
 
         const eventName = "af_session_started";
@@ -508,7 +511,7 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="ImageUploadScreen"
         component={ImageUploadScreen}
         options={{
@@ -575,14 +578,14 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-            <Stack.Screen
+      <Stack.Screen
         name="EWasteActionScreen"
         component={EWasteActionScreen}
         options={{
           headerShown: false,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="FullScreenMap"
         component={FullScreenMap}
         options={{
@@ -782,6 +785,48 @@ const RootNavigator = () => {
       <Stack.Screen
         name="EWasteMapScreen"
         component={EWasteMapScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OhmOnboarding1Screen"
+        component={OhmOnboarding1Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OhmOnboarding2Screen"
+        component={OhmOnboarding2Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OhmOnboarding3Screen"
+        component={OhmOnboarding3Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OhmConnectStepsScreen"
+        component={OhmConnectStepsScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OhmConnectWebviewScreen"
+        component={OhmConnectWebviewScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OhmImageUploadScreen"
+        component={OhmImageUploadScreen}
         options={{
           headerShown: false,
         }}

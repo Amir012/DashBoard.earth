@@ -127,6 +127,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     compostUserActionWeek,
     mvpCompostAction,
     isLoading,
+    ohmConnectAction,
+    ohmConnectActionExist,
+    ohmConnectUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
 
@@ -173,6 +176,15 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         result?.action?.userActions?.nodes[0]?.complete === true
       ) {
         setEWasteComplete(true);
+      }
+      const ohmConnectResult = mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
+        (item: any) => item?.dataTags && item?.dataTags?.includes("OhmConnect")
+      );
+      if (
+        ohmConnectResult?.action?.userActions?.nodes?.length > 0 &&
+        ohmConnectResult?.action?.userActions?.nodes[0]?.complete === true
+      ) {
+        setOHMComplete(true);
       }
       setImpactList(
         parseInt(
@@ -647,12 +659,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const handleEWasteAction = () => {
-    analyticsService.track({
-      event: "clicked_ewaste_action",
-      userId: loggedInUserId,
-    });
-
+  const updateTrackingState = () => {
     setTrackingState({
       mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
       eWasteActionId: ewasteAction?.actionId,
@@ -660,7 +667,20 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       eWasteUserAction: eWasteUserAction,
       eWasteUserActionExists: eWasteUserActionExist,
       mvpTrackExists: mvpTrackExists,
+      OhmConnectActionId: ohmConnectAction?.actionId,
+      OhmConnectUserActionid: ohmConnectUserAction?.id,
+      OhmConnectUserActionExists: ohmConnectActionExist,
+      OhmConnectUserAction: ohmConnectAction,
     });
+  };
+
+  const handleEWasteAction = () => {
+    analyticsService.track({
+      event: "clicked_ewaste_action",
+      userId: loggedInUserId,
+    });
+
+    updateTrackingState();
 
     if (eWasteUserActionExist) {
       navigation.navigate("EWasteActionScreen");
@@ -668,6 +688,22 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("EWasteOnboardingForkScreen");
     }
   };
+
+  const handleElectricityAction = () => {
+    analyticsService.track({
+      event: "clicked_ohmconnect_action",
+      userId: loggedInUserId,
+    });
+
+    updateTrackingState();
+    
+    if (ohmConnectActionExist) {
+      navigation.navigate("OhmConnectStepsScreen");
+    }
+    else {
+      navigation.navigate("OhmOnboarding1Screen");
+    }
+  }
 
   const handleCompostModal = (value?: any) => {
     setCompostLoading(false);
@@ -686,7 +722,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading || compostLoading ? (
+      {loading || compostLoading || isLoading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -735,6 +771,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 trackingComplete={compostComplete}
                 onPressEWasteAction={handleEWasteAction}
                 EWasteComplete={EWasteComplete}
+                ElectricityComplete={OHMComplete}
+                onPressElectricityAction={handleElectricityAction}
                 titleCompostText={LanguageTranslation(
                   "TRACK_COMPOST_BUTTON",
                   language

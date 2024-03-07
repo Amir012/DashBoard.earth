@@ -11,9 +11,8 @@ interface OhmConnectStepsProps {
   step2NameText: string;
   step2TitleText: string;
   step2BodyText: string;
-  onStep2ActionPress: () => void;
-  step3NameText: string;
   step3TitleText: string;
+  step3BodyText: string;
   step3ActionText: string;
   onStep3ActionPress: () => void;
 }
@@ -28,9 +27,8 @@ const OhmConnectSteps = ({
   step2NameText,
   step2TitleText,
   step2BodyText,
-  onStep2ActionPress,
-  step3NameText,
   step3TitleText,
+  step3BodyText,
   step3ActionText,
   onStep3ActionPress,
 }: OhmConnectStepsProps) => {
@@ -52,14 +50,13 @@ const OhmConnectSteps = ({
             stepNameText={step2NameText}
             titleText={step2TitleText}
             bodyText={step2BodyText}
-            onActionPress={onStep2ActionPress}
             image={require("../../../assets/images/ohmPhone.png")}
           />
         </View>
         <View style={styles.step3}>
           <OhmActionSection
-            stepNameText={step3NameText}
             titleText={step3TitleText}
+            bodyText={step3BodyText}
             actionText={step3ActionText}
             onActionPress={onStep3ActionPress}
           />

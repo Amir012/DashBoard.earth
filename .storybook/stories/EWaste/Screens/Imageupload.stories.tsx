@@ -14,6 +14,7 @@ export const ImageUploadInitalStory = {
       titleText="Upload your selfie at a collection site"
       descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
       imageSource={undefined}
+      OnCameraCTA={() => {}}
       OnCTAPress={() => {}}
     />
   ),
@@ -27,6 +28,7 @@ export const ImageUploadStory = {
       titleText="Upload your selfie at a collection site"
       descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
       imageSource={require("../../../../assets/images/testUpload.png")}
+      OnCameraCTA={() => {}}
       OnCTAPress={() => {}}
     />
   ),

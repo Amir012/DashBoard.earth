@@ -1,44 +1,194 @@
 import OhmConnectSteps from "./components/OhmConnectSteps";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
-import { useRecoilState } from "recoil";
+import {
+  LanguageData,
+  trackingState,
+  compostTrackData,
+  LoggedInUserId,
+} from "services/state";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "constants/Colors";
+import CustomHeader from "../Tracking/components/HeaderComponent";
+import { useEffect, useState } from "react";
+import { useMutation } from "@apollo/client";
+import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
+import { CREATE_COMPOST_USER_ACTION, GET_USER_ACTIONS } from "modules/Actions";
 
-interface OhmConnectStepsScreenProps {
-  onStep1ActionPress: () => void;
-  onStep2ActionPress: () => void;
-  onStep3ActionPress: () => void;
-}
-
-const OhmConnectStepsScreen = ({
-  onStep1ActionPress,
-  onStep2ActionPress,
-  onStep3ActionPress,
-}: OhmConnectStepsScreenProps) => {
+const OhmConnectStepsScreen = () => {
   const language = useRecoilState(LanguageData);
+  const navigation = useNavigation<any>();
+  const trackingStateData = useRecoilValue(trackingState);
+  const compostTrack = useRecoilValue(compostTrackData);
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [createOhmConnectUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const setTrackingState = useSetRecoilState(trackingState);
+  const [currentUserAction, setCurrentUserAction] = useState();
+  const [userActionCreated, setUserActionCreated] = useState(false);
+
+  const onStep1ActionPress = () => {
+    navigation.navigate("OhmConnectWebviewScreen", {
+      url: "https://refer.ohm.co/hello999",
+    });
+  };
+
+  const onStep3ActionPress = () => {
+    navigation.navigate("OhmImageUploadScreen", {
+      userAction: currentUserAction,
+    });
+  };
+
+  const onBackPress = () => {
+    navigation.goBack();
+  };
+
+  const createUserAction = async () => {
+    if (!trackingStateData) {
+      return;
+    }
+
+    if (
+      !trackingStateData.OhmConnectUserActionExists ||
+      trackingStateData.OhmConnectUserAction?.complete == true
+    ) {
+      let actionId = trackingStateData.OhmConnectActionId;
+      if (!actionId) {
+        let dataIs = compostTrack?.tracks?.nodes[0]?.trackActions?.nodes?.find(
+          (item: any) => item?.dataTags?.includes("Ohm connect MVP")
+        );
+        actionId = dataIs?.action?.id;
+      }
+
+      const result = await createOhmConnectUserAction({
+        variables: {
+          trackId: trackingStateData.mvpTrackId,
+          userId: loggedInUserId,
+          actionId: actionId,
+        },
+        refetchQueries: [
+          GET_USER_ACTIONS,
+        ],
+      });
+      setUserActionCreated(true);
+      setTrackingState({
+        mvpTrackId: trackingStateData.mvpTrackId,
+        OhmConnectActionId: "",
+        OhmConnectUserActionid: result?.data?.createUserAction?.userAction?.id,
+        OhmConnectUserActionExists: true,
+        mvpTrackExists: true,
+      });
+      setCurrentUserAction(result?.data?.createUserAction?.userAction);
+    } else if (trackingStateData?.OhmConnectUserAction) {
+      setCurrentUserAction(trackingStateData?.OhmConnectUserAction);
+    }
+  };
+
+  const createTrackMembership = async (trackId: any) => {
+    await createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: loggedInUserId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS, GET_USER_ACTIONS],
+    })
+      .then((res) => {
+        createUserActionAfterTrack(res);
+      })
+      .catch((error) => {
+        console.log(JSON?.stringify(error));
+      });
+  };
+
+  const createUserActionAfterTrack = async (item: any) => {
+    const OhmConnectAction =
+      item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
+        (item: any) => item?.dataTags?.includes("Ohm connect MVP")
+      );
+
+    const result = await createOhmConnectUserAction({
+      variables: {
+        trackId: item?.data?.createUserTrack?.userTrack?.track?.id,
+        userId: loggedInUserId,
+        actionId: OhmConnectAction?.action?.id,
+      },
+      refetchQueries: [
+        GET_USER_ACTIONS,
+      ],
+    });
+    setUserActionCreated(true);
+    setTrackingState({
+      mvpTrackId: item?.data?.createUserTrack?.userTrack?.id,
+      OhmConnectActionId: OhmConnectAction?.action?.id,
+      OhmConnectUserActionid: result?.data?.createUserAction?.userAction?.id,
+      OhmConnectUserActionExists: true,
+      OhmConnectUserAction: result?.data?.createUserAction?.userAction,
+      mvpTrackExists: true,
+    });
+
+    setCurrentUserAction(result?.data?.createUserAction?.userAction);
+  };
+
+  useEffect(() => {
+    if (trackingStateData?.mvpTrackExists == false) {
+      createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+    } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
+      createUserAction();
+    }
+  }, [trackingStateData]);
 
   return (
-    <OhmConnectSteps
-      onStep1ActionPress={onStep1ActionPress}
-      onStep2ActionPress={onStep2ActionPress}
-      onStep3ActionPress={onStep3ActionPress}
-      step1ActionText={LanguageTranslation(
-        "OHM_CONNECT_STEPS_ACTION",
-        language
-      )}
-      step1BodyText={LanguageTranslation("OHM_CONNECT_STEPS_BODY", language)}
-      step1NameText={LanguageTranslation("OHM_CONNECT_STEPS_NAME", language)}
-      step1TitleText={LanguageTranslation("OHM_CONNECT_STEPS_TITLE", language)}
-      step2BodyText={LanguageTranslation("OHM_CONNECT_STEPS_BODY", language)}
-      step2NameText={LanguageTranslation("OHM_CONNECT_STEPS_NAME", language)}
-      step2TitleText={LanguageTranslation("OHM_CONNECT_STEPS_TITLE", language)}
-      step3ActionText={LanguageTranslation(
-        "OHM_CONNECT_STEPS_ACTION",
-        language
-      )}
-      step3NameText={LanguageTranslation("OHM_CONNECT_STEPS_NAME", language)}
-      step3TitleText={LanguageTranslation("OHM_CONNECT_STEPS_TITLE", language)}
-      title={LanguageTranslation("OHM_CONNECT_STEPS_TITLE", language)}
-    />
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+      <CustomHeader onBackPress={onBackPress} />
+      <OhmConnectSteps
+        onStep1ActionPress={onStep1ActionPress}
+        onStep3ActionPress={onStep3ActionPress}
+        step1ActionText={
+          LanguageTranslation("OHMCONNECT_STEP_1_CTA", language) ??
+          "Sign up for OhmConnect →"
+        }
+        step1BodyText={
+          LanguageTranslation("OHM_CONNECT_STEP_1_BODY", language) ??
+          "You’ll enter your zip code, link your SCE or SDG&E account to OhmConnect, and answer a few questions about your energy usage."
+        }
+        step1NameText={
+          LanguageTranslation("OHMCONNECT_STEP_1_HEADER", language) ??
+          "Sign up for OhmConnect"
+        }
+        step1TitleText={
+          LanguageTranslation("OHMCONNECT_STEP_1", language) ?? "Step 1"
+        }
+        step2BodyText={
+          LanguageTranslation("OHMCONNECT_STEP_2_BODY", language) ??
+          "Once you’ve made your account, grab a screenshot of your OhmConnect home page to show us you’ve signed up."
+        }
+        step2NameText={
+          LanguageTranslation("OHMCONNECT_STEP_2_HEADER", language) ??
+          "Take a screenshot"
+        }
+        step2TitleText={
+          LanguageTranslation("OHMCONNECT_STEP_2", language) ?? "Step 2"
+        }
+        step3ActionText={
+          LanguageTranslation("OHMCONNECT_STEP_3_CTA", language) ??
+          "Upload screenshot →"
+        }
+        step3BodyText={
+          LanguageTranslation("OHMCONNECT_STEP_3_HEADER", language) ??
+          "Return to this page, upload your screenshot, and earn 20 sprouts!"
+        }
+        step3TitleText={
+          LanguageTranslation("OHMCONNECT_STEP_3", language) ?? "Step 3"
+        }
+        title={
+          LanguageTranslation("OHMCONNECT_HEADER", language) ??
+          "Lower your energy bill"
+        }
+      />
+    </SafeAreaView>
   );
 };
 

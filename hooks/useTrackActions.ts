@@ -21,6 +21,9 @@ const useTrackActions = (): {
   mvpUserActionExist: boolean;
   mvpCompostAction: any;
   ewasteAction: any;
+  ohmConnectActionExist: boolean;
+  ohmConnectAction: any;
+  ohmConnectUserAction: any;
   loadMVPCompostTrack: (userId: String) => Promise<void>;
   createCompostUserActionWeek: (variables: any) => Promise<void>;
 } => {
@@ -37,6 +40,9 @@ const useTrackActions = (): {
   const [mvpUserActionExist, setMVPUserActionExist] = useState(false);
   const [mvpCompostAction, setMVPCompostAction] = useState();
   const [ewasteAction, setEWasteAction] = useState();
+  const [ohmConnectActionExist, setOhmConnectActionExist] = useState(false);
+  const [ohmConnectAction, setOhmConnectAction] = useState();
+  const [ohmConnectUserAction, setOhmConnectUserAction] = useState();
 
   const [createCompostUserActionWeek, { data: resultCompostUserActionWeek }] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
@@ -102,8 +108,10 @@ const useTrackActions = (): {
     if(userActions){
       setMVPUserActionExist(false);
       setEWasteUserAction(undefined);
+      setOhmConnectAction(undefined);
       let eWastActionId = '';
       let compostActionId = '';
+      let ohmConnectActionId = '';
       if (userActions?.userActions?.nodes?.length > 0) {
         setCalLoading(true);
         userActions?.userActions?.nodes?.map((action: any) => {
@@ -114,8 +122,27 @@ const useTrackActions = (): {
             if (trackAction?.dataTags?.includes("compost-mvp")) {
               compostActionId = trackAction?.actionId
             }
+            if (trackAction?.dataTags?.includes("Ohm connect MVP")) {
+              ohmConnectActionId = trackAction?.actionId
+            }
           });
         });
+
+        if (ohmConnectActionId !== '') {
+          const actionWithOhmConnectMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+            ohmConnectActionId === action?.actionId
+          );
+
+          if (actionWithOhmConnectMVPExist) {
+            const actionWithOhmConnectMVP = userActions?.userActions?.nodes?.find((action: any) => {
+              return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+                return trackAction?.dataTags?.includes("Ohm connect MVP");
+              });
+            });
+            setOhmConnectUserAction(actionWithOhmConnectMVP);
+            setOhmConnectActionExist(true);
+          }
+        }
 
         if (eWastActionId !== '') {
           const actionWithEwasteMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
@@ -205,6 +232,9 @@ const useTrackActions = (): {
     compostUserActionExist,
     ewasteAction,
     compostUserActionWeek,
+    ohmConnectActionExist,
+    ohmConnectAction,
+    ohmConnectUserAction,
     loadMVPCompostTrack,
     createCompostUserActionWeek: createUserActionWeek,
   };
