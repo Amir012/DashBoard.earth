@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { CREATE_COMPOST_USER_ACTION, GET_USER_ACTIONS } from "modules/Actions";
-
+import { analyticsService } from "../../services/analytics";
 const OhmConnectStepsScreen = () => {
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation<any>();
@@ -30,12 +30,20 @@ const OhmConnectStepsScreen = () => {
   const [userActionCreated, setUserActionCreated] = useState(false);
   const [OHMLoading,setOHMLoading]=useState(false);
   const onStep1ActionPress = () => {
+    analyticsService.track({
+      event: "clicked_ohmconnect_signup",
+      userId: loggedInUserId,
+    });
     navigation.navigate("OhmConnectWebviewScreen", {
       url: "https://refer.ohm.co/hello999",
     });
   };
 
   const onStep3ActionPress = () => {
+    analyticsService.track({
+      event: "clicked_ohmconnect_screenshot_upload",
+      userId: loggedInUserId,
+    });
     navigation.navigate("OhmImageUploadScreen", {
       userAction: currentUserAction,
     });
