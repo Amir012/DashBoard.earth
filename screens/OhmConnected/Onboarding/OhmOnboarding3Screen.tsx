@@ -2,26 +2,41 @@ import { LanguageTranslation } from "utils/LanguageData";
 import OhmOnboarding3 from "../components/OhmOnboarding3";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
+import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "constants/Colors";
 
-interface OhmOnboarding3Props {
-  onBackPress: () => void;
-  onNextPress: () => void;
-}
-
-const OhmOnboarding3Screen = ({
-  onBackPress,
-  onNextPress,
-}: OhmOnboarding3Props) => {
+const OhmOnboarding3Screen = () => {
   const language = useRecoilState(LanguageData);
+  const navigation = useNavigation<any>();
+
+  const onBackPress = () => {
+    navigation.goBack();
+  };
+
+  const onNextPress = () => {
+    navigation.navigate("OhmConnectStepsScreen");
+  };
 
   return (
-    <OhmOnboarding3
-      bodyText={LanguageTranslation("OHM_ONBOARDING_2_BODY", language)}
-      continueText={LanguageTranslation("CONTINUE", language)}
-      titleText={LanguageTranslation("OHM_ONBOARDING_2_TITLE", language)}
-      onBackPress={onBackPress}
-      onNextPress={onNextPress}
-    />
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+      <OhmOnboarding3
+        bodyText={
+          LanguageTranslation("OHMCONNECT_ONBOARDING_3_BODY", language) ??
+          "Utility providers pay OhmConnect for those savings, and then OhmConnect passes along those payments to participants like you!"
+        }
+        continueText={
+          LanguageTranslation("OHMCONNECT_ONBOARDING_3_CTA", language) ??
+          "Continue"
+        }
+        titleText={LanguageTranslation(
+          "OHMCONNECT_ONBOARDING_3_HEADER",
+          language
+        ) ?? "How it works"}
+        onBackPress={onBackPress}
+        onNextPress={onNextPress}
+      />
+    </SafeAreaView>
   );
 };
 

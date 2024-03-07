@@ -11,6 +11,7 @@ import TrackStackButton from "./TrackStackButton";
 interface Props {
   onPressCompostAction: () => void;
   onPressEWasteAction: () => void;
+  onPressElectricityAction: () => void;
   titleCompostText: string;
   descriptionCompostText: string;
   titleEWasteText: string;
@@ -18,23 +19,25 @@ interface Props {
   trackingComplete?: boolean;
   EWasteComplete?: boolean;
   CompostActionHeading?: string;
-  CompostCompleteionText?: String;
-  CompostCompleteionText2?: String;
-  EWasteCompleteionText?: String;
-  EWasteCompleteionText2?: String;
+  CompostCompleteionText?: string;
+  CompostCompleteionText2?: string;
+  EWasteCompleteionText?: string;
+  EWasteCompleteionText2?: string;
   CompostLoading?: boolean;
   DailyAction?: any;
   OneTimeActionText?: any;
   ElectricityCompletion?: boolean;
-  Electricitytitle?: String;
-  Electricitydesc?: String;
-  ElectricityCompletionTitle?: String;
-  ElectricityCompletiondesc?: String;
+  Electricitytitle: string;
+  Electricitydesc: string;
+  ElectricityCompletionTitle?: string;
+  ElectricityCompletiondesc?: string;
+  ElectricityComplete?: boolean;
 }
 
 const TrackingActions: React.FC<Props> = ({
   onPressCompostAction,
   onPressEWasteAction,
+  onPressElectricityAction,
   titleCompostText,
   descriptionCompostText,
   titleEWasteText,
@@ -49,6 +52,7 @@ const TrackingActions: React.FC<Props> = ({
   CompostLoading,
   DailyAction,
   OneTimeActionText,
+  ElectricityComplete,
   ElectricityCompletion,
   Electricitytitle,
   Electricitydesc,
@@ -71,7 +75,7 @@ const TrackingActions: React.FC<Props> = ({
         <TrackButtonsSection titleText={DailyAction}>
           <TrackStackButton
             titleText={titleCompostText}
-            subTitleText={titleCompostText}
+            subTitleText={descriptionCompostText}
             completed={trackingComplete ?? false}
             onPress={onPressCompostAction}
           />
@@ -86,10 +90,10 @@ const TrackingActions: React.FC<Props> = ({
           />
           <SectionSeparator />
           <TrackStackButton
-            titleText={"Lower your energy bill"}
-            subTitleText={"+1 sprout daily"}
-            completed={true}
-            onPress={() => {}}
+            titleText={Electricitytitle}
+            subTitleText={Electricitydesc}
+            completed={ElectricityComplete ?? false}
+            onPress={onPressElectricityAction}
           />
         </TrackButtonsSection>
       </View>

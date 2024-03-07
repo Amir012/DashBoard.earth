@@ -19,12 +19,20 @@ export const EWasteCompletion = atom({
   key: "EWaste",
   default: false,
 });
+export const OhmConnectCompletion = atom({
+  key: "OhmConnect",
+  default: false,
+});
 export const trackingState = atom<{
   mvpTrackId: string;
   eWasteActionId?: string;
   eWasteUserActionid?: string;
   eWasteUserActionExists?: boolean;
   eWasteUserAction?: any;
+  OhmConnectActionId?: string;
+  OhmConnectUserActionid?: string;
+  OhmConnectUserActionExists?: boolean;
+  OhmConnectUserAction?: any;
   compostUserAction?: any;
   mvpCompostAction?: any;
   mvpTrackExists?: any;

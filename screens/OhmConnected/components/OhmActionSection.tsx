@@ -2,11 +2,11 @@ import { LinearGradient } from "expo-linear-gradient";
 import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
 
 interface OhmActionSectionProps {
-  stepNameText: string;
-  titleText: string;
+  stepNameText?: string;
+  titleText?: string;
   bodyText?: string;
   actionText?: string;
-  onActionPress: () => void;
+  onActionPress?: () => void;
   image?: any;
 }
 

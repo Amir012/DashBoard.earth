@@ -2,25 +2,35 @@ import { LanguageTranslation } from "utils/LanguageData";
 import OhmOnboarding2 from "../components/OhmOnboarding2";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
+import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "constants/Colors";
 
-interface OhmOnboarding2Props {
-  onBackPress: () => void;
-  onNextPress: () => void;
-}
-
-const OhmOnboarding2Screen = ({
-  onNextPress,
-  onBackPress,
-}: OhmOnboarding2Props) => {
+const OhmOnboarding2Screen = () => {
   const language = useRecoilState(LanguageData);
+  const navigation = useNavigation<any>();
+
+  const onBackPress = () => {
+    navigation.goBack();
+  };
+
+  const onNextPress = () => {
+    navigation.navigate("OhmOnboarding3Screen");
+  };
+
   return (
-    <OhmOnboarding2
-      bodyText={LanguageTranslation("OHM_ONBOARDING_2_BODY", language)}
-      continueText={LanguageTranslation("CONTINUE", language)}
-      titleText={LanguageTranslation("OHM_ONBOARDING_2_TITLE", language)}
-      onBackPress={onNextPress}
-      onNextPress={onBackPress}
-    />
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+      <OhmOnboarding2
+        bodyText={
+          LanguageTranslation("OHMCONNECT_ONBOARDING_2_BODY", language) ??
+          "Link your SCE or SDG&E account so that OhmConnect can help you reduce your energy usage through alerts and smart home integrations during peak hours."
+        }
+        continueText={LanguageTranslation("OHMCONNECT_ONBOARDING_1_CTA", language) ?? "Continue"}
+        titleText={LanguageTranslation("OHMCONNECT_ONBOARDING_2_HEADER", language) ?? "How it works"}
+        onBackPress={onBackPress}
+        onNextPress={onNextPress}
+      />
+    </SafeAreaView>
   );
 };
 
