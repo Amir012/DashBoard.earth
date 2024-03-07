@@ -17,7 +17,7 @@ const OhmOnboarding3 = ({
 }: OhmOnboarding3Props) => {
   return (
     <OhmOnboarding
-      imageSource={require("../../../assets/images/Ohm3.png")}
+      imageSource={require("../../../assets/images/Ohm1.png")}
       onBackPress={onBackPress}
       titleText={titleText}
       bodyText={bodyText}

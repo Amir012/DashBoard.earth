@@ -15,7 +15,7 @@ const OhmOnboarding3Screen = () => {
   };
 
   const onNextPress = () => {
-    navigation.navigate("OhmConnectStepsScreen");
+    navigation.navigate("OhmConnectStepsScreen", {onboardingFlow: true});
   };
 
   return (

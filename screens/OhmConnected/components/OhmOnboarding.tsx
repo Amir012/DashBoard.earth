@@ -1,7 +1,7 @@
 import { View, Image, Text, StyleSheet } from "react-native";
 import CustomHeader from "../../Tracking/components/HeaderComponent";
 import PrimaryButton from "components/PrimaryButton";
-
+import Typography from "../../../constants/Typography";
 interface OhmOnboarding1Props {
   imageSource: any;
   onBackPress: () => void;
@@ -60,17 +60,14 @@ const styles = StyleSheet.create({
   },
   body: {
     color: "#253837",
-    fontFamily: "gilroy-semibold",
-    fontSize: 24,
-    lineHeight: 28,
-    fontWeight: "600",
+    ...Typography.gilroysemi_28_line33,
     paddingTop: 10,
+    paddingRight:10,
   },
   title: {
     color: "#253837",
     fontSize: 15,
     fontFamily: "gilroy-medium",
-    fontWeight: "500",
     lineHeight: 22,
   },
   bodyContainer: {

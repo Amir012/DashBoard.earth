@@ -1,5 +1,7 @@
 import { View, Text, ScrollView, StyleSheet } from "react-native";
 import OhmActionSection from "./OhmActionSection";
+import { ActivityIndicator } from "react-native-paper";
+import Colors from "../../../constants/Colors";
 
 interface OhmConnectStepsProps {
   title: string;
@@ -8,6 +10,7 @@ interface OhmConnectStepsProps {
   step1BodyText: string;
   step1ActionText: string;
   onStep1ActionPress: () => void;
+  loading?:boolean;
   step2NameText: string;
   step2TitleText: string;
   step2BodyText: string;
@@ -31,9 +34,19 @@ const OhmConnectSteps = ({
   step3BodyText,
   step3ActionText,
   onStep3ActionPress,
+  loading
 }: OhmConnectStepsProps) => {
   return (
-    <ScrollView>
+    <View style={{flex:1}}> 
+    {
+      loading  ? (
+      <ActivityIndicator
+        color={Colors.boldGreenGround}
+        size="small"
+        style={{ flex: 1 }}
+      />
+    ) : (
+      <ScrollView>
       <View style={styles.container}>
         <View style={styles.titleContainer}>
           <Text style={styles.title}>{title}</Text>
@@ -63,6 +76,8 @@ const OhmConnectSteps = ({
         </View>
       </View>
     </ScrollView>
+    )}
+    </View>
   );
 };
 

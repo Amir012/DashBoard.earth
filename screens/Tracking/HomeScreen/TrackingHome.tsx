@@ -178,7 +178,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         setEWasteComplete(true);
       }
       const ohmConnectResult = mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
-        (item: any) => item?.dataTags && item?.dataTags?.includes("OhmConnect")
+        (item: any) => item?.dataTags && item?.dataTags?.includes("OhmconnectMVP")
       );
       if (
         ohmConnectResult?.action?.userActions?.nodes?.length > 0 &&
@@ -670,7 +670,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       OhmConnectActionId: ohmConnectAction?.actionId,
       OhmConnectUserActionid: ohmConnectUserAction?.id,
       OhmConnectUserActionExists: ohmConnectActionExist,
-      OhmConnectUserAction: ohmConnectAction,
+      OhmConnectUserAction: ohmConnectUserAction,
     });
   };
 
