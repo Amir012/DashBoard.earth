@@ -276,30 +276,59 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
     </View>
   );
 };
-const screenDimensions = Dimensions.get('window');
-const isTallScreen = screenDimensions.height > 850;
+const screenDimensions = Dimensions.get("window");
+const isTallScreen = screenDimensions.height;
 const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     width: "100%",
-    paddingTop: isTallScreen ? 50 : 55,
+    paddingTop:
+      isTallScreen < 680
+        ? 55
+        : isTallScreen > 680 && isTallScreen < 750
+        ? 60
+        : isTallScreen > 750 && isTallScreen < 800
+        ? 50
+        : isTallScreen > 800 && isTallScreen < 830
+        ? 55:
+         isTallScreen > 830 && isTallScreen < 880
+        ? 50
+        : isTallScreen > 880 && isTallScreen < 900
+        ? 55
+        : 50,
   },
-  EWasteView:{
+  EWasteView: {
     width: "100%",
     position: "absolute",
-    top: isTallScreen?150:155,
+    top:
+      isTallScreen < 680
+        ? 155
+        : isTallScreen > 680 && isTallScreen < 740
+        ? 158
+        : isTallScreen > 740 && isTallScreen < 880
+        ? 150
+        : isTallScreen > 880 && isTallScreen < 900
+        ? 155
+        : 150,
   },
   actionContainer: {
-    // flexDirection: "row",
     width: "100%",
     zIndex: 1,
     flex:1,
-    backgroundColor:'red',
   },
-  OHMView:{
+  OHMView: {
     width: "100%",
     position: "absolute",
-    top: isTallScreen?223:228,
+    top:
+      isTallScreen < 680
+        ? 228
+        : isTallScreen > 680 && isTallScreen < 750
+        ? 232
+        : isTallScreen > 750 && isTallScreen < 880
+        ? 223
+        : isTallScreen > 880 && isTallScreen < 900
+        ? 228
+        : 223,
   },
   footer: {
     flex: 1,
