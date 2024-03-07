@@ -83,7 +83,7 @@ const OhmImageUploadScreen = ({ route }: props) => {
 
     setOhmConnectCompletion(true);
     analyticsService.track({
-      event: "photo_submitted_ohm_connect",
+      event: "screenshot_submitted_ohmconnect",
       eventProperties: {
         user_action_item_id:
           route?.params?.userAction?.userActionItems?.nodes[0]?.id || "",

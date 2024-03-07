@@ -1,20 +1,25 @@
 import { useNavigation } from "@react-navigation/native";
 import OhmOnboarding1 from "../components/OhmOnboarding1";
-import { useRecoilState } from "recoil";
-import { LanguageData } from "services/state";
+import { useRecoilState, useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
+import { analyticsService } from "../../../services/analytics";
 
 const OhmOnboarding1Screen = () => {
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation<any>();
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNextPress = () => {
+    analyticsService.track({
+      event: "clicked_next_ohmconnect_onboarding_1",
+      userId: loggedInUserId,
+    });
     navigation.navigate("OhmOnboarding2Screen");
   };
 
