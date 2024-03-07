@@ -738,7 +738,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ flex: 1 }}>
               <TrackingActions
                 CompostLoading={CompostLoading}
-                ElectricityCompletion={OHMComplete}
                 DailyAction={LanguageTranslation(
                   "DAILY_ACTIONS_HEADER",
                   language
@@ -751,11 +750,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "TRACK_TAB_HEADER",
                   language
                 )}
-                CompostCompleteionText={LanguageTranslation(
+                CompostCompleteionTitle={LanguageTranslation(
                   "TRACK_COMPOST_BUTTON_COMPLETED",
                   language
                 )}
-                CompostCompleteionText2={LanguageTranslation(
+                CompostCompleteiondesc={LanguageTranslation(
                   "TRACK_COMPOST_SPROUTS_COMPLETED",
                   language
                 )}
@@ -767,29 +766,30 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "TRACK_EWASTE_SPROUTS_COMPLETED",
                   language
                 )}
+                CompostActionIcon={compostUserAction}
                 onPressCompostAction={handleCompostedAction}
                 trackingComplete={compostComplete}
                 onPressEWasteAction={handleEWasteAction}
                 EWasteComplete={EWasteComplete}
-                ElectricityComplete={OHMComplete}
-                onPressElectricityAction={handleElectricityAction}
+                OHMCompletion={OHMComplete}
+                OnPressOHMAction={handleElectricityAction}
                 titleCompostText={LanguageTranslation(
                   "TRACK_COMPOST_BUTTON",
                   language
                 )}
-                ElectricityCompletionTitle={LanguageTranslation(
+                OHMCompletionTitle={LanguageTranslation(
                   "TRACK_OHMCONNECT_BUTTON",
                   language
                 )}
-                ElectricityCompletiondesc={LanguageTranslation(
+                OHMCompletiondesc={LanguageTranslation(
                   "TRACK_OHMCONNECT_COMPLETED",
                   language
                 )}
-                Electricitytitle={LanguageTranslation(
+                OHMtitle={LanguageTranslation(
                   "TRACK_OHMCONNECT_BUTTON",
                   language
                 )}
-                Electricitydesc={LanguageTranslation(
+                OHMdesc={LanguageTranslation(
                   "TRACK_OHMCONNECT_SPROUTS",
                   language
                 )}

@@ -3,11 +3,15 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import ArrowCircleRight from "../../../../assets/svg/ArrowCircleRight.svg";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
+import AddCircleRight from "../../../../assets/svg/AddCircleRight.svg"
 
 interface Props {
   completed: boolean;
   titleText: string;
   subTitleText: string;
+  CompostActionIcon?: any;
+  CompletedStateTitle: string;
+  CompletedStateText: string;
   onPress?: () => void;
 }
 
@@ -15,6 +19,9 @@ const TrackStackButton = ({
   completed,
   titleText,
   subTitleText,
+  CompletedStateTitle,
+  CompletedStateText,
+  CompostActionIcon,
   onPress,
 }: Props) => {
   return completed ? (
@@ -22,8 +29,12 @@ const TrackStackButton = ({
       <View style={styles.buttonBody}>
         <View style={styles.description}>
           <View>
-            <Text style={styles.title}>{titleText}</Text>
-            <Text style={styles.subTitle}>{subTitleText}</Text>
+            <Text style={styles.title} numberOfLines={1}>
+              {CompletedStateTitle}
+            </Text>
+            <Text style={styles.subTitle} numberOfLines={2}>
+              {CompletedStateText}
+            </Text>
           </View>
         </View>
         <View style={styles.rightAction}>
@@ -43,13 +54,17 @@ const TrackStackButton = ({
       <TouchableOpacity onPress={onPress} style={styles.buttonBody}>
         <View style={styles.description}>
           <View>
-            <Text style={styles.title}>{titleText}</Text>
-            <Text style={styles.subTitle}>{subTitleText}</Text>
+            <Text style={styles.title} numberOfLines={1}>
+              {titleText}
+            </Text>
+            <Text style={styles.subTitle} numberOfLines={2}>
+              {subTitleText}
+            </Text>
           </View>
         </View>
         <View style={styles.rightAction}>
           <View style={styles.arrow}>
-            <ArrowCircleRight />
+            {CompostActionIcon ?<AddCircleRight style={{margin:4}}/>:<ArrowCircleRight />}
           </View>
         </View>
       </TouchableOpacity>
