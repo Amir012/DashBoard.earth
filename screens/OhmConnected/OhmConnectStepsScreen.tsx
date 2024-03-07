@@ -28,7 +28,7 @@ const OhmConnectStepsScreen = () => {
   const setTrackingState = useSetRecoilState(trackingState);
   const [currentUserAction, setCurrentUserAction] = useState();
   const [userActionCreated, setUserActionCreated] = useState(false);
-
+  const [OHMLoading,setOHMLoading]=useState(false);
   const onStep1ActionPress = () => {
     navigation.navigate("OhmConnectWebviewScreen", {
       url: "https://refer.ohm.co/hello999",
@@ -42,7 +42,14 @@ const OhmConnectStepsScreen = () => {
   };
 
   const onBackPress = () => {
-    navigation.goBack();
+    if (userActionCreated) {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "TrackingRoot" }],
+      });
+    } else {
+      navigation.goBack();
+    }
   };
 
   const createUserAction = async () => {
@@ -57,7 +64,7 @@ const OhmConnectStepsScreen = () => {
       let actionId = trackingStateData.OhmConnectActionId;
       if (!actionId) {
         let dataIs = compostTrack?.tracks?.nodes[0]?.trackActions?.nodes?.find(
-          (item: any) => item?.dataTags?.includes("Ohm connect MVP")
+          (item: any) => item?.dataTags?.includes("OhmconnectMVP")
         );
         actionId = dataIs?.action?.id;
       }
@@ -81,7 +88,9 @@ const OhmConnectStepsScreen = () => {
         mvpTrackExists: true,
       });
       setCurrentUserAction(result?.data?.createUserAction?.userAction);
+      setOHMLoading(false);
     } else if (trackingStateData?.OhmConnectUserAction) {
+      setOHMLoading(false);
       setCurrentUserAction(trackingStateData?.OhmConnectUserAction);
     }
   };
@@ -106,7 +115,7 @@ const OhmConnectStepsScreen = () => {
   const createUserActionAfterTrack = async (item: any) => {
     const OhmConnectAction =
       item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-        (item: any) => item?.dataTags?.includes("Ohm connect MVP")
+        (item: any) => item?.dataTags?.includes("OhmconnectMVP")
       );
 
     const result = await createOhmConnectUserAction({
@@ -118,24 +127,29 @@ const OhmConnectStepsScreen = () => {
       refetchQueries: [
         GET_USER_ACTIONS,
       ],
+    }).then((res)=>{
+      setUserActionCreated(true);
+      setCurrentUserAction(res?.data?.createUserAction?.userAction);
+      setTrackingState({
+        mvpTrackId: item?.data?.createUserTrack?.userTrack?.id,
+        OhmConnectActionId: OhmConnectAction?.action?.id,
+        OhmConnectUserActionid: res?.data?.createUserAction?.userAction?.id,
+        OhmConnectUserActionExists: true,
+        OhmConnectUserAction: res?.data?.createUserAction?.userAction,
+        mvpTrackExists: true,
+      });
+    }).catch((error)=>{
+      alert(JSON?.stringify(error))
     });
-    setUserActionCreated(true);
-    setTrackingState({
-      mvpTrackId: item?.data?.createUserTrack?.userTrack?.id,
-      OhmConnectActionId: OhmConnectAction?.action?.id,
-      OhmConnectUserActionid: result?.data?.createUserAction?.userAction?.id,
-      OhmConnectUserActionExists: true,
-      OhmConnectUserAction: result?.data?.createUserAction?.userAction,
-      mvpTrackExists: true,
-    });
-
-    setCurrentUserAction(result?.data?.createUserAction?.userAction);
+    setOHMLoading(false);
   };
 
   useEffect(() => {
     if (trackingStateData?.mvpTrackExists == false) {
+      setOHMLoading(true)
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
     } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
+      setOHMLoading(true);
       createUserAction();
     }
   }, [trackingStateData]);
@@ -146,6 +160,7 @@ const OhmConnectStepsScreen = () => {
       <OhmConnectSteps
         onStep1ActionPress={onStep1ActionPress}
         onStep3ActionPress={onStep3ActionPress}
+        loading={OHMLoading}
         step1ActionText={
           LanguageTranslation("OHMCONNECT_STEP_1_CTA", language) ??
           "Sign up for OhmConnect →"

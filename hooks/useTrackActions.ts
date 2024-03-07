@@ -122,7 +122,7 @@ const useTrackActions = (): {
             if (trackAction?.dataTags?.includes("compost-mvp")) {
               compostActionId = trackAction?.actionId
             }
-            if (trackAction?.dataTags?.includes("Ohm connect MVP")) {
+            if (trackAction?.dataTags?.includes("OhmconnectMVP")) {
               ohmConnectActionId = trackAction?.actionId
             }
           });
@@ -136,9 +136,10 @@ const useTrackActions = (): {
           if (actionWithOhmConnectMVPExist) {
             const actionWithOhmConnectMVP = userActions?.userActions?.nodes?.find((action: any) => {
               return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-                return trackAction?.dataTags?.includes("Ohm connect MVP");
+                return trackAction?.dataTags?.includes("OhmconnectMVP");
               });
             });
+            // setOhmConnectAction(actionWithOhmConnectMVP);
             setOhmConnectUserAction(actionWithOhmConnectMVP);
             setOhmConnectActionExist(true);
           }
