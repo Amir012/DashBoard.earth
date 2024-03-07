@@ -1,17 +1,15 @@
 import React from "react";
 import { View, StyleSheet, Text } from "react-native";
-import TrackingAction from "./TrackingAction";
 import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import CircleImageView from "./CompleteionImageForTrack";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
 import TrackStackButton from "./TrackStackButton";
 
 interface Props {
   onPressCompostAction: () => void;
   onPressEWasteAction: () => void;
-  onPressElectricityAction: () => void;
+  OnPressOHMAction:()=>void;
   titleCompostText: string;
   descriptionCompostText: string;
   titleEWasteText: string;
@@ -19,25 +17,25 @@ interface Props {
   trackingComplete?: boolean;
   EWasteComplete?: boolean;
   CompostActionHeading?: string;
-  CompostCompleteionText?: string;
-  CompostCompleteionText2?: string;
-  EWasteCompleteionText?: string;
-  EWasteCompleteionText2?: string;
+  CompostCompleteionTitle: string;
+  CompostCompleteiondesc: string;
+  EWasteCompleteionText: string;
+  EWasteCompleteionText2: string;
   CompostLoading?: boolean;
   DailyAction?: any;
   OneTimeActionText?: any;
-  ElectricityCompletion?: boolean;
-  Electricitytitle: string;
-  Electricitydesc: string;
-  ElectricityCompletionTitle?: string;
-  ElectricityCompletiondesc?: string;
-  ElectricityComplete?: boolean;
+  OHMCompletion?: boolean;
+  OHMtitle: string;
+  OHMdesc: string;
+  OHMCompletionTitle: string;
+  OHMCompletiondesc: string;
+  CompostActionIcon?: any;
 }
 
 const TrackingActions: React.FC<Props> = ({
   onPressCompostAction,
   onPressEWasteAction,
-  onPressElectricityAction,
+  OnPressOHMAction,
   titleCompostText,
   descriptionCompostText,
   titleEWasteText,
@@ -45,19 +43,19 @@ const TrackingActions: React.FC<Props> = ({
   trackingComplete,
   EWasteComplete,
   CompostActionHeading,
-  CompostCompleteionText,
-  CompostCompleteionText2,
+  CompostActionIcon,
+  CompostCompleteionTitle,
+  CompostCompleteiondesc,
   EWasteCompleteionText,
   EWasteCompleteionText2,
   CompostLoading,
   DailyAction,
   OneTimeActionText,
-  ElectricityComplete,
-  ElectricityCompletion,
-  Electricitytitle,
-  Electricitydesc,
-  ElectricityCompletionTitle,
-  ElectricityCompletiondesc,
+  OHMCompletion,
+  OHMtitle,
+  OHMdesc,
+  OHMCompletionTitle,
+  OHMCompletiondesc,
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
@@ -76,7 +74,10 @@ const TrackingActions: React.FC<Props> = ({
           <TrackStackButton
             titleText={titleCompostText}
             subTitleText={descriptionCompostText}
+            CompletedStateTitle={CompostCompleteionTitle}
+            CompletedStateText={CompostCompleteiondesc}
             completed={trackingComplete ?? false}
+            CompostActionIcon={CompostActionIcon}
             onPress={onPressCompostAction}
           />
           <SectionSeparator />
@@ -85,15 +86,19 @@ const TrackingActions: React.FC<Props> = ({
           <TrackStackButton
             titleText={titleEWasteText}
             subTitleText={descriptionEWasteText}
+            CompletedStateTitle={EWasteCompleteionText}
+            CompletedStateText={EWasteCompleteionText2}
             completed={EWasteComplete ?? false}
             onPress={onPressEWasteAction}
           />
           <SectionSeparator />
           <TrackStackButton
-            titleText={Electricitytitle}
-            subTitleText={Electricitydesc}
-            completed={ElectricityComplete ?? false}
-            onPress={onPressElectricityAction}
+             titleText={OHMtitle}
+             subTitleText={OHMdesc}
+             CompletedStateTitle={OHMCompletionTitle}
+             CompletedStateText={OHMCompletiondesc}
+             completed={OHMCompletion??false}
+             onPress={OnPressOHMAction}
           />
         </TrackButtonsSection>
       </View>
