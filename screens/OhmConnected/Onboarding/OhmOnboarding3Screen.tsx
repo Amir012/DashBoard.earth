@@ -17,7 +17,7 @@ const OhmOnboarding3Screen = () => {
 
   const onNextPress = () => {
     analyticsService.track({
-      event: "clicked_next_ohmconnect_onboarding_2",
+      event: "clicked_next_ohmconnect_onboarding_3",
       userId: loggedInUserId,
     });
     navigation.navigate("OhmConnectStepsScreen", {onboardingFlow: true});
