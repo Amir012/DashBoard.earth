@@ -7,7 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { analyticsService } from "../../../services/analytics";
 const OhmOnboarding2Screen = () => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const onBackPress = () => {
@@ -29,6 +29,7 @@ const OhmOnboarding2Screen = () => {
           LanguageTranslation("OHMCONNECT_ONBOARDING_2_BODY", language) ??
           "Link your SCE or SDG&E account so that OhmConnect can help you reduce your energy usage through alerts and smart home integrations during peak hours."
         }
+        language={language}
         continueText={LanguageTranslation("OHMCONNECT_ONBOARDING_1_CTA", language) ?? "Continue"}
         titleText={LanguageTranslation("OHMCONNECT_ONBOARDING_2_HEADER", language) ?? "How it works"}
         onBackPress={onBackPress}

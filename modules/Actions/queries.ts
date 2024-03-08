@@ -734,6 +734,7 @@ export const GET_LANGUAGE_VARIABLES = gql`
         langCode
         name
         translated
+        image
       }
     }
   }
