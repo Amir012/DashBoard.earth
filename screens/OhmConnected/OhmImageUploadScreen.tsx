@@ -83,11 +83,7 @@ const OhmImageUploadScreen = ({ route }: props) => {
 
     setOhmConnectCompletion(true);
     analyticsService.track({
-      event: "screenshot_submitted_ohmconnect",
-      eventProperties: {
-        user_action_item_id:
-          route?.params?.userAction?.userActionItems?.nodes[0]?.id || "",
-      },
+      event: "closed_ohmconnect_nice_work_modal",
       userId: loggedInUserId,
     });
     navigation.reset({
@@ -102,7 +98,11 @@ const OhmImageUploadScreen = ({ route }: props) => {
 
   const handleImageUpload = async () => {
     analyticsService.track({
-      event: "clicked_upload_ohmconnect_screen",
+      event: "screenshot_submitted_ohmconnect",
+      eventProperties: {
+        user_action_item_id:
+          route?.params?.userAction?.userActionItems?.nodes[0]?.id || "",
+      },
       userId: loggedInUserId,
     });
     setImageLoading(true);
