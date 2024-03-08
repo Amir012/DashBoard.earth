@@ -61,7 +61,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   };
   const onCloseOHMTooltip = () => {
     analyticsService.track({
-      event: "clicked_tooltip_4",
+      event: "clicked_tooltip_ohmconnect",
       userId: loggedInUserId,
     });
     onTooltipClose();
