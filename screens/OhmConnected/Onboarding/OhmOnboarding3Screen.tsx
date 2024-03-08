@@ -8,7 +8,7 @@ import Colors from "constants/Colors";
 import { analyticsService } from "../../../services/analytics";
 
 const OhmOnboarding3Screen = () => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const onBackPress = () => {
@@ -38,6 +38,7 @@ const OhmOnboarding3Screen = () => {
           "OHMCONNECT_ONBOARDING_3_HEADER",
           language
         ) ?? "How it works"}
+        language={language}
         onBackPress={onBackPress}
         onNextPress={onNextPress}
       />

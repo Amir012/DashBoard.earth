@@ -1,3 +1,4 @@
+import { ImageTranslation } from "utils/LanguageData";
 import OhmOnboarding from "./OhmOnboarding";
 
 interface OhmOnboarding1Props {
@@ -6,6 +7,7 @@ interface OhmOnboarding1Props {
   titleText: string;
   bodyText: string;
   continueText: string;
+  language?: any;
 }
 
 const OhmOnboarding1 = ({
@@ -14,10 +16,14 @@ const OhmOnboarding1 = ({
   continueText,
   onBackPress,
   onNextPress,
-}: OhmOnboarding1Props) => {
+  language,
+}: OhmOnboarding1Props) => {  
+  let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language)
+    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language) }
+    : require("../../../assets/images/Ohm3.png");
   return (
     <OhmOnboarding
-      imageSource={require("../../../assets/images/Ohm3.png")}
+      imageSource={imageIs}
       onBackPress={onBackPress}
       titleText={titleText}
       bodyText={bodyText}
