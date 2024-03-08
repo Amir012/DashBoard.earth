@@ -207,14 +207,12 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       LanguageTranslation("CAMERA", language[0]),
       LanguageTranslation("cancel", language[0]),
     ];
-    const destructiveButtonIndex = 0;
     const cancelButtonIndex = 2;
 
     showActionSheetWithOptions(
       {
         options,
         cancelButtonIndex,
-        destructiveButtonIndex,
       },
       async (buttonIndex) => {
         callSegmentForPhoto("action item - photo upload completed");

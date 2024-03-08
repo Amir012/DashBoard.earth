@@ -115,14 +115,12 @@ const OhmImageUploadScreen = ({ route }: props) => {
       `${LanguageTranslation("CAMERA", languagevalue[0])}`,
       `${LanguageTranslation("cancel", languagevalue[0])}`,
     ];
-    const destructiveButtonIndex = 0;
     const cancelButtonIndex = 2;
 
     showActionSheetWithOptions(
       {
         options,
         cancelButtonIndex,
-        destructiveButtonIndex,
       },
       async (buttonIndex) => {
         if (buttonIndex === 0) {
