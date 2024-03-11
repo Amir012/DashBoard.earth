@@ -236,6 +236,7 @@ const OhmImageUploadScreen = ({ route }: props) => {
           marginTop: Platform.OS === "ios" ? "15%" : "13%",
           paddingHorizontal: 20,
         }}
+        OHMstyle={true}
         onBackPress={() => {
           navigation.goBack();
         }}

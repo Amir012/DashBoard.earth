@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   },
   actionDescription: {
     color: "#253837",
-    ...Typography.Invite_text,
+    ...Typography.gilorysemi_14_line16,
     textDecorationLine: "underline",
   },
   actionGradient: {

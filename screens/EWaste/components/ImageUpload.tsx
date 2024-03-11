@@ -25,6 +25,7 @@ interface ImageUploadProps {
   descriptionText?: string;
   buttonText: string;
   headerstyle?: any;
+  OHMstyle?:any;
 }
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
@@ -37,6 +38,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
   descriptionText,
   buttonText,
   headerstyle,
+  OHMstyle
 }) => {
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
@@ -46,9 +48,9 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
-        <Text style={styles.Heading}>{titleText}</Text>
+        <Text style={OHMstyle?styles.OHMHeading:styles.Heading} numberOfLines={2}>{titleText}</Text>
         {descriptionText ? (
-          <Text style={styles.description} numberOfLines={3}>
+          <Text style={OHMstyle?styles.OHMdescription:styles.description} numberOfLines={3}>
             {descriptionText}
           </Text>
         ) : null}
