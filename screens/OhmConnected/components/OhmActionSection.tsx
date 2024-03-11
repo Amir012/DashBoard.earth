@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
-
+import Typography from "constants/Typography";
 interface OhmActionSectionProps {
   stepNameText?: string;
   titleText?: string;
@@ -8,6 +8,7 @@ interface OhmActionSectionProps {
   actionText?: string;
   onActionPress?: () => void;
   ImageSource: any;
+  ImageTextStyle?:any;
 }
 
 const OhmActionSection = ({
@@ -17,6 +18,7 @@ const OhmActionSection = ({
   actionText,
   ImageSource,
   onActionPress,
+  ImageTextStyle
 }: OhmActionSectionProps) => {
   return (
     <View style={styles.container}>
@@ -28,7 +30,7 @@ const OhmActionSection = ({
           <View style={styles.titleContainer}>
             <Text style={styles.title}>{titleText}</Text>
           </View>
-          <View style={styles.bodyContainer}>
+          <View style={ImageTextStyle?styles.bodayContainer2:styles.bodyContainer}>
             <Text style={styles.body}>{bodyText}</Text>
           </View>
         </View>
@@ -36,7 +38,7 @@ const OhmActionSection = ({
           <View
             style={styles.imageContainer}
           >
-            <Image source={ImageSource} style={{height:218,width:108}} />
+            <Image source={ImageSource} resizeMode="center" style={{height:218,width:108}} />
           </View>
         )}
       </View>
@@ -76,10 +78,7 @@ const styles = StyleSheet.create({
   },
   actionDescription: {
     color: "#253837",
-    fontFamily: "gilroy-semibold",
-    fontWeight: "600",
-    fontSize: 14,
-    lineHeight: 16,
+    ...Typography.Invite_text,
     textDecorationLine: "underline",
   },
   actionGradient: {
@@ -100,31 +99,27 @@ const styles = StyleSheet.create({
   },
   body: {
     color: "#253837",
-    fontSize: 14,
-    fontWeight: "500",
-    lineHeight: 16,
-    fontFamily: "gilroy-medium",
+    ...Typography.Invite_text,
     paddingBottom: 12,
+  },
+  bodayContainer2:{
+    paddingTop: 10,
+    width:161,
+    flex:1
   },
   bodyContainer: {
     paddingTop: 10,
   },
   title: {
     color: "#253837",
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 21,
-    fontFamily: "gilroy-bold",
+    ...Typography.giloryBold_18_line21
   },
   titleContainer: {
     paddingTop: 6,
   },
   stepName: {
     color: "#253837",
-    fontSize: 14,
-    fontWeight: "600",
-    lineHeight: 16,
-    fontFamily: "gilroy-semibold",
+    ...Typography.gilorysemi_14_line16,
   },
   stepNameContainer: {
     paddingTop: 12,
