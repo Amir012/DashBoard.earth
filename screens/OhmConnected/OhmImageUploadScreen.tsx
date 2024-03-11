@@ -242,17 +242,17 @@ const OhmImageUploadScreen = ({ route }: props) => {
         imageSource={{ uri: Image }}
         OnCameraCTA={handleImageUpload}
         buttonText={LanguageTranslation(
-          "OHM_CONNECT_PHOTO_UPLOAD_CTA",
+          "OHMCONNECT_PHOTO_UPLOAD_CTA",
           language
-        ) ?? "Verify and complete"}
+        )}
         descriptionText={LanguageTranslation(
-          "OHM_CONNECT_PHOTO_UPLOAD_BODY",
+          "OHMCONNECT_PHOTO_UPLOAD_BODY",
           language
-        ) ?? "We'll use to use your photo to verify that you've completed setting up your OhmConnect profile."}
+        )}
         titleText={LanguageTranslation(
-          "OHM_CONNECT_PHOTO_UPLOAD_HEADER",
+          "OHMCONNECT_PHOTO_UPLOAD_HEADER",
           language
-        ) ?? "Upload your OhmConnect screenshot"}
+        )}
         OnCTAPress={() => {
           setModal(true);
         }}

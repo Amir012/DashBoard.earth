@@ -18,6 +18,7 @@ interface OhmConnectStepsProps {
   step3BodyText: string;
   step3ActionText: string;
   onStep3ActionPress: () => void;
+  OHMImage:any;
 }
 
 const OhmConnectSteps = ({
@@ -34,7 +35,8 @@ const OhmConnectSteps = ({
   step3BodyText,
   step3ActionText,
   onStep3ActionPress,
-  loading
+  loading,
+  OHMImage
 }: OhmConnectStepsProps) => {
   return (
     <View style={{flex:1}}> 
@@ -63,7 +65,7 @@ const OhmConnectSteps = ({
             stepNameText={step2NameText}
             titleText={step2TitleText}
             bodyText={step2BodyText}
-            image={require("../../../assets/images/ohmPhone.png")}
+            ImageSource={OHMImage}
           />
         </View>
         <View style={styles.step3}>
@@ -96,6 +98,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "700",
     lineHeight: 33,
+    textAlign:'center',
   },
   titleContainer: {
     justifyContent: "center",

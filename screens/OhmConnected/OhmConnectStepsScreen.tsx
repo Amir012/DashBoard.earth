@@ -1,5 +1,5 @@
 import OhmConnectSteps from "./components/OhmConnectSteps";
-import { LanguageTranslation } from "utils/LanguageData";
+import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
 import {
   LanguageData,
   trackingState,
@@ -17,7 +17,7 @@ import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { CREATE_COMPOST_USER_ACTION, GET_USER_ACTIONS } from "modules/Actions";
 import { analyticsService } from "../../services/analytics";
 const OhmConnectStepsScreen = () => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const trackingStateData = useRecoilValue(trackingState);
   const compostTrack = useRecoilValue(compostTrackData);
@@ -161,7 +161,9 @@ const OhmConnectStepsScreen = () => {
       createUserAction();
     }
   }, [trackingStateData]);
-
+  let imageIs = ImageTranslation("OHM_CONNECT_SCREENSHOT", language)
+  ? { uri: ImageTranslation("OHM_CONNECT_SCREENSHOT", language) }
+  : require("../../assets/images/ohmPhone.png");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <CustomHeader onBackPress={onBackPress} />
@@ -169,6 +171,7 @@ const OhmConnectStepsScreen = () => {
         onStep1ActionPress={onStep1ActionPress}
         onStep3ActionPress={onStep3ActionPress}
         loading={OHMLoading}
+        OHMImage={imageIs}
         step1ActionText={
           LanguageTranslation("OHMCONNECT_STEP_1_CTA", language) ??
           "Sign up for OhmConnect →"
