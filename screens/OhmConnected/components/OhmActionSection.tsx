@@ -7,7 +7,7 @@ interface OhmActionSectionProps {
   bodyText?: string;
   actionText?: string;
   onActionPress?: () => void;
-  image?: any;
+  ImageSource: any;
 }
 
 const OhmActionSection = ({
@@ -15,7 +15,7 @@ const OhmActionSection = ({
   titleText,
   bodyText,
   actionText,
-  image,
+  ImageSource,
   onActionPress,
 }: OhmActionSectionProps) => {
   return (
@@ -32,11 +32,11 @@ const OhmActionSection = ({
             <Text style={styles.body}>{bodyText}</Text>
           </View>
         </View>
-        {image && (
+        {ImageSource && (
           <View
             style={styles.imageContainer}
           >
-            <Image source={image} />
+            <Image source={ImageSource} style={{height:218,width:108}} />
           </View>
         )}
       </View>

@@ -6,6 +6,9 @@ import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
 import WebView from "react-native-webview";
 import ArrowRight from "../../assets/svg/ArrowRight.svg";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
 
 interface Props {
   navigation: StackNavigationProp<RootStackParamList, "WebView">;
@@ -13,6 +16,7 @@ interface Props {
 }
 
 const OhmConnectWebviewScreen: React.FC<Props> = ({ route, navigation }) => {
+  const language=useRecoilValue(LanguageData);
   const url = route?.params?.url;
 
   const onBackPress = () => {
@@ -34,7 +38,7 @@ const OhmConnectWebviewScreen: React.FC<Props> = ({ route, navigation }) => {
         >
           <ArrowRight />
           <View style={{ paddingLeft: 8 }}>
-            <Text style={{ color: "#FFFF" }}>Back to Dashboard.Earth</Text>
+            <Text style={{ color: "#FFFF" }}>{LanguageTranslation("WEBVIEW_RETURN_TO_DBE",language)}</Text>
           </View>
         </TouchableOpacity>
       </View>
