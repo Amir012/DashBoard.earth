@@ -9,11 +9,26 @@ export const styles = StyleSheet.create({
       ...Typography.gilroy_semibold30_line36,
       color:Colors.primaryGround900,
     },
+    OHMHeading:{
+      marginTop:49,
+      paddingHorizontal:20,
+      alignSelf:'center',
+      textAlign:'center',
+      ...Typography.gilroy_semibold30_line36,
+      color:Colors.primaryGround900,
+    },
     description:{
       textAlign:'center',
       alignContent:'center',
       marginTop:18,
       paddingHorizontal:36,
+      ...Typography.dropdownText_deading,
+    },
+    OHMdescription:{
+      textAlign:'center',
+      alignContent:'center',
+      marginTop:22,
+      paddingHorizontal:26,
       ...Typography.dropdownText_deading,
     },
     icon:{
