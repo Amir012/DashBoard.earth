@@ -261,7 +261,7 @@ const OhmImageUploadScreen = ({ route }: props) => {
       <CompleteionModal
         loggedInUserId={loggedInUserId}
         closeEWasteModal={handleOhmConnectCompleteion}
-        EWasteActionCompletion={modal}
+        OHMModal={modal}
         loading={loading}
       />
     </View>

@@ -11,9 +11,10 @@ interface Props {
     meTabModal?:any;
     handleCompostModal?:()=>void;
     loading?:boolean;
+    OHMModal?:any;
   }
   
-const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWasteModal, EWasteActionCompletion, meTabModal, handleCompostModal }) => {
+const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWasteModal, EWasteActionCompletion, meTabModal, handleCompostModal,OHMModal }) => {
     const language = useRecoilValue(LanguageData);
     return (
     <>
@@ -48,6 +49,20 @@ const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWaste
         buttonText={LanguageTranslation("REWARDS_SHEET_CTA", language)}
         streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
         rewardText={LanguageTranslation("COMPOST_SPROUT_VALUE", language)}
+      />}
+      {OHMModal&&<CompostImpactModal
+      loading={loading}
+        hide={closeEWasteModal}
+        isVisible={OHMModal}
+        onButtonPress={() => {
+          closeEWasteModal();
+        }}
+        userId={loggedInUserId}
+        header={LanguageTranslation("OHM_NICE_WORK", language)}
+        description={LanguageTranslation("OHM_NICE_WORK_BODY", language)}
+        buttonText={LanguageTranslation("OHM_NICE_WORK_CTA", language)}
+        rewardText={LanguageTranslation("OHM_SPROUT_VALUE", language)+"\t"+LanguageTranslation("REWARD_SPROUT", language)}
+        eWasteCompleteion={OHMModal}
       />}
     </>
   );
