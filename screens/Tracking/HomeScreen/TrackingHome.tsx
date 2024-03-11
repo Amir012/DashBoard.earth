@@ -751,19 +751,19 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   language
                 )}
                 CompostCompleteionTitle={LanguageTranslation(
-                  "TRACK_COMPOST_BUTTON_COMPLETED",
+                  "TRACK_COMPOST_BUTTON",
                   language
                 )}
                 CompostCompleteiondesc={LanguageTranslation(
-                  "TRACK_COMPOST_SPROUTS_COMPLETED",
+                  "TRACK_COMPOST_COMPLETE",
                   language
                 )}
                 EWasteCompleteionText={LanguageTranslation(
-                  "TRACK_EWASTE_BUTTON_COMPLETED",
+                  "TRACK_EWASTE_BUTTON",
                   language
                 )}
                 EWasteCompleteionText2={LanguageTranslation(
-                  "TRACK_EWASTE_SPROUTS_COMPLETED",
+                  "TRACK_EWASTE_COMPLETED",
                   language
                 )}
                 CompostActionIcon={compostUserAction}
