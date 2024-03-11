@@ -27,7 +27,7 @@ const TrackStackButton = ({
   return completed ? (
     <View style={styles.completedButton}>
       <View style={styles.buttonBody}>
-        <View style={styles.description}>
+        <View style={styles.descriptionCompletion}>
           <View>
             <Text style={styles.title} numberOfLines={1}>
               {CompletedStateTitle}
@@ -37,7 +37,7 @@ const TrackStackButton = ({
             </Text>
           </View>
         </View>
-        <View style={styles.rightAction}>
+        <View style={styles.rightActioncompletion}>
           <View style={styles.arrow}>
             <CheckboxCircle />
           </View>
@@ -83,11 +83,12 @@ const styles = StyleSheet.create({
   },
   completedButton: {
     height: 63,
-    width: "100%",
+    width: "99.5%",
     borderRadius: 8,
     flexDirection: "row",
     borderWidth: 3,
     borderColor: "#8DC9BC",
+    marginHorizontal:1,
     borderStyle: "dashed",
   },
   arrow: {
@@ -97,6 +98,10 @@ const styles = StyleSheet.create({
   },
   rightAction: {
     padding: 12,
+    justifyContent: "center",
+  },
+  rightActioncompletion: {
+    padding: 5,
     justifyContent: "center",
   },
   subTitle: {
@@ -109,6 +114,10 @@ const styles = StyleSheet.create({
   description: {
     justifyContent: "center",
     paddingLeft: 12,
+  },
+  descriptionCompletion: {
+    justifyContent: "center",
+    paddingLeft: 9,
   },
   title: {
     fontFamily: "gilroy-bold",
