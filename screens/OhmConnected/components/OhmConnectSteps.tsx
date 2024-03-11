@@ -54,8 +54,8 @@ const OhmConnectSteps = ({
           <Text style={styles.title}>{title}</Text>
         </View>
         <OhmActionSection
-          stepNameText={step1NameText}
-          titleText={step1TitleText}
+          stepNameText={step1TitleText}
+          titleText={step1NameText}
           bodyText={step1BodyText}
           actionText={step1ActionText}
           onActionPress={onStep1ActionPress}
@@ -63,8 +63,8 @@ const OhmConnectSteps = ({
         <View style={styles.step2}>
           <OhmActionSection
             ImageTextStyle={true}
-            stepNameText={step2NameText}
-            titleText={step2TitleText}
+            stepNameText={step2TitleText}
+            titleText={step2NameText}
             bodyText={step2BodyText}
             ImageSource={OHMImage}
           />
