@@ -279,7 +279,6 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
 };
 const screenDimensions = Dimensions.get("window");
 const isTallScreen = screenDimensions.height;
-alert(isTallScreen)
 const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
