@@ -10,3 +10,4 @@ FIREBASE_DATABASE_URL="https://dashboard-earth-c28ea.firebaseio.com"
 FIREBASE_PROJECT_ID="dashboard-earth-c28ea"
 FIREBASE_STORAGE_BUCKET="dashboard-earth-c28ea.appspot.com"
 FIREBASE_MESSAGING_SENDER_ID="57421375169"
+APPSFLYER_ENABLED=false
