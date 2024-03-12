@@ -34,9 +34,8 @@ const OhmConnectStepsScreen = () => {
       event: "clicked_ohmconnect_signup",
       userId: loggedInUserId,
     });
-    navigation.navigate("OhmConnectWebviewScreen", {
-      url: "https://refer.ohm.co/hello999",
-    });
+    const url =  "https://refer.ohm.co/hello999";
+    navigation.navigate("Learn",{params:url,screen:"OhmConnectStepsScreen"})
   };
 
   const onStep3ActionPress = () => {
