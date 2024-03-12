@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   animatedView: {
     width:'100%',
     borderRadius: 8,
+    backgroundColor:Colors.fff_white
   },
   CompostContainer:{
     paddingEnd: 22,
@@ -99,6 +100,15 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
+  },
+  actionViewTooltip:{
+    width: "100%",
+    paddingHorizontal:14,
+    height: 68,
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 8,
   },
   actionView: {
     width: "100%",
