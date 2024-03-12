@@ -5,9 +5,9 @@ PODS:
   - AppAuth/Core (1.6.2)
   - AppAuth/ExternalUserAgent (1.6.2):
     - AppAuth/Core
-  - AppsFlyerFramework (6.13.0):
-    - AppsFlyerFramework/Main (= 6.13.0)
-  - AppsFlyerFramework/Main (6.13.0)
+  - AppsFlyerFramework (6.13.1):
+    - AppsFlyerFramework/Main (= 6.13.1)
+  - AppsFlyerFramework/Main (6.13.1)
   - boost (1.83.0)
   - BranchSDK (3.0.0)
   - CustomerIO-DashboardEarth (2.11.0-modified):
@@ -1163,8 +1163,8 @@ PODS:
   - React-Mapbuffer (0.73.5):
     - glog
     - React-debug
-  - react-native-appsflyer (6.13.0):
-    - AppsFlyerFramework (= 6.13.0)
+  - react-native-appsflyer (6.13.1):
+    - AppsFlyerFramework (= 6.13.1)
     - React
   - react-native-blur (4.4.0):
     - glog
@@ -1832,7 +1832,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   AppAuth: 3bb1d1cd9340bd09f5ed189fb00b1cc28e1e8570
-  AppsFlyerFramework: cb54b4f27d2da2b3e2b286800476ce3b2007c75f
+  AppsFlyerFramework: 971521cf5b890c2afeab2f2c91734547b8b169ca
   boost: d3f49c53809116a5d38da093a8aa78bf551aed09
   BranchSDK: e9c0332b2655cf0357d93db479d07152b059e434
   CustomerIO-DashboardEarth: b4eb1627aa86613cbefc9b145b1d3fed5b073108
@@ -1934,7 +1934,7 @@ SPEC CHECKSUMS:
   React-jsinspector: 32db5e364bcae8fca8cdf8891830636275add0c5
   React-logger: 0331362115f0f5b392bd7ed14636d1a3ea612479
   React-Mapbuffer: 7c35cd53a22d0be04d3f26f7881c7fb7dd230216
-  react-native-appsflyer: c8a9afac66f178f0ca634159abeb204b2430717e
+  react-native-appsflyer: 2cc1f96348065fc23e976fc7a27e371789fb349e
   react-native-blur: 799045500f56146afc46245148080e7b7623cb75
   react-native-branch: 1f580cc94b3511ccec071a3adc9d2b9924946b85
   react-native-config: cfdc2f5ebdd64bb42a89c170436e3d42646566a5
