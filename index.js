@@ -37,7 +37,7 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
     Settings.setAppID('502763768214419');
     Settings.initializeSDK();
     
-    if (Config.APPSFLYER_DEV_KEY) {
+    if (Config.APPSFLYER_ENABLED) {
         appsFlyer.initSdk(
             {
                 devKey: Config.APPSFLYER_DEV_KEY,
@@ -46,6 +46,7 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
                 onInstallConversionDataListener: true, //Optional
                 onDeepLinkListener: true, //Optional
                 timeToWaitForATTUserAuthorization: 10, //for iOS 14.5
+                manualStart: true,
             },
             (result) => {
                 console.log(result);
