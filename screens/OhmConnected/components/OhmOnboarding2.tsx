@@ -18,9 +18,7 @@ const OhmOnboarding2 = ({
   onNextPress,
   language,
 }: OhmOnboarding2Props) => {
-  let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language)
-  ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language) }
-  : require("../../../assets/images/Ohm2.png");
+  let imageIs = require("../../../assets/images/Ohm2.png");
   return (
     <OhmOnboarding
       imageSource={imageIs}

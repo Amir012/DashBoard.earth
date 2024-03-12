@@ -1,34 +1,22 @@
-import { View } from "react-native";
-import React, { useEffect, useRef, useState } from "react";
+import { Image, Text, View } from "react-native";
+import React from "react";
 import CustomHeader, {
   Progress,
 } from "../../Tracking/components/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import { PrimaryButton } from "./PrimaryButton";
-import LottieView from "lottie-react-native";
 import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
 import { StyleSheet, Platform } from "react-native";
-
+import Typography from "constants/Typography";
 interface Props {
   onBackPress: () => void;
   onNextPress: () => void;
+  HeadingText?:string;
 }
 
-const OnboardingSecond: React.FC<Props> = ({ onBackPress, onNextPress }) => {
-  const animationRef = useRef<LottieView>(null);
-
+const OnboardingSecond: React.FC<Props> = ({ onBackPress, onNextPress,HeadingText }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
-
-  const [isButtonVisible, setButtonVisibility] = useState(false);
-
-  const handleAnimationFinish = () => {
-    setButtonVisibility(true);
-  };
-
-  useEffect(() => {
-    animationRef.current?.play(2);
-  }, []);
 
   return (
     <View style={styles.main_conatiner_Fork_1}>
@@ -36,23 +24,21 @@ const OnboardingSecond: React.FC<Props> = ({ onBackPress, onNextPress }) => {
         onBackPress={onBackPress}
         headerProgress={Progress.firstStep}
       />
-      <LottieView
-        ref={animationRef}
+      <View style={{flex:1}}>
+        <Text style={isScreenHeightLessThan700?styles.HeadingTextForSmallDevice:styles.HeadingText}>{HeadingText}</Text>
+        <Image
         style={
           isScreenHeightLessThan700
             ? styles.smallscreenanimation
             : styles.animation
         }
-        source={require("../../../assets/lottie/VennDiagram.json")}
-        loop={false}
-        onAnimationFinish={handleAnimationFinish}
+        resizeMode="contain"
+        source={require("../../../assets/images/Venndiagram.png")}
       />
+      </View>
       <OnboardingBackground />
-      {isButtonVisible ? (
-        <PrimaryButton svg={true} onPress={onNextPress} />
-      ) : (
-        <></>
-      )}
+
+      <PrimaryButton svg={true} onPress={onNextPress} />
     </View>
   );
 };
@@ -73,19 +59,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "transparent",
   },
+  HeadingTextForSmallDevice:{
+    marginTop:39,
+    alignSelf:"center",
+    ...Typography.gilroy_semibold_32_384,
+    color:Colors.primaryGround900,
+    marginBottom:21,
+  },
+  HeadingText:{
+    marginTop:89,
+    alignSelf:"center",
+    ...Typography.gilroy_semibold_32_384,
+    color:Colors.primaryGround900,
+    marginBottom:21,
+  },
   animation: {
     width: "97%",
     alignSelf: "center",
-    flex: 1,
-    zIndex: -1,
-    marginTop: -100,
+    height: 389,
   },
   smallscreenanimation: {
     width: "100%",
     alignSelf: "center",
-    flex: 1,
-    zIndex: -1,
-    marginTop: -120,
+    height: 349,
   },
 });
 
