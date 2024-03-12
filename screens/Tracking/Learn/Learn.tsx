@@ -28,13 +28,18 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
     domStorageEnabled: true;
     allowFileAccess: false;
   }> | null;
+  
   const handleBackNavigation=()=>{
-    if(route?.params?.params){
-      navigation.navigate("Reward");
+    if(route?.params?.screen){
+      navigation.navigate("OhmConnectStepsScreen");
+    }else{
+      if(route?.params?.params){
+        navigation.navigate("Reward");
+      }
+      else{
+        navigation.navigate("Explore");
+      } 
     }
-    else{
-      navigation.navigate("Explore");
-    } 
   }
   return (
     <Screen style={styles.container}>
