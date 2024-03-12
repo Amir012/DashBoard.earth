@@ -131,7 +131,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
             <View
               style={
                [styles.EWasteView,
-                {zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,}]
+                // {zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,}
+              ]
               }
             >
               <TrackingAction
@@ -150,7 +151,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
             <View
               style={[
                 styles.OHMView,{flexDirection: "row",
-                zIndex: currentStep === TooltipStep.OHM ? 2 : 1,}
+                zIndex: currentStep === TooltipStep.OHM ? 2 : 0,}
               ]}
             >
               <TrackingAction
@@ -278,24 +279,25 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
 };
 const screenDimensions = Dimensions.get("window");
 const isTallScreen = screenDimensions.height;
+alert(isTallScreen)
 const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     width: "100%",
-    paddingTop:
-      isTallScreen < 680
-        ? 55
-        : isTallScreen > 680 && isTallScreen < 750
-        ? 60
-        : isTallScreen > 750 && isTallScreen < 800
-        ? 50
-        : isTallScreen > 800 && isTallScreen < 830
-        ? 55:
-         isTallScreen > 830 && isTallScreen < 880
-        ? 50
-        : isTallScreen > 880 && isTallScreen < 900
-        ? 55
-        : 50,
+    paddingTop:50
+      // isTallScreen < 680
+      //   ? 55
+      //   : isTallScreen > 680 && isTallScreen < 750
+      //   ? 60
+      //   : isTallScreen > 750 && isTallScreen < 800
+      //   ? 50
+      //   : isTallScreen > 800 && isTallScreen < 830
+      //   ? 55:
+      //    isTallScreen > 830 && isTallScreen < 880
+      //   ? 50
+      //   : isTallScreen > 880 && isTallScreen < 900
+      //   ? 55
+      //   : 50,
   },
   EWasteView: {
     width: "100%",
@@ -304,7 +306,7 @@ const styles = StyleSheet.create({
       isTallScreen < 680
         ? 155
         : isTallScreen > 680 && isTallScreen < 740
-        ? 158
+        ? 155
         : isTallScreen > 740 && isTallScreen < 880
         ? 150
         : isTallScreen > 880 && isTallScreen < 900
@@ -323,7 +325,7 @@ const styles = StyleSheet.create({
       isTallScreen < 680
         ? 228
         : isTallScreen > 680 && isTallScreen < 750
-        ? 232
+        ? 228
         : isTallScreen > 750 && isTallScreen < 880
         ? 223
         : isTallScreen > 880 && isTallScreen < 900

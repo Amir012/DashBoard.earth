@@ -20,13 +20,13 @@ const TrackingAction: React.FC<Props> = ({
   titleText,
   descriptionText,
   CompostLoading,
-  isInsideTooltip = false,
+  isInsideTooltip,
 }) => {
   const [actionHeight] = useState(new Animated.Value(63));
 
   return (
     <PressableComponent
-      style={styles.actionView}
+      style={isInsideTooltip?styles.actionViewTooltip:styles.actionView}
       onPress={onPressAction}
       disabled={CompostLoading}
     >
@@ -35,7 +35,7 @@ const TrackingAction: React.FC<Props> = ({
           styles.animatedView,
           {
             width: "100%",
-            height: actionHeight,
+            height: isInsideTooltip?69:actionHeight,
           },
         ]}
       >
