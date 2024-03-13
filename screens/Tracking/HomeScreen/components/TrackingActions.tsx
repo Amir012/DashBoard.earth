@@ -72,6 +72,7 @@ const TrackingActions: React.FC<Props> = ({
       <View style={styles.container}>
         <TrackButtonsSection titleText={DailyAction}>
           <TrackStackButton
+            loading={CompostLoading}
             titleText={titleCompostText}
             subTitleText={descriptionCompostText}
             CompletedStateTitle={CompostCompleteionTitle}

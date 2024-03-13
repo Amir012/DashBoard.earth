@@ -4,7 +4,8 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import ArrowCircleRight from "../../../../assets/svg/ArrowCircleRight.svg";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 import AddCircleRight from "../../../../assets/svg/AddCircleRight.svg"
-
+import { ActivityIndicator } from "react-native-paper";
+import Colors from "constants/Colors";
 interface Props {
   completed: boolean;
   titleText: string;
@@ -12,6 +13,7 @@ interface Props {
   CompostActionIcon?: any;
   CompletedStateTitle: string;
   CompletedStateText: string;
+  loading?:any;
   onPress?: () => void;
 }
 
@@ -22,6 +24,7 @@ const TrackStackButton = ({
   CompletedStateTitle,
   CompletedStateText,
   CompostActionIcon,
+  loading,
   onPress,
 }: Props) => {
   return completed ? (
@@ -51,7 +54,7 @@ const TrackStackButton = ({
       colors={["#89c6b4", "#a3dbf4"]}
       end={{ x: 1, y: 0 }}
     >
-      <TouchableOpacity onPress={onPress} style={styles.buttonBody}>
+      <TouchableOpacity onPress={onPress} style={styles.buttonBody} disabled={loading&&true}>
         <View style={styles.description}>
           <View>
             <Text style={styles.title} numberOfLines={1}>
@@ -64,7 +67,7 @@ const TrackStackButton = ({
         </View>
         <View style={styles.rightAction}>
           <View style={styles.arrow}>
-            {CompostActionIcon ?<AddCircleRight style={{margin:4}}/>:<ArrowCircleRight />}
+            {loading?<ActivityIndicator  color={Colors.boldGreenGround} size="small"style={{ flex: 1 }}/>:CompostActionIcon ?<AddCircleRight style={{margin:4}}/>:<ArrowCircleRight />}
           </View>
         </View>
       </TouchableOpacity>
