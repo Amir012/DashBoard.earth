@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from "react";
-import { StyleSheet, View, Text, Platform, Dimensions } from "react-native";
+import { StyleSheet, View, Text, Platform, Dimensions, LayoutChangeEvent } from "react-native";
 import TrackingAction from "screens/Tracking/HomeScreen/components/TrackingAction";
 import useScreenHeight from "./UserscreenHeight";
 import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
@@ -13,6 +13,7 @@ import {
   useSafeAreaFrame,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
+import Colors from "constants/Colors";
 
 export enum TooltipStep {
   SPROUTS = "sprouts",
@@ -35,7 +36,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const frame = useSafeAreaFrame();
   const defaultHeaderHeight = getDefaultHeaderHeight(frame, false, insets.top);
-  const [TextLength,setTextLength]=useState(false);
+  const [headerHeight, setHeaderHeight] = useState(0);
+
   const onCloseSprotsTooltip = () => {
     analyticsService.track({
       event: "clicked_tooltip_1",
@@ -59,6 +61,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
     });
     setCurrentStep(TooltipStep.OHM);
   };
+
   const onCloseOHMTooltip = () => {
     analyticsService.track({
       event: "clicked_tooltip_ohmconnect",
@@ -70,12 +73,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const onCloseCompostOnboardingTooltip = () => {
     onTooltipClose();
   };
-let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
- useEffect(()=>{
-  if(HeadingText?.length<=24){
-    setTextLength(true);
-  }
- },[HeadingText])
+
   return (
     <View style={StyleSheet.absoluteFill}>
       <View
@@ -92,12 +90,17 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
           zIndex: 1,
         }}
       >
-        <View>
+        <View style={{ borderWidth: 1 }} onLayout={(event: LayoutChangeEvent)=> {
+          const {height} = event.nativeEvent.layout;
+          setHeaderHeight(height);
+        }}>
           <Text
             style={[
-              isScreenHeightLessThan700 ? styles.textSmall : styles.textLarge,
+              isScreenHeightLessThan700
+                ? styles.featuredforsmallDevice
+                : styles.featured,
             ]}
-            numberOfLines={2}
+            numberOfLines={3}
           >
             {LanguageTranslation("TRACK_TAB_HEADER", language)}
           </Text>
@@ -109,77 +112,79 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
           />
         </View>
 
-          <View style={styles.actions}>
-            <View
-              style={{
-                flex: 1,
-                justifyContent: "center",
-                zIndex:
-                  currentStep === TooltipStep.COMPOST ||
-                  currentStep === TooltipStep.COMPOST_ONBOARDING
-                    ? 2
-                    : 1,
-              }}
-            >
-              <TrackingAction
-                isInsideTooltip={true}
-                onPressAction={() => {}}
-                titleText={
-                  LanguageTranslation("TRACK_COMPOST_BUTTON", language) ||
-                  "Compost"
-                }
-                descriptionText={
-                  LanguageTranslation("TRACK_COMPOST_SPROUT", language) ||
-                  "+1 sprout"
-                }
-              />
-            </View>
-            <View
-              style={
-               [styles.EWasteView,
-                // {zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,}
-              ]
+        <View style={styles.actions}>
+          <View
+            style={{
+              flex: 1,
+              justifyContent: "center",
+              zIndex:
+                currentStep === TooltipStep.COMPOST ||
+                currentStep === TooltipStep.COMPOST_ONBOARDING
+                  ? 2
+                  : 1,
+            }}
+          >
+            <TrackingAction
+              isInsideTooltip={true}
+              onPressAction={() => {}}
+              titleText={
+                LanguageTranslation("TRACK_COMPOST_BUTTON", language) ||
+                "Compost"
               }
-            >
-              <TrackingAction
-                isInsideTooltip={true}
-                onPressAction={() => {}}
-                titleText={
-                  LanguageTranslation("TRACK_EWASTE_BUTTON", language) ||
-                  "Recycle e-waste"
-                }
-                descriptionText={
-                  LanguageTranslation("TRACK_EWASTE_SPROUTS", language) ||
-                  "Completed!"
-                }
-              />
-            </View>
-            <View
-              style={[
-                styles.OHMView,{flexDirection: "row",
-                zIndex: currentStep === TooltipStep.OHM ? 2 : 0,}
-              ]}
-            >
-              <TrackingAction
-                isInsideTooltip={true}
-                onPressAction={() => {}}
-                titleText={
-                  LanguageTranslation("TRACK_OHMCONNECT_BUTTON", language) ||
-                  "Lower your energy bill"
-                }
-                descriptionText={
-                  LanguageTranslation("TRACK_OHMCONNECT_SPROUTS", language) ||
-                  "+20 Sprouts"
-                }
-              />
-            </View>
-            <View
-              style={[
-                StyleSheet.absoluteFill,
-                { backgroundColor: "rgba(128, 128, 128, 0.5)", zIndex: 1 },
-              ]}
+              descriptionText={
+                LanguageTranslation("TRACK_COMPOST_SPROUT", language) ||
+                "+1 sprout"
+              }
             />
           </View>
+          <View
+            style={[
+              styles.EWasteView,
+              // {zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,}
+            ]}
+          >
+            <TrackingAction
+              isInsideTooltip={true}
+              onPressAction={() => {}}
+              titleText={
+                LanguageTranslation("TRACK_EWASTE_BUTTON", language) ||
+                "Recycle e-waste"
+              }
+              descriptionText={
+                LanguageTranslation("TRACK_EWASTE_SPROUTS", language) ||
+                "Completed!"
+              }
+            />
+          </View>
+          <View
+            style={[
+              styles.OHMView,
+              {
+                flexDirection: "row",
+                zIndex: currentStep === TooltipStep.OHM ? 2 : 0,
+              },
+            ]}
+          >
+            <TrackingAction
+              isInsideTooltip={true}
+              onPressAction={() => {}}
+              titleText={
+                LanguageTranslation("TRACK_OHMCONNECT_BUTTON", language) ||
+                "Lower your energy bill"
+              }
+              descriptionText={
+                LanguageTranslation("TRACK_OHMCONNECT_SPROUTS", language) ||
+                "+20 Sprouts"
+              }
+            />
+          </View>
+          <View
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: "rgba(128, 128, 128, 0.5)", zIndex: 1 },
+            ]}
+          />
+        </View>
         {currentStep === TooltipStep.SPROUTS && (
           <View style={styles.tooltipSprouts}>
             <TrackTooltip
@@ -200,8 +205,10 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
           </View>
         )}
 
-        {currentStep === TooltipStep.COMPOST && (
-          <View style={[styles.tooltipCompost,{top: TextLength?185: 210,}]}>
+        {headerHeight > 0 && currentStep === TooltipStep.COMPOST && (
+          <View
+            style={[styles.tooltipCompost, { top: headerHeight + 110 }]}
+          >
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) ||
@@ -220,8 +227,8 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
           </View>
         )}
 
-        {currentStep === TooltipStep.E_WASTE && (
-          <View style={[styles.tooltipEWaste,{top:TextLength?287: 310,}]}>
+        {headerHeight > 0 && currentStep === TooltipStep.E_WASTE && (
+          <View style={[styles.tooltipEWaste, { top: headerHeight + 210 }]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_EWASTE_HEADER", language) ||
@@ -239,8 +246,8 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
             />
           </View>
         )}
-        {currentStep === TooltipStep.OHM && (
-          <View style={[styles.tooltipOHM,{ top:TextLength?355: 380,}]}>
+        {headerHeight > 0 && currentStep === TooltipStep.OHM && (
+          <View style={[styles.tooltipOHM, { top: headerHeight + 280}]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_OHMCONNECT_HEADER", language) ||
@@ -259,8 +266,10 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
           </View>
         )}
 
-        {currentStep === TooltipStep.COMPOST_ONBOARDING && (
-          <View style={[styles.tooltipCompost,{top: TextLength?185: 210,}]}>
+        {headerHeight > 0 && currentStep === TooltipStep.COMPOST_ONBOARDING && (
+          <View
+            style={[styles.tooltipCompost, { top: headerHeight + 110 }]}
+          >
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST1_HEADER", language) ||
@@ -289,20 +298,7 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     width: "100%",
-    paddingTop:50
-      // isTallScreen < 680
-      //   ? 55
-      //   : isTallScreen > 680 && isTallScreen < 750
-      //   ? 60
-      //   : isTallScreen > 750 && isTallScreen < 800
-      //   ? 50
-      //   : isTallScreen > 800 && isTallScreen < 830
-      //   ? 55:
-      //    isTallScreen > 830 && isTallScreen < 880
-      //   ? 50
-      //   : isTallScreen > 880 && isTallScreen < 900
-      //   ? 55
-      //   : 50,
+    paddingTop: 50,
   },
   EWasteView: {
     width: "100%",
@@ -321,7 +317,7 @@ const styles = StyleSheet.create({
   actionContainer: {
     width: "100%",
     zIndex: 1,
-    flex:1,
+    flex: 1,
   },
   OHMView: {
     width: "100%",
@@ -362,27 +358,29 @@ const styles = StyleSheet.create({
     top: -10,
     zIndex: 1,
   },
-  textLarge: {
-    opacity: 0,
-    width: "100%",
-    paddingVertical: 16,
-    paddingHorizontal: "10%",
-    alignSelf: "center",
-    textAlign: "center",
-    ...Typography.gilroy_semibold28,
-  },
-  textSmall: {
-    opacity: 0,
-    width: "100%",
-    paddingVertical: 16,
-    paddingHorizontal: "10%",
-    alignSelf: "center",
-    textAlign: "center",
-    ...Typography.gilroysemi_24_line28,
-  },
   tooltip: {
     position: "absolute",
     width: "100%",
+  },
+  featuredforsmallDevice: {
+    width: "100%",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    color: Colors.primaryGround900,
+    textAlign: "center",
+    opacity: 0,
+    ...Typography.gilroysemi_24_line28,
+  },
+  featured: {
+    width: "100%",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    color: Colors.primaryGround900,
+    textAlign: "center",
+    opacity: 0,
+    ...Typography.gilroy_semibold28,
   },
 });
 
