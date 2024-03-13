@@ -35,7 +35,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const frame = useSafeAreaFrame();
   const defaultHeaderHeight = getDefaultHeaderHeight(frame, false, insets.top);
-
+  const [TextLength,setTextLength]=useState(false);
   const onCloseSprotsTooltip = () => {
     analyticsService.track({
       event: "clicked_tooltip_1",
@@ -70,7 +70,12 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const onCloseCompostOnboardingTooltip = () => {
     onTooltipClose();
   };
-
+let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
+ useEffect(()=>{
+  if(HeadingText?.length<=24){
+    setTextLength(true);
+  }
+ },[HeadingText])
   return (
     <View style={StyleSheet.absoluteFill}>
       <View
@@ -92,6 +97,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
             style={[
               isScreenHeightLessThan700 ? styles.textSmall : styles.textLarge,
             ]}
+            numberOfLines={2}
           >
             {LanguageTranslation("TRACK_TAB_HEADER", language)}
           </Text>
@@ -195,7 +201,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         )}
 
         {currentStep === TooltipStep.COMPOST && (
-          <View style={styles.tooltipCompost}>
+          <View style={[styles.tooltipCompost,{top: TextLength?185: 210,}]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) ||
@@ -215,7 +221,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         )}
 
         {currentStep === TooltipStep.E_WASTE && (
-          <View style={styles.tooltipEWaste}>
+          <View style={[styles.tooltipEWaste,{top:TextLength?287: 310,}]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_EWASTE_HEADER", language) ||
@@ -234,7 +240,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           </View>
         )}
         {currentStep === TooltipStep.OHM && (
-          <View style={styles.tooltipOHM}>
+          <View style={[styles.tooltipOHM,{ top:TextLength?355: 380,}]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_OHMCONNECT_HEADER", language) ||
@@ -254,7 +260,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         )}
 
         {currentStep === TooltipStep.COMPOST_ONBOARDING && (
-          <View style={styles.tooltipCompost}>
+          <View style={[styles.tooltipCompost,{top: TextLength?185: 210,}]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST1_HEADER", language) ||
@@ -338,19 +344,16 @@ const styles = StyleSheet.create({
   tooltipEWaste: {
     position: "absolute",
     left: 25,
-    top: 310,
     zIndex: 3,
   },
   tooltipOHM: {
     position: "absolute",
     left: 25,
-    top: 380,
     zIndex: 3,
   },
   tooltipCompost: {
     position: "absolute",
     left: 25,
-    top: 210,
     zIndex: 3,
   },
   tooltipSprouts: {
