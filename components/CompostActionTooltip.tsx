@@ -260,7 +260,7 @@ let HeadingText= LanguageTranslation("TRACK_TAB_HEADER",language)
         )}
 
         {currentStep === TooltipStep.COMPOST_ONBOARDING && (
-          <View style={[styles.tooltipCompost,{top: TextLength?190: 210,}]}>
+          <View style={[styles.tooltipCompost,{top: TextLength?185: 210,}]}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST1_HEADER", language) ||
