@@ -90,7 +90,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           zIndex: 1,
         }}
       >
-        <View style={{ borderWidth: 1 }} onLayout={(event: LayoutChangeEvent)=> {
+        <View onLayout={(event: LayoutChangeEvent)=> {
           const {height} = event.nativeEvent.layout;
           setHeaderHeight(height);
         }}>
