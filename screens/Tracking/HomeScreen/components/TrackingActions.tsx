@@ -66,6 +66,7 @@ const TrackingActions: React.FC<Props> = ({
             ? styles.featuredforsmallDevice
             : styles.featured
         }
+        numberOfLines={2}
       >
         {CompostActionHeading}
       </Text>
