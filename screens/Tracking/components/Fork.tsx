@@ -20,6 +20,7 @@ interface Props {
   yesButtonText: string;
   notSureButtonText: string;
   headerProgress?: Progress;
+  PlantStyle:any;
   onYesPress: () => void;
   onNoButtonPress: () => void;
   onNoSurePress: () => void;
@@ -34,17 +35,30 @@ const Fork: React.FC<Props> = ({
   yesButtonText,
   notSureButtonText,
   headerProgress,
+  PlantStyle,
   onYesPress,
   onNoButtonPress,
   onNoSurePress,
 }) => {
+  const Button = () => (
+    <View style={styles.buttonsContainer}>
+      <View style={{ width: "100%", flexDirection: "row" }}>
+        <View style={{ flex: 1, paddingRight: 4 }}>
+          <ChoiceButton onPress={onNoButtonPress} titleText={noButtonText} />
+        </View>
+        <View style={{ flex: 1, paddingLeft: 4 }}>
+          <ChoiceButton onPress={onYesPress} titleText={yesButtonText} />
+        </View>
+      </View>
+    </View>
+  );
   return (
     <View style={styles.container}>
       <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
       <ScrollView style={styles.content} bounces={false}>
         <View>
           <Image
-            style={styles.headerImage}
+            style={[styles.headerImage,{marginTop:PlantStyle?19:0}]}
             source={headerImageSource}
             resizeMode={"stretch"}
           />
@@ -55,26 +69,23 @@ const Fork: React.FC<Props> = ({
             <Text style={styles.bodyText}>{bodyText}</Text>
           </View>
         </View>
-        <View style={styles.buttonsContainer}>
-          <View style={{ width: "100%", flexDirection: "row" }}>
-            <View style={{ flex: 1, paddingRight: 4 }}>
+        {notSureButtonText && (
+          <View>
+            <Button />
+            <View style={{ width: "100%", flexDirection: "row" }}>
               <ChoiceButton
-                onPress={onNoButtonPress}
-                titleText={noButtonText}
+                onPress={onNoSurePress}
+                titleText={notSureButtonText}
               />
             </View>
-            <View style={{ flex: 1, paddingLeft: 4 }}>
-              <ChoiceButton onPress={onYesPress} titleText={yesButtonText} />
-            </View>
           </View>
-        </View>
-        <View style={{ width:'100%',flexDirection: "row"}}>
-            <ChoiceButton
-              onPress={onNoSurePress}
-              titleText={notSureButtonText}
-            />
-          </View>
+        )}
       </ScrollView>
+     {!notSureButtonText &&
+      <View style={{paddingHorizontal:20}}>
+      <Button />
+      </View>
+      }
     </View>
   );
 };

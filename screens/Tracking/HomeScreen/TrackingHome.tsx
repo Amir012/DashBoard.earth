@@ -398,7 +398,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
-
+  const handlePlantBased=()=>{
+    navigation.navigate("PlantBasedOnboarding");
+  }
   const handleCompostedAction = async () => {
     setCompostLoading(true);
     analyticsService.track({
@@ -746,6 +748,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "ONE_TIME_ACTIONS_HEADER",
                   language
                 )}
+                PlantBasedTitle={LanguageTranslation("PLANTBASED_BUTTON",language)}
+                PlantBasedDesc={LanguageTranslation("PLANTBASED_SPROUTS",language)}
+                OnPressPlantBased={handlePlantBased}
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
                   language

@@ -10,6 +10,7 @@ interface Props {
   onPressCompostAction: () => void;
   onPressEWasteAction: () => void;
   OnPressOHMAction:()=>void;
+  OnPressPlantBased:()=>void;
   titleCompostText: string;
   descriptionCompostText: string;
   titleEWasteText: string;
@@ -30,12 +31,15 @@ interface Props {
   OHMCompletionTitle: string;
   OHMCompletiondesc: string;
   CompostActionIcon?: any;
+  PlantBasedTitle:string;
+  PlantBasedDesc:string;
 }
 
 const TrackingActions: React.FC<Props> = ({
   onPressCompostAction,
   onPressEWasteAction,
   OnPressOHMAction,
+  OnPressPlantBased,
   titleCompostText,
   descriptionCompostText,
   titleEWasteText,
@@ -56,6 +60,8 @@ const TrackingActions: React.FC<Props> = ({
   OHMdesc,
   OHMCompletionTitle,
   OHMCompletiondesc,
+  PlantBasedTitle,
+  PlantBasedDesc
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
@@ -82,6 +88,16 @@ const TrackingActions: React.FC<Props> = ({
             CompostActionIcon={CompostActionIcon}
             onPress={onPressCompostAction}
           />
+          <View style={{marginTop:10}}>
+          <TrackStackButton
+            titleText={PlantBasedTitle}
+            subTitleText={PlantBasedDesc}
+            CompletedStateTitle={CompostCompleteionTitle}
+            CompletedStateText={CompostCompleteiondesc}
+            completed={trackingComplete ?? false}
+            onPress={OnPressPlantBased}
+          />
+          </View>
           <SectionSeparator />
         </TrackButtonsSection>
         <TrackButtonsSection titleText={OneTimeActionText}>
