@@ -28,6 +28,7 @@ const OhmOnboarding1Screen = () => {
       style={{ flex: 1, backgroundColor: Colors.white }}
     >
       <OhmOnboarding1
+        imageIs = {require("../../../assets/images/Ohm3.png")}
         bodyText={
           LanguageTranslation("OHMCONNECT_ONBOARDING_1_BODY", language) ??
           "OhmConnect is a free service that rewards you for saving energy when it matters most to the grid and the environment."
