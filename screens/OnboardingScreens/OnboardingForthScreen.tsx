@@ -22,7 +22,7 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
     analyticsService.track({
       event: "clicked_next_app_overview_screen",
     });
-    navigation.navigate("Onboarding5");
+    navigation.navigate("BetaSocialSignUp");
   };
 
   return (
