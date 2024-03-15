@@ -6,6 +6,7 @@ import TrackTooltip, {
   TooltipArrowPosition,
 } from "../../../components/TrackTooltip";
 import TrackStackButton from "../../../screens/Tracking/HomeScreen/components/TrackStackButton";
+import TrackStrackQuestion from "../../../screens/Tracking/HomeScreen/components/TrackStrackQuestion";
 import TrackButtonsSection, {
   SectionSeparator,
 } from "../../../screens/Tracking/HomeScreen/components/TrackButtonsSection";
@@ -13,7 +14,7 @@ import CompostHeader from "../../../components/CompostHeader";
 import MenuIconHeader from "../../../components/MenuIconHeader";
 import SproutsHeader from "../../../components/SproutsHeader";
 import WeeklyLoggedText from "../../../screens/Tracking/HomeScreen/components/SocialProof";
-import {RenderTabs} from '../../../screens/Tracking/HomeScreen/components/ImpactTab'
+import { RenderTabs } from "../../../screens/Tracking/HomeScreen/components/ImpactTab";
 export default {
   title: "Tracking/Components",
 };
@@ -34,17 +35,31 @@ export const TrackButtonStory = {
 export const TrackButtonsStory = {
   name: "Track buttons",
   render: () => (
-    <ScrollView style={{flexGrow:1}}>
-          <TrackingActions
-          CompostActionHeading="Win $100 at REI"
-          titleCompostText="Compost"
-          descriptionCompostText="+1 sprout"
-          onPressCompostAction={() => {}}
-          titleEWasteText="E-Waste"
-          descriptionEWasteText="+20 sprout"
-          onPressEWasteAction={() => {}}
-          Electricitytitle={"Lower your energy bill"}
-          Electricitydesc={"+20 sprout"}
+    <ScrollView style={{ flexGrow: 1 }}>
+      <TrackingActions
+        CompostActionHeading="Win $100 at REI"
+        titleCompostText="Compost"
+        descriptionCompostText="+1 sprout"
+        onPressCompostAction={() => {}}
+        titleEWasteText="E-Waste"
+        descriptionEWasteText="+20 sprout"
+        onPressEWasteAction={() => {}}
+        OHMtitle="OHM"
+        OHMdesc="+10 sprout"
+        CompostCompleteionTitle="Compost"
+        CompostCompleteiondesc="Completed"
+        EWasteCompleteionText="E-Waste"
+        EWasteCompleteionText2="Completed"
+        OHMCompletionTitle="OHM"
+        OHMCompletiondesc="Completed"
+        OHMCompletion={true}
+        CompostLoading={false}
+        trackingComplete={false}
+        EWasteComplete={false}
+        OnPressOHMAction={() => {}}
+        CompostActionIcon={false}
+        DailyAction={"Daily actions"}
+        OneTimeActionText={"One time actions"}
       />
     </ScrollView>
   ),
@@ -65,8 +80,8 @@ export const ImpactTab = {
   render: () => {
     const [selectedItemId, setSelectedItemId] = useState(0);
 
-    const handleItemClick = (itemId:any) => {
-      setSelectedItemId(itemId)
+    const handleItemClick = (itemId: any) => {
+      setSelectedItemId(itemId);
       // Handle item click logic here
     };
 
@@ -78,6 +93,7 @@ export const ImpactTab = {
           LAText={"LA Country"}
           ImpactText={"Your Impact"}
           handleItemClick={handleItemClick}
+          userNeighborhood="Your Neighborhood"
         />
       </View>
     );
@@ -168,6 +184,27 @@ export const TrackStackButtontCompletedStory = {
         subTitleText="+1 sprout daily"
         completed={true}
         onPress={() => {}}
+      />
+    </View>
+  ),
+};
+
+export const TrackStackButtontQuestionStory = {
+  name: "Track stack button question",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+      }}
+    >
+      <TrackStrackQuestion
+        titleText="Did you separate your food scraps today?"
+        subTitleText="+1 sprout daily"
+        onYesSelected={() => {}}
+        onNoSelected={() => {}}
       />
     </View>
   ),
