@@ -11,8 +11,8 @@ interface Props {
   titleText: string;
   subTitleText: string;
   CompostActionIcon?: any;
-  CompletedStateTitle: string;
-  CompletedStateText: string;
+  CompletedStateTitle?: string;
+  CompletedStateText?: string;
   loading?:any;
   onPress?: () => void;
 }
