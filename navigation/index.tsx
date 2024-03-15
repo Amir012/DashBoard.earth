@@ -102,6 +102,9 @@ import OhmOnboarding3Screen from "screens/OhmConnected/Onboarding/OhmOnboarding3
 import OhmConnectStepsScreen from "screens/OhmConnected/OhmConnectStepsScreen";
 import OhmConnectWebviewScreen from "screens/OhmConnected/OhmConnectWebviewScreen";
 import OhmImageUploadScreen from "screens/OhmConnected/OhmImageUploadScreen";
+import PlantBasedOnboarding from "screens/PlantBased/Onboarding/PlantBasedOnboarding1Screen";
+import YesPlantBasedScreen from "screens/PlantBased/Onboarding/YesPlantBasedScreen";
+import NoPlantBasedScreen from "screens/PlantBased/Onboarding/NoPlantBasedScreen";
 
 const Stack = createStackNavigator();
 
@@ -796,6 +799,28 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="PlantBasedOnboarding"
+        component={PlantBasedOnboarding}
+        options={{
+          headerShown: false,
+        }}
+      />
+            <Stack.Screen
+        name="NoPlantBasedScreen"
+        component={NoPlantBasedScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+            <Stack.Screen
+        name="YesPlantBasedScreen"
+        component={YesPlantBasedScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      
       <Stack.Screen
         name="OhmOnboarding2Screen"
         component={OhmOnboarding2Screen}
