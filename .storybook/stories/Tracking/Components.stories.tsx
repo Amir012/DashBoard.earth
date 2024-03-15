@@ -6,10 +6,13 @@ import TrackTooltip, {
   TooltipArrowPosition,
 } from "../../../components/TrackTooltip";
 import TrackStackButton from "../../../screens/Tracking/HomeScreen/components/TrackStackButton";
-import TrackStrackQuestion from "../../../screens/Tracking/HomeScreen/components/TrackStrackQuestion";
 import TrackButtonsSection, {
   SectionSeparator,
 } from "../../../screens/Tracking/HomeScreen/components/TrackButtonsSection";
+import TrackButtonCompleted from "../../../screens/Tracking/HomeScreen/components/TrackButtonCompleted";
+import TrackButtonInitial from "../../../screens/Tracking/HomeScreen/components/TrackButtonInitial";
+import TrackButtonNonRecurring from "../../../screens/Tracking/HomeScreen/components/TrackButtonNonRecurring";
+import TrackButtonOptions from "../../../screens/Tracking/HomeScreen/components/TrackButtonOptions";
 import CompostHeader from "../../../components/CompostHeader";
 import MenuIconHeader from "../../../components/MenuIconHeader";
 import SproutsHeader from "../../../components/SproutsHeader";
@@ -17,19 +20,6 @@ import WeeklyLoggedText from "../../../screens/Tracking/HomeScreen/components/So
 import { RenderTabs } from "../../../screens/Tracking/HomeScreen/components/ImpactTab";
 export default {
   title: "Tracking/Components",
-};
-
-export const TrackButtonStory = {
-  name: "Track button",
-  render: () => (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <TrackingAction
-        titleText="Compost"
-        descriptionText="+1 sprout"
-        onPressAction={() => {}}
-      />
-    </View>
-  ),
 };
 
 export const TrackButtonsStory = {
@@ -147,8 +137,8 @@ export const TrackTooltipRightStory = {
   ),
 };
 
-export const TrackStackButtontActiveStory = {
-  name: "Track stack button active",
+export const TrackButtonInitialStory = {
+  name: "Track button initial",
   render: () => (
     <View
       style={{
@@ -158,18 +148,18 @@ export const TrackStackButtontActiveStory = {
         paddingHorizontal: 15,
       }}
     >
-      <TrackStackButton
-        completed={false}
-        titleText="Compost"
+      <TrackButtonInitial
+        titleText="Did you separate your food scraps today?"
         subTitleText="+1 sprout daily"
         onPress={() => {}}
+        loading={false}
       />
     </View>
   ),
 };
 
-export const TrackStackButtontCompletedStory = {
-  name: "Track stack button completed",
+export const TrackButtonCompletedStory = {
+  name: "Track button completed",
   render: () => (
     <View
       style={{
@@ -179,18 +169,18 @@ export const TrackStackButtontCompletedStory = {
         paddingHorizontal: 15,
       }}
     >
-      <TrackStackButton
-        titleText="Compost"
+      <TrackButtonCompleted
+        titleText="Did you separate your food scraps today?"
         subTitleText="+1 sprout daily"
-        completed={true}
         onPress={() => {}}
+        loading={false}
       />
     </View>
   ),
 };
 
-export const TrackStackButtontQuestionStory = {
-  name: "Track stack button question",
+export const TrackButtonOptionsStory = {
+  name: "Track button options",
   render: () => (
     <View
       style={{
@@ -200,11 +190,33 @@ export const TrackStackButtontQuestionStory = {
         paddingHorizontal: 15,
       }}
     >
-      <TrackStrackQuestion
+      <TrackButtonOptions
         titleText="Did you separate your food scraps today?"
         subTitleText="+1 sprout daily"
         onYesSelected={() => {}}
         onNoSelected={() => {}}
+        loading={false}
+      />
+    </View>
+  ),
+};
+
+export const TrackButtonNonRecurringStory = {
+  name: "Track button non recurring",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+      }}
+    >
+      <TrackButtonNonRecurring
+        titleText="Did you separate your food scraps today?"
+        subTitleText="+1 sprout daily"
+        onPress={() => {}}
+        loading={false}
       />
     </View>
   ),
