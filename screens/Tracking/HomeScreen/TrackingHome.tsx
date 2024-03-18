@@ -129,6 +129,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     isLoading,
     ohmConnectAction,
     ohmConnectActionExist,
+    recurringActions,
+    nonRecurringActions,
     ohmConnectUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
@@ -177,9 +179,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       ) {
         setEWasteComplete(true);
       }
-      const ohmConnectResult = mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
-        (item: any) => item?.dataTags && item?.dataTags?.includes("OhmconnectMVP")
-      );
+      const ohmConnectResult =
+        mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
+          (item: any) =>
+            item?.dataTags && item?.dataTags?.includes("OhmconnectMVP")
+        );
       if (
         ohmConnectResult?.action?.userActions?.nodes?.length > 0 &&
         ohmConnectResult?.action?.userActions?.nodes[0]?.complete === true
@@ -365,7 +369,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       actionAnimateZoomIn(true);
     }
   }, [compostComplete]);
- 
+
   const handleItemClick = (itemId: any) => {
     if (itemId === 0) {
       analyticsService.track({
@@ -394,13 +398,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       scrollTabsRef.current.scrollTo({ x: xOffset, animated: true });
     }
   };
-
+  console.log(mvpTrackData)
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
-  const handlePlantBased=()=>{
+  const handlePlantBased = () => {
     navigation.navigate("PlantBasedOnboarding");
-  }
+  };
   const handleCompostedAction = async () => {
     setCompostLoading(true);
     analyticsService.track({
@@ -698,14 +702,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
 
     updateTrackingState();
-    
+
     if (ohmConnectActionExist) {
       navigation.navigate("OhmConnectStepsScreen");
-    }
-    else {
+    } else {
       navigation.navigate("OhmOnboarding1Screen");
     }
-  }
+  };
 
   const handleCompostModal = (value?: any) => {
     setCompostLoading(false);
@@ -739,6 +742,26 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             <View style={{ flex: 1 }}>
               <TrackingActions
+                DailyActionData={recurringActions}
+                CompostActionHeading={LanguageTranslation(
+                  "TRACK_TAB_HEADER",
+                  language
+                )}
+                DailyAction={LanguageTranslation(
+                  "DAILY_ACTIONS_HEADER",
+                  language
+                )}
+                OneTimeActionText={LanguageTranslation(
+                  "ONE_TIME_ACTIONS_HEADER",
+                  language
+                )}
+                OnetimeData={nonRecurringActions}
+                onPressEWasteAction={handleEWasteAction}
+                OnPressOHMAction={handleElectricityAction}
+                onPressCompostAction={handleCompostedAction}
+                OnPressPlantBased={handlePlantBased}
+              />
+              {/* <TrackingActions
                 CompostLoading={CompostLoading}
                 DailyAction={LanguageTranslation(
                   "DAILY_ACTIONS_HEADER",
@@ -810,7 +833,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "TRACK_EWASTE_SPROUTS",
                   language
                 )}
-              />
+              /> */}
               <WeeklyLoggedText
                 filteredData={filteredData}
                 compostCount={compostCount?.getCurrentActionWeek?.length}

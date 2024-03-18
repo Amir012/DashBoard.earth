@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, Text } from "react-native";
+import { View, StyleSheet, Text, FlatList } from "react-native";
 import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
@@ -9,8 +9,8 @@ import TrackStackButton from "./TrackStackButton";
 interface Props {
   onPressCompostAction: () => void;
   onPressEWasteAction: () => void;
-  OnPressOHMAction:()=>void;
-  OnPressPlantBased:()=>void;
+  OnPressOHMAction: () => void;
+  OnPressPlantBased: () => void;
   titleCompostText: string;
   descriptionCompostText: string;
   titleEWasteText: string;
@@ -31,8 +31,10 @@ interface Props {
   OHMCompletionTitle: string;
   OHMCompletiondesc: string;
   CompostActionIcon?: any;
-  PlantBasedTitle:string;
-  PlantBasedDesc:string;
+  PlantBasedTitle: string;
+  PlantBasedDesc: string;
+  DailyActionData?: any;
+  OnetimeData?:any;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -61,9 +63,44 @@ const TrackingActions: React.FC<Props> = ({
   OHMCompletionTitle,
   OHMCompletiondesc,
   PlantBasedTitle,
-  PlantBasedDesc
+  PlantBasedDesc,
+  DailyActionData,
+  OnetimeData,
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
+  const handleNavigation = (item: any) => {
+    item?.dataTags?.map((tag: string) => {
+      switch (tag) {
+        case "OhmconnectMVP":
+          return OnPressOHMAction();
+        case "E-waste MVP":
+          return onPressEWasteAction();
+        case "compost-mvp":
+          return onPressCompostAction();
+        default:
+          return null;
+      }
+    });
+  };
+  const renderItem = ( { item }: { item: any } ) => {
+    console.log(item)
+    const { id, rewardAmount, actionCompleted, localeString,onBoardingCompleted, dataTags } = item;
+
+    return (
+      <>
+        <TrackStackButton
+          loading={false}
+          CompostActionIcon={onBoardingCompleted}
+          titleText={localeString?.title}
+          subTitleText={"+" + rewardAmount + " " + localeString?.rewardAmountText}
+          completed={actionCompleted ?? false}
+          onPress={() => handleNavigation(item)}
+          key={id}
+        />
+        <SectionSeparator />
+      </>
+    );
+  };
   return (
     <View style={{ height: "100%" }}>
       <Text
@@ -78,45 +115,18 @@ const TrackingActions: React.FC<Props> = ({
       </Text>
       <View style={styles.container}>
         <TrackButtonsSection titleText={DailyAction}>
-          <TrackStackButton
-            loading={CompostLoading}
-            titleText={titleCompostText}
-            subTitleText={descriptionCompostText}
-            CompletedStateTitle={CompostCompleteionTitle}
-            CompletedStateText={CompostCompleteiondesc}
-            completed={trackingComplete ?? false}
-            CompostActionIcon={CompostActionIcon}
-            onPress={onPressCompostAction}
+          <FlatList
+            data={DailyActionData}
+            renderItem={({ item }) => renderItem({ item })}
+            keyExtractor={(item) => item.id}
           />
-          <View style={{marginTop:10}}>
-          <TrackStackButton
-            titleText={PlantBasedTitle}
-            subTitleText={PlantBasedDesc}
-            CompletedStateTitle={CompostCompleteionTitle}
-            CompletedStateText={CompostCompleteiondesc}
-            completed={trackingComplete ?? false}
-            onPress={OnPressPlantBased}
-          />
-          </View>
           <SectionSeparator />
         </TrackButtonsSection>
         <TrackButtonsSection titleText={OneTimeActionText}>
-          <TrackStackButton
-            titleText={titleEWasteText}
-            subTitleText={descriptionEWasteText}
-            CompletedStateTitle={EWasteCompleteionText}
-            CompletedStateText={EWasteCompleteionText2}
-            completed={EWasteComplete ?? false}
-            onPress={onPressEWasteAction}
-          />
-          <SectionSeparator />
-          <TrackStackButton
-             titleText={OHMtitle}
-             subTitleText={OHMdesc}
-             CompletedStateTitle={OHMCompletionTitle}
-             CompletedStateText={OHMCompletiondesc}
-             completed={OHMCompletion??false}
-             onPress={OnPressOHMAction}
+        <FlatList
+            data={OnetimeData}
+            renderItem={({ item }) => renderItem({ item })}
+            keyExtractor={(item) => item.id}
           />
         </TrackButtonsSection>
       </View>

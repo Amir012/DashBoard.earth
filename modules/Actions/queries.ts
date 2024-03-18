@@ -931,7 +931,35 @@ export const GET_TRACK_ACTIONS = gql`
     }
   }
 `;
-
+export const All_Track_Action=gql`
+query ActionDetails{
+  getActionDetails{
+    id
+    name
+    title
+    dataTags
+    isRecurring
+    trackId
+    trackOrder
+    rewardAmount
+    onBoardingCompleted
+    actionCompleted
+    userActions{
+      id
+      complete
+      actionCompleteDate
+      userActionItems{
+        id
+        
+      }
+    }
+    localeString{
+      name
+      title
+      rewardAmountText
+    }
+  }
+}`;
 export const GET_COMPOST_TRACK = gql`
   query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
     userTracks(

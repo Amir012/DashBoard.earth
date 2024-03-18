@@ -1,5 +1,6 @@
 import { useLazyQuery, useMutation } from "@apollo/client";
 import {
+  All_Track_Action,
   CREATE_COMPOST_USER_ACTION_WEEK,
   GET_COMPOST_TRACK,
   GET_TRACK_ACTIONS,
@@ -7,6 +8,7 @@ import {
 } from "modules/Actions";
 import { useEffect, useState } from "react";
 import { useRecoilValue } from "recoil";
+import { apiClient2 } from "services/api";
 import { LoggedInUserId } from "services/state";
 
 const useTrackActions = (): {
@@ -24,6 +26,8 @@ const useTrackActions = (): {
   ohmConnectActionExist: boolean;
   ohmConnectAction: any;
   ohmConnectUserAction: any;
+  recurringActions:any;
+  nonRecurringActions:any;
   loadMVPCompostTrack: (userId: String) => Promise<void>;
   createCompostUserActionWeek: (variables: any) => Promise<void>;
 } => {
@@ -43,6 +47,8 @@ const useTrackActions = (): {
   const [ohmConnectActionExist, setOhmConnectActionExist] = useState(false);
   const [ohmConnectAction, setOhmConnectAction] = useState();
   const [ohmConnectUserAction, setOhmConnectUserAction] = useState();
+  const [recurringActions, setRecurringActions] = useState([]);
+  const [nonRecurringActions, setNonRecurringActions] = useState([]);
 
   const [createCompostUserActionWeek, { data: resultCompostUserActionWeek }] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
@@ -52,6 +58,13 @@ const useTrackActions = (): {
     getCompostTrackList,
     { data: compostTrack, loading: compostTrackLoading },
   ] = useLazyQuery(GET_COMPOST_TRACK, {
+    fetchPolicy: "network-only",
+  });
+  const [
+    getActions,
+    { data: Actions, loading: ActionsLoading },
+  ] = useLazyQuery(All_Track_Action, {
+    client: apiClient2,
     fetchPolicy: "network-only",
   });
 
@@ -81,7 +94,18 @@ const useTrackActions = (): {
       getUserActions({ variables: { userId, trackId } });
     }
   };
-
+  useEffect(() => {
+    if (!ActionsLoading && Actions) {
+    
+      const actionsArray = Actions.getActionDetails;
+  
+      const recurring = actionsArray.filter(action => action?.isRecurring);
+      const nonRecurring = actionsArray.filter(action => !action?.isRecurring);
+      
+      setRecurringActions(recurring);
+      setNonRecurringActions(nonRecurring);
+    }
+  }, [Actions, ActionsLoading]);
   useEffect(() => {
     setMVPTrackExists(false);
     if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -213,6 +237,7 @@ const useTrackActions = (): {
         datatag: ["compost-mvp"],
       },
     });
+    await getActions();
   };
 
   const createUserActionWeek = async (variables: any) => {
@@ -230,6 +255,8 @@ const useTrackActions = (): {
     mvpUserActionExist,
     mvpCompostAction,
     compostUserAction,
+    recurringActions,
+    nonRecurringActions,
     compostUserActionExist,
     ewasteAction,
     compostUserActionWeek,
