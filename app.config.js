@@ -95,7 +95,7 @@ export default () => ({
           apiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
         },
       },
-      associatedDomains: ["applinks:dashboardearth.app.link"],
+      associatedDomains: ["applinks:dashboardearth.app.link", "applinks:dashboardearth.onelink.me"],
     },
     web: {
       favicon: "./assets/images/favicon.png",
@@ -135,6 +135,9 @@ export default () => ({
           action: "VIEW",
           data: {
             host: "dashboardearth.app.link",
+          },
+          data: {
+            host: "dashboardearth.onelink.me",
           },
           category: ["BROWSABLE", "DEFAULT"],
         },
