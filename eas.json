@@ -105,6 +105,36 @@
     },
     "preview3": {
       "developmentClient": true
+    },
+    "stage-internal": {
+      "channel": "staging-534",
+      "env": {
+        "APP_ENV": "staging"
+      },
+      "ios": {
+        "image": "macos-monterey-12.4-xcode-13.4",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "distribution": "internal"
+    },
+    "prod-internal": {
+      "env": {
+        "APP_ENV": "production"
+      },
+      "channel": "production-534",
+      "ios": {
+        "image": "macos-monterey-12.4-xcode-13.4",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "distribution": "internal"
     }
   },
 
