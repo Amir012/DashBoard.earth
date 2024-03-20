@@ -9,6 +9,7 @@ import { sharingService } from "services/sharing";
 import { useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import Typography from "constants/Typography";
+import { appsFlyerService } from "services/appsFlyer";
 interface Props {
   headerText: string;
   subHeaderText: string;
@@ -32,13 +33,16 @@ const InviteUsers: React.FC<Props> = ({
 
   const onPress = async () => {
     onInvitePress?.();
-    const url = await branchService.getInviteUrl(loggedInUserId);
+    if (loggedInUserId) {
+      const url = await appsFlyerService.getInviteUrl(loggedInUserId);
 
-    sharingService.share(
-      url,
-      `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
-      inviteText
-    );
+      console.log(url);
+      sharingService.share(
+        url,
+        `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
+        inviteText
+      );
+    }
   };
 
   return (
