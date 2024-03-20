@@ -21,6 +21,7 @@ interface Props {
   notSureButtonText: string;
   headerProgress?: Progress;
   PlantStyle:any;
+  ImageStyle?:any;
   onYesPress: () => void;
   onNoButtonPress: () => void;
   onNoSurePress: () => void;
@@ -36,6 +37,7 @@ const Fork: React.FC<Props> = ({
   notSureButtonText,
   headerProgress,
   PlantStyle,
+  ImageStyle,
   onYesPress,
   onNoButtonPress,
   onNoSurePress,
@@ -58,7 +60,7 @@ const Fork: React.FC<Props> = ({
       <ScrollView style={styles.content} bounces={false}>
         <View>
           <Image
-            style={[styles.headerImage,{marginTop:PlantStyle?19:0}]}
+            style={[ImageStyle?styles.smallScreenImage:styles.headerImage,{marginTop:PlantStyle?19:0}]}
             source={headerImageSource}
             resizeMode={"stretch"}
           />
@@ -100,6 +102,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 100,
+  },
+  smallScreenImage:{
+    marginTop:15,
+    height: 161,
+    width: "100%",
+    borderRadius: 12,
+    resizeMode:'contain',
   },
   fullButton: {
     height: 56,

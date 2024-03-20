@@ -5,8 +5,11 @@ import { LanguageData } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
-
-const PlantBasedOnboarding = () => {
+import useScreenHeight from "components/UserscreenHeight";
+interface Props {
+  route: any;
+}
+const PlantBasedOnboarding: React.FC<Props> = ({route}) => {
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const onBackPress = () => {
@@ -14,18 +17,19 @@ const PlantBasedOnboarding = () => {
   };
 
   const onYesPress = () => {
-    navigation.navigate("YesPlantBasedScreen");
+    navigation.navigate("YesPlantBasedScreen",route?.params);
   };
   const onNoPress = () => {
-    navigation.navigate("NoPlantBasedScreen")
+    navigation.navigate("NoPlantBasedScreen",route?.params)
   };
-
+  const isScreenHeightLessThan700 = useScreenHeight();
   let imageIs = ImageTranslation("PLANTBASED_ONBOARDING_FORK_IMAGE", language)
     && { uri: ImageTranslation("PLANTBASED_ONBOARDING_FORK_IMAGE", language)}
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Fork
         PlantStyle={true}
+        ImageStyle={isScreenHeightLessThan700&&true}
         headerImageSource={imageIs}
         onBackPress={onBackPress}
         titleText={LanguageTranslation(
