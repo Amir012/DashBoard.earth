@@ -944,6 +944,7 @@ query ActionDetails{
     rewardAmount
     onBoardingCompleted
     actionCompleted
+    completedActionText
     userActions{
       id
       complete

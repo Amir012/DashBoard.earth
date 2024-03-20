@@ -60,7 +60,6 @@ import { storageService } from "services/storage";
 import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
-import useScreenHeight from "components/UserscreenHeight";
 import TrackingActions from "./components/TrackingActions";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
@@ -107,7 +106,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
-  const isScreenHeightLessThan700 = useScreenHeight();
+  const [PlantBaseModal,setPlantBaseModal]=useState(false);
+  const [PlantBaseActionCompleteion,setPLantBaseActionCompleteion]=useState(false);
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -118,6 +118,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const appState = useRef(AppState.currentState);
   const {
     loadMVPCompostTrack,
+    loadTrackAction,
     mvpTrackData,
     ewasteAction,
     eWasteUserActionExist,
@@ -132,6 +133,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     recurringActions,
     nonRecurringActions,
     ohmConnectUserAction,
+    PlantMealUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
 
@@ -204,10 +206,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       await loadMVPCompostTrack(loggedInUserId);
     }
   };
+  const callActions=async()=>{
+    await loadTrackAction()
+  }
 
   useEffect(() => {
     getUserNeighborhoodData();
     callCompostTrack();
+    callActions();
   }, []);
 
   useEffect(() => {
@@ -398,13 +404,72 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       scrollTabsRef.current.scrollTo({ x: xOffset, animated: true });
     }
   };
-  console.log(mvpTrackData)
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
-  const handlePlantBased = () => {
-    navigation.navigate("PlantBasedOnboarding");
+  const handlePlantBased = async (item:any) => {
+    let UserAction=null;
+    if(item?.onBoardingCompleted===true){
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
+      item?.userActions?.map((data:any)=>{
+        if(data?.actionCompleteDate==dateIs){
+          UserAction=data
+        }
+      })
+      UpdatePlantBasedUserAction(UserAction,item)
+    }else{
+      navigation.navigate("PlantBasedOnboarding",item);
+    }
   };
+  const handlePlantBaseActionCompleteion=()=>{
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
+      AsyncStorage.setItem('currentDate', dateIs);
+      setPLantBaseActionCompleteion(true);
+  }
+  useEffect(() => {
+    const fetchCurrentDate = async () => {
+      try {
+        let dateIs = moment(new Date()).format("MM/DD/YYYY");
+        const storedDate = await AsyncStorage.getItem('currentDate');
+        if (storedDate==dateIs) {
+          setPLantBaseActionCompleteion(true);
+          console.log('Retrieved date from AsyncStorage:', storedDate);
+        }
+        else{
+          setPLantBaseActionCompleteion(false);
+        }
+      } catch (error) {
+      }
+    };
+
+    fetchCurrentDate();
+  }, []);
+  const UpdatePlantBasedUserAction= async(data:any,item:any)=>{
+    let PlantBasedId=null;
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    if(data===null){
+      const createActionResult = await createCompostUserAction({
+        variables: {
+          trackId: PlantMealUserAction?.track?.id,
+          userId: loggedInUserId,
+          actionId: item?.id,
+        },
+      });
+      PlantBasedId=createActionResult?.data?.createUserAction?.userAction?.id;
+    }
+    await updateCompostUserAction({
+      variables: {
+        userActionId: data?.id||PlantBasedId,
+        actionCompleteDate: dateIs,
+      },
+      refetchQueries: [GET_USER_ACTION_COUNT],
+    });
+    callActions();
+    updateSprouts();
+    incrementStreak();
+    getUserImpacts();
+    setPlantBaseModal(true);
+  }
   const handleCompostedAction = async () => {
     setCompostLoading(true);
     analyticsService.track({
@@ -425,6 +490,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       getUserNeighborhoodData();
       handleItemClick(0);
       updateImpact();
+      callActions();
       callCompostTrack();
     } else {
       setTrackingState({
@@ -709,7 +775,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("OhmOnboarding1Screen");
     }
   };
-
+  const handlePlantModal=()=>{
+    setPlantBaseModal(false);
+  }
   const handleCompostModal = (value?: any) => {
     setCompostLoading(false);
     analyticsService.track({
@@ -760,6 +828,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 OnPressOHMAction={handleElectricityAction}
                 onPressCompostAction={handleCompostedAction}
                 OnPressPlantBased={handlePlantBased}
+                PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+                handlePlantBaseActionCompleteion={handlePlantBaseActionCompleteion}
               />
               {/* <TrackingActions
                 CompostLoading={CompostLoading}
@@ -869,6 +939,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         meTabModal={meTabModal}
         handleCompostModal={handleCompostModal}
       />
+       <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        meTabModal={PlantBaseModal}
+        handleCompostModal={handlePlantModal}
+      />
+      
       <LogoutModal
         navigation={navigation}
         hide={closeNotificationModal}
