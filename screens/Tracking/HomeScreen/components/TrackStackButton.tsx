@@ -33,7 +33,7 @@ const TrackStackButton = ({
         <View style={styles.descriptionCompletion}>
           <View>
             <Text style={styles.title} numberOfLines={1}>
-              {CompletedStateTitle}
+              {titleText}
             </Text>
             <Text style={styles.subTitle} numberOfLines={2}>
               {CompletedStateText}
