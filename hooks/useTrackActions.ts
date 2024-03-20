@@ -28,7 +28,10 @@ const useTrackActions = (): {
   ohmConnectUserAction: any;
   recurringActions:any;
   nonRecurringActions:any;
+  PlantMealUserAction:any;
+  PlantBaseAction:any;
   loadMVPCompostTrack: (userId: String) => Promise<void>;
+  loadTrackAction:()=>void;
   createCompostUserActionWeek: (variables: any) => Promise<void>;
 } => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -47,6 +50,8 @@ const useTrackActions = (): {
   const [ohmConnectActionExist, setOhmConnectActionExist] = useState(false);
   const [ohmConnectAction, setOhmConnectAction] = useState();
   const [ohmConnectUserAction, setOhmConnectUserAction] = useState();
+  const [PlantMealUserAction, setPlantMealUserAction] = useState();
+  const [PlantBaseAction, setPlantBaseAction] = useState();
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
 
@@ -136,6 +141,7 @@ const useTrackActions = (): {
       let eWastActionId = '';
       let compostActionId = '';
       let ohmConnectActionId = '';
+      let PlantMealActionId='';
       if (userActions?.userActions?.nodes?.length > 0) {
         setCalLoading(true);
         userActions?.userActions?.nodes?.map((action: any) => {
@@ -148,6 +154,9 @@ const useTrackActions = (): {
             }
             if (trackAction?.dataTags?.includes("OhmconnectMVP")) {
               ohmConnectActionId = trackAction?.actionId
+            }
+            if(trackAction?.dataTags?.includes("plant-based-meals")){
+              PlantMealActionId = trackAction?.actionId
             }
           });
         });
@@ -163,9 +172,22 @@ const useTrackActions = (): {
                 return trackAction?.dataTags?.includes("OhmconnectMVP");
               });
             });
-            // setOhmConnectAction(actionWithOhmConnectMVP);
             setOhmConnectUserAction(actionWithOhmConnectMVP);
             setOhmConnectActionExist(true);
+          }
+        }
+        if (PlantMealActionId !== '') {
+          const actionWithPlantMealMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+          PlantMealActionId === action?.actionId
+          );
+
+          if (actionWithPlantMealMVPExist) {
+            const actionWithPlantMealMVP = userActions?.userActions?.nodes?.find((action: any) => {
+              return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+                return trackAction?.dataTags?.includes("plant-based-meals");
+              });
+            });
+            setPlantMealUserAction(actionWithPlantMealMVP);
           }
         }
 
@@ -221,6 +243,12 @@ const useTrackActions = (): {
       if (eWasteAction) {
         setEWasteAction(eWasteAction);
       }
+      const PlantBaseAction = trackActions?.track?.trackActions?.nodes?.find(
+        (item: any) => item?.dataTags?.includes("plant-based-meals")
+      );
+      if (PlantBaseAction) {
+        setPlantBaseAction(PlantBaseAction);
+      }
     }
   }, [trackActions]);
 
@@ -237,9 +265,10 @@ const useTrackActions = (): {
         datatag: ["compost-mvp"],
       },
     });
-    await getActions();
   };
-
+  const loadTrackAction=async()=>{
+    await getActions();
+  }
   const createUserActionWeek = async (variables: any) => {
     await createCompostUserActionWeek(
       variables,
@@ -254,6 +283,7 @@ const useTrackActions = (): {
     eWasteUserAction,
     mvpUserActionExist,
     mvpCompostAction,
+    PlantBaseAction,
     compostUserAction,
     recurringActions,
     nonRecurringActions,
@@ -263,7 +293,9 @@ const useTrackActions = (): {
     ohmConnectActionExist,
     ohmConnectAction,
     ohmConnectUserAction,
+    PlantMealUserAction,
     loadMVPCompostTrack,
+    loadTrackAction,
     createCompostUserActionWeek: createUserActionWeek,
   };
 };

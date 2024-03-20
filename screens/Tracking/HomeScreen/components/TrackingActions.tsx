@@ -5,12 +5,14 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
 import TrackStackButton from "./TrackStackButton";
+import OptionStackButton from "../components/OptionStackButton";
 
 interface Props {
   onPressCompostAction: () => void;
   onPressEWasteAction: () => void;
   OnPressOHMAction: () => void;
-  OnPressPlantBased: () => void;
+  OnPressPlantBased: (item: any) => void;
+  handlePlantBaseActionCompleteion:()=>void;
   titleCompostText: string;
   descriptionCompostText: string;
   titleEWasteText: string;
@@ -35,6 +37,9 @@ interface Props {
   PlantBasedDesc: string;
   DailyActionData?: any;
   OnetimeData?:any;
+  PlantBasedData?:any;
+  TransitData?:any;
+  PlantBaseActionCompleteion?:any;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -42,6 +47,9 @@ const TrackingActions: React.FC<Props> = ({
   onPressEWasteAction,
   OnPressOHMAction,
   OnPressPlantBased,
+  handlePlantBaseActionCompleteion,
+  PlantBaseActionCompleteion,
+  PlantBasedData,
   titleCompostText,
   descriptionCompostText,
   titleEWasteText,
@@ -64,6 +72,7 @@ const TrackingActions: React.FC<Props> = ({
   OHMCompletiondesc,
   PlantBasedTitle,
   PlantBasedDesc,
+  TransitData,
   DailyActionData,
   OnetimeData,
 }) => {
@@ -77,28 +86,44 @@ const TrackingActions: React.FC<Props> = ({
           return onPressEWasteAction();
         case "compost-mvp":
           return onPressCompostAction();
+          case "plant-based-meals":
+            return OnPressPlantBased(item);
         default:
           return null;
       }
     });
   };
   const renderItem = ( { item }: { item: any } ) => {
-    console.log(item)
-    const { id, rewardAmount, actionCompleted, localeString,onBoardingCompleted, dataTags } = item;
+    const { id, rewardAmount, actionCompleted, localeString,onBoardingCompleted, dataTags,completedActionText } = item;
 
     return (
-      <>
-        <TrackStackButton
-          loading={false}
-          CompostActionIcon={onBoardingCompleted}
-          titleText={localeString?.title}
-          subTitleText={"+" + rewardAmount + " " + localeString?.rewardAmountText}
-          completed={actionCompleted ?? false}
-          onPress={() => handleNavigation(item)}
-          key={id}
-        />
-        <SectionSeparator />
-      </>
+<>
+  {(dataTags.includes("plant-based-meals")) && onBoardingCompleted || (dataTags.includes("transit-action")&&onBoardingCompleted)? (
+    <OptionStackButton
+      loading={false}
+      CompostActionIcon={onBoardingCompleted}
+      titleText={localeString?.title}
+      subTitleText={"+" + rewardAmount + " " + localeString?.rewardAmountText}
+      CompletedStateText={completedActionText}
+      completed={actionCompleted ?actionCompleted:(PlantBaseActionCompleteion?PlantBaseActionCompleteion:null)}
+      onPress={() => handleNavigation(item)}
+      OnPressNo={handlePlantBaseActionCompleteion}
+      key={id}
+      />
+  ) : (
+    <TrackStackButton
+      loading={false}
+      CompostActionIcon={onBoardingCompleted}
+      titleText={localeString?.title}
+      CompletedStateText={completedActionText}
+      subTitleText={"+" + rewardAmount + " " + localeString?.rewardAmountText}
+      completed={actionCompleted ?? false}
+      onPress={() => handleNavigation(item)}
+      key={id}
+    />
+  )}
+  <SectionSeparator />
+</>
     );
   };
   return (
