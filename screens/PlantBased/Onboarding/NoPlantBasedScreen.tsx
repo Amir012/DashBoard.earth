@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import YesPlantBasedScreen from "../Component/PlantOnBoarding";
-import { CREATE_COMPOST_USER_ACTION } from "modules/Actions";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useMutation } from "@apollo/client";
 interface Props{
@@ -32,6 +32,7 @@ const NoPlantBasedScreen : React.FC<Props> =({route}) => {
         userId: loggedInUserId,
         actionId: actionId,
       },
+      refetchQueries: [All_Track_Action],
     });
   };
   const createTrackMembership = async (trackId: any) => {
@@ -41,7 +42,7 @@ const NoPlantBasedScreen : React.FC<Props> =({route}) => {
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
+      refetchQueries: [GET_USER_JOINED_TRACKS,All_Track_Action],
     }).then((item) => {
       
       const compostAction =
@@ -52,19 +53,21 @@ const NoPlantBasedScreen : React.FC<Props> =({route}) => {
         item?.data?.createUserTrack?.userTrack?.track?.id,
         compostAction?.action?.id
       );
+      
     });
     navigation.replace("TrackingRoot", {
       screen: "Track",
     });
   };
-  let imageIs = ImageTranslation("PLANTBASED_ONBOARDING_IMAGE", language)
-  && { uri: ImageTranslation("PLANTBASED_ONBOARDING_IMAGE", language) }
+    let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)
+    ? { uri: ImageTranslation("PLANTBASED_ONBOARING_IMAGE", language) }
+    : require("../../../assets/images/PlantBased2.png");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <YesPlantBasedScreen
         image={imageIs}
         bodyText={LanguageTranslation("PLANTBASED_ONBOARDING_NO_FLOW_BODY", language)}
-        continueText={LanguageTranslation("OHMCONNECT_ONBOARDING_1_CTA", language) ?? "Continue"}
+        continueText={LanguageTranslation("PLANTBASED_ONBOARDING_NO_FLOW_CTA", language) ?? "Continue"}
         onBackPress={onBackPress}
         onNextPress={onNextPress}
       />

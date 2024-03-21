@@ -7,7 +7,7 @@ import Colors from "constants/Colors";
 import YesPlantBased from "../Component/PlantOnBoarding";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useMutation } from "@apollo/client";
-import { CREATE_COMPOST_USER_ACTION } from "modules/Actions";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 interface Props{
   route?:any;
 }
@@ -32,6 +32,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         userId: loggedInUserId,
         actionId: actionId,
       },
+      refetchQueries: [All_Track_Action],
     });
   };
   const createTrackMembership = async (trackId: any) => {
@@ -41,7 +42,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
+      refetchQueries: [GET_USER_JOINED_TRACKS,All_Track_Action],
     }).then((item) => {
       
       const compostAction =
@@ -57,8 +58,10 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
       screen: "Track",
     });
   };
-  let imageIs = ImageTranslation("PLANTBASED_ONBOARDING_IMAGE", language)
-    && { uri: ImageTranslation("PLANTBASED_ONBOARDING_IMAGE", language) }
+
+    let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)
+    ? { uri: ImageTranslation("PLANTBASED_ONBOARING_IMAGE", language) }
+    : require("../../../assets/images/PlantBased2.png");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <YesPlantBased

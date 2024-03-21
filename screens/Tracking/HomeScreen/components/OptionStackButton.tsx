@@ -3,24 +3,24 @@ import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 import Colors from "constants/Colors";
+import { ActivityIndicator } from "react-native-paper";
 interface Props {
   completed: boolean;
   titleText: string;
   subTitleText: string;
   CompostActionIcon?: any;
-  CompletedStateTitle?: string;
   CompletedStateText?: string;
   loading?: any;
   onPress?: () => void;
-  OnPressNo:()=>void;
+  OnPressNo?:()=>void;
 }
 
 const OptionStackButton = ({
   completed,
   titleText,
   subTitleText,
-  CompletedStateTitle,
   CompletedStateText,
+  loading,
   OnPressNo,
   onPress,
 }: Props) => {
@@ -69,27 +69,29 @@ const OptionStackButton = ({
           </View>
           <View style={styles.rightAction}>
             <View style={styles.container}>
-              <View style={styles.radioButtonsContainer}>
-                <TouchableOpacity
-                  style={[
-                    styles.radioButton,
-                  ]}
-                  onPress={onPress}
-                >
-                  <View style={styles.circle} />
-                  <Text style={styles.radioButtonText}>Yes</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.radioButton,
-                    { marginLeft: 20 },
-                  ]}
-                  onPress={OnPressNo}
-                >
-                  <View style={styles.circle} />
-                  <Text style={styles.radioButtonText}>No</Text>
-                </TouchableOpacity>
-              </View>
+            {loading?<ActivityIndicator  color={Colors.boldGreenGround} size="small"style={{ flex: 1 }}/>:
+            ( <View style={styles.radioButtonsContainer}>
+             <TouchableOpacity
+               style={[
+                 styles.radioButton,
+               ]}
+               onPress={onPress}
+             >
+               <View style={styles.circle} />
+               <Text style={styles.radioButtonText}>Yes</Text>
+             </TouchableOpacity>
+             <TouchableOpacity
+               style={[
+                 styles.radioButton,
+                 { marginLeft: 20 },
+               ]}
+               onPress={OnPressNo}
+             >
+               <View style={styles.circle} />
+               <Text style={styles.radioButtonText}>No</Text>
+             </TouchableOpacity>
+           </View>)}
+             
             </View>
           </View>
         </View>
