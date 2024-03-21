@@ -107,7 +107,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
   const [PlantBaseModal,setPlantBaseModal]=useState(false);
+  const [TransitModal,setTransitModal]=useState(false);
   const [PlantBaseActionCompleteion,setPLantBaseActionCompleteion]=useState(false);
+  const [TranitNoCompleteion,setTranitNoCompleteion]=useState(false);
+  const[PlantBaseLoading,setPlantBaseLoading]=useState(false);
+  const[TransitLoading,setTransitLoading]=useState(false);
+  
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -206,14 +211,15 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       await loadMVPCompostTrack(loggedInUserId);
     }
   };
-  const callActions=async()=>{
-    await loadTrackAction()
+  const callActions=()=>{
+     loadTrackAction()
   }
 
   useEffect(() => {
+    callActions();
     getUserNeighborhoodData();
     callCompostTrack();
-    callActions();
+    loadTrackAction();
   }, []);
 
   useEffect(() => {
@@ -407,30 +413,53 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
-  const handlePlantBased = async (item:any) => {
+  const handleTransitAction = async (item:any) => {
     let UserAction=null;
     if(item?.onBoardingCompleted===true){
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       item?.userActions?.map((data:any)=>{
-        if(data?.actionCompleteDate==dateIs){
+        if(data?.complete===false){
           UserAction=data
         }
       })
+      setTransitLoading(true);
+      setTransitModal(true);
+      UpdatePlantBasedUserAction(UserAction,item)
+    }else{
+      navigation.navigate("TransitOnBoarding",item);
+    }
+  }
+  const handlePlantBased = async (item:any) => {
+    let UserAction=null;
+    if(item?.onBoardingCompleted===true){
+      item?.userActions?.map((data:any)=>{
+        if(data?.complete===false){
+          UserAction=data
+        }
+      })
+      setPlantBaseLoading(true);
+      setPlantBaseModal(true);
       UpdatePlantBasedUserAction(UserAction,item)
     }else{
       navigation.navigate("PlantBasedOnboarding",item);
     }
   };
-  const handlePlantBaseActionCompleteion=()=>{
+  const handlePlantBaseActionCompleteion=(item:any)=>{
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       AsyncStorage.setItem('currentDate', dateIs);
       setPLantBaseActionCompleteion(true);
   }
+  const handleTransitCompleteion=(item:any)=>{
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    AsyncStorage.setItem('currentDateForTransit', dateIs);
+    setTranitNoCompleteion(true);
+}
   useEffect(() => {
     const fetchCurrentDate = async () => {
       try {
         let dateIs = moment(new Date()).format("MM/DD/YYYY");
         const storedDate = await AsyncStorage.getItem('currentDate');
+        const TranitDate=await AsyncStorage.getItem('currentDateForTransit');
         if (storedDate==dateIs) {
           setPLantBaseActionCompleteion(true);
           console.log('Retrieved date from AsyncStorage:', storedDate);
@@ -438,16 +467,22 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         else{
           setPLantBaseActionCompleteion(false);
         }
+        if(TranitDate==dateIs){
+            setTranitNoCompleteion(true);
+        }
+        else{
+          setTransitModal(false)
+        }
       } catch (error) {
       }
     };
 
     fetchCurrentDate();
   }, []);
-  const UpdatePlantBasedUserAction= async(data:any,item:any)=>{
+  const UpdatePlantBasedUserAction= async(UserAction:any,item:any)=>{
     let PlantBasedId=null;
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
-    if(data===null){
+    if(UserAction===null){
       const createActionResult = await createCompostUserAction({
         variables: {
           trackId: PlantMealUserAction?.track?.id,
@@ -459,16 +494,18 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     await updateCompostUserAction({
       variables: {
-        userActionId: data?.id||PlantBasedId,
+        userActionId: UserAction?.id||PlantBasedId,
         actionCompleteDate: dateIs,
       },
       refetchQueries: [GET_USER_ACTION_COUNT],
     });
+    loadTrackAction();
     callActions();
     updateSprouts();
     incrementStreak();
     getUserImpacts();
-    setPlantBaseModal(true);
+    setTransitLoading(false);
+    setPlantBaseLoading(false);
   }
   const handleCompostedAction = async () => {
     setCompostLoading(true);
@@ -775,6 +812,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("OhmOnboarding1Screen");
     }
   };
+  const handleTransitModal=()=>{
+    setTransitModal(false);
+  }
   const handlePlantModal=()=>{
     setPlantBaseModal(false);
   }
@@ -811,6 +851,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ flex: 1 }}>
               <TrackingActions
                 DailyActionData={recurringActions}
+                TransitLoading={TransitLoading}
+                PlantLoading={PlantBaseLoading}
+                CompostLoading={CompostLoading}
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
                   language
@@ -828,82 +871,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 OnPressOHMAction={handleElectricityAction}
                 onPressCompostAction={handleCompostedAction}
                 OnPressPlantBased={handlePlantBased}
+                OnpressTransitAction={handleTransitAction}
                 PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+                TranitNoCompleteion={TranitNoCompleteion}
+                handleTransitCompleteion={handleTransitCompleteion}
                 handlePlantBaseActionCompleteion={handlePlantBaseActionCompleteion}
               />
-              {/* <TrackingActions
-                CompostLoading={CompostLoading}
-                DailyAction={LanguageTranslation(
-                  "DAILY_ACTIONS_HEADER",
-                  language
-                )}
-                OneTimeActionText={LanguageTranslation(
-                  "ONE_TIME_ACTIONS_HEADER",
-                  language
-                )}
-                PlantBasedTitle={LanguageTranslation("PLANTBASED_BUTTON",language)}
-                PlantBasedDesc={LanguageTranslation("PLANTBASED_SPROUTS",language)}
-                OnPressPlantBased={handlePlantBased}
-                CompostActionHeading={LanguageTranslation(
-                  "TRACK_TAB_HEADER",
-                  language
-                )}
-                CompostCompleteionTitle={LanguageTranslation(
-                  "TRACK_COMPOST_BUTTON",
-                  language
-                )}
-                CompostCompleteiondesc={LanguageTranslation(
-                  "TRACK_COMPOST_COMPLETE",
-                  language
-                )}
-                EWasteCompleteionText={LanguageTranslation(
-                  "TRACK_EWASTE_BUTTON",
-                  language
-                )}
-                EWasteCompleteionText2={LanguageTranslation(
-                  "TRACK_EWASTE_COMPLETED",
-                  language
-                )}
-                CompostActionIcon={compostUserAction}
-                onPressCompostAction={handleCompostedAction}
-                trackingComplete={compostComplete}
-                onPressEWasteAction={handleEWasteAction}
-                EWasteComplete={EWasteComplete}
-                OHMCompletion={OHMComplete}
-                OnPressOHMAction={handleElectricityAction}
-                titleCompostText={LanguageTranslation(
-                  "TRACK_COMPOST_BUTTON",
-                  language
-                )}
-                OHMCompletionTitle={LanguageTranslation(
-                  "TRACK_OHMCONNECT_BUTTON",
-                  language
-                )}
-                OHMCompletiondesc={LanguageTranslation(
-                  "TRACK_OHMCONNECT_COMPLETED",
-                  language
-                )}
-                OHMtitle={LanguageTranslation(
-                  "TRACK_OHMCONNECT_BUTTON",
-                  language
-                )}
-                OHMdesc={LanguageTranslation(
-                  "TRACK_OHMCONNECT_SPROUTS",
-                  language
-                )}
-                descriptionCompostText={LanguageTranslation(
-                  "TRACK_COMPOST_SPROUT",
-                  language
-                )}
-                titleEWasteText={LanguageTranslation(
-                  "TRACK_EWASTE_BUTTON",
-                  language
-                )}
-                descriptionEWasteText={LanguageTranslation(
-                  "TRACK_EWASTE_SPROUTS",
-                  language
-                )}
-              /> */}
               <WeeklyLoggedText
                 filteredData={filteredData}
                 compostCount={compostCount?.getCurrentActionWeek?.length}
@@ -941,10 +914,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       />
        <CompleteionModal
         loggedInUserId={loggedInUserId}
-        meTabModal={PlantBaseModal}
-        handleCompostModal={handlePlantModal}
+        PlantBasedCompleteion={PlantBaseModal}
+        handlePlantBasedModal={handlePlantModal}
       />
-      
+       <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        TransitCompleteion={TransitModal}
+        handleTransitModal={handleTransitModal}
+      />
       <LogoutModal
         navigation={navigation}
         hide={closeNotificationModal}
