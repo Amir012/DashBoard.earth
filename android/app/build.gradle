@@ -145,7 +145,20 @@ android {
             useLegacyPackaging (findProperty('expo.useLegacyPackaging')?.toBoolean() ?: false)
         }
     }
-
+    flavorDimensions "default"
+    productFlavors {
+        stage {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationIdSuffix ".stage"
+            applicationId 'com.dbe.dashboardearth.v2'
+            targetSdkVersion rootProject.ext.targetSdkVersion
+        }
+        prod {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId 'com.dbe.dashboardearth.v2'
+            targetSdkVersion rootProject.ext.targetSdkVersion
+        }
+    }
 }
 
 // Apply static values from `gradle.properties` to the `android.packagingOptions`

@@ -37,7 +37,7 @@
     "update-dev-stage": "eas update --branch staging-534", 
     "update-dev-prod": "eas update --branch production-534-final",
     "update-storybook": "STORYBOOK_ENABLED='true' eas update --branch storybook-534",
-    "storybook-ios": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app expo run:ios --schema DashboardEarth.Stage",
+    "storybook-ios": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app expo run:ios --scheme DashboardEarth.Stage",
     "storybook-generate": "sb-rn-get-stories",
     "storybook-watch": "sb-rn-watcher"
   },

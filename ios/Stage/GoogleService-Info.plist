@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyCFOb-76-5_U-pTQlp79uQA9AvpmJlDeIQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>856569151065</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.dbe.dashboardearth.stage</string>
+	<key>PROJECT_ID</key>
+	<string>dashboardearth-staging</string>
+	<key>STORAGE_BUCKET</key>
+	<string>dashboardearth-staging.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:856569151065:ios:b79f28ae7e5e29ec0b3b48</string>
+</dict>
+</plist>

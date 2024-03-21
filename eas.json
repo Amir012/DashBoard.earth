@@ -25,7 +25,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "candidate": {
@@ -39,7 +39,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleProdRelease"
       }
     },
     "production": {
@@ -54,7 +54,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleProdRelease"
       }
     },
     "staging": {
@@ -69,7 +69,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "dev": {
@@ -84,7 +84,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "storybook": {
@@ -99,7 +99,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "stage-internal": {
@@ -114,7 +114,7 @@
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       },
       "distribution": "internal"
     },
@@ -124,13 +124,13 @@
       },
       "channel": "production-534",
       "ios": {
-        "scheme": "DashboardEarth.Stage",
+        "scheme": "DashboardEarth",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleProdRelease"
       },
       "distribution": "internal"
     }
