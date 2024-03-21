@@ -17,6 +17,9 @@ Text.defaultProps.allowFontScaling = false;
 
 let AppEntryPoint = App;
 
+console.log(JSON.stringify(Config))
+
+
 if (Constants?.expoConfig?.extra?.storybookEnabled === "true") {
   AppEntryPoint = require("./.storybook").default;
 } else {
@@ -57,8 +60,6 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === "true") {
       console.error(error);
     }
   );
-
-  console.log(Config.APPSFLYER_APP_ID)
 }
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,

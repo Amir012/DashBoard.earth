@@ -35,7 +35,7 @@ react {
     //   The list of variants to that are debuggable. For those we're going to
     //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
     //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
-    // debuggableVariants = ["liteDebug", "prodDebug"]
+    debuggableVariants = ["stageDebug", "prodDebug"]
 
     /* Bundling */
     //   A list containing the node command and its flags. Default is just 'node'.
@@ -71,6 +71,12 @@ ext {
   defaultEnvFile  = new File(projectRoot, ".env.app")
 }
 
+project.ext.envConfigFiles = [
+   proddebug: ".env.production",
+   prodrelease: ".env.production",
+   stagerelease: ".env.staging",
+   stagedebug: ".env.staging"
+]
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
 /**
@@ -131,6 +137,7 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            //applicationIdSuffix ".debug"
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
@@ -148,15 +155,18 @@ android {
     flavorDimensions "default"
     productFlavors {
         stage {
+            dimension "default"
             minSdkVersion rootProject.ext.minSdkVersion
-            applicationIdSuffix ".stage"
-            applicationId 'com.dbe.dashboardearth.v2'
+            applicationId 'com.dbe.dashboardearth.v2.stage'
             targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue 'string', 'build_config_package', 'com.dbe.dashboardearth.v2'
         }
         prod {
+            dimension "default"
             minSdkVersion rootProject.ext.minSdkVersion
             applicationId 'com.dbe.dashboardearth.v2'
             targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue 'string', 'build_config_package', 'com.dbe.dashboardearth.v2'
         }
     }
 }
