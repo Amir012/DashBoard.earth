@@ -69,8 +69,8 @@ const useTrackActions = (): {
     getActions,
     { data: Actions, loading: ActionsLoading },
   ] = useLazyQuery(All_Track_Action, {
-    client: apiClient2,
-    fetchPolicy: "network-only",
+    context: { clientName: 'customBE' },
+    fetchPolicy: "no-cache",
   });
 
   const [getUserActions, { data: userActions, loading: useActionsLoading, error: errrorfbdj }] =
@@ -86,12 +86,12 @@ const useTrackActions = (): {
   });
 
   useEffect(() => {
-    if(calLoading || compostTrackLoading || useActionsLoading || trackActionsLoading){
+    if(calLoading || compostTrackLoading || useActionsLoading || trackActionsLoading || ActionsLoading){
       setIsLoading(true);
     }else{
       setIsLoading(false);
     }
-  }, [compostTrackLoading, useActionsLoading, trackActionsLoading, calLoading]);
+  }, [compostTrackLoading, useActionsLoading, trackActionsLoading, calLoading,ActionsLoading]);
 
   const loadUserActions = async (trackId: String, userId: String) => {
     if (userId) {
@@ -101,12 +101,11 @@ const useTrackActions = (): {
   };
   useEffect(() => {
     if (!ActionsLoading && Actions) {
-    
       const actionsArray = Actions.getActionDetails;
   
       const recurring = actionsArray.filter(action => action?.isRecurring);
       const nonRecurring = actionsArray.filter(action => !action?.isRecurring);
-      
+
       setRecurringActions(recurring);
       setNonRecurringActions(nonRecurring);
     }
@@ -266,8 +265,8 @@ const useTrackActions = (): {
       },
     });
   };
-  const loadTrackAction=async()=>{
-    await getActions();
+  const loadTrackAction=()=>{ 
+    getActions();
   }
   const createUserActionWeek = async (variables: any) => {
     await createCompostUserActionWeek(

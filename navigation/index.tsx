@@ -105,6 +105,7 @@ import OhmImageUploadScreen from "screens/OhmConnected/OhmImageUploadScreen";
 import PlantBasedOnboarding from "screens/PlantBased/Onboarding/PlantBasedOnboarding1Screen";
 import YesPlantBasedScreen from "screens/PlantBased/Onboarding/YesPlantBasedScreen";
 import NoPlantBasedScreen from "screens/PlantBased/Onboarding/NoPlantBasedScreen";
+import TransitOnBoarding from "screens/TransitAction/TransitOnboarding";
 
 const Stack = createStackNavigator();
 
@@ -799,6 +800,14 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
+       <Stack.Screen
+        name="TransitOnBoarding"
+        component={TransitOnBoarding}
+        options={{
+          headerShown: false,
+        }}
+      />
+      
       <Stack.Screen
         name="PlantBasedOnboarding"
         component={PlantBasedOnboarding}
