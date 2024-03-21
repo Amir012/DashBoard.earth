@@ -20,7 +20,7 @@
         "APP_ENV": "production"
       },
       "ios": {
-        "scheme": "Dashboard.Earth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false
       },
       "android": {
@@ -34,6 +34,7 @@
       },
       "channel": "production-534-final",
       "ios": {
+        "scheme": "DashboardEarth",
         "simulator": false
       },
       "android": {
@@ -41,13 +42,13 @@
         "gradleCommand": ":app:assembleRelease"
       }
     },
-
     "production": {
       "env": {
         "APP_ENV": "production"
       },
       "channel": "production-534",
       "ios": {
+        "scheme": "DashboardEarth",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
@@ -62,6 +63,7 @@
         "APP_ENV": "staging"
       },
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
@@ -76,6 +78,7 @@
         "APP_ENV": "dev"
       },
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
@@ -90,6 +93,7 @@
       },
       "channel": "storybook-534",
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
@@ -98,20 +102,13 @@
         "gradleCommand": ":app:assembleRelease"
       }
     },
-    "preview2": {
-      "android": {
-        "gradleCommand": ":app:assembleRelease"
-      }
-    },
-    "preview3": {
-      "developmentClient": true
-    },
     "stage-internal": {
       "channel": "staging-534",
       "env": {
         "APP_ENV": "staging"
       },
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
@@ -127,6 +124,7 @@
       },
       "channel": "production-534",
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
