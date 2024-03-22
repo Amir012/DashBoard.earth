@@ -73,8 +73,9 @@ const TrackingActions: React.FC<Props> = ({
       onBoardingCompleted,
       dataTags,
       completedActionText,
+      callToAction
     } = item;
-
+    
     return (
       <>
         {dataTags.includes("plant-based-meals") && onBoardingCompleted ? (
@@ -94,6 +95,7 @@ const TrackingActions: React.FC<Props> = ({
                 : null
             }
             onPress={() => handleNavigation(item)}
+            callToAction={callToAction}
             OnPressNo={() => handlePlantBaseActionCompleteion(item)}
             key={id}
           />
@@ -105,6 +107,7 @@ const TrackingActions: React.FC<Props> = ({
             subTitleText={
               "+" + rewardAmount + " " + localeString?.rewardAmountText
             }
+            callToAction={callToAction}
             CompletedStateText={completedActionText}
             completed={
               actionCompleted

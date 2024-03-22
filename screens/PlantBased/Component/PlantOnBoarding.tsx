@@ -1,6 +1,7 @@
 import PlantOnBoarding1 from "./PlantOnboarding1";
 
 interface PlantOnBoardingProps {
+  Loading:any;
   bodyText: string;
   continueText: string;
   onBackPress: () => void;
@@ -14,9 +15,11 @@ const PlantOnBoarding = ({
   onBackPress,
   onNextPress,
   image,
+  Loading,
 }: PlantOnBoardingProps) => {
   return (
     <PlantOnBoarding1
+    Loading={Loading}
       imageSource={image}
       onBackPress={onBackPress}
       bodyText={bodyText}

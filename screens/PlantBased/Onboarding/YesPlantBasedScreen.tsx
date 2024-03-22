@@ -8,6 +8,7 @@ import YesPlantBased from "../Component/PlantOnBoarding";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useMutation } from "@apollo/client";
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
+import { useState } from "react";
 interface Props{
   route?:any;
 }
@@ -15,6 +16,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [Loading,setLoading]=useState(false)
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
   const navigation = useNavigation<any>();
@@ -23,6 +25,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
   };
 
   const onNextPress = () => {
+    setLoading(true);
     createTrackMembership(route?.params?.trackId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {
@@ -33,6 +36,12 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         actionId: actionId,
       },
       refetchQueries: [All_Track_Action],
+    }).then((res)=>{
+      navigation.replace("TrackingRoot", {
+        screen: "Track",
+      });
+    }).catch((error)=>{
+      setLoading(false)
     });
   };
   const createTrackMembership = async (trackId: any) => {
@@ -42,7 +51,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
-      refetchQueries: [GET_USER_JOINED_TRACKS,All_Track_Action],
+      refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((item) => {
       
       const compostAction =
@@ -54,9 +63,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         compostAction?.action?.id
       );
     });
-    navigation.replace("TrackingRoot", {
-      screen: "Track",
-    });
+   
   };
 
     let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)
@@ -65,6 +72,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <YesPlantBased
+      Loading={Loading}
         image={imageIs}
         bodyText={
           LanguageTranslation("PLANTBASED_ONBOARDING_YES_FLOW_BODY", language)

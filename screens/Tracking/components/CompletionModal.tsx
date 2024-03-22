@@ -77,8 +77,8 @@ const CompleteionModal: React.FC<Props> = ({ handleTransitModal,loggedInUserId,l
         description={LanguageTranslation("PLANTBASED_SHEET_BODY", language)}
         buttonText={LanguageTranslation("PLANTBASED_SHEET_CTA", language)}
         streakText={LanguageTranslation("PLANTBASED_SHEET_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation("PLANTBASED_SPROUT_VALUE", language)+"\t"+LanguageTranslation("REWARD_SPROUT", language)}
-        eWasteCompleteion={PlantBasedCompleteion}
+        rewardText={LanguageTranslation("PLANTBASED_SPROUT_VALUE", language)+" "+LanguageTranslation("REWARD_SPROUT", language)}
+        ShareButton={PlantBasedCompleteion}
       />}
       {TransitCompleteion&&<CompostImpactModal
         hide={handleTransitModal}
@@ -89,8 +89,8 @@ const CompleteionModal: React.FC<Props> = ({ handleTransitModal,loggedInUserId,l
         description={LanguageTranslation("TRANSIT_SHEET_BODY", language)}
         buttonText={LanguageTranslation("TRANSIT_SHEET_CTA", language)}
         streakText={LanguageTranslation("TRANSIT_SHEET_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation("TRANSIT_SPROUT_VALUE", language)+"\t"+LanguageTranslation("REWARD_SPROUT", language)}
-        eWasteCompleteion={TransitCompleteion}
+        rewardText={LanguageTranslation("TRANSIT_SPROUT_VALUE", language)+" "+LanguageTranslation("REWARD_SPROUT", language)}
+        ShareButton={TransitCompleteion}
       />}
     </>
   );

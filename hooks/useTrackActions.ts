@@ -26,12 +26,9 @@ const useTrackActions = (): {
   ohmConnectActionExist: boolean;
   ohmConnectAction: any;
   ohmConnectUserAction: any;
-  recurringActions:any;
-  nonRecurringActions:any;
   PlantMealUserAction:any;
   PlantBaseAction:any;
   loadMVPCompostTrack: (userId: String) => Promise<void>;
-  loadTrackAction:()=>void;
   createCompostUserActionWeek: (variables: any) => Promise<void>;
 } => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -52,8 +49,6 @@ const useTrackActions = (): {
   const [ohmConnectUserAction, setOhmConnectUserAction] = useState();
   const [PlantMealUserAction, setPlantMealUserAction] = useState();
   const [PlantBaseAction, setPlantBaseAction] = useState();
-  const [recurringActions, setRecurringActions] = useState([]);
-  const [nonRecurringActions, setNonRecurringActions] = useState([]);
 
   const [createCompostUserActionWeek, { data: resultCompostUserActionWeek }] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
@@ -64,13 +59,6 @@ const useTrackActions = (): {
     { data: compostTrack, loading: compostTrackLoading },
   ] = useLazyQuery(GET_COMPOST_TRACK, {
     fetchPolicy: "network-only",
-  });
-  const [
-    getActions,
-    { data: Actions, loading: ActionsLoading },
-  ] = useLazyQuery(All_Track_Action, {
-    context: { clientName: 'customBE' },
-    fetchPolicy: "no-cache",
   });
 
   const [getUserActions, { data: userActions, loading: useActionsLoading, error: errrorfbdj }] =
@@ -86,12 +74,12 @@ const useTrackActions = (): {
   });
 
   useEffect(() => {
-    if(calLoading || compostTrackLoading || useActionsLoading || trackActionsLoading || ActionsLoading){
+    if(calLoading || compostTrackLoading || useActionsLoading || trackActionsLoading){
       setIsLoading(true);
     }else{
       setIsLoading(false);
     }
-  }, [compostTrackLoading, useActionsLoading, trackActionsLoading, calLoading,ActionsLoading]);
+  }, [compostTrackLoading, useActionsLoading, trackActionsLoading, calLoading]);
 
   const loadUserActions = async (trackId: String, userId: String) => {
     if (userId) {
@@ -99,17 +87,6 @@ const useTrackActions = (): {
       getUserActions({ variables: { userId, trackId } });
     }
   };
-  useEffect(() => {
-    if (!ActionsLoading && Actions) {
-      const actionsArray = Actions.getActionDetails;
-  
-      const recurring = actionsArray.filter(action => action?.isRecurring);
-      const nonRecurring = actionsArray.filter(action => !action?.isRecurring);
-
-      setRecurringActions(recurring);
-      setNonRecurringActions(nonRecurring);
-    }
-  }, [Actions, ActionsLoading]);
   useEffect(() => {
     setMVPTrackExists(false);
     if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -265,9 +242,7 @@ const useTrackActions = (): {
       },
     });
   };
-  const loadTrackAction=()=>{ 
-    getActions();
-  }
+
   const createUserActionWeek = async (variables: any) => {
     await createCompostUserActionWeek(
       variables,
@@ -284,8 +259,6 @@ const useTrackActions = (): {
     mvpCompostAction,
     PlantBaseAction,
     compostUserAction,
-    recurringActions,
-    nonRecurringActions,
     compostUserActionExist,
     ewasteAction,
     compostUserActionWeek,
@@ -294,7 +267,6 @@ const useTrackActions = (): {
     ohmConnectUserAction,
     PlantMealUserAction,
     loadMVPCompostTrack,
-    loadTrackAction,
     createCompostUserActionWeek: createUserActionWeek,
   };
 };

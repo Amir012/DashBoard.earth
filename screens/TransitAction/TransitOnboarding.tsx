@@ -9,6 +9,7 @@ import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useMutation } from "@apollo/client";
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import useTrackActions from "hooks/useTrackActions";
+import { useState } from "react";
 interface Props{
   route?:any;
 }
@@ -17,9 +18,7 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const {
-    loadTrackAction,
-  } = useTrackActions();
+  const [Loading,setLoading]=useState(false)
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
   const onBackPress = () => {
@@ -27,7 +26,7 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
   };
 
   const onNextPress = () => {
-    
+    setLoading(true);
     createTrackMembership(route?.params?.trackId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {
@@ -38,10 +37,12 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
         actionId: actionId,
       },
       refetchQueries: [All_Track_Action],
-    })
-    loadTrackAction();
-    navigation.replace("TrackingRoot", {
-      screen: "Track",
+    }).then((res)=>{
+      navigation.replace("TrackingRoot", {
+        screen: "Track",
+      });
+    }).catch((error)=>{
+      setLoading(false)
     });
   };
   const createTrackMembership = async (trackId: any) => {
@@ -51,7 +52,7 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
-      refetchQueries: [GET_USER_JOINED_TRACKS,All_Track_Action],
+      refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((item) => {
       const compostAction =
         item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
@@ -73,6 +74,7 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
       style={{ flex: 1, backgroundColor: Colors.white }}
     >
       <OhmOnboarding1
+        Loading={Loading}
         imageIs = {imageIs}
         bodyText={LanguageTranslation("TRANSIT_ONBOARDING_BODY", language)}
         continueText={LanguageTranslation("TRANSIT_ONBOARDING_CTA", language)}
