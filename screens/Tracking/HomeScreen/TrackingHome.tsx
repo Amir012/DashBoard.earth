@@ -10,16 +10,15 @@ import {
   ScrollView,
   Keyboard,
   TextInput,
+  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
-  EWasteCompletion,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
-  compostTrackExist,
   setDefaultTabKey,
   trackingState,
 } from "services/state";
@@ -30,7 +29,6 @@ import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
-  CREATE_COMPOST_USER_ACTION_WEEK,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
@@ -66,6 +64,8 @@ import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
 import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
+import useScreenHeight from "components/UserscreenHeight";
+import { TooltipStep } from "components/CompostActionTooltip";
 
 interface Props {
   navigation: any;
@@ -106,13 +106,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
-  const [PlantBaseModal,setPlantBaseModal]=useState(false);
-  const [TransitModal,setTransitModal]=useState(false);
-  const [PlantBaseActionCompleteion,setPLantBaseActionCompleteion]=useState(false);
-  const [TranitNoCompleteion,setTranitNoCompleteion]=useState(false);
-  const[PlantBaseLoading,setPlantBaseLoading]=useState(false);
-  const[TransitLoading,setTransitLoading]=useState(false);
-  
+  const [PlantBaseModal, setPlantBaseModal] = useState(false);
+  const [TransitModal, setTransitModal] = useState(false);
+  const [PlantBaseActionCompleteion, setPLantBaseActionCompleteion] =
+    useState(false);
+  const [TranitNoCompleteion, setTranitNoCompleteion] = useState(false);
+  const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
+  const [TransitLoading, setTransitLoading] = useState(false);
+
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -141,6 +142,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     PlantMealUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
+  const isScreenHeightLessThan700 = useScreenHeight();
+  const { showTrackingTooltip, tooltipStep } = useUserSettings();
 
   useEffect(() => {
     if (getDefaultTab) {
@@ -211,9 +214,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       await loadMVPCompostTrack(loggedInUserId);
     }
   };
-  const callActions=()=>{
-     loadTrackAction()
-  }
+  const callActions = () => {
+    loadTrackAction();
+  };
 
   useEffect(() => {
     callActions();
@@ -413,76 +416,74 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
-  const handleTransitAction = async (item:any) => {
-    let UserAction=null;
-    if(item?.onBoardingCompleted===true){
+  const handleTransitAction = async (item: any) => {
+    let UserAction = null;
+    if (item?.onBoardingCompleted === true) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      item?.userActions?.map((data:any)=>{
-        if(data?.complete===false){
-          UserAction=data
+      item?.userActions?.map((data: any) => {
+        if (data?.complete === false) {
+          UserAction = data;
         }
-      })
+      });
       setTransitLoading(true);
       setTransitModal(true);
-      UpdatePlantBasedUserAction(UserAction,item)
-    }else{
-      navigation.navigate("TransitOnBoarding",item);
-    }
-  }
-  const handlePlantBased = async (item:any) => {
-    let UserAction=null;
-    if(item?.onBoardingCompleted===true){
-      item?.userActions?.map((data:any)=>{
-        if(data?.complete===false){
-          UserAction=data
-        }
-      })
-      setPlantBaseLoading(true);
-      setPlantBaseModal(true);
-      UpdatePlantBasedUserAction(UserAction,item)
-    }else{
-      navigation.navigate("PlantBasedOnboarding",item);
+      UpdatePlantBasedUserAction(UserAction, item);
+    } else {
+      navigation.navigate("TransitOnBoarding", item);
     }
   };
-  const handlePlantBaseActionCompleteion=(item:any)=>{
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      AsyncStorage.setItem('currentDate', dateIs);
-      setPLantBaseActionCompleteion(true);
-  }
-  const handleTransitCompleteion=(item:any)=>{
+  const handlePlantBased = async (item: any) => {
+    let UserAction = null;
+    if (item?.onBoardingCompleted === true) {
+      item?.userActions?.map((data: any) => {
+        if (data?.complete === false) {
+          UserAction = data;
+        }
+      });
+      setPlantBaseLoading(true);
+      setPlantBaseModal(true);
+      UpdatePlantBasedUserAction(UserAction, item);
+    } else {
+      navigation.navigate("PlantBasedOnboarding", item);
+    }
+  };
+  const handlePlantBaseActionCompleteion = (item: any) => {
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
-    AsyncStorage.setItem('currentDateForTransit', dateIs);
+    AsyncStorage.setItem("currentDate", dateIs);
+    setPLantBaseActionCompleteion(true);
+  };
+  const handleTransitCompleteion = (item: any) => {
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    AsyncStorage.setItem("currentDateForTransit", dateIs);
     setTranitNoCompleteion(true);
-}
+  };
   useEffect(() => {
     const fetchCurrentDate = async () => {
       try {
         let dateIs = moment(new Date()).format("MM/DD/YYYY");
-        const storedDate = await AsyncStorage.getItem('currentDate');
-        const TranitDate=await AsyncStorage.getItem('currentDateForTransit');
-        if (storedDate==dateIs) {
+        const storedDate = await AsyncStorage.getItem("currentDate");
+        const TranitDate = await AsyncStorage.getItem("currentDateForTransit");
+        if (storedDate == dateIs) {
           setPLantBaseActionCompleteion(true);
-          console.log('Retrieved date from AsyncStorage:', storedDate);
-        }
-        else{
+          console.log("Retrieved date from AsyncStorage:", storedDate);
+        } else {
           setPLantBaseActionCompleteion(false);
         }
-        if(TranitDate==dateIs){
-            setTranitNoCompleteion(true);
+        if (TranitDate == dateIs) {
+          setTranitNoCompleteion(true);
+        } else {
+          setTransitModal(false);
         }
-        else{
-          setTransitModal(false)
-        }
-      } catch (error) {
-      }
+      } catch (error) {}
     };
 
     fetchCurrentDate();
   }, []);
-  const UpdatePlantBasedUserAction= async(UserAction:any,item:any)=>{
-    let PlantBasedId=null;
+
+  const UpdatePlantBasedUserAction = async (UserAction: any, item: any) => {
+    let PlantBasedId = null;
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
-    if(UserAction===null){
+    if (UserAction === null) {
       const createActionResult = await createCompostUserAction({
         variables: {
           trackId: PlantMealUserAction?.track?.id,
@@ -490,11 +491,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           actionId: item?.id,
         },
       });
-      PlantBasedId=createActionResult?.data?.createUserAction?.userAction?.id;
+      PlantBasedId = createActionResult?.data?.createUserAction?.userAction?.id;
     }
     await updateCompostUserAction({
       variables: {
-        userActionId: UserAction?.id||PlantBasedId,
+        userActionId: UserAction?.id || PlantBasedId,
         actionCompleteDate: dateIs,
       },
       refetchQueries: [GET_USER_ACTION_COUNT],
@@ -506,7 +507,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     getUserImpacts();
     setTransitLoading(false);
     setPlantBaseLoading(false);
-  }
+  };
   const handleCompostedAction = async () => {
     setCompostLoading(true);
     analyticsService.track({
@@ -812,12 +813,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("OhmOnboarding1Screen");
     }
   };
-  const handleTransitModal=()=>{
+  const handleTransitModal = () => {
     setTransitModal(false);
-  }
-  const handlePlantModal=()=>{
+  };
+  const handlePlantModal = () => {
     setPlantBaseModal(false);
-  }
+  };
   const handleCompostModal = (value?: any) => {
     setCompostLoading(false);
     analyticsService.track({
@@ -849,15 +850,21 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             ref={scrollRef}
           >
             <View style={{ flex: 1 }}>
+              <Text
+                style={
+                  isScreenHeightLessThan700
+                    ? styles.featuredforsmallDevice
+                    : styles.featured
+                }
+                numberOfLines={3}
+              >
+                {LanguageTranslation("TRACK_TAB_HEADER", language)}
+              </Text>
               <TrackingActions
                 DailyActionData={recurringActions}
                 TransitLoading={TransitLoading}
                 PlantLoading={PlantBaseLoading}
                 CompostLoading={CompostLoading}
-                CompostActionHeading={LanguageTranslation(
-                  "TRACK_TAB_HEADER",
-                  language
-                )}
                 DailyAction={LanguageTranslation(
                   "DAILY_ACTIONS_HEADER",
                   language
@@ -875,7 +882,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 PlantBaseActionCompleteion={PlantBaseActionCompleteion}
                 TranitNoCompleteion={TranitNoCompleteion}
                 handleTransitCompleteion={handleTransitCompleteion}
-                handlePlantBaseActionCompleteion={handlePlantBaseActionCompleteion}
+                handlePlantBaseActionCompleteion={
+                  handlePlantBaseActionCompleteion
+                }
+                isTooltipActive={
+                  showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
+                }
               />
               <WeeklyLoggedText
                 filteredData={filteredData}
@@ -885,6 +897,18 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "Angelenos have logged this week"
                 }
               />
+              {showTrackingTooltip && (
+                <View
+                  style={{
+                    position: "absolute",
+                    top: 5,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    backgroundColor: "rgba(128, 128, 128, 0.5)",
+                  }}
+                />
+              )}
             </View>
             <RenderTabs
               scrollTabsRef={scrollTabsRef}
@@ -912,12 +936,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         meTabModal={meTabModal}
         handleCompostModal={handleCompostModal}
       />
-       <CompleteionModal
+      <CompleteionModal
         loggedInUserId={loggedInUserId}
         PlantBasedCompleteion={PlantBaseModal}
         handlePlantBasedModal={handlePlantModal}
       />
-       <CompleteionModal
+      <CompleteionModal
         loggedInUserId={loggedInUserId}
         TransitCompleteion={TransitModal}
         handleTransitModal={handleTransitModal}

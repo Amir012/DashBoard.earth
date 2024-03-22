@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 
 import Colors from "constants/Colors";
 import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
@@ -6,8 +6,10 @@ import TooltipTopArrow from "assets/svg/TooltipTopArrow.svg";
 import TooltipTopArrow1 from "assets/svg/TooltipTopArrow1.svg";
 import Typography from "constants/Typography";
 export enum TooltipArrowPosition {
-  LEFT = "left",
-  RIGHT = "right",
+  LEFT_TOP = "left-top",
+  RIGHT_TOP = "right-top",
+  LEFT_BOTTOM = "left-bottom",
+  RIGHT_BOTTOM = "right-bottom",
 }
 
 interface Props {
@@ -25,13 +27,25 @@ const TrackTooltip = ({
   body,
   buttonText,
 }: Props) => {
-  const arrowPositionStyle =
-    arrowPosition === TooltipArrowPosition.LEFT
-      ? { top: 0, left: 18 }
-      : { top: 0, right: 18 };
+  const getArrowPosition = useCallback(() => {
+    switch (arrowPosition) {
+      case TooltipArrowPosition.LEFT_TOP:
+        return { top: 0, left: 18 };
+      case TooltipArrowPosition.RIGHT_TOP:
+        return { top: 0, right: 18 };
+      case TooltipArrowPosition.LEFT_BOTTOM:
+        return { bottom: -23, left: 18, transform: [{ rotate: '180deg' }], };
+      case TooltipArrowPosition.RIGHT_BOTTOM:
+        return { bottom: -23, right: 18, transform: [{ rotate: '180deg' }], };
+      default:
+        return { top: 0, left: 18 };
+    }
+  }, [arrowPosition]);
+
+  const arrowPositionStyle = getArrowPosition();
 
   return (
-    <View style={{ paddingTop: 23 }}>
+    <View style={styles.container}>
       <View style={styles.tooltipContainer}>
         <View style={styles.compostActionToolTip}>
           <View>
@@ -69,6 +83,9 @@ const TrackTooltip = ({
 };
 
 const styles = StyleSheet.create({
+  container: {
+    paddingTop: 23,
+  },
   tooltipContainer: {
     width: 240,
     backgroundColor: "#FFF",
