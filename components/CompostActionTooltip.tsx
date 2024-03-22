@@ -144,74 +144,10 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
     </View>
   );
 };
-const screenDimensions = Dimensions.get("window");
-const isTallScreen = screenDimensions.height;
 const styles = StyleSheet.create({
-  actions: {
-    flexDirection: "row",
-    width: "100%",
-    paddingTop: 50,
-  },
-  EWasteView: {
-    width: "100%",
-    position: "absolute",
-    top:
-      isTallScreen < 680
-        ? 155
-        : isTallScreen > 680 && isTallScreen < 740
-        ? 155
-        : isTallScreen > 740 && isTallScreen < 880
-        ? 150
-        : isTallScreen > 880 && isTallScreen < 900
-        ? 155
-        : 150,
-  },
-  actionContainer: {
-    width: "100%",
-    zIndex: 1,
-    flex: 1,
-  },
-  OHMView: {
-    width: "100%",
-    position: "absolute",
-    top:
-      isTallScreen < 680
-        ? 228
-        : isTallScreen > 680 && isTallScreen < 750
-        ? 228
-        : isTallScreen > 750 && isTallScreen < 880
-        ? 223
-        : isTallScreen > 880 && isTallScreen < 900
-        ? 228
-        : 223,
-  },
-  footer: {
-    flex: 1,
-    backgroundColor: "rgba(128,128,128,0.5)",
-  },
-  tooltipEWaste: {
-    position: "absolute",
-    left: 25,
-    zIndex: 3,
-  },
-  tooltipOHM: {
-    position: "absolute",
-    left: 25,
-    zIndex: 3,
-  },
   tooltipCompost: {
     position: "absolute",
     zIndex: 3,
-  },
-  tooltipSprouts: {
-    position: "absolute",
-    right: 10,
-    top: -10,
-    zIndex: 1,
-  },
-  tooltip: {
-    position: "absolute",
-    width: "100%",
   },
   featuredforsmallDevice: {
     width: "100%",
