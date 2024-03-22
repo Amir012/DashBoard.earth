@@ -6,6 +6,7 @@ import Typography from "constants/Typography";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
 import TrackStackButton from "./TrackStackButton";
 import OptionStackButton from "../components/OptionStackButton";
+import OneTimeActionButton from "../components/OneTimeActionButton";
 
 interface Props {
   onPressCompostAction: () => void;
@@ -14,7 +15,9 @@ interface Props {
   OnPressPlantBased: (item: any) => void;
   handlePlantBaseActionCompleteion: (item: any) => void;
   handleTransitCompleteion: (item: any) => void;
+  handleCompostCompleteion: (item: any) => void;
   OnpressTransitAction: (item: any) => void;
+  CompostNoCompleteion?:any;
   CompostLoading?: boolean;
   DailyAction?: any;
   OneTimeActionText?: any;
@@ -25,6 +28,8 @@ interface Props {
   TransitLoading: boolean;
   PlantLoading: boolean;
   isTooltipActive: boolean;
+  YesText?:any;
+  NoText?:any;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -34,7 +39,9 @@ const TrackingActions: React.FC<Props> = ({
   OnPressOHMAction,
   OnPressPlantBased,
   handlePlantBaseActionCompleteion,
+  handleCompostCompleteion,
   handleTransitCompleteion,
+  CompostNoCompleteion,
   PlantLoading,
   TransitLoading,
   PlantBaseActionCompleteion,
@@ -45,6 +52,8 @@ const TrackingActions: React.FC<Props> = ({
   OnetimeData,
   TranitNoCompleteion,
   isTooltipActive,
+  YesText,
+  NoText
 }) => {
   const handleNavigation = (item: any) => {
     item?.dataTags?.map((tag: string) => {
@@ -75,7 +84,6 @@ const TrackingActions: React.FC<Props> = ({
       completedActionText,
       callToAction
     } = item;
-    
     return (
       <>
         {dataTags.includes("plant-based-meals") && onBoardingCompleted ? (
@@ -97,6 +105,8 @@ const TrackingActions: React.FC<Props> = ({
             onPress={() => handleNavigation(item)}
             callToAction={callToAction}
             OnPressNo={() => handlePlantBaseActionCompleteion(item)}
+            YesText={YesText}
+            NoText={NoText}
             key={id}
           />
         ) : dataTags.includes("transit-action") && onBoardingCompleted ? (
@@ -110,7 +120,7 @@ const TrackingActions: React.FC<Props> = ({
             callToAction={callToAction}
             CompletedStateText={completedActionText}
             completed={
-              actionCompleted
+                actionCompleted
                 ? actionCompleted
                 : TranitNoCompleteion
                 ? TranitNoCompleteion
@@ -119,20 +129,89 @@ const TrackingActions: React.FC<Props> = ({
             onPress={() => handleNavigation(item)}
             OnPressNo={() => handleTransitCompleteion(item)}
             key={id}
+            YesText={YesText}
+            NoText={NoText}
           />
-        ) : (
+        ) :dataTags.includes("compost-mvp") && onBoardingCompleted  ?(
+          <OptionStackButton
+          loading={CompostLoading}
+          CompostActionIcon={onBoardingCompleted}
+          titleText={localeString?.title}
+          subTitleText={
+            "+" + rewardAmount + " " + localeString?.rewardAmountText
+          }
+          callToAction={callToAction}
+          CompletedStateText={completedActionText}
+          completed={
+            actionCompleted
+              ? actionCompleted
+              : CompostNoCompleteion
+              ? CompostNoCompleteion
+              : null
+          }
+          onPress={() => handleNavigation(item)}
+          OnPressNo={() => handleCompostCompleteion(item)}
+          key={id}
+          YesText={YesText}
+          NoText={NoText}
+        />
+        ):
+        (
           <TrackStackButton
-            loading={dataTags.includes("compost-mvp") ? CompostLoading : false}
+          loading={false}
+          CompostActionIcon={onBoardingCompleted}
+          titleText={localeString?.title}
+          CompletedStateText={completedActionText}
+          subTitleText={
+            "+" + rewardAmount + " " + localeString?.rewardAmountText
+          }
+          completed={actionCompleted ?? false}
+          onPress={() => handleNavigation(item)}
+          key={id}
+        />
+        )}
+        <SectionSeparator />
+      </>
+    );
+  };
+  const renderItemOnetime = ({ item }: { item: any }) => {
+    const {
+      id,
+      rewardAmount,
+      actionCompleted,
+      localeString,
+      onBoardingCompleted,
+      completedActionText,
+      callToAction
+    } = item;
+    
+    return (
+      <>
+        {onBoardingCompleted ? (
+          <OneTimeActionButton
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
+            subTitleText={"+" + rewardAmount + " " + localeString?.rewardAmountText}
             CompletedStateText={completedActionText}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            completed={actionCompleted ?? false}
+            completed={actionCompleted}
             onPress={() => handleNavigation(item)}
+            callToAction={callToAction}
             key={id}
           />
+        ):
+        (
+          <TrackStackButton
+          loading={false}
+          CompostActionIcon={onBoardingCompleted}
+          titleText={localeString?.title}
+          CompletedStateText={completedActionText}
+          subTitleText={
+            "+" + rewardAmount + " " + localeString?.rewardAmountText
+          }
+          completed={actionCompleted ?? false}
+          onPress={() => handleNavigation(item)}
+          key={id}
+        />
         )}
         <SectionSeparator />
       </>
@@ -157,7 +236,7 @@ const TrackingActions: React.FC<Props> = ({
         <TrackButtonsSection titleText={OneTimeActionText}>
           <FlatList
             data={OnetimeData}
-            renderItem={({ item }) => renderItem({ item })}
+            renderItem={({ item }) => renderItemOnetime({ item })}
             keyExtractor={(item) => item.id}
           />
         </TrackButtonsSection>
