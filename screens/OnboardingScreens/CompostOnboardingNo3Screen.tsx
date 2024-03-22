@@ -40,7 +40,6 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { requestShowTooltip } = useUserSettings();
   const [loading, setLoading] = useState(false);
   const trackingStateData = useRecoilValue(trackingState);
   const { getUserImpacts } = useImpacts();
@@ -130,8 +129,6 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         compostAction?.action?.id
       );
     });
-
-    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
   };
 
   const onText1Press = (expanded: boolean) => {

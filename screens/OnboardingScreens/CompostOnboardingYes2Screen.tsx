@@ -39,7 +39,6 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { requestShowTooltip } = useUserSettings();
   const trackingStateData = useRecoilValue(trackingState);
   const [loading, setLoading] = useState(false);
   const { getUserImpacts } = useImpacts();
@@ -79,8 +78,6 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
-
-    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
 
     if (compostTrack?.tracks?.nodes?.length > 0) {
       setLoading(true);
