@@ -1,14 +1,12 @@
 import React from "react";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import {
-  LanguageData,
-  LoggedInUserId,
-  setDefaultTabKey,
-} from "services/state";
+import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
 import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
@@ -46,24 +44,25 @@ export default function TrackingBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } = useUserSettings();
+  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
+    useUserSettings();
 
   const insets = useSafeAreaInsets();
 
   const closeTooltip = () => {
     setFirstLaunchCompleted();
   };
-  const HandleNavigationUserProfile=()=>{
-    navigation.navigate("UserProfile")
-  }
-  const handleNavigationStreak=()=>{
+  const HandleNavigationUserProfile = () => {
+    navigation.navigate("UserProfile");
+  };
+  const handleNavigationStreak = () => {
     analyticsService.track({
       event: "clicked_streaks",
       userId: loggedInUserId,
     });
     setDefaultTab(true);
     navigation.navigate("Reward");
-  }
+  };
   const handleNavigationSprout = () => {
     analyticsService.track({
       event: "clicked_sprouts",
@@ -92,7 +91,7 @@ export default function TrackingBottomTabNavigator() {
             textTransform: "uppercase",
           },
         }}
-        initialRouteName= "Track"
+        initialRouteName="Track"
       >
         <BottomTab.Screen
           name={"Track"}
@@ -125,13 +124,27 @@ export default function TrackingBottomTabNavigator() {
             headerTitleContainerStyle: styles.headerTitle,
             headerTitle: () => (
               <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
               />
             ),
             tabBarIcon: ({ focused }) =>
@@ -162,13 +175,27 @@ export default function TrackingBottomTabNavigator() {
             headerTitleContainerStyle: styles.headerTitle,
             headerTitle: () => (
               <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
               />
             ),
             tabBarHideOnKeyboard: true,
@@ -209,13 +236,27 @@ export default function TrackingBottomTabNavigator() {
             headerTitleContainerStyle: styles.headerTitle,
             headerTitle: () => (
               <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
               />
             ),
             tabBarHideOnKeyboard: true,
@@ -252,13 +293,27 @@ export default function TrackingBottomTabNavigator() {
             headerTitleContainerStyle: styles.headerTitle,
             headerTitle: () => (
               <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
               />
             ),
             tabBarHideOnKeyboard: true,
@@ -269,7 +324,10 @@ export default function TrackingBottomTabNavigator() {
         />
       </BottomTab.Navigator>
       {showTrackingTooltip && tooltipStep !== undefined ? (
-        <CompostActionTooltip onTooltipClose={closeTooltip} step={tooltipStep} />
+        <CompostActionTooltip
+          onTooltipClose={closeTooltip}
+          step={tooltipStep}
+        />
       ) : null}
     </>
   );

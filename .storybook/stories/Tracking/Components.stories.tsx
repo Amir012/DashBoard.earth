@@ -107,8 +107,8 @@ export const Header = {
   ),
 };
 
-export const TrackTooltipLeftStory = {
-  name: "Track tooltip left",
+export const TrackTooltipLeftTopStory = {
+  name: "Track tooltip left top",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <TrackTooltip
@@ -116,14 +116,14 @@ export const TrackTooltipLeftStory = {
         body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
         buttonText="Start earning"
         onClose={() => {}}
-        arrowPosition={TooltipArrowPosition.LEFT}
+        arrowPosition={TooltipArrowPosition.LEFT_TOP}
       />
     </View>
   ),
 };
 
-export const TrackTooltipRightStory = {
-  name: "Track tooltip right",
+export const TrackTooltipRightTopStory = {
+  name: "Track tooltip right top",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <TrackTooltip
@@ -131,11 +131,42 @@ export const TrackTooltipRightStory = {
         body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
         buttonText="Start earning"
         onClose={() => {}}
-        arrowPosition={TooltipArrowPosition.RIGHT}
+        arrowPosition={TooltipArrowPosition.RIGHT_TOP}
       />
     </View>
   ),
 };
+
+export const TrackTooltipLeftBottomStory = {
+  name: "Track tooltip left bottom",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <TrackTooltip
+        title="Earn sprouts, get rewarded"
+        body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
+        buttonText="Start earning"
+        onClose={() => {}}
+        arrowPosition={TooltipArrowPosition.LEFT_BOTTOM}
+      />
+    </View>
+  ),
+};
+
+export const TrackTooltipRightBottomStory = {
+  name: "Track tooltip right bottom",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <TrackTooltip
+        title="Earn sprouts, get rewarded"
+        body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
+        buttonText="Start earning"
+        onClose={() => {}}
+        arrowPosition={TooltipArrowPosition.RIGHT_BOTTOM}
+      />
+    </View>
+  ),
+};
+
 
 export const TrackButtonInitialStory = {
   name: "Track button initial",
