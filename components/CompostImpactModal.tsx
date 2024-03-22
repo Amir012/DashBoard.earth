@@ -26,6 +26,7 @@ interface Props {
   shareText?: any;
   userId?: any;
   loading?: boolean;
+  ShareButton?:boolean;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
@@ -40,6 +41,7 @@ const CompostImpactModal: React.FC<Props> = ({
   buttonText,
   shareText,
   userId,
+  ShareButton,
 }) => {
   const { currentStreak } = useSprouts();
   const { getUserImpacts, impacts } = useImpacts();
@@ -109,11 +111,11 @@ const CompostImpactModal: React.FC<Props> = ({
               button_compost={true}
             />
           )}
-          {impacts && !eWasteCompleteion ? (
+         {!ShareButton && (impacts && (!eWasteCompleteion) ? (
             <TouchableOpacity onPress={onSharePress} style={styles.share}>
               <ShareCircle />
             </TouchableOpacity>
-          ) : null}
+          ) : null)}
         </View>
       </View>
     </Modal>

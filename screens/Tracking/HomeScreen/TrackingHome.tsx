@@ -27,6 +27,7 @@ import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
+  All_Track_Action,
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
@@ -124,7 +125,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const appState = useRef(AppState.currentState);
   const {
     loadMVPCompostTrack,
-    loadTrackAction,
     mvpTrackData,
     ewasteAction,
     eWasteUserActionExist,
@@ -136,15 +136,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     isLoading,
     ohmConnectAction,
     ohmConnectActionExist,
-    recurringActions,
-    nonRecurringActions,
     ohmConnectUserAction,
     PlantMealUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
   const isScreenHeightLessThan700 = useScreenHeight();
   const { showTrackingTooltip, tooltipStep } = useUserSettings();
-
+  const [recurringActions, setRecurringActions] = useState([]);
+  const [nonRecurringActions, setNonRecurringActions] = useState([]);
   useEffect(() => {
     if (getDefaultTab) {
       setDefaultTab(false);
@@ -215,14 +214,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
   const callActions = () => {
-    loadTrackAction();
+    getActions();
   };
 
   useEffect(() => {
     callActions();
     getUserNeighborhoodData();
     callCompostTrack();
-    loadTrackAction();
   }, []);
 
   useEffect(() => {
@@ -252,13 +250,31 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     });
 
-  const { data: userData, loading: userDataLLoading } = useQuery(
+  const { data: userData, loading: userDataLoading } = useQuery(
     CURRENT_USER_DISPLAY_NAME,
     {
       fetchPolicy: "no-cache",
     }
   );
+  const [
+    getActions,
+    { data: Actions, loading: ActionsLoading },
+  ] = useLazyQuery(All_Track_Action, {
+    client: apiClient2,
+    fetchPolicy: "no-cache",
+  });
+  
+  useEffect(() => {
+    if (!ActionsLoading && Actions) {
+      const actionsArray = Actions.getActionDetails;
+  
+      const recurring = actionsArray.filter(action => action?.isRecurring);
+      const nonRecurring = actionsArray.filter(action => !action?.isRecurring);
 
+      setRecurringActions(recurring);
+      setNonRecurringActions(nonRecurring);
+    }
+  }, [Actions, ActionsLoading]);
   useEffect(() => {
     initCustomerIO();
   }, []);
@@ -419,7 +435,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleTransitAction = async (item: any) => {
     let UserAction = null;
     if (item?.onBoardingCompleted === true) {
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
       item?.userActions?.map((data: any) => {
         if (data?.complete === false) {
           UserAction = data;
@@ -500,7 +515,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_ACTION_COUNT],
     });
-    loadTrackAction();
     callActions();
     updateSprouts();
     incrementStreak();
@@ -836,7 +850,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading || compostLoading || isLoading ? (
+      {loading || compostLoading || isLoading ||ActionsLoading? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"

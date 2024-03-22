@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 import Colors from "constants/Colors";
 import { ActivityIndicator } from "react-native-paper";
+import Typography from "constants/Typography";
 interface Props {
   completed: boolean;
   titleText: string;
@@ -13,6 +14,7 @@ interface Props {
   loading?: any;
   onPress?: () => void;
   OnPressNo?:()=>void;
+  callToAction?:string;
 }
 
 const OptionStackButton = ({
@@ -20,7 +22,9 @@ const OptionStackButton = ({
   titleText,
   subTitleText,
   CompletedStateText,
+  CompostActionIcon,
   loading,
+  callToAction,
   OnPressNo,
   onPress,
 }: Props) => {
@@ -59,8 +63,8 @@ const OptionStackButton = ({
         >
           <View style={styles.description}>
             <View>
-              <Text style={styles.title} numberOfLines={1}>
-                {titleText}
+              <Text style={styles.title} numberOfLines={2}>
+                {CompostActionIcon?callToAction:titleText}
               </Text>
               <Text style={styles.subTitle} numberOfLines={2}>
                 {subTitleText}
@@ -140,6 +144,7 @@ const styles = StyleSheet.create({
     color: "#253837",
   },
   description: {
+    flex:1,
     justifyContent: "center",
     paddingLeft: 12,
   },
@@ -182,11 +187,11 @@ const styles = StyleSheet.create({
     height: 35,
     borderRadius: 20,
     borderWidth: 0.7,
-    borderColor: Colors.primaryGround900, // Change the color as needed
+    borderColor: Colors.primaryGround900,
     marginBottom: 3,
   },
   radioButtonText: {
-    fontSize: 16,
-    color: Colors.primaryGround900, // Change the color as needed
+    ...Typography.gilorybold_14_line18,
+    color: Colors.primaryGround900, 
   },
 });
