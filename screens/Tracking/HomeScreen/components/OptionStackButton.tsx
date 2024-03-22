@@ -15,6 +15,8 @@ interface Props {
   onPress?: () => void;
   OnPressNo?:()=>void;
   callToAction?:string;
+  YesText?:any;
+  NoText?:any;
 }
 
 const OptionStackButton = ({
@@ -27,6 +29,8 @@ const OptionStackButton = ({
   callToAction,
   OnPressNo,
   onPress,
+  YesText,
+  NoText,
 }: Props) => {
   return completed ? (
     <View style={styles.completedButton}>
@@ -82,7 +86,7 @@ const OptionStackButton = ({
                onPress={onPress}
              >
                <View style={styles.circle} />
-               <Text style={styles.radioButtonText}>Yes</Text>
+               <Text style={styles.radioButtonText}>{YesText}</Text>
              </TouchableOpacity>
              <TouchableOpacity
                style={[
@@ -92,7 +96,7 @@ const OptionStackButton = ({
                onPress={OnPressNo}
              >
                <View style={styles.circle} />
-               <Text style={styles.radioButtonText}>No</Text>
+               <Text style={styles.radioButtonText}>{NoText}</Text>
              </TouchableOpacity>
            </View>)}
              
