@@ -112,6 +112,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [PlantBaseActionCompleteion, setPLantBaseActionCompleteion] =
     useState(false);
   const [TranitNoCompleteion, setTranitNoCompleteion] = useState(false);
+  const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
   const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
   const [TransitLoading, setTransitLoading] = useState(false);
 
@@ -472,22 +473,32 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     AsyncStorage.setItem("currentDateForTransit", dateIs);
     setTranitNoCompleteion(true);
   };
+  const handleCompostCompleteion = (item: any) => {
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    AsyncStorage.setItem("currentDateForCompost", dateIs);
+    setCompostNoCompleteion(true);
+  };
   useEffect(() => {
     const fetchCurrentDate = async () => {
       try {
         let dateIs = moment(new Date()).format("MM/DD/YYYY");
         const storedDate = await AsyncStorage.getItem("currentDate");
         const TranitDate = await AsyncStorage.getItem("currentDateForTransit");
+        const CompostDate = await AsyncStorage.getItem("currentDateForCompost");
         if (storedDate == dateIs) {
           setPLantBaseActionCompleteion(true);
-          console.log("Retrieved date from AsyncStorage:", storedDate);
         } else {
           setPLantBaseActionCompleteion(false);
         }
         if (TranitDate == dateIs) {
           setTranitNoCompleteion(true);
         } else {
-          setTransitModal(false);
+          setTranitNoCompleteion(false);
+        }
+        if (CompostDate == dateIs) {
+          setCompostNoCompleteion(true);
+        } else {
+          setCompostNoCompleteion(false);
         }
       } catch (error) {}
     };
@@ -895,10 +906,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 OnpressTransitAction={handleTransitAction}
                 PlantBaseActionCompleteion={PlantBaseActionCompleteion}
                 TranitNoCompleteion={TranitNoCompleteion}
+                CompostNoCompleteion={CompostNoCompleteion}
                 handleTransitCompleteion={handleTransitCompleteion}
+                handleCompostCompleteion={handleCompostCompleteion}
                 handlePlantBaseActionCompleteion={
                   handlePlantBaseActionCompleteion
                 }
+                YesText={LanguageTranslation("YES_CAP",language)}
+                NoText={LanguageTranslation("NO_CAP",language)}
                 isTooltipActive={
                   showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
                 }
