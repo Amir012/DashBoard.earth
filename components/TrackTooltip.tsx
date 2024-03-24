@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   compostActionToolTipAction: { paddingTop: 12 },
   compostActionToolTipButton: {
     paddingVertical: 8,
-    paddingHorizontal: 32,
+    paddingHorizontal: 25,
     borderRadius: 30,
     backgroundColor: Colors.primaryGround900,
     alignSelf: "center",

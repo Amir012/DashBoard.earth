@@ -73,7 +73,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             style={{
               position: "absolute",
               right: 10,
-              top: defaultHeaderHeight + 18,
+              top: defaultHeaderHeight + 15,
               zIndex: 1,
             }}
           >

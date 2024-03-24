@@ -156,7 +156,7 @@ export const styles = StyleSheet.create({
   },
   featured: {
     width: "100%",
-    paddingVertical: 16,
+    paddingVertical: 12,
     paddingHorizontal: "10%",
     alignSelf: "center",
     color: Colors.primaryGround900,
@@ -165,7 +165,7 @@ export const styles = StyleSheet.create({
   },
   featuredforsmallDevice:{
     width: "100%",
-    paddingVertical: 16,
+    paddingVertical: 12,
     paddingHorizontal: "10%",
     alignSelf: "center",
     color: Colors.primaryGround900,
@@ -197,6 +197,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
+    marginTop: 15,
   },
   weeklyLoggedText_2: {
     height: 40,
@@ -218,7 +219,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   scrollView: {
-    marginTop: 65,
+    marginTop: 15,
     paddingHorizontal: 5,
     flexDirection: "row",
   },
