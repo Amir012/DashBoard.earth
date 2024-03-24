@@ -156,7 +156,7 @@ export const styles = StyleSheet.create({
   },
   featured: {
     width: "100%",
-    paddingVertical: 12,
+    paddingVertical: 22,
     paddingHorizontal: "10%",
     alignSelf: "center",
     color: Colors.primaryGround900,
