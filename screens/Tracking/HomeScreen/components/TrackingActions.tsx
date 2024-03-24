@@ -220,7 +220,7 @@ const TrackingActions: React.FC<Props> = ({
   return (
     <View
       style={[
-        { marginTop: 28, backgroundColor: Colors.white },
+        { marginTop: 15, backgroundColor: Colors.white },
         isTooltipActive ? { zIndex: 1 } : null,
       ]}
     >
