@@ -17,7 +17,7 @@ interface Props {
   handleTransitCompleteion: (item: any) => void;
   handleCompostCompleteion: (item: any) => void;
   OnpressTransitAction: (item: any) => void;
-  CompostNoCompleteion?:any;
+  CompostNoCompleteion?: any;
   CompostLoading?: boolean;
   DailyAction?: any;
   OneTimeActionText?: any;
@@ -28,8 +28,8 @@ interface Props {
   TransitLoading: boolean;
   PlantLoading: boolean;
   isTooltipActive: boolean;
-  YesText?:any;
-  NoText?:any;
+  YesText?: any;
+  NoText?: any;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -53,7 +53,7 @@ const TrackingActions: React.FC<Props> = ({
   TranitNoCompleteion,
   isTooltipActive,
   YesText,
-  NoText
+  NoText,
 }) => {
   const handleNavigation = (item: any) => {
     item?.dataTags?.map((tag: string) => {
@@ -82,7 +82,7 @@ const TrackingActions: React.FC<Props> = ({
       onBoardingCompleted,
       dataTags,
       completedActionText,
-      callToAction
+      callToAction,
     } = item;
     return (
       <>
@@ -120,7 +120,7 @@ const TrackingActions: React.FC<Props> = ({
             callToAction={callToAction}
             CompletedStateText={completedActionText}
             completed={
-                actionCompleted
+              actionCompleted
                 ? actionCompleted
                 : TranitNoCompleteion
                 ? TranitNoCompleteion
@@ -132,43 +132,42 @@ const TrackingActions: React.FC<Props> = ({
             YesText={YesText}
             NoText={NoText}
           />
-        ) :dataTags.includes("compost-mvp") && onBoardingCompleted  ?(
+        ) : dataTags.includes("compost-mvp") && onBoardingCompleted ? (
           <OptionStackButton
-          loading={CompostLoading}
-          CompostActionIcon={onBoardingCompleted}
-          titleText={localeString?.title}
-          subTitleText={
-            "+" + rewardAmount + " " + localeString?.rewardAmountText
-          }
-          callToAction={callToAction}
-          CompletedStateText={completedActionText}
-          completed={
-            actionCompleted
-              ? actionCompleted
-              : CompostNoCompleteion
-              ? CompostNoCompleteion
-              : null
-          }
-          onPress={() => handleNavigation(item)}
-          OnPressNo={() => handleCompostCompleteion(item)}
-          key={id}
-          YesText={YesText}
-          NoText={NoText}
-        />
-        ):
-        (
+            loading={CompostLoading}
+            CompostActionIcon={onBoardingCompleted}
+            titleText={localeString?.title}
+            subTitleText={
+              "+" + rewardAmount + " " + localeString?.rewardAmountText
+            }
+            callToAction={callToAction}
+            CompletedStateText={completedActionText}
+            completed={
+              actionCompleted
+                ? actionCompleted
+                : CompostNoCompleteion
+                ? CompostNoCompleteion
+                : null
+            }
+            onPress={() => handleNavigation(item)}
+            OnPressNo={() => handleCompostCompleteion(item)}
+            key={id}
+            YesText={YesText}
+            NoText={NoText}
+          />
+        ) : (
           <TrackStackButton
-          loading={false}
-          CompostActionIcon={onBoardingCompleted}
-          titleText={localeString?.title}
-          CompletedStateText={completedActionText}
-          subTitleText={
-            "+" + rewardAmount + " " + localeString?.rewardAmountText
-          }
-          completed={actionCompleted ?? false}
-          onPress={() => handleNavigation(item)}
-          key={id}
-        />
+            loading={false}
+            CompostActionIcon={onBoardingCompleted}
+            titleText={localeString?.title}
+            CompletedStateText={completedActionText}
+            subTitleText={
+              "+" + rewardAmount + " " + localeString?.rewardAmountText
+            }
+            completed={actionCompleted ?? false}
+            onPress={() => handleNavigation(item)}
+            key={id}
+          />
         )}
         <SectionSeparator />
       </>
@@ -182,36 +181,37 @@ const TrackingActions: React.FC<Props> = ({
       localeString,
       onBoardingCompleted,
       completedActionText,
-      callToAction
+      callToAction,
     } = item;
-    
+
     return (
       <>
         {onBoardingCompleted ? (
           <OneTimeActionButton
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
-            subTitleText={"+" + rewardAmount + " " + localeString?.rewardAmountText}
+            subTitleText={
+              "+" + rewardAmount + " " + localeString?.rewardAmountText
+            }
             CompletedStateText={completedActionText}
             completed={actionCompleted}
             onPress={() => handleNavigation(item)}
             callToAction={callToAction}
             key={id}
           />
-        ):
-        (
+        ) : (
           <TrackStackButton
-          loading={false}
-          CompostActionIcon={onBoardingCompleted}
-          titleText={localeString?.title}
-          CompletedStateText={completedActionText}
-          subTitleText={
-            "+" + rewardAmount + " " + localeString?.rewardAmountText
-          }
-          completed={actionCompleted ?? false}
-          onPress={() => handleNavigation(item)}
-          key={id}
-        />
+            loading={false}
+            CompostActionIcon={onBoardingCompleted}
+            titleText={localeString?.title}
+            CompletedStateText={completedActionText}
+            subTitleText={
+              "+" + rewardAmount + " " + localeString?.rewardAmountText
+            }
+            completed={actionCompleted ?? false}
+            onPress={() => handleNavigation(item)}
+            key={id}
+          />
         )}
         <SectionSeparator />
       </>
@@ -220,7 +220,7 @@ const TrackingActions: React.FC<Props> = ({
   return (
     <View
       style={[
-        { height: "100%", marginTop: 28, backgroundColor: Colors.white },
+        { marginTop: 28, backgroundColor: Colors.white },
         isTooltipActive ? { zIndex: 1 } : null,
       ]}
     >

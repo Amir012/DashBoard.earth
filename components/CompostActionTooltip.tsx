@@ -13,7 +13,10 @@ import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
-import { getDefaultHeaderHeight } from "@react-navigation/elements";
+import {
+  getDefaultHeaderHeight,
+  useHeaderHeight,
+} from "@react-navigation/elements";
 import {
   useSafeAreaFrame,
   useSafeAreaInsets,
@@ -38,7 +41,6 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const frame = useSafeAreaFrame();
   const defaultHeaderHeight = getDefaultHeaderHeight(frame, false, insets.top);
-  const [headerHeight, setHeaderHeight] = useState(0);
   const { setTooltipStep, tooltipStep } = useUserSettings();
 
   const onCloseSprotsTooltip = () => {
@@ -57,6 +59,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
     onTooltipClose();
   };
 
+  console.log(isScreenHeightLessThan700);
+
   return (
     <View style={StyleSheet.absoluteFill}>
       <View
@@ -64,29 +68,12 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
           zIndex: 1,
         }}
       >
-        <View
-          onLayout={(event: LayoutChangeEvent) => {
-            const { height } = event.nativeEvent.layout;
-            setHeaderHeight(height);
-          }}
-        >
-          <Text
-            style={[
-              isScreenHeightLessThan700
-                ? styles.featuredforsmallDevice
-                : styles.featured,
-            ]}
-            numberOfLines={3}
-          >
-            {LanguageTranslation("TRACK_TAB_HEADER", language)}
-          </Text>
-        </View>
         {tooltipStep === TooltipStep.SPROUTS && (
           <View
             style={{
               position: "absolute",
               right: 10,
-              top: defaultHeaderHeight,
+              top: defaultHeaderHeight + 18,
               zIndex: 1,
             }}
           >
@@ -108,21 +95,21 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
           </View>
         )}
 
-        {headerHeight > 0 && tooltipStep === TooltipStep.COMPOST && (
+        {tooltipStep === TooltipStep.COMPOST && (
           <View
-            style={[styles.tooltipCompost, { top: insets.top - 20, right: 25 }]}
+            style={[styles.tooltipCompost, { top: insets.top - 2, right: 25 }]}
           >
             <TrackTooltip
               title={
-                LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) ||
-                "Log your compost"
+                LanguageTranslation("TOOLTIP_ACTIONS_HEADER", language) ||
+                "Log your actions"
               }
               body={
-                LanguageTranslation("TOOLTIP_COMPOST_BODY", language) ||
-                "Watch your impact grow and earn a sprout every time you compost. New to composting? We'll help you get started."
+                LanguageTranslation("TOOLTIP_ACTIONS_BODY", language) ||
+                "Each day, you’ll tap these buttons to log your actions to earn sprouts."
               }
               buttonText={
-                LanguageTranslation("TOOLTIP_COMPOST_CTA", language) || "Next"
+                LanguageTranslation("TOOLTIP_ACTIONS_CTA", language) || "Done"
               }
               onClose={onCloseCompostTooltip}
               arrowPosition={TooltipArrowPosition.RIGHT_BOTTOM}
@@ -137,13 +124,16 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             top: 0,
             width: "100%",
             backgroundColor: "rgba(128, 128, 128, 0.5)",
-            height: defaultHeaderHeight,
+            height: isScreenHeightLessThan700
+              ? defaultHeaderHeight
+              : defaultHeaderHeight - 5,
           }}
         />
       )}
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   tooltipCompost: {
     position: "absolute",

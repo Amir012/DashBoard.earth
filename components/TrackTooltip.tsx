@@ -30,9 +30,9 @@ const TrackTooltip = ({
   const getArrowPosition = useCallback(() => {
     switch (arrowPosition) {
       case TooltipArrowPosition.LEFT_TOP:
-        return { top: 0, left: 18 };
+        return { top: -18, left: 18 };
       case TooltipArrowPosition.RIGHT_TOP:
-        return { top: 0, right: 18 };
+        return { top: -18, right: 18 };
       case TooltipArrowPosition.LEFT_BOTTOM:
         return { bottom: -23, left: 18, transform: [{ rotate: '180deg' }], };
       case TooltipArrowPosition.RIGHT_BOTTOM:
@@ -84,7 +84,7 @@ const TrackTooltip = ({
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 23,
+    paddingTop: 5,
   },
   tooltipContainer: {
     width: 240,
@@ -97,8 +97,8 @@ const styles = StyleSheet.create({
   compostActionToolTip: {
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 17,
-    paddingVertical: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
   compostActionToolTipContent: {
     borderRadius: 10,

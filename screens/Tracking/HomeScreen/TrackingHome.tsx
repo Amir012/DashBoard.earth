@@ -257,20 +257,22 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-  const [
-    getActions,
-    { data: Actions, loading: ActionsLoading },
-  ] = useLazyQuery(All_Track_Action, {
-    client: apiClient2,
-    fetchPolicy: "no-cache",
-  });
-  
+  const [getActions, { data: Actions, loading: ActionsLoading }] = useLazyQuery(
+    All_Track_Action,
+    {
+      client: apiClient2,
+      fetchPolicy: "no-cache",
+    }
+  );
+
   useEffect(() => {
     if (!ActionsLoading && Actions) {
       const actionsArray = Actions.getActionDetails;
-  
-      const recurring = actionsArray.filter(action => action?.isRecurring);
-      const nonRecurring = actionsArray.filter(action => !action?.isRecurring);
+
+      const recurring = actionsArray.filter((action) => action?.isRecurring);
+      const nonRecurring = actionsArray.filter(
+        (action) => !action?.isRecurring
+      );
 
       setRecurringActions(recurring);
       setNonRecurringActions(nonRecurring);
@@ -861,7 +863,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading || compostLoading || isLoading ||ActionsLoading? (
+      {loading || compostLoading || isLoading || ActionsLoading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -874,71 +876,57 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{ flex: 1 }}>
-              <Text
-                style={
-                  isScreenHeightLessThan700
-                    ? styles.featuredforsmallDevice
-                    : styles.featured
-                }
-                numberOfLines={3}
-              >
-                {LanguageTranslation("TRACK_TAB_HEADER", language)}
-              </Text>
-              <TrackingActions
-                DailyActionData={recurringActions}
-                TransitLoading={TransitLoading}
-                PlantLoading={PlantBaseLoading}
-                CompostLoading={CompostLoading}
-                DailyAction={LanguageTranslation(
-                  "DAILY_ACTIONS_HEADER",
-                  language
-                )}
-                OneTimeActionText={LanguageTranslation(
-                  "ONE_TIME_ACTIONS_HEADER",
-                  language
-                )}
-                OnetimeData={nonRecurringActions}
-                onPressEWasteAction={handleEWasteAction}
-                OnPressOHMAction={handleElectricityAction}
-                onPressCompostAction={handleCompostedAction}
-                OnPressPlantBased={handlePlantBased}
-                OnpressTransitAction={handleTransitAction}
-                PlantBaseActionCompleteion={PlantBaseActionCompleteion}
-                TranitNoCompleteion={TranitNoCompleteion}
-                CompostNoCompleteion={CompostNoCompleteion}
-                handleTransitCompleteion={handleTransitCompleteion}
-                handleCompostCompleteion={handleCompostCompleteion}
-                handlePlantBaseActionCompleteion={
-                  handlePlantBaseActionCompleteion
-                }
-                YesText={LanguageTranslation("YES_CAP",language)}
-                NoText={LanguageTranslation("NO_CAP",language)}
-                isTooltipActive={
-                  showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
-                }
-              />
-              <WeeklyLoggedText
-                filteredData={filteredData}
-                compostCount={compostCount?.getCurrentActionWeek?.length}
-                Description={
-                  LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
-                  "Angelenos have logged this week"
-                }
-              />
-              {showTrackingTooltip && (
-                <View
-                  style={{
-                    position: "absolute",
-                    top: 5,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    backgroundColor: "rgba(128, 128, 128, 0.5)",
-                  }}
-                />
+            <Text
+              style={
+                isScreenHeightLessThan700
+                  ? styles.featuredforsmallDevice
+                  : styles.featured
+              }
+              numberOfLines={3}
+            >
+              {LanguageTranslation("TRACK_TAB_HEADER", language)}
+            </Text>
+            <TrackingActions
+              DailyActionData={recurringActions}
+              TransitLoading={TransitLoading}
+              PlantLoading={PlantBaseLoading}
+              CompostLoading={CompostLoading}
+              DailyAction={LanguageTranslation(
+                "DAILY_ACTIONS_HEADER",
+                language
               )}
-            </View>
+              OneTimeActionText={LanguageTranslation(
+                "ONE_TIME_ACTIONS_HEADER",
+                language
+              )}
+              OnetimeData={nonRecurringActions}
+              onPressEWasteAction={handleEWasteAction}
+              OnPressOHMAction={handleElectricityAction}
+              onPressCompostAction={handleCompostedAction}
+              OnPressPlantBased={handlePlantBased}
+              OnpressTransitAction={handleTransitAction}
+              PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+              TranitNoCompleteion={TranitNoCompleteion}
+              CompostNoCompleteion={CompostNoCompleteion}
+              handleTransitCompleteion={handleTransitCompleteion}
+              handleCompostCompleteion={handleCompostCompleteion}
+              handlePlantBaseActionCompleteion={
+                handlePlantBaseActionCompleteion
+              }
+              YesText={LanguageTranslation("YES_CAP", language)}
+              NoText={LanguageTranslation("NO_CAP", language)}
+              isTooltipActive={
+                showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
+              }
+            />
+            <WeeklyLoggedText
+              filteredData={filteredData}
+              compostCount={compostCount?.getCurrentActionWeek?.length}
+              Description={
+                LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
+                "Angelenos have logged this week"
+              }
+            />
             <RenderTabs
               scrollTabsRef={scrollTabsRef}
               selectedItem={selectedItem}
@@ -957,6 +945,18 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
+            {showTrackingTooltip && (
+              <View
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: "rgba(128, 128, 128, 0.5)",
+                }}
+              />
+            )}
           </ScrollView>
         </View>
       )}
