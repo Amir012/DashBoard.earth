@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
-  Image,
   Animated,
   Dimensions,
   BackHandler,
@@ -10,7 +9,6 @@ import {
   ScrollView,
   Keyboard,
   TextInput,
-  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -36,12 +34,10 @@ import {
 import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
-
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
 import ImpactTab from "./Tabs/ImpactTab";
 import NeighborhoodTab from "./Tabs/NeighborhoodTab";
 import SelectNeighborhoodTab from "./Tabs/SelectNeighborhoodTab";
-
 import { apiClient2 } from "services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
@@ -79,8 +75,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [meTabModal, setMeTabModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
-  const [EWasteComplete, setEWasteComplete] = useState(false);
-  const [OHMComplete, setOHMComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
@@ -102,15 +96,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
-
-  const [actionHeight] = useState(new Animated.Value(233));
-  const [actionWidth] = useState(new Animated.Value(233));
+  const { impacts } = useImpacts();
   const [filteredData, setFilteredData] = useState([]);
-  const [impactList, setImpactList] = useState(0);
   const [PlantBaseModal, setPlantBaseModal] = useState(false);
   const [TransitModal, setTransitModal] = useState(false);
-  const [PlantBaseActionCompleteion, setPLantBaseActionCompleteion] =
-    useState(false);
+  const [PlantBaseActionCompleteion, setPLantBaseActionCompleteion] = useState(false);
   const [TranitNoCompleteion, setTranitNoCompleteion] = useState(false);
   const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
   const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
@@ -178,36 +168,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useAppState(onAppStateChange);
 
-  useEffect(() => {
-    if (mvpTrackData?.tracks?.nodes?.length > 0) {
-      const result = mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
-        (item: any) => item?.dataTags && item?.dataTags?.includes("E-waste MVP")
-      );
-      if (
-        result?.action?.userActions?.nodes?.length > 0 &&
-        result?.action?.userActions?.nodes[0]?.complete === true
-      ) {
-        setEWasteComplete(true);
-      }
-      const ohmConnectResult =
-        mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
-          (item: any) =>
-            item?.dataTags && item?.dataTags?.includes("OhmconnectMVP")
-        );
-      if (
-        ohmConnectResult?.action?.userActions?.nodes?.length > 0 &&
-        ohmConnectResult?.action?.userActions?.nodes[0]?.complete === true
-      ) {
-        setOHMComplete(true);
-      }
-      setImpactList(
-        parseInt(
-          mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-            ?.userActionWeeks?.nodes[0]?.actionWeeks
-        )
-      );
-    }
-  }, [mvpTrackData]);
 
   const callCompostTrack = async () => {
     if (loggedInUserId) {
@@ -311,7 +271,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       if (!global.onBoardingNotification) {
-        if (userData && !userDataLLoading && loggedInUserId) {
+        if (userData && !userDataLoading && loggedInUserId) {
           LogRocket.identify(loggedInUserId, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
             email: loggedInUserEmail,
@@ -354,55 +314,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setFilteredData(filteredDataCount);
     }
   }, [compostLoading, compostCount]);
-
-  function actionAnimateZoomIn(terminator: any) {
-    if (terminator) {
-      clearTimeout(global.actionZoomInTimeout);
-    } else {
-      Animated.timing(actionHeight, {
-        toValue: 253,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      Animated.timing(actionWidth, {
-        toValue: 253,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      global.actionZoomInTimeout = setTimeout(function () {
-        actionAnimateZoomOut(false);
-      }, 3000);
-    }
-  }
-
-  function actionAnimateZoomOut(terminator: any) {
-    if (terminator) {
-      clearTimeout(global.actionZoomOutTimeout);
-    } else {
-      Animated.timing(actionHeight, {
-        toValue: 233,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      Animated.timing(actionWidth, {
-        toValue: 233,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      global.actionZoomOutTimeout = setTimeout(function () {
-        actionAnimateZoomIn(false);
-      }, 3000);
-    }
-  }
-
-  useEffect(() => {
-    if (!compostComplete) {
-      actionAnimateZoomIn(false);
-    } else {
-      actionAnimateZoomOut(true);
-      actionAnimateZoomIn(true);
-    }
-  }, [compostComplete]);
 
   const handleItemClick = (itemId: any) => {
     if (itemId === 0) {
@@ -512,14 +423,15 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let PlantBasedId = null;
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
     if (UserAction === null) {
-      const createActionResult = await createCompostUserAction({
+     await createCompostUserAction({
         variables: {
-          trackId: PlantMealUserAction?.track?.id,
+          trackId: item?.trackId,
           userId: loggedInUserId,
           actionId: item?.id,
         },
-      });
-      PlantBasedId = createActionResult?.data?.createUserAction?.userAction?.id;
+      }).then((res)=>{
+        PlantBasedId = res?.data?.createUserAction?.userAction?.id;
+      })
     }
     await updateCompostUserAction({
       variables: {
@@ -572,7 +484,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const renderSelectedTab = (selectedIndex?: number) => {
     switch (selectedIndex) {
       case 0:
-        if (impactList >= 0) {
+        if (impacts.length>= 1) {
           return (
             <View>
               <ImpactTab />
