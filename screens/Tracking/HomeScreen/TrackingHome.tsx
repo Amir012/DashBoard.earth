@@ -854,7 +854,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
     setCompostComplete(value);
     setMeTabModal(false);
-    handleItemClick(0);
     scrollRef.current?.scrollTo({
       y: 0,
       animated: true,
