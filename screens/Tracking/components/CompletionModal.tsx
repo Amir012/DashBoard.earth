@@ -73,6 +73,7 @@ const CompleteionModal: React.FC<Props> = ({ handleTransitModal,loggedInUserId,l
         isVisible={PlantBasedCompleteion}
         onButtonPress={()=>{handlePlantBasedModal()}}
         userId={loggedInUserId}
+        PlantBaseStyle={true}
         header={LanguageTranslation("PLANTBASED_SHEET_HEADER", language)}
         description={LanguageTranslation("PLANTBASED_SHEET_BODY", language)}
         buttonText={LanguageTranslation("PLANTBASED_SHEET_CTA", language)}
@@ -85,6 +86,7 @@ const CompleteionModal: React.FC<Props> = ({ handleTransitModal,loggedInUserId,l
         isVisible={TransitCompleteion}
         onButtonPress={()=>{handleTransitModal()}}
         userId={loggedInUserId}
+        PlantBaseStyle={true}
         header={LanguageTranslation("TRANSIT_SHEET_HEADER", language)}
         description={LanguageTranslation("TRANSIT_SHEET_BODY", language)}
         buttonText={LanguageTranslation("TRANSIT_SHEET_CTA", language)}
