@@ -196,6 +196,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           if (compostMVP) {
             callCompostTrack();
           }
+          callActions();
         }
         appState.current = nextAppState;
       }
