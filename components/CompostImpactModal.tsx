@@ -27,6 +27,7 @@ interface Props {
   userId?: any;
   loading?: boolean;
   ShareButton?:boolean;
+  PlantBaseStyle?:boolean;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
@@ -42,6 +43,7 @@ const CompostImpactModal: React.FC<Props> = ({
   shareText,
   userId,
   ShareButton,
+  PlantBaseStyle,
 }) => {
   const { currentStreak } = useSprouts();
   const { getUserImpacts, impacts } = useImpacts();
@@ -83,7 +85,7 @@ const CompostImpactModal: React.FC<Props> = ({
           />
         </View>
         <View>
-          <Text style={styles.textHeading}>{header}</Text>
+          <Text style={[styles.textHeading,{marginBottom:PlantBaseStyle?19:0}]}>{header}</Text>
         </View>
         <StreakCounter
           currentStreak={currentStreak}
