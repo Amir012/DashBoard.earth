@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -66,6 +66,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
       <View
         style={{
           zIndex: 1,
+          flex:1,
         }}
       >
         {tooltipStep === TooltipStep.SPROUTS && (
@@ -97,7 +98,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
 
         {tooltipStep === TooltipStep.COMPOST && (
           <View
-            style={[styles.tooltipCompost, { top: insets.top - 2, right: 25 }]}
+            style={[styles.tooltipCompost, { top: isScreenHeightLessThan700? "62%":"56%", right: 30 }]}
           >
             <TrackTooltip
               title={
@@ -112,7 +113,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
                 LanguageTranslation("TOOLTIP_ACTIONS_CTA", language) || "Done"
               }
               onClose={onCloseCompostTooltip}
-              arrowPosition={TooltipArrowPosition.RIGHT_BOTTOM}
+              arrowPosition={TooltipArrowPosition.RIGHT_TOP}
+              OneTimeAction={true}
             />
           </View>
         )}
@@ -124,20 +126,69 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             top: 0,
             width: "100%",
             backgroundColor: "rgba(128, 128, 128, 0.5)",
-            height: isScreenHeightLessThan700
-              ? defaultHeaderHeight
-              : defaultHeaderHeight - 5,
+            height: "23%",
           }}
+        />
+      )}
+      {tooltipStep === TooltipStep.COMPOST && (
+        <View
+          style={styles.bottomBox}
         />
       )}
     </View>
   );
 };
+const screenDimensions = Dimensions.get("window");
+const isTallScreen = screenDimensions.height;
 
 const styles = StyleSheet.create({
   tooltipCompost: {
     position: "absolute",
     zIndex: 3,
+   top:isTallScreen < 680
+   ? '62%'
+   : isTallScreen > 680 && isTallScreen < 750
+   ? "70%"
+   : isTallScreen > 750 && isTallScreen < 800
+   ? "52%"
+   : isTallScreen > 800 && isTallScreen < 830
+   ? "56%"
+   :isTallScreen > 830 && isTallScreen < 880
+   ? "56%"
+   : isTallScreen > 880 && isTallScreen < 900
+   ? "56%"
+   : "56%",
+  },
+  bottomBox:{
+    position: "absolute",
+    bottom:isTallScreen < 680
+    ? '10%'
+    : isTallScreen > 680 && isTallScreen < 750
+    ? "8%"
+    : isTallScreen > 750 && isTallScreen < 800
+    ? "8%"
+    : isTallScreen > 800 && isTallScreen < 830
+    ? "10%":
+     isTallScreen > 830 && isTallScreen < 880
+    ? "10%"
+    : isTallScreen > 880 && isTallScreen < 900
+    ? "10%"
+    : "10%",
+    width: "100%",
+    backgroundColor: "rgba(128, 128, 128, 0.5)",
+    height:isTallScreen < 680
+    ? '30%'
+    : isTallScreen > 680 && isTallScreen < 750
+    ? "26%"
+    : isTallScreen > 750 && isTallScreen < 800
+    ? "35%"
+    : isTallScreen > 800 && isTallScreen < 830
+    ? "35%":
+     isTallScreen > 830 && isTallScreen < 880
+    ? "35%"
+    : isTallScreen > 880 && isTallScreen < 900
+    ? "35%"
+    : "35%",
   },
   featuredforsmallDevice: {
     width: "100%",
