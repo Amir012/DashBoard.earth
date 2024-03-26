@@ -18,7 +18,7 @@ interface Props {
   body: string;
   buttonText: string;
   arrowPosition?: TooltipArrowPosition;
-}
+  }
 
 const TrackTooltip = ({
   onClose,
@@ -26,7 +26,7 @@ const TrackTooltip = ({
   title,
   body,
   buttonText,
-}: Props) => {
+  }: Props) => {
   const getArrowPosition = useCallback(() => {
     switch (arrowPosition) {
       case TooltipArrowPosition.LEFT_TOP:
@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderColor: "#9B9B9B",
     borderWidth: 1,
+    paddingBottom:10,
   },
   arrowContainer: { flexDirection: "row", width: 240 },
   compostActionToolTip: {
@@ -114,7 +115,7 @@ const styles = StyleSheet.create({
   compostActionToolTipBody: {
     paddingTop: 8,
   },
-  compostActionToolTipBodyText: { textAlign: "center",...Typography.gilorymedium_14_line18,color:Colors.primaryGround900 },
+  compostActionToolTipBodyText: { paddingHorizontal:9,textAlign: "left",...Typography.gilorymedium_14_line18,color:Colors.primaryGround900 },
   compostActionToolTipAction: { paddingTop: 12 },
   compostActionToolTipButton: {
     paddingVertical: 8,
