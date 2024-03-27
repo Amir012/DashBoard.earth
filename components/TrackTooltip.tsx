@@ -18,7 +18,8 @@ interface Props {
   body: string;
   buttonText: string;
   arrowPosition?: TooltipArrowPosition;
-  }
+  OneTimeAction?:boolean;
+}
 
 const TrackTooltip = ({
   onClose,
@@ -26,7 +27,8 @@ const TrackTooltip = ({
   title,
   body,
   buttonText,
-  }: Props) => {
+  OneTimeAction
+}: Props) => {
   const getArrowPosition = useCallback(() => {
     switch (arrowPosition) {
       case TooltipArrowPosition.LEFT_TOP:
@@ -46,7 +48,7 @@ const TrackTooltip = ({
 
   return (
     <View style={styles.container}>
-      <View style={styles.tooltipContainer}>
+      <View style={OneTimeAction?styles.tooltipContainerForOneTimeAction:styles.tooltipContainer}>
         <View style={styles.compostActionToolTip}>
           <View>
             <Text style={styles.compostActionToolTipHeader}>{title}</Text>
@@ -86,6 +88,13 @@ const styles = StyleSheet.create({
   container: {
     paddingTop: 5,
   },
+  tooltipContainerForOneTimeAction: {
+    width: 209,
+    backgroundColor: "#FFF",
+    borderRadius: 10,
+    borderColor: "#9B9B9B",
+    borderWidth: 1,
+  },
   tooltipContainer: {
     width: 240,
     backgroundColor: "#FFF",
@@ -121,6 +130,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 25,
     borderRadius: 30,
+    width:150,
     backgroundColor: Colors.primaryGround900,
     alignSelf: "center",
     justifyContent: "center",

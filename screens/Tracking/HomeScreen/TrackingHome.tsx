@@ -132,7 +132,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     createCompostUserActionWeek,
   } = useTrackActions();
   const isScreenHeightLessThan700 = useScreenHeight();
-  const { showTrackingTooltip, tooltipStep } = useUserSettings();
+  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted} = useUserSettings();
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
   useEffect(() => {
@@ -772,7 +772,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       animated: true,
     });
   };
-
+  const onCloseCompostTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_2",
+      userId: loggedInUserId,
+    });
+    setFirstLaunchCompleted();
+  };
   return (
     <View style={styles.main_container_CompostHome}>
       {loading || compostLoading || isLoading || ActionsLoading ? (
@@ -784,7 +790,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       ) : (
         <View style={{ flex: 1 }}>
           <ScrollView
-            style={styles.mainScrollView}
+            style={[styles.mainScrollView, showTrackingTooltip &&tooltipStep === TooltipStep.SPROUTS ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.5)" }:null]}
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
@@ -807,6 +813,17 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 "DAILY_ACTIONS_HEADER",
                 language
               )}
+              Tooltiptitle={
+                LanguageTranslation("TOOLTIP_ACTIONS_HEADER", language) ||
+                "Log your actions"
+              }
+              Tooltipbody={
+                LanguageTranslation("TOOLTIP_ACTIONS_BODY", language) ||
+                "Each day, you’ll tap these buttons to log your actions to earn sprouts."
+              }
+              TooltipbuttonText={
+                LanguageTranslation("TOOLTIP_ACTIONS_CTA", language) || "Done"
+              }
               OneTimeActionText={LanguageTranslation(
                 "ONE_TIME_ACTIONS_HEADER",
                 language
@@ -825,12 +842,15 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               handlePlantBaseActionCompleteion={
                 handlePlantBaseActionCompleteion
               }
+              onCloseCompostTooltip={onCloseCompostTooltip}
               YesText={LanguageTranslation("YES_CAP", language)}
               NoText={LanguageTranslation("NO_CAP", language)}
               isTooltipActive={
                 showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
               }
+              isTooltipActiveforSprout={showTrackingTooltip &&tooltipStep === TooltipStep.SPROUTS}
             />
+            <View style={[showTrackingTooltip && tooltipStep === TooltipStep.COMPOST ? { zIndex: 0,backgroundColor: "rgba(37, 55, 56, 0.5)" }:null]}>
             <WeeklyLoggedText
               filteredData={filteredData}
               compostCount={compostCount?.getCurrentActionWeek?.length}
@@ -838,7 +858,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
                 "Angelenos have logged this week"
               }
-            />
+              />
             <RenderTabs
               scrollTabsRef={scrollTabsRef}
               selectedItem={selectedItem}
@@ -857,18 +877,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
-            {showTrackingTooltip && (
-              <View
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  backgroundColor: "rgba(128, 128, 128, 0.5)",
-                }}
-              />
-            )}
+            </View>
           </ScrollView>
         </View>
       )}

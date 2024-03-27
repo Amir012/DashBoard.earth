@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -51,21 +51,13 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
     setTooltipStep(TooltipStep.COMPOST);
   };
 
-  const onCloseCompostTooltip = () => {
-    analyticsService.track({
-      event: "clicked_tooltip_2",
-      userId: loggedInUserId,
-    });
-    onTooltipClose();
-  };
-
-  console.log(isScreenHeightLessThan700);
 
   return (
     <View style={StyleSheet.absoluteFill}>
       <View
         style={{
           zIndex: 1,
+          flex:1,
         }}
       >
         {tooltipStep === TooltipStep.SPROUTS && (
@@ -94,28 +86,6 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             />
           </View>
         )}
-
-        {tooltipStep === TooltipStep.COMPOST && (
-          <View
-            style={[styles.tooltipCompost, { top: insets.top - 2, right: 25 }]}
-          >
-            <TrackTooltip
-              title={
-                LanguageTranslation("TOOLTIP_ACTIONS_HEADER", language) ||
-                "Log your actions"
-              }
-              body={
-                LanguageTranslation("TOOLTIP_ACTIONS_BODY", language) ||
-                "Each day, you’ll tap these buttons to log your actions to earn sprouts."
-              }
-              buttonText={
-                LanguageTranslation("TOOLTIP_ACTIONS_CTA", language) || "Done"
-              }
-              onClose={onCloseCompostTooltip}
-              arrowPosition={TooltipArrowPosition.RIGHT_BOTTOM}
-            />
-          </View>
-        )}
       </View>
       {tooltipStep === TooltipStep.COMPOST && (
         <View
@@ -123,22 +93,19 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             position: "absolute",
             top: 0,
             width: "100%",
-            backgroundColor: "rgba(128, 128, 128, 0.5)",
-            height: isScreenHeightLessThan700
-              ? defaultHeaderHeight
-              : defaultHeaderHeight - 5,
+            backgroundColor: "rgba(37, 55, 56, 0.5)",
+            height: "23%",
           }}
         />
       )}
     </View>
   );
 };
-
+const screenDimensions = Dimensions.get("window");
+const isTallScreen = screenDimensions.height;
+alert(isTallScreen)
 const styles = StyleSheet.create({
-  tooltipCompost: {
-    position: "absolute",
-    zIndex: 3,
-  },
+
   featuredforsmallDevice: {
     width: "100%",
     paddingVertical: 16,

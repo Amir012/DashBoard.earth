@@ -7,6 +7,7 @@ import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
 import TrackStackButton from "./TrackStackButton";
 import OptionStackButton from "../components/OptionStackButton";
 import OneTimeActionButton from "../components/OneTimeActionButton";
+import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
 
 interface Props {
   onPressCompostAction: () => void;
@@ -16,6 +17,7 @@ interface Props {
   handlePlantBaseActionCompleteion: (item: any) => void;
   handleTransitCompleteion: (item: any) => void;
   handleCompostCompleteion: (item: any) => void;
+  onCloseCompostTooltip:()=>void;
   OnpressTransitAction: (item: any) => void;
   CompostNoCompleteion?: any;
   CompostLoading?: boolean;
@@ -28,6 +30,10 @@ interface Props {
   TransitLoading: boolean;
   PlantLoading: boolean;
   isTooltipActive: boolean;
+  isTooltipActiveforSprout:boolean;
+  Tooltiptitle?:any;
+  Tooltipbody?:any;
+  TooltipbuttonText?:any;
   YesText?: any;
   NoText?: any;
 }
@@ -40,8 +46,13 @@ const TrackingActions: React.FC<Props> = ({
   OnPressPlantBased,
   handlePlantBaseActionCompleteion,
   handleCompostCompleteion,
+  onCloseCompostTooltip,
   handleTransitCompleteion,
   CompostNoCompleteion,
+  Tooltiptitle,
+  Tooltipbody,
+  TooltipbuttonText,
+  isTooltipActiveforSprout,
   PlantLoading,
   TransitLoading,
   PlantBaseActionCompleteion,
@@ -221,25 +232,41 @@ const TrackingActions: React.FC<Props> = ({
     <View
       style={[
         { marginTop: 15, backgroundColor: Colors.white },
-        isTooltipActive ? { zIndex: 1 } : null,
+        isTooltipActiveforSprout ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.01)" } : null,
       ]}
     >
       <View style={styles.container}>
-        <TrackButtonsSection titleText={DailyAction}>
+       <TrackButtonsSection titleText={DailyAction}>
           <FlatList
+          contentContainerStyle={{paddingHorizontal:15}}
             data={DailyActionData}
             renderItem={({ item }) => renderItem({ item })}
             keyExtractor={(item) => item.id}
           />
           <SectionSeparator />
         </TrackButtonsSection>
-        <TrackButtonsSection titleText={OneTimeActionText}>
+        <View style={[isTooltipActive ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.5)",paddingHorizontal: -15, } : null,{}]}>
+        {isTooltipActive && (
+          <View style={{position: "absolute",zIndex: 3, right: 30 }}>
+            <TrackTooltip
+              title={Tooltiptitle}
+              body={Tooltipbody}
+              buttonText={TooltipbuttonText}
+              onClose={onCloseCompostTooltip}
+              arrowPosition={TooltipArrowPosition.RIGHT_TOP}
+              OneTimeAction={true}
+            />
+          </View>
+        )}
+       <TrackButtonsSection titleText={OneTimeActionText}>
           <FlatList
+            contentContainerStyle={{paddingHorizontal:15}}
             data={OnetimeData}
             renderItem={({ item }) => renderItemOnetime({ item })}
             keyExtractor={(item) => item.id}
           />
         </TrackButtonsSection>
+        </View>
       </View>
     </View>
   );
@@ -255,7 +282,7 @@ const styles = StyleSheet.create({
   },
   container: {
     width: "100%",
-    paddingHorizontal: 15,
+    // paddingHorizontal: 15,
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
   featuredforsmallDevice: {

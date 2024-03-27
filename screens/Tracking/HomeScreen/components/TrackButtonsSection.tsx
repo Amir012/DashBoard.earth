@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     lineHeight: 20,
+    paddingHorizontal:15,
     paddingBottom: 7,
   },
   section: {
