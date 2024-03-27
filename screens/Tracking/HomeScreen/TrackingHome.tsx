@@ -754,9 +754,17 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
   const handleTransitModal = () => {
+    analyticsService.track({
+      event: "closed_transit_nice_work_modal",
+      userId: loggedInUserId,
+    });
     setTransitModal(false);
   };
   const handlePlantModal = () => {
+    analyticsService.track({
+      event: "MVP_nice_work_modal_left",
+      userId: loggedInUserId,
+    });
     setPlantBaseModal(false);
   };
   const handleCompostModal = (value?: any) => {
@@ -795,10 +803,10 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             ref={scrollRef}
           >
             <Text
-              style={
+              style={[
                 isScreenHeightLessThan700
                   ? styles.featuredforsmallDevice
-                  : styles.featured
+                  : styles.featured,showTrackingTooltip && tooltipStep === TooltipStep.COMPOST ? { zIndex: 0,backgroundColor: "rgba(37, 55, 56, 0.5)" }:null]
               }
               numberOfLines={3}
             >

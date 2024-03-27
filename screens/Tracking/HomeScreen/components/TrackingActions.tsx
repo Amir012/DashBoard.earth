@@ -1,6 +1,5 @@
 import React from "react";
-import { View, StyleSheet, Text, FlatList } from "react-native";
-import useScreenHeight from "components/UserscreenHeight";
+import { View, StyleSheet, Text, FlatList, TouchableOpacity, Pressable } from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
@@ -84,6 +83,9 @@ const TrackingActions: React.FC<Props> = ({
       }
     });
   };
+  const handleCompostTooltip=()=>{
+    onCloseCompostTooltip();
+  }
   const renderItem = ({ item }: { item: any }) => {
     const {
       id,
@@ -228,6 +230,11 @@ const TrackingActions: React.FC<Props> = ({
       </>
     );
   };
+
+  const onCloseSprotsTooltip = () => {
+    alert('nikal')
+  }
+
   return (
     <View
       style={[
@@ -245,19 +252,23 @@ const TrackingActions: React.FC<Props> = ({
           />
           <SectionSeparator />
         </TrackButtonsSection>
-        <View style={[isTooltipActive ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.5)",paddingHorizontal: -15, } : null,{}]}>
+        <View style={[isTooltipActive ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.5)" } : null,{}]}>
         {isTooltipActive && (
-          <View style={{position: "absolute",zIndex: 3, right: 30 }}>
+          <View
+           style={{position: "absolute",zIndex: 1, right: 30}}
+           >
             <TrackTooltip
               title={Tooltiptitle}
               body={Tooltipbody}
               buttonText={TooltipbuttonText}
-              onClose={onCloseCompostTooltip}
+              onClose={handleCompostTooltip}
               arrowPosition={TooltipArrowPosition.RIGHT_TOP}
               OneTimeAction={true}
             />
+            
           </View>
         )}
+        {/* <Pressable style={{zIndex:9999,position:'absolute',top:'-150%'}} onPress={()=>{alert("111")}}><Text>12222</Text></Pressable> */}
        <TrackButtonsSection titleText={OneTimeActionText}>
           <FlatList
             contentContainerStyle={{paddingHorizontal:15}}

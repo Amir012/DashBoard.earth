@@ -51,12 +51,12 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
     setTooltipStep(TooltipStep.COMPOST);
   };
 
-
+  
   return (
-    <View style={StyleSheet.absoluteFill}>
+    <View style={tooltipStep === TooltipStep.SPROUTS &&StyleSheet.absoluteFill}>
       <View
         style={{
-          zIndex: 1,
+          zIndex:tooltipStep === TooltipStep.SPROUTS ? 1:0,
           flex:1,
         }}
       >
@@ -94,7 +94,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             top: 0,
             width: "100%",
             backgroundColor: "rgba(37, 55, 56, 0.5)",
-            height: "23%",
+            height: defaultHeaderHeight-5,
           }}
         />
       )}
@@ -102,8 +102,6 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
   );
 };
 const screenDimensions = Dimensions.get("window");
-const isTallScreen = screenDimensions.height;
-alert(isTallScreen)
 const styles = StyleSheet.create({
 
   featuredforsmallDevice: {
@@ -116,7 +114,7 @@ const styles = StyleSheet.create({
     opacity: 0,
     ...Typography.gilroysemi_24_line28,
   },
-  featured: {
+    featured: {
     width: "100%",
     paddingVertical: 16,
     paddingHorizontal: "10%",
