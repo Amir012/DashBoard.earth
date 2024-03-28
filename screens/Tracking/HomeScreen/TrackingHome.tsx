@@ -18,6 +18,8 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
   setDefaultTabKey,
+  setEWaste,
+  setEnergyBill,
   trackingState,
 } from "services/state";
 import Colors from "constants/Colors";
@@ -81,6 +83,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [CompostLoading, setCompostLoading] = useState(false);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
+  const setEWasteValue = useSetRecoilState(setEWaste);
+  const setEnergyBillValue = useSetRecoilState(setEnergyBill);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
   const { initCustomerIO, checkPushPermission } = useNotifications();
@@ -344,6 +348,17 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       scrollTabsRef.current.scrollTo({ x: xOffset, animated: true });
     }
   };
+  const Logged_climate_action_Analytic=(item:any,value:any)=>{
+    analyticsService.track({
+      event: "logged_climate_action",
+      eventProperties: {
+        action_name:item?.name || "",
+        recurring:item?.isRecurring,
+        yes_or_no:value,
+      },
+      userId: loggedInUserId,
+    });
+  }
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
@@ -355,6 +370,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           UserAction = data;
         }
       });
+      Logged_climate_action_Analytic(item,"yes")
       setTransitLoading(true);
       setTransitModal(true);
       UpdatePlantBasedUserAction(UserAction, item);
@@ -370,6 +386,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           UserAction = data;
         }
       });
+      Logged_climate_action_Analytic(item,"yes")
       setPlantBaseLoading(true);
       setPlantBaseModal(true);
       UpdatePlantBasedUserAction(UserAction, item);
@@ -378,16 +395,19 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
   const handlePlantBaseActionCompleteion = (item: any) => {
+    Logged_climate_action_Analytic(item,"no")
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
     AsyncStorage.setItem("currentDate", dateIs);
     setPLantBaseActionCompleteion(true);
   };
   const handleTransitCompleteion = (item: any) => {
+    Logged_climate_action_Analytic(item,"no")
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
     AsyncStorage.setItem("currentDateForTransit", dateIs);
     setTranitNoCompleteion(true);
   };
   const handleCompostCompleteion = (item: any) => {
+    Logged_climate_action_Analytic(item,"no")
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
     AsyncStorage.setItem("currentDateForCompost", dateIs);
     setCompostNoCompleteion(true);
@@ -448,22 +468,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setTransitLoading(false);
     setPlantBaseLoading(false);
   };
-  const handleCompostedAction = async () => {
+  const handleCompostedAction = async (item:any) => {
     setCompostLoading(true);
-    analyticsService.track({
-      event: "clicked_compost_action",
-      userId: loggedInUserId,
-    });
-
     if (
       compostUserAction &&
       (!compostUserAction?.complete || compostUserAction?.complete)
     ) {
+      Logged_climate_action_Analytic(item,"yes")
       await createAndUpdateCompostAction();
-      analyticsService.track({
-        event: "MVP_homescreen_log_action_clicked",
-        userId: loggedInUserId,
-      });
       setMeTabModal(true);
       getUserNeighborhoodData();
       handleItemClick(0);
@@ -724,14 +736,10 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const handleEWasteAction = () => {
-    analyticsService.track({
-      event: "clicked_ewaste_action",
-      userId: loggedInUserId,
-    });
+  const handleEWasteAction = (item:any) => {
 
     updateTrackingState();
-
+    setEWasteValue(item)
     if (eWasteUserActionExist) {
       navigation.navigate("EWasteActionScreen");
     } else {
@@ -739,14 +747,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const handleElectricityAction = () => {
-    analyticsService.track({
-      event: "clicked_ohmconnect_action",
-      userId: loggedInUserId,
-    });
-
+  const handleElectricityAction = (item:any) => {
     updateTrackingState();
-
+    setEnergyBillValue(item)
     if (ohmConnectActionExist) {
       navigation.navigate("OhmConnectStepsScreen");
     } else {

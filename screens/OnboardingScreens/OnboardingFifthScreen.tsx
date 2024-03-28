@@ -20,9 +20,6 @@ const OnboardingFifthScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleNavigation = () => {
-    analyticsService.track({
-      event: "clicked_CTA_detailed_app_overview_screen",
-    });
     navigation.navigate("BetaSocialSignUp");
   };
 

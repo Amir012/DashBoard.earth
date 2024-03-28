@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { EWasteCompletion, LanguageData, LoggedInUserId } from "services/state";
+import { EWasteCompletion, LanguageData, LoggedInUserId, setEWaste } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
@@ -25,6 +25,7 @@ interface props {
   route?: any;
 }
 const ImageUploadScreen = ({ route }: props) => {
+  const getEasteValue = useRecoilValue(setEWaste);
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -38,7 +39,7 @@ const ImageUploadScreen = ({ route }: props) => {
   const { showActionSheetWithOptions } = useActionSheet();
   const [ImageLoading, setImageLoading] = useState(false);
   const [modal,setModal]=useState(false);
-  const handleEWasteCompleteion = async () => {
+    const handleEWasteCompleteion = async () => {
     setLoading(true);
     let d = new Date();
     const orignalDate = moment(d).format("YYYY-MM-DD");
@@ -79,6 +80,15 @@ const ImageUploadScreen = ({ route }: props) => {
     }
     
     setEWasteCompletion(true);
+    analyticsService.track({
+      event: "logged_climate_action",
+      eventProperties: {
+        action_name:getEasteValue?.name || "E-Waste",
+        recurring:getEasteValue?.isRecurring||"false",
+        yes_or_no:"no",
+      },
+      userId: loggedInUserId,
+    });
     analyticsService.track({
       event: "photo_submitted_ewaste",
       eventProperties: {
