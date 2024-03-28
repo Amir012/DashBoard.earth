@@ -17,12 +17,14 @@ const ImpactProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const [
     getUserImpacts,
-    { data: userImpacts, loading: actionWeekImpactLoading },
+    { data: userImpacts, loading: actionWeekImpactLoading,refetch },
   ] = useLazyQuery(GET_USER_ACTION_WEEK_IMPACT, {
     context: { clientName: "customBE" },
-    fetchPolicy: "cache-and-network",
+    fetchPolicy: "network-only",
   });
-
+  useEffect(()=>{
+    refetch()
+  })
   useEffect(() => {
     if (userImpacts && 
       userImpacts.getUserActionWeekImpact && 
