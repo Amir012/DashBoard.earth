@@ -17,9 +17,11 @@ interface Props {
   callToAction?:string;
   YesText?:any;
   NoText?:any;
+  TrackingTooltipState?:boolean;
 }
 
 const OptionStackButton = ({
+  TrackingTooltipState,
   completed,
   titleText,
   subTitleText,
@@ -80,6 +82,7 @@ const OptionStackButton = ({
             {loading?<ActivityIndicator  color={Colors.boldGreenGround} size="small"style={{ flex: 1 }}/>:
             ( <View style={styles.radioButtonsContainer}>
              <TouchableOpacity
+             disabled={TrackingTooltipState}
                style={[
                  styles.radioButton,
                ]}
@@ -89,6 +92,7 @@ const OptionStackButton = ({
                <Text style={styles.radioButtonText}>{YesText}</Text>
              </TouchableOpacity>
              <TouchableOpacity
+               disabled={TrackingTooltipState}
                style={[
                  styles.radioButton,
                  { marginLeft: 20 },

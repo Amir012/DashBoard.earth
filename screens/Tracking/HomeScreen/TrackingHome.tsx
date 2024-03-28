@@ -287,7 +287,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [userData]);
 
   useEffect(() => {
-    getCompostCount();
+        getCompostCount();
   }, []);
 
   const notificationPrompt = async () => {
@@ -856,6 +856,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               onCloseCompostTooltip={onCloseCompostTooltip}
               YesText={LanguageTranslation("YES_CAP", language)}
               NoText={LanguageTranslation("NO_CAP", language)}
+              TrackingTooltipState={showTrackingTooltip}
               isTooltipActive={
                 showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
               }

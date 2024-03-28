@@ -14,6 +14,7 @@ interface Props {
   OnPressOHMAction: (item:any) => void;
   OnPressPlantBased: (item: any) => void;
   handlePlantBaseActionCompleteion: (item: any) => void;
+  TrackingTooltipState?:boolean;
   handleTransitCompleteion: (item: any) => void;
   handleCompostCompleteion: (item: any) => void;
   onCloseCompostTooltip:()=>void;
@@ -47,6 +48,7 @@ const TrackingActions: React.FC<Props> = ({
   handleCompostCompleteion,
   onCloseCompostTooltip,
   handleTransitCompleteion,
+  TrackingTooltipState,
   CompostNoCompleteion,
   Tooltiptitle,
   Tooltipbody,
@@ -101,6 +103,7 @@ const TrackingActions: React.FC<Props> = ({
       <>
         {dataTags.includes("plant-based-meals") && onBoardingCompleted ? (
           <OptionStackButton
+            TrackingTooltipState={TrackingTooltipState}
             loading={PlantLoading}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
@@ -124,6 +127,7 @@ const TrackingActions: React.FC<Props> = ({
           />
         ) : dataTags.includes("transit-action") && onBoardingCompleted ? (
           <OptionStackButton
+            TrackingTooltipState={TrackingTooltipState}
             loading={TransitLoading}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
@@ -147,6 +151,7 @@ const TrackingActions: React.FC<Props> = ({
           />
         ) : dataTags.includes("compost-mvp") && onBoardingCompleted ? (
           <OptionStackButton
+            TrackingTooltipState={TrackingTooltipState}
             loading={CompostLoading}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
@@ -170,6 +175,7 @@ const TrackingActions: React.FC<Props> = ({
           />
         ) : (
           <TrackStackButton
+            TrackingTooltipState={TrackingTooltipState}
             loading={false}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
@@ -201,6 +207,7 @@ const TrackingActions: React.FC<Props> = ({
       <>
         {onBoardingCompleted ? (
           <OneTimeActionButton
+          TrackingTooltipState={TrackingTooltipState}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
             subTitleText={
@@ -214,6 +221,7 @@ const TrackingActions: React.FC<Props> = ({
           />
         ) : (
           <TrackStackButton
+          TrackingTooltipState={TrackingTooltipState}
             loading={false}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
@@ -230,10 +238,6 @@ const TrackingActions: React.FC<Props> = ({
       </>
     );
   };
-
-  const onCloseSprotsTooltip = () => {
-    alert('nikal')
-  }
 
   return (
     <View
