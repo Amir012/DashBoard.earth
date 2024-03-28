@@ -4,6 +4,7 @@ import {
   OhmConnectCompletion,
   LanguageData,
   LoggedInUserId,
+  setEnergyBill,
 } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -31,6 +32,7 @@ interface props {
 }
 
 const OhmImageUploadScreen = ({ route }: props) => {
+  const getEnergyBillValue = useRecoilValue(setEnergyBill);
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -82,6 +84,15 @@ const OhmImageUploadScreen = ({ route }: props) => {
     }
 
     setOhmConnectCompletion(true);
+    analyticsService.track({
+      event: "logged_climate_action",
+      eventProperties: {
+        action_name:getEnergyBillValue?.name || "E-Waste",
+        recurring:getEnergyBillValue?.isRecurring||"false",
+        yes_or_no:"no",
+      },
+      userId: loggedInUserId,
+    });
     analyticsService.track({
       event: "closed_ohmconnect_nice_work_modal",
       userId: loggedInUserId,

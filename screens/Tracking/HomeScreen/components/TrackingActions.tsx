@@ -9,9 +9,9 @@ import OneTimeActionButton from "../components/OneTimeActionButton";
 import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
 
 interface Props {
-  onPressCompostAction: () => void;
-  onPressEWasteAction: () => void;
-  OnPressOHMAction: () => void;
+  onPressCompostAction: (item: any) => void;
+  onPressEWasteAction: (item:any) => void;
+  OnPressOHMAction: (item:any) => void;
   OnPressPlantBased: (item: any) => void;
   handlePlantBaseActionCompleteion: (item: any) => void;
   handleTransitCompleteion: (item: any) => void;
@@ -69,11 +69,11 @@ const TrackingActions: React.FC<Props> = ({
     item?.dataTags?.map((tag: string) => {
       switch (tag) {
         case "OhmconnectMVP":
-          return OnPressOHMAction();
+          return OnPressOHMAction(item);
         case "E-waste MVP":
-          return onPressEWasteAction();
+          return onPressEWasteAction(item);
         case "compost-mvp":
-          return onPressCompostAction();
+          return onPressCompostAction(item);
         case "plant-based-meals":
           return OnPressPlantBased(item);
         case "transit-action":
