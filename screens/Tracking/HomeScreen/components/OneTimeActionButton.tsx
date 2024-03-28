@@ -16,6 +16,7 @@ interface Props {
   loading?: any;
   onPress?: () => void;
   callToAction?:string;
+  TrackingTooltipState?:boolean;
 }
 
 const OneTimeActionButton = ({
@@ -26,6 +27,7 @@ const OneTimeActionButton = ({
   CompostActionIcon,
   loading,
   callToAction,
+  TrackingTooltipState,
   onPress,
 }: Props) => {
   
@@ -59,6 +61,7 @@ const OneTimeActionButton = ({
       <View style={{ flex: 1, alignSelf: "center" }}>
         <Pressable
           style={styles.buttonBody}
+          disabled={TrackingTooltipState}
           onPress={onPress}
         >
           <View style={styles.description}>
