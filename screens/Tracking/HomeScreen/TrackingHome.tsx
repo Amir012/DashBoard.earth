@@ -272,7 +272,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useDelayedMountHook(() => {
     handleNotificationPermissions();
   });
-
+  const Action_Tapped_Analytics=()=>{
+    analyticsService.track({
+      event: "clicked_action_on_track_tab",
+      userId: loggedInUserId,
+    });
+  }
   useEffect(() => {
     (async () => {
       if (!global.onBoardingNotification) {
@@ -319,7 +324,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setFilteredData(filteredDataCount);
     }
   }, [compostLoading, compostCount]);
-
+  
   const handleItemClick = (itemId: any) => {
     if (itemId === 0) {
       analyticsService.track({
@@ -839,6 +844,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 "ONE_TIME_ACTIONS_HEADER",
                 language
               )}
+              Action_Tapped_Analytics={Action_Tapped_Analytics}
               OnetimeData={nonRecurringActions}
               onPressEWasteAction={handleEWasteAction}
               OnPressOHMAction={handleElectricityAction}
