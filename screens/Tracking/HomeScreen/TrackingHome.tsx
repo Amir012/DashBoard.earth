@@ -141,6 +141,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     PlantMealUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
+
   const isScreenHeightLessThan700 = useScreenHeight();
   const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
     useUserSettings();
@@ -157,6 +158,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
       tryShowTrackingTooltip();
+      callActions();
     } else {
       tryHideTrackingTooltip();
     }
@@ -249,6 +251,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setNonRecurringActions(nonRecurring);
     }
   }, [Actions, ActionsLoading]);
+
   useEffect(() => {
     initCustomerIO();
   }, []);
@@ -828,7 +831,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 />
               )}
             </View>
-            <View>
+            <View style={{paddingHorizontal: 15}}>
               <TrackingActions
                 DailyActionData={recurringActions}
                 TransitLoading={TransitLoading}
