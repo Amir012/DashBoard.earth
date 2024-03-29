@@ -16,7 +16,6 @@ import OneTimeActionButton from "../components/OneTimeActionButton";
 import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
 
 interface Props {
-  Action_Tapped_Analytics: () => void;
   onPressCompostAction: (item: any) => void;
   onPressEWasteAction: (item: any) => void;
   OnPressOHMAction: (item: any) => void;
@@ -41,7 +40,6 @@ interface Props {
 }
 
 const TrackingActions: React.FC<Props> = ({
-  Action_Tapped_Analytics,
   OnpressTransitAction,
   onPressCompostAction,
   onPressEWasteAction,
@@ -65,7 +63,6 @@ const TrackingActions: React.FC<Props> = ({
   NoText,
 }) => {
   const handleNavigation = (item: any) => {
-    Action_Tapped_Analytics();
     item?.dataTags?.map((tag: string) => {
       switch (tag) {
         case "OhmconnectMVP":
@@ -238,13 +235,13 @@ const TrackingActions: React.FC<Props> = ({
     <View style={[{ marginTop: 15, backgroundColor: Colors.white }]}>
       <View style={styles.container}>
         <TrackButtonsSection titleText={DailyAction}>
-          {DailyActionData.map((item: any) => {
+          {DailyActionData?.map((item: any) => {
             return renderItem({ item });
           })}
           <SectionSeparator />
         </TrackButtonsSection>
         <TrackButtonsSection titleText={OneTimeActionText}>
-          {DailyActionData.map((item: any) => {
+          {OnetimeData?.map((item: any) => {
             return renderItemOnetime({ item });
           })}
         </TrackButtonsSection>
