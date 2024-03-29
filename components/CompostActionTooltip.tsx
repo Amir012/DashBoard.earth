@@ -1,28 +1,23 @@
-import React, { FC, useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Text,
-  Dimensions,
-  LayoutChangeEvent,
-} from "react-native";
+import React, { FC } from "react";
+import { StyleSheet, View, Text } from "react-native";
 import useScreenHeight from "./UserscreenHeight";
-import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
+import TrackTooltip, {
+  TooltipArrowPosition,
+  TooltipOveraly,
+} from "./TrackTooltip";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
-import {
-  getDefaultHeaderHeight,
-  useHeaderHeight,
-} from "@react-navigation/elements";
+import { getDefaultHeaderHeight } from "@react-navigation/elements";
 import {
   useSafeAreaFrame,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { useUserSettings } from "context/UserProvider";
+import { hasDynamicIsland } from "react-native-device-info";
 
 export enum TooltipStep {
   SPROUTS = "sprouts",
@@ -41,7 +36,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const frame = useSafeAreaFrame();
   const defaultHeaderHeight = getDefaultHeaderHeight(frame, false, insets.top);
-  const { setTooltipStep, tooltipStep } = useUserSettings();
+  const { setTooltipStep, tooltipStep, setFirstLaunchCompleted } =
+    useUserSettings();
 
   const onCloseSprotsTooltip = () => {
     analyticsService.track({
@@ -51,59 +47,106 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
     setTooltipStep(TooltipStep.COMPOST);
   };
 
-  
+  const onCloseCompostTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_2",
+      userId: loggedInUserId,
+    });
+    setFirstLaunchCompleted();
+  };
+
   return (
-    <View style={tooltipStep === TooltipStep.SPROUTS &&StyleSheet.absoluteFill}>
-      <View
-        style={{
-          zIndex:tooltipStep === TooltipStep.SPROUTS ? 1:0,
-          flex:1,
-        }}
-      >
-        {tooltipStep === TooltipStep.SPROUTS && (
+    <View style={StyleSheet.absoluteFill}>
+      {tooltipStep === TooltipStep.COMPOST && (
+        <View
+          style={{
+            paddingTop: hasDynamicIsland()
+              ? defaultHeaderHeight - 5
+              : defaultHeaderHeight,
+            zIndex: tooltipStep === TooltipStep.COMPOST ? 2 : 0,
+          }}
+        >
+          <View style={{ opacity: 0 }}>
+            <Text
+              style={[
+                isScreenHeightLessThan700
+                  ? styles.featuredforsmallDevice
+                  : styles.featured,
+              ]}
+              numberOfLines={3}
+            >
+              {LanguageTranslation("TRACK_TAB_HEADER", language)}
+            </Text>
+          </View>
           <View
             style={{
               position: "absolute",
-              right: 10,
-              top: defaultHeaderHeight + 15,
-              zIndex: 1,
+              bottom: isScreenHeightLessThan700 ? -10 : -22,
+              zIndex: 2,
+              justifyContent: "flex-end",
+              right: 30,
             }}
           >
             <TrackTooltip
               title={
-                LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language) ||
-                "Earn sprouts, get rewarded"
+                LanguageTranslation("TOOLTIP_ACTIONS_HEADER", language) ||
+                "Log your actions"
               }
               body={
-                LanguageTranslation("TOOLTIP_SPROUTS_BODY", language) ||
-                "For every positive climate action you track in the app you'll earn sprouts. One sprout is one entry in our weekly giveaway!"
+                LanguageTranslation("TOOLTIP_ACTIONS_BODY", language) ||
+                "Each day, you’ll tap these buttons to log your actions to earn sprouts."
               }
               buttonText={
-                LanguageTranslation("TOOLTIP_SPROUTS_CTA", language) || "Next"
+                LanguageTranslation("TOOLTIP_ACTIONS_CTA", language) || "Done"
               }
-              onClose={onCloseSprotsTooltip}
-              arrowPosition={TooltipArrowPosition.RIGHT_TOP}
+              onClose={onCloseCompostTooltip}
+              arrowPosition={TooltipArrowPosition.RIGHT_BOTTOM}
+              OneTimeAction={true}
             />
           </View>
-        )}
-      </View>
-      {tooltipStep === TooltipStep.COMPOST && (
+        </View>
+      )}
+      {tooltipStep === TooltipStep.SPROUTS && (
         <View
           style={{
             position: "absolute",
-            top: 0,
-            width: "100%",
-            backgroundColor: "rgba(37, 55, 56, 0.5)",
-            height: defaultHeaderHeight-5,
+            right: 10,
+            top: hasDynamicIsland()
+              ? defaultHeaderHeight + 11
+              : defaultHeaderHeight + 16,
+            zIndex: 1,
+          }}
+        >
+          <TrackTooltip
+            title={
+              LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language) ||
+              "Earn sprouts, get rewarded"
+            }
+            body={
+              LanguageTranslation("TOOLTIP_SPROUTS_BODY", language) ||
+              "For every positive climate action you track in the app you'll earn sprouts. One sprout is one entry in our weekly giveaway!"
+            }
+            buttonText={
+              LanguageTranslation("TOOLTIP_SPROUTS_CTA", language) || "Next"
+            }
+            onClose={onCloseSprotsTooltip}
+            arrowPosition={TooltipArrowPosition.RIGHT_TOP}
+          />
+        </View>
+      )}
+      {tooltipStep === TooltipStep.COMPOST && (
+        <TooltipOveraly
+          style={{
+            height: hasDynamicIsland()
+              ? defaultHeaderHeight - 5
+              : defaultHeaderHeight,
           }}
         />
       )}
     </View>
   );
 };
-const screenDimensions = Dimensions.get("window");
 const styles = StyleSheet.create({
-
   featuredforsmallDevice: {
     width: "100%",
     paddingVertical: 16,
@@ -114,7 +157,7 @@ const styles = StyleSheet.create({
     opacity: 0,
     ...Typography.gilroysemi_24_line28,
   },
-    featured: {
+  featured: {
     width: "100%",
     paddingVertical: 16,
     paddingHorizontal: "10%",

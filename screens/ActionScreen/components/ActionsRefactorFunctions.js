@@ -137,7 +137,7 @@ export const HandlePressShare = async (
     body: JSON.stringify({
       branch_key:
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-        Constants?.manifest?.extra?.branchApiKey,
+        Constants?.expoConfig?.extra?.branchApiKey,
       data: {
         admin_title: data?.action?.name + "-" + loggedInUserId,
         feature: "action_detail",
@@ -193,7 +193,7 @@ export const HandlePressShareStatusesModal = async (
     body: JSON.stringify({
       branch_key:
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-        Constants?.manifest?.extra?.branchApiKey,
+        Constants?.expoConfig?.extra?.branchApiKey,
       data: {
         admin_title: data?.action?.name + "-" + loggedInUserId,
         feature: "completed_action",
@@ -297,7 +297,7 @@ export const HandlePressStep = async (
       body: JSON.stringify({
         branch_key:
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-          Constants?.manifest?.extra?.branchApiKey,
+          Constants?.expoConfig?.extra?.branchApiKey,
         data: {
           $og_title: data?.action?.localeStrings?.title,
           $og_description: data?.action?.localeStrings?.description,

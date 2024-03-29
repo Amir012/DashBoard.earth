@@ -1,5 +1,12 @@
 import React from "react";
-import { View, StyleSheet, Text, FlatList, TouchableOpacity, Pressable } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  Pressable,
+} from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
@@ -9,16 +16,15 @@ import OneTimeActionButton from "../components/OneTimeActionButton";
 import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
 
 interface Props {
-  Action_Tapped_Analytics:()=>void;
+  Action_Tapped_Analytics: () => void;
   onPressCompostAction: (item: any) => void;
-  onPressEWasteAction: (item:any) => void;
-  OnPressOHMAction: (item:any) => void;
+  onPressEWasteAction: (item: any) => void;
+  OnPressOHMAction: (item: any) => void;
   OnPressPlantBased: (item: any) => void;
   handlePlantBaseActionCompleteion: (item: any) => void;
-  TrackingTooltipState?:boolean;
+  TrackingTooltipState?: boolean;
   handleTransitCompleteion: (item: any) => void;
   handleCompostCompleteion: (item: any) => void;
-  onCloseCompostTooltip:()=>void;
   OnpressTransitAction: (item: any) => void;
   CompostNoCompleteion?: any;
   CompostLoading?: boolean;
@@ -30,11 +36,6 @@ interface Props {
   TranitNoCompleteion?: any;
   TransitLoading: boolean;
   PlantLoading: boolean;
-  isTooltipActive: boolean;
-  isTooltipActiveforSprout:boolean;
-  Tooltiptitle?:any;
-  Tooltipbody?:any;
-  TooltipbuttonText?:any;
   YesText?: any;
   NoText?: any;
 }
@@ -48,14 +49,9 @@ const TrackingActions: React.FC<Props> = ({
   OnPressPlantBased,
   handlePlantBaseActionCompleteion,
   handleCompostCompleteion,
-  onCloseCompostTooltip,
   handleTransitCompleteion,
   TrackingTooltipState,
   CompostNoCompleteion,
-  Tooltiptitle,
-  Tooltipbody,
-  TooltipbuttonText,
-  isTooltipActiveforSprout,
   PlantLoading,
   TransitLoading,
   PlantBaseActionCompleteion,
@@ -65,7 +61,6 @@ const TrackingActions: React.FC<Props> = ({
   DailyActionData,
   OnetimeData,
   TranitNoCompleteion,
-  isTooltipActive,
   YesText,
   NoText,
 }) => {
@@ -88,10 +83,7 @@ const TrackingActions: React.FC<Props> = ({
       }
     });
   };
-  const handleCompostTooltip=()=>{
-    onCloseCompostTooltip();
-  }
-  const renderItem = ({ item }: { item: any }) => {
+  const renderItem = ({ item}: { item: any }) => {
     const {
       id,
       rewardAmount,
@@ -103,7 +95,7 @@ const TrackingActions: React.FC<Props> = ({
       callToAction,
     } = item;
     return (
-      <>
+      <View key={id}>
         {dataTags.includes("plant-based-meals") && onBoardingCompleted ? (
           <OptionStackButton
             TrackingTooltipState={TrackingTooltipState}
@@ -126,7 +118,7 @@ const TrackingActions: React.FC<Props> = ({
             OnPressNo={() => handlePlantBaseActionCompleteion(item)}
             YesText={YesText}
             NoText={NoText}
-            key={id}
+            key={`optionstack-plant-based-${id}`}
           />
         ) : dataTags.includes("transit-action") && onBoardingCompleted ? (
           <OptionStackButton
@@ -148,7 +140,7 @@ const TrackingActions: React.FC<Props> = ({
             }
             onPress={() => handleNavigation(item)}
             OnPressNo={() => handleTransitCompleteion(item)}
-            key={id}
+            key={`optionstack-transit-${id}`}
             YesText={YesText}
             NoText={NoText}
           />
@@ -172,7 +164,7 @@ const TrackingActions: React.FC<Props> = ({
             }
             onPress={() => handleNavigation(item)}
             OnPressNo={() => handleCompostCompleteion(item)}
-            key={id}
+            key={`optionstack-mvp-${id}`}
             YesText={YesText}
             NoText={NoText}
           />
@@ -188,11 +180,11 @@ const TrackingActions: React.FC<Props> = ({
             }
             completed={actionCompleted ?? false}
             onPress={() => handleNavigation(item)}
-            key={id}
+            key={`trackstack-${id}`}
           />
         )}
         <SectionSeparator />
-      </>
+      </View>
     );
   };
   const renderItemOnetime = ({ item }: { item: any }) => {
@@ -207,10 +199,10 @@ const TrackingActions: React.FC<Props> = ({
     } = item;
 
     return (
-      <>
+      <View key={id}>
         {onBoardingCompleted ? (
           <OneTimeActionButton
-          TrackingTooltipState={TrackingTooltipState}
+            TrackingTooltipState={TrackingTooltipState}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
             subTitleText={
@@ -220,11 +212,11 @@ const TrackingActions: React.FC<Props> = ({
             completed={actionCompleted}
             onPress={() => handleNavigation(item)}
             callToAction={callToAction}
-            key={id}
+            key={`onetime-action-${id}`}
           />
         ) : (
           <TrackStackButton
-          TrackingTooltipState={TrackingTooltipState}
+            TrackingTooltipState={TrackingTooltipState}
             loading={false}
             CompostActionIcon={onBoardingCompleted}
             titleText={localeString?.title}
@@ -234,57 +226,28 @@ const TrackingActions: React.FC<Props> = ({
             }
             completed={actionCompleted ?? false}
             onPress={() => handleNavigation(item)}
-            key={id}
+            key={`track-stack-${id}`}
           />
         )}
         <SectionSeparator />
-      </>
+      </View>
     );
   };
 
   return (
-    <View
-      style={[
-        { marginTop: 15, backgroundColor: Colors.white },
-        isTooltipActiveforSprout ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.01)" } : null,
-      ]}
-    >
+    <View style={[{ marginTop: 15, backgroundColor: Colors.white }]}>
       <View style={styles.container}>
-       <TrackButtonsSection titleText={DailyAction}>
-          <FlatList
-          contentContainerStyle={{paddingHorizontal:15}}
-            data={DailyActionData}
-            renderItem={({ item }) => renderItem({ item })}
-            keyExtractor={(item) => item.id}
-          />
+        <TrackButtonsSection titleText={DailyAction}>
+          {DailyActionData.map((item: any) => {
+            return renderItem({ item });
+          })}
           <SectionSeparator />
         </TrackButtonsSection>
-        <View style={[isTooltipActive ? { zIndex: 1,backgroundColor: "rgba(37, 55, 56, 0.5)" } : null,{}]}>
-        {isTooltipActive && (
-          <View
-           style={{position: "absolute",zIndex: 1, right: 30}}
-           >
-            <TrackTooltip
-              title={Tooltiptitle}
-              body={Tooltipbody}
-              buttonText={TooltipbuttonText}
-              onClose={handleCompostTooltip}
-              arrowPosition={TooltipArrowPosition.RIGHT_TOP}
-              OneTimeAction={true}
-            />
-            
-          </View>
-        )}
-        {/* <Pressable style={{zIndex:9999,position:'absolute',top:'-150%'}} onPress={()=>{alert("111")}}><Text>12222</Text></Pressable> */}
-       <TrackButtonsSection titleText={OneTimeActionText}>
-          <FlatList
-            contentContainerStyle={{paddingHorizontal:15}}
-            data={OnetimeData}
-            renderItem={({ item }) => renderItemOnetime({ item })}
-            keyExtractor={(item) => item.id}
-          />
+        <TrackButtonsSection titleText={OneTimeActionText}>
+          {DailyActionData.map((item: any) => {
+            return renderItemOnetime({ item });
+          })}
         </TrackButtonsSection>
-        </View>
       </View>
     </View>
   );
@@ -300,7 +263,6 @@ const styles = StyleSheet.create({
   },
   container: {
     width: "100%",
-    // paddingHorizontal: 15,
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
   featuredforsmallDevice: {

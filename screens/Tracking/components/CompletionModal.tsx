@@ -13,8 +13,8 @@ interface Props {
     handlePlantBasedModal?:()=>void;
     handleTransitModal?:()=>void;
     loading?:boolean;
-    PlantBasedCompleteion:boolean;
-    TransitCompleteion:boolean;
+    PlantBasedCompleteion?:boolean;
+    TransitCompleteion?:boolean;
     OHMModal?:any;
   }
   
