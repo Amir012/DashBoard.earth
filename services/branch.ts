@@ -12,7 +12,7 @@ class BranchService {
             body: JSON.stringify({
               branch_key:
                 Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-                Constants?.manifest?.extra?.branchApiKey,
+                Constants?.expoConfig?.extra?.branchApiKey,
               channel: "compost-MVP",
               feature: "in-app-referral",
               campaign: "compost-MVP-referral",

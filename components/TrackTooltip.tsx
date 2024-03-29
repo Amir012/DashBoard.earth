@@ -1,10 +1,11 @@
 import React, { useCallback } from "react";
 
 import Colors from "constants/Colors";
-import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
+import { View, StyleSheet, Text, TouchableOpacity, ViewStyle } from "react-native";
 import TooltipTopArrow from "assets/svg/TooltipTopArrow.svg";
 import TooltipTopArrow1 from "assets/svg/TooltipTopArrow1.svg";
 import Typography from "constants/Typography";
+import { V } from "@storybook/react-native/dist/View-425d6066";
 export enum TooltipArrowPosition {
   LEFT_TOP = "left-top",
   RIGHT_TOP = "right-top",
@@ -18,8 +19,28 @@ interface Props {
   body: string;
   buttonText: string;
   arrowPosition?: TooltipArrowPosition;
-  OneTimeAction?:boolean;
+  OneTimeAction?: boolean;
 }
+
+interface TooltipOveralyProps {
+  style?: ViewStyle;
+}
+
+export const TooltipOveraly = ({style}: TooltipOveralyProps) => {
+  return (
+    <View
+      style={[
+        {
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          backgroundColor: "rgba(37, 55, 56, 0.8)",
+        }, style
+      ]}
+    />
+  );
+};
 
 const TrackTooltip = ({
   onClose,
@@ -27,7 +48,7 @@ const TrackTooltip = ({
   title,
   body,
   buttonText,
-  OneTimeAction
+  OneTimeAction,
 }: Props) => {
   const getArrowPosition = useCallback(() => {
     switch (arrowPosition) {
@@ -36,9 +57,9 @@ const TrackTooltip = ({
       case TooltipArrowPosition.RIGHT_TOP:
         return { top: -18, right: 18 };
       case TooltipArrowPosition.LEFT_BOTTOM:
-        return { bottom: -23, left: 18, transform: [{ rotate: '180deg' }], };
+        return { bottom: -23, left: 18, transform: [{ rotate: "180deg" }] };
       case TooltipArrowPosition.RIGHT_BOTTOM:
-        return { bottom: -23, right: 18, transform: [{ rotate: '180deg' }], };
+        return { bottom: -23, right: 18, transform: [{ rotate: "180deg" }] };
       default:
         return { top: 0, left: 18 };
     }
@@ -48,7 +69,13 @@ const TrackTooltip = ({
 
   return (
     <View style={styles.container}>
-      <View style={OneTimeAction?styles.tooltipContainerForOneTimeAction:styles.tooltipContainer}>
+      <View
+        style={
+          OneTimeAction
+            ? styles.tooltipContainerForOneTimeAction
+            : styles.tooltipContainer
+        }
+      >
         <View style={styles.compostActionToolTip}>
           <View>
             <Text style={styles.compostActionToolTipHeader}>{title}</Text>
@@ -101,7 +128,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderColor: "#9B9B9B",
     borderWidth: 1,
-    paddingBottom:10,
+    paddingBottom: 10,
   },
   arrowContainer: { flexDirection: "row", width: 240 },
   compostActionToolTip: {
@@ -124,13 +151,18 @@ const styles = StyleSheet.create({
   compostActionToolTipBody: {
     paddingTop: 8,
   },
-  compostActionToolTipBodyText: { paddingHorizontal:9,textAlign: "left",...Typography.gilorymedium_14_line18,color:Colors.primaryGround900 },
+  compostActionToolTipBodyText: {
+    paddingHorizontal: 9,
+    textAlign: "left",
+    ...Typography.gilorymedium_14_line18,
+    color: Colors.primaryGround900,
+  },
   compostActionToolTipAction: { paddingTop: 12 },
   compostActionToolTipButton: {
     paddingVertical: 8,
     paddingHorizontal: 25,
     borderRadius: 30,
-    width:150,
+    width: 150,
     backgroundColor: Colors.primaryGround900,
     alignSelf: "center",
     justifyContent: "center",

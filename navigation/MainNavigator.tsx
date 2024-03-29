@@ -220,7 +220,7 @@ const MainNavigation = ({ navigation }: Props) => {
   const parseDeepLink = async (link: string) => {
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-      Constants?.manifest?.extra?.branchApiKey;
+      Constants?.expoConfig?.extra?.branchApiKey;
     const options = { method: "GET", headers: { accept: "application/json" } };
     fetch(
       `https://api2.branch.io/v1/url?url=${link}&branch_key=${branch_key}`,
@@ -428,7 +428,7 @@ const MainNavigation = ({ navigation }: Props) => {
   const handleVersionCheck = async () => {
     let appJSONVersion =
       Constants?.manifest2?.extra?.expoClient?.version ||
-      Constants?.manifest?.extra?.expoClient?.version;
+      Constants?.expoConfig?.extra?.expoClient?.version;
     let isoVersion = data?.appConstants?.nodes?.find(
       (version: any) => version?.name === "ios-version"
     );
