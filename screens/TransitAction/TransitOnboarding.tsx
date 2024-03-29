@@ -36,7 +36,6 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
         userId: loggedInUserId,
         actionId: actionId,
       },
-      refetchQueries: [All_Track_Action],
     }).then((res)=>{
       navigation.replace("TrackingRoot", {
         screen: "Track",
