@@ -138,7 +138,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     ohmConnectAction,
     ohmConnectActionExist,
     ohmConnectUserAction,
-    PlantMealUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
 
@@ -488,6 +487,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setTransitLoading(false);
     setPlantBaseLoading(false);
   };
+
   const handleCompostedAction = async (item: any) => {
     setCompostLoading(true);
     if (
@@ -808,7 +808,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading || compostLoading || isLoading || ActionsLoading ? (
+      {!showTrackingTooltip && (loading || compostLoading || isLoading || ActionsLoading) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
