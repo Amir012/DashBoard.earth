@@ -1,5 +1,15 @@
 import React, { useEffect, useRef } from "react";
-import { View,Text,TouchableOpacity,ScrollView,Image,Dimensions,TextInput,Keyboard,BackHandler } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  Image,
+  Dimensions,
+  TextInput,
+  Keyboard,
+  BackHandler,
+} from "react-native";
 import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { styles } from "./styles";
@@ -16,17 +26,17 @@ interface Props {
   route: any;
 }
 
-const OrderedList = ({ items }:{items?:any}) => {
+const OrderedList = ({ items }: { items?: any }) => {
   return (
     <View style={styles.container}>
       {items.map((item, index) => (
         <View key={index} style={styles.rowDescription}>
           <Text style={styles.number}>{index + 1}.</Text>
           <View style={styles.description}>
-        <Text numberOfLines={3} style={styles.textDescription}>
-          {item}
-        </Text>
-      </View>
+            <Text numberOfLines={3} style={styles.textDescription}>
+              {item}
+            </Text>
+          </View>
         </View>
       ))}
     </View>
@@ -39,7 +49,11 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   const textInput = useRef<TextInput>(null);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
-  const listItems = [LanguageTranslation("REWARDS_BODY_1",language), LanguageTranslation("REWARDS_BODY_2",language), LanguageTranslation("REWARDS_BODY_3",language)];
+  const listItems = [
+    LanguageTranslation("REWARDS_BODY_1", language),
+    LanguageTranslation("REWARDS_BODY_2", language),
+    LanguageTranslation("REWARDS_BODY_3", language),
+  ];
   useEffect(() => {
     if (getDefaultTab) {
       setDefaultTab(false);
@@ -112,10 +126,12 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
-  const handleNavigation=()=>{
-    const url = LanguageTranslation("REWARD_COMPONENT_URL", language) || "https://en.wikipedia.org/wiki/Prize";
-    navigation.navigate("Learn",{params:url})
-  }
+  const handleNavigation = () => {
+    const url =
+      LanguageTranslation("REWARD_COMPONENT_URL", language) ||
+      "https://en.wikipedia.org/wiki/Prize";
+    navigation.navigate("Learn", { params: url });
+  };
   return (
     <View style={styles.containerScreen}>
       <View style={{ flex: 1 }}>
@@ -136,11 +152,15 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
               </View>
             </View>
             <RewardBox
-            dateText={LanguageTranslation("REWARDS_DATE", language)}
-            heading={LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
-            or={LanguageTranslation("REWARDS_OR", language)}
-            endText={LanguageTranslation("REWARDS_PRIZE_OPTIONS", language)}
-            Onpress={handleNavigation}/>
+              dateText={LanguageTranslation("REWARDS_DATE", language)}
+              heading={LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              )}
+              or={LanguageTranslation("REWARDS_OR", language)}
+              endText={LanguageTranslation("REWARDS_PRIZE_OPTIONS", language)}
+              Onpress={handleNavigation}
+            />
             <View style={styles.containerBody}>
               <View style={styles.rowHeaderDescription}>
                 <Text style={styles.textSubheader}>
@@ -156,10 +176,24 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
             </View>
             <View style={styles.invitePlaceholder}>
               <InviteUsers
-                buttonText={LanguageTranslation("COMPOST_MVP_INVITE_CTA",language)}
-                headerText={LanguageTranslation("COMPOST_MVP_INVITE_HEADER",language)}
-                subHeaderText={LanguageTranslation("COMPOST_MVP_INVITE_BODY",language)}
-                onInvitePress={() => {analyticsService.track({event: "MVP_rewards_tab_invite_clicked link",userId: loggedInUserId,});}}
+                buttonText={LanguageTranslation(
+                  "COMPOST_MVP_INVITE_CTA",
+                  language
+                )}
+                headerText={LanguageTranslation(
+                  "COMPOST_MVP_INVITE_HEADER",
+                  language
+                )}
+                subHeaderText={LanguageTranslation(
+                  "COMPOST_MVP_INVITE_BODY",
+                  language
+                )}
+                onInvitePress={() => {
+                  analyticsService.track({
+                    event: "MVP_rewards_tab_invite_clicked link",
+                    userId: loggedInUserId,
+                  });
+                }}
               />
             </View>
           </View>

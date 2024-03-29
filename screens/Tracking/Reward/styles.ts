@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
   },
   actionView: {
     width: "95%",
-    height: 178,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
@@ -40,7 +39,6 @@ export const styles = StyleSheet.create({
   },
   gradient: {
     width: "100%",
-    height: "100%",
     borderRadius: 8,
   },
   animatedView: {
