@@ -467,8 +467,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         await storageService.setAccessToken(accessToken);
         await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
-        let climate_interset: any =
-        await storageService.getClimateInterest();
+        let climate_interset: any = await storageService.getClimateInterest();
         climate_interset = JSON.parse(climate_interset);
         syncTimezone();
         client.writeQuery({
@@ -578,7 +577,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           await Updatecharactertistic({
             variables: {
-              id: userData?.getCurrentUser?.userSetting?.user?.userCharacteristic?.id,
+              id: userData?.getCurrentUser?.userSetting?.user
+                ?.userCharacteristic?.id,
               climateInterest: climate_interset,
             },
           });
@@ -778,18 +778,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only");
       }
-      await LoginManager.logInWithPermissions(["public_profile", "email"])
-        .then(async (result: any) => {
-          if (result.isCancelled) {
-            setFaceBookLoading(false);
-          } else {
-            setFaceBookLoginSuccess(true);
-          }
-        })
-        .catch((e) => {
+      try {
+        const result = await LoginManager.logInWithPermissions([
+          "public_profile",
+          "email",
+        ]);
+
+        if (result.isCancelled) {
           setFaceBookLoading(false);
-          console.log("Facebook Error", e);
-        });
+        } else {
+          setFaceBookLoginSuccess(true);
+        }
+      } catch (e) {
+        setFaceBookLoading(false);
+        console.log("Facebook Error", e);
+      }
     } catch (e) {
       setFaceBookLoading(false);
       console.log("Error", e);

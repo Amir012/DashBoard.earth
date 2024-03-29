@@ -183,46 +183,47 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const handleFaceBookLoginSuccess = async () => {
+    let User: any;
+    if (Platform.OS === "android") {
+      let token = await AccessToken.getCurrentAccessToken();
+      const response = await fetch(
+        "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
+          token?.accessToken
+      );
+      User = await response.json();
+      setEmail(User?.email);
+    }
+    const currentProfile = await Profile.getCurrentProfile();
+
+    if (currentProfile) {
+      setFirstName(currentProfile?.firstName || User?.first_name);
+      setLastName(currentProfile?.lastName || User?.last_name);
+      setEmail(currentProfile?.email || User?.email);
+      const response = await SocialLogin({
+        variables: {
+          email: currentProfile?.email || User?.email,
+          socialType: "FACEBOOK",
+          socialid: currentProfile?.userID,
+        },
+      });
+      await storageService.setAccessToken(
+        response?.data?.socialSignon?.result?.apitoken?.accessToken
+      );
+      await storageService.setUserId(
+        response?.data?.socialSignon?.result?.apitoken?.userId
+      );
+      syncTimezone();
+      setSourceLogin("Facebook");
+      setFaceBookLoginSuccess(false);
+    } else {
+      setFaceBookLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (faceBookLoginSuccess) {
-      (async () => {
-        let User: any;
-        if (Platform.OS === "android") {
-          let token = await AccessToken.getCurrentAccessToken();
-          const response = await fetch(
-            "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
-              token?.accessToken
-          );
-          User = await response.json();
-          setEmail(User?.email);
-        }
-        await Profile.getCurrentProfile().then(function (currentProfile) {
-          if (currentProfile) {
-            setFirstName(currentProfile?.firstName || User?.first_name);
-            setLastName(currentProfile?.lastName || User?.last_name);
-            setEmail(currentProfile?.email || User?.email);
-            SocialLogin({
-              variables: {
-                email: currentProfile?.email || User?.email,
-                socialType: "FACEBOOK",
-                socialid: currentProfile?.userID,
-              },
-            }).then(async (response: any) => {
-              await storageService.setAccessToken(
-                response?.data?.socialSignon?.result?.apitoken?.accessToken
-              );
-              await storageService.setUserId(
-                response?.data?.socialSignon?.result?.apitoken?.userId
-              );
-              syncTimezone();
-            });
-            setSourceLogin("Facebook");
-            setFaceBookLoginSuccess(false);
-          } else {
-            setFaceBookLoading(false);
-          }
-        });
-      })();
+      handleFaceBookLoginSuccess();
     }
   }, [faceBookLoginSuccess]);
 
@@ -235,17 +236,21 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only");
       }
-      await LoginManager.logInWithPermissions(["public_profile", "email"])
-        .then(async (result: any) => {
-          if (result.isCancelled) {
-            setFaceBookLoading(false);
-          } else {
-            setFaceBookLoginSuccess(true);
-          }
-        })
-        .catch((e) => {
+
+      try {
+        const result = await LoginManager.logInWithPermissions([
+          "public_profile",
+          "email",
+        ]);
+        if (result.isCancelled) {
           setFaceBookLoading(false);
-        });
+        } else {
+          setFaceBookLoginSuccess(true);
+        }
+      } catch (e) {
+        console.log(e);
+        setFaceBookLoading(false);
+      }
     } catch (e) {
       setFaceBookLoading(false);
     }
@@ -264,29 +269,26 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (
-      socialLoginError?.toString() ===
-      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"
+      socialLoginError?.toString().endsWith("EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE")
     ) {
       alert("You already registered with this email address on Google");
       reloadingFalse();
     } else if (
-      socialLoginError?.toString() ===
-      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"
+      socialLoginError?.toString().endsWith("EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK")
     ) {
       alert("You already registered with this email address on Facebook");
       reloadingFalse();
     } else if (
-      socialLoginError?.toString() ===
-      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+      socialLoginError?.toString().endsWith("EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE")
     ) {
       alert("You already registered with this email address on Apple");
       reloadingFalse();
     } else if (
-      socialLoginError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL"
+      socialLoginError?.toString().endsWith("SOCIALID_EXISTS_DIFF_EMAIL")
     ) {
       alert("You already registered with this email on other platform");
       reloadingFalse();
-    } else if (socialLoginError?.toString() === "Error: ACCOUNT_NOT_EXISTS") {
+    } else if (socialLoginError?.toString().endsWith("ACCOUNT_NOT_EXISTS")) {
       alert(
         LanguageTranslation("SOCIAL_LOG_IN_NO_ACCOUNT_SUB_TITLE", language)
       );
@@ -815,14 +817,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               ParamsList?.link
             );
             if (path) {
-              if(path==="compost_mvp"){
+              if (path === "compost_mvp") {
                 navigation.replace("TrackingRoot", {
                   screen: "Track",
                 });
-              }
-              else{
-              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
-              linkTo(pathWithSlash);
+              } else {
+                const pathWithSlash = path.startsWith("/") ? path : "/" + path;
+                linkTo(pathWithSlash);
               }
             } else {
               navigation.reset({
@@ -849,8 +850,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       >
         <ScrollView
           style={styles.LoginIn_scrollview}
-          // contentContainerStyle={styles.scrollViewContainer}
-          // keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           bounces={false}
         >

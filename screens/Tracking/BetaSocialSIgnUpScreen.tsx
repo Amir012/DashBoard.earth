@@ -747,18 +747,20 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only");
       }
-      await LoginManager.logInWithPermissions(["public_profile", "email"])
-        .then(async (result: any) => {
-          if (result.isCancelled) {
-            setFaceBookLoading(false);
-          } else {
-            setFaceBookLoginSuccess(true);
-          }
-        })
-        .catch((e) => {
+      try
+      {
+        const result = await LoginManager.logInWithPermissions(["public_profile", "email"]);
+        if (result.isCancelled) {
           setFaceBookLoading(false);
-          console.log("Facebook Error", e);
-        });
+        } else {
+          setFaceBookLoginSuccess(true);
+        }
+      }
+      catch(e)
+      {
+        setFaceBookLoading(false);
+        console.log("Facebook Error", e);
+      }
     } catch (e) {
       setFaceBookLoading(false);
       console.log("Error", e);
@@ -768,7 +770,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const googleLogin = async () => {
     setGoogleLoading(true);
     setSocialLoginPlatform("Google");
-    signIn();
+    await signIn();
   };
 
   const handleTermsPress = () => {
