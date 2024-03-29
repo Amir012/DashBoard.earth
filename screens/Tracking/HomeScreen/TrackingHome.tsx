@@ -281,10 +281,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useDelayedMountHook(() => {
     handleNotificationPermissions();
   });
-  const Action_Tapped_Analytics = () => {
+  const Action_Tapped_Analytics = (item:any) => {
     analyticsService.track({
-      event: "clicked_action_on_track_tab",
+      event: "action_tapped",
       userId: loggedInUserId,
+      eventProperties: {
+        action_name: item?.name || "",
+        recurring: item?.isRecurring,
+      },
     });
   };
   useEffect(() => {
@@ -389,6 +393,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setTransitModal(true);
       UpdatePlantBasedUserAction(UserAction, item);
     } else {
+      Action_Tapped_Analytics(item);
       navigation.navigate("TransitOnBoarding", item);
     }
   };
@@ -405,6 +410,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setPlantBaseModal(true);
       UpdatePlantBasedUserAction(UserAction, item);
     } else {
+      Action_Tapped_Analytics(item);
       navigation.navigate("PlantBasedOnboarding", item);
     }
   };
@@ -503,6 +509,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         compostUserAction: compostUserAction,
         mvpTrackExists: mvpTrackExists,
       });
+      Action_Tapped_Analytics(item);
       setCompostLoading(false);
       navigation.navigate("CompostOnboardingForkScreen");
     }
@@ -734,7 +741,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
-
+  
   const updateTrackingState = () => {
     setTrackingState({
       mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
@@ -751,6 +758,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleEWasteAction = (item: any) => {
+    Action_Tapped_Analytics(item);
     updateTrackingState();
     setEWasteValue(item);
     if (eWasteUserActionExist) {
@@ -761,6 +769,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleElectricityAction = (item: any) => {
+    Action_Tapped_Analytics(item);
     updateTrackingState();
     setEnergyBillValue(item);
     if (ohmConnectActionExist) {
@@ -845,7 +854,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "ONE_TIME_ACTIONS_HEADER",
                   language
                 )}
-                Action_Tapped_Analytics={Action_Tapped_Analytics}
                 OnetimeData={nonRecurringActions}
                 onPressEWasteAction={handleEWasteAction}
                 OnPressOHMAction={handleElectricityAction}
