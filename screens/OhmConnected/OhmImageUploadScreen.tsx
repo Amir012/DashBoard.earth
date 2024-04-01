@@ -89,13 +89,16 @@ const OhmImageUploadScreen = ({ route }: props) => {
       eventProperties: {
         action_name:getEnergyBillValue?.name || "E-Waste",
         recurring:getEnergyBillValue?.isRecurring||"false",
-        yes_or_no:"no",
+        yes_or_no:"Yes",
       },
       userId: loggedInUserId,
     });
     analyticsService.track({
-      event: "closed_ohmconnect_nice_work_modal",
+      event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
+      eventProperties: {
+        action_name:getEnergyBillValue?.name,
+      },
     });
     navigation.reset({
       index: 0,

@@ -37,6 +37,7 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
     await AsyncStorage.removeItem("pagination");
     await AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem('currentDateForTransit');
+    AsyncStorage.removeItem('currentDateForCompost');
     AsyncStorage.removeItem('currentDate');
     await AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({

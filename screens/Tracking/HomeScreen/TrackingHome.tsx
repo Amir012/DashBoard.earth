@@ -86,6 +86,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const [CompostLoading, setCompostLoading] = useState(false);
+  const [CompostData,setCompostData]=useState();
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const setEWasteValue = useSetRecoilState(setEWaste);
@@ -115,7 +116,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
   const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
   const [TransitLoading, setTransitLoading] = useState(false);
-
+  const [PlantBasedData,setPlantBasedData]=useState();
+  const [TransitData,setTransitData]=useState();
+  
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -380,7 +383,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setNotificationModal(false);
   };
   const handleTransitAction = async (item: any) => {
-    console.log(item);
+    setTransitData(item)
     let UserAction = null;
     if (item?.onBoardingCompleted === true) {
       item?.userActions?.map((data: any) => {
@@ -407,6 +410,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       Logged_climate_action_Analytic(item, "yes");
       setPlantBaseLoading(true);
+      setPlantBasedData(item);
       setPlantBaseModal(true);
       UpdatePlantBasedUserAction(UserAction, item);
     } else {
@@ -499,8 +503,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostedAction = async (item: any) => {
-    console.log(item);
-
+    setCompostData(item)
     setCompostLoading(true);
     if (
       compostUserAction &&
@@ -769,7 +772,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleEWasteAction = (item: any) => {
-    console.log(item);
     Action_Tapped_Analytics(item);
     updateTrackingState();
     setEWasteValue(item);
@@ -792,8 +794,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
   const handleTransitModal = () => {
     analyticsService.track({
-      event: "closed_transit_nice_work_modal",
+      event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
+      eventProperties:{
+        action_name:TransitData?.name,
+      }
     });
     setTransitModal(false);
   };
@@ -801,6 +806,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
+      eventProperties:{
+        action_name:PlantBasedData?.name,
+      }
     });
     setPlantBaseModal(false);
   };
@@ -809,6 +817,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
+      eventProperties:{
+        action_name:CompostData?.name,
+      }
     });
     setCompostComplete(value);
     setMeTabModal(false);
