@@ -85,9 +85,16 @@ const ImageUploadScreen = ({ route }: props) => {
       eventProperties: {
         action_name:getEasteValue?.name || "E-Waste",
         recurring:getEasteValue?.isRecurring||"false",
-        yes_or_no:"no",
+        yes_or_no:"Yes",
       },
       userId: loggedInUserId,
+    });
+    analyticsService.track({
+      event: "MVP_nice_work_modal_left",
+      userId: loggedInUserId,
+      eventProperties: {
+        action_name:getEasteValue?.name,
+      },
     });
     analyticsService.track({
       event: "photo_submitted_ewaste",

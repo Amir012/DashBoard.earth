@@ -84,6 +84,7 @@ const LogoutModal: React.FC<Props> = ({
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem('currentDateForTransit');
+    AsyncStorage.removeItem('currentDateForCompost');
     AsyncStorage.removeItem('currentDate');
     setCompostTrack(false);
     setCompostTrackData(null)
