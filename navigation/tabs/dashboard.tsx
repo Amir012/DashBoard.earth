@@ -17,7 +17,7 @@ const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
   return (
-    <DashboardStack.Navigator initialRouteName="MyDashboard">
+    <DashboardStack.Navigator initialRouteName="UserSettingScreen">
       <DashboardStack.Screen
         name="MyDashboard"
         component={YouScreen}
