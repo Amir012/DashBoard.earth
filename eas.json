@@ -13,7 +13,7 @@
   },
   "build": {
     "development": {
-      "channel": "production-534",
+      "channel": "production-535",
       "developmentClient": true,
       "distribution": "internal",
       "env": {
@@ -32,7 +32,7 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-534-final",
+      "channel": "production-535-final",
       "ios": {
         "simulator": false
       },
@@ -46,18 +46,18 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-534",
+      "channel": "production-535",
       "ios": {
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
-        "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "buildType": "app-bundle",
+        "gradleCommand": ":app:bundleRelease"
       }
     },
     "staging": {
-      "channel": "staging-534",
+      "channel": "staging-535",
       "env": {
         "APP_ENV": "staging"
       },
@@ -71,7 +71,7 @@
       }
     },
     "dev": {
-      "channel": "dev-534",
+      "channel": "dev-535",
       "env": {
         "APP_ENV": "dev"
       },
@@ -88,7 +88,7 @@
       "env": {
         "APP_ENV": "storybook"
       },
-      "channel": "storybook-534",
+      "channel": "storybook-535",
       "ios": {
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
@@ -107,7 +107,7 @@
       "developmentClient": true
     },
     "stage-internal": {
-      "channel": "staging-534",
+      "channel": "staging-535",
       "env": {
         "APP_ENV": "staging"
       },
@@ -125,7 +125,7 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-534",
+      "channel": "production-535",
       "ios": {
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
