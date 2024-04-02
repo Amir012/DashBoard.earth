@@ -248,7 +248,7 @@ const FormDownload: React.FC = () => {
             style={styles.formButton}
             labelStyle={{ color: "#FFFF" }}
             label={LanguageTranslation("DONE", language)}
-            onPress={() => navigation.navigate("MyDashboard")}
+            onPress={() => navigation.navigate("UserSettingScreen")}
           />
         </View>
       </ScrollView>

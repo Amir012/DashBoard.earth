@@ -215,16 +215,16 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: (e) => {
                 if (global.meTabClicked) {
                   global.meTabClicked = false;
-                  navigation.replace("MyDashboard");
+                  navigation.replace("UserSettingScreen");
                 } else {
                   if (global.deepLinkBackClick) {
                     global.deepLinkBackClick = false;
                     navigation.reset({
                       index: 0,
-                      routes: [{ name: "MyDashboard" }],
+                      routes: [{ name: "UserSettingScreen" }],
                     });                  
                   } else {
-                    navigation.navigate("MyDashboard");
+                    navigation.navigate("UserSettingScreen");
                   }
                 }
                 setUserAction(true);

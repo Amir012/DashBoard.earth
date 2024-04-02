@@ -5,7 +5,9 @@ import {
   TouchableOpacity,
   Linking,
   ScrollView,
+  Image,
 } from "react-native";
+import { default as ProgressImage } from "react-native-image-progress";
 import { styles } from "./styles";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
@@ -24,6 +26,10 @@ import CustomLanguageButton from "./components/CustomLanguageButton";
 import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
 import LogoutModal from "components/LogoutModal";
 import Colors from "constants/Colors";
+import { CURRENT_USER_DATA } from "modules/Auth";
+import { useQuery } from "@apollo/client";
+import TitleText from "components/TitleText";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
   navigation: any;
@@ -37,6 +43,8 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
   const [meTabModal, setmeTabModal] = useState(false);
+  const [firstLetter, setFirstLetter] = useState();
+  const [secondLetter, setSecondLetter] = useState();
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -136,6 +144,22 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     setmeTabModal(false);
     // setmeTabScreen(false);
   };
+  const { data: userImpactData } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: "network-only",
+  });
+  const handleProfilePicture = () => {
+    navigation.navigate("userAvatarScreen", {
+      userImpactData,
+      loggedInUserId,
+    });
+  };
+  useEffect(() => {
+    if (userImpactData?.getCurrentUser?.displayName) {
+      const array = userImpactData?.getCurrentUser?.displayName?.split(" ");
+      setFirstLetter(array[0]?.charAt(0)?.toUpperCase());
+      setSecondLetter(array[1]?.charAt(0)?.toUpperCase());
+    }
+  }, [userImpactData]);
   return (
     <View style={styles.settingMain}>
       <ScrollView
@@ -148,9 +172,44 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           disable
           onPress={handleBackNavigation}
         />
-        <Text style={styles.userSettingTitle}>
-          {LanguageTranslation("SETTINGS_CAP", languages)}
+        <Text style={styles.youScreenUserName}>
+          {userImpactData?.getCurrentUser?.displayName
+            ? `${LanguageTranslation("HEY", languages)} ${
+                userImpactData?.getCurrentUser?.displayName
+              }`
+            : null}
         </Text>
+
+        <TouchableOpacity
+          style={{ alignSelf: "center", width: 90, height: 90 }}
+          onPress={handleProfilePicture}
+        >
+          {userImpactData?.getCurrentUser?.profilePicture?.url ? (
+            <ProgressImage
+              renderIndicator={() => (
+                <ActivityIndicator color={Colors.boldGreenGround} />
+              )}
+              resizeMode="cover"
+              style={styles.youScreenUserProfile}
+              borderRadius={100}
+              source={{
+                uri: userImpactData?.getCurrentUser?.profilePicture?.url,
+              }}
+            />
+          ) : (
+            <View style={styles.youScreenNameView}>
+              <TitleText style={styles.nameTitle}>
+                {firstLetter || secondLetter
+                  ? `${firstLetter}${secondLetter}`
+                  : null}
+              </TitleText>
+            </View>
+          )}
+           <Image
+            style={styles.plusButton}
+            source={require("../../assets/images/plusButton.png")}
+          />
+        </TouchableOpacity>
         <View style={{ marginTop: 20 }}>
           <CustomLanguageButton
             language={language}
