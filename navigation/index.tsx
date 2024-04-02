@@ -611,7 +611,13 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      
+      <Stack.Screen
+        name="ExploreWebView"
+        component={PartnerWebView}
+        options={{
+          headerShown: false,
+        }}
+      />
       <Stack.Screen
         name="WebViewEWaste"
         component={WebViewEWaste}

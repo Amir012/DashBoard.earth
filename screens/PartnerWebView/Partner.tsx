@@ -20,6 +20,7 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const insets = useSafeAreaInsets();
   const [NavigationState, setNavigationState] = useState(false);
+  const decodedUrl =route?.params?.params? decodeURIComponent(route?.params?.params)?.slice():null;
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -84,7 +85,7 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
               WebViewRef = WEBVIEW_REF;
             }}
             source={{
-              uri: "https://www.dashboard.earth/partners-2",
+              uri: decodedUrl ?decodedUrl: "https://www.dashboard.earth/partners-2",
             }}
             mediaPlaybackRequiresUserAction={true}
             allowsInlineMediaPlayback={true}

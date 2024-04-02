@@ -205,8 +205,8 @@ export default function TrackingBottomTabNavigator() {
           }}
         />
         <BottomTab.Screen
-          name={"Explore"}
-          component={ActionsNavigator}
+          name={"ExploreWebView"}
+          component={PartnerWebView}
           listeners={({ navigation }) => ({
             tabPress: () => {
               global.modal_previous_screen = "Action_tab";
@@ -214,7 +214,8 @@ export default function TrackingBottomTabNavigator() {
                 global.partnerTabclicked = false;
                 navigation.replace("ActionFirstScreen");
               } else {
-                navigation.navigate("ActionFirstScreen");
+                const url = "https://www.dashboard.earth/discover";
+                navigation.navigate("ExploreWebView",{params:url});
                 analyticsService.track({
                   event: "action_tab_tapped",
                   userId: loggedInUserId,
@@ -233,34 +234,7 @@ export default function TrackingBottomTabNavigator() {
                 LanguageTranslation("NAVBAR_EXPLORE", language) || "Explore"
               }`}</Text>
             ),
-            headerBackground: () => <View style={styles.headerBackground} />,
-            headerTitleContainerStyle: styles.headerTitle,
-            headerTitle: () => (
-              <CompostHeader
-                leftAction={
-                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
-                }
-                rightAction={
-                  <SproutsHeader
-                    SingleSproutCount={LanguageTranslation(
-                      "HOME_POINT_COUNTER_SINGLE",
-                      language
-                    )}
-                    MultipleSproutCount={LanguageTranslation(
-                      "HOME_POINT_COUNTER_MULTIPLE",
-                      language
-                    )}
-                    StreakCount={LanguageTranslation(
-                      "MVP_STREAK_COUNTER",
-                      language
-                    )}
-                    OnpresStreak={handleNavigationStreak}
-                    OnpressSprout={handleNavigationSprout}
-                  />
-                }
-              />
-            ),
-            tabBarHideOnKeyboard: true,
+           headerShown:false,
             tabBarIcon: ({ focused }) =>
               focused ? <ExploreFocused /> : <Explore />,
           }}
