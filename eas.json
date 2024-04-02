@@ -41,7 +41,6 @@
         "gradleCommand": ":app:assembleRelease"
       }
     },
-
     "production": {
       "env": {
         "APP_ENV": "production"
@@ -52,8 +51,8 @@
         "simulator": false
       },
       "android": {
-        "buildType": "app-bundle",
-        "gradleCommand": ":app:bundleRelease"
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
       }
     },
     "staging": {
