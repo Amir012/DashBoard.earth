@@ -10,7 +10,7 @@ import { ActivityIndicator } from "react-native-paper";
 import Screen from "components/Screen";
 import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./styles";
-import ShareIcon from "../../assets/svg/ShareIcon.svg"
+import ShareIcon from "../../assets/svg/ShareIcon.svg";
 interface Props {
   navigation: any;
   route: any;
@@ -19,7 +19,7 @@ interface Props {
 const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const insets = useSafeAreaInsets();
-  const [NavigationState, setNavigationState] = useState(true);
+  const [NavigationState, setNavigationState] = useState(false);
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -29,18 +29,6 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
     domStorageEnabled: true;
     allowFileAccess: false;
   }> | null;
-  console.log(loading)
-  const handleBackNavigation = () => {
-    if (route?.params?.screen) {
-      navigation.navigate("OhmConnectStepsScreen");
-    } else {
-      if (route?.params?.params) {
-        navigation.navigate("Reward");
-      } else {
-        navigation.goBack();
-      }
-    }
-  };
   return (
     <Screen style={styles.container}>
       <View
@@ -53,25 +41,25 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
       >
         <View style={styles.container}>
           <View style={styles.buttonsWrapper}>
-            <TouchableOpacity
-              style={styles.button}
-              onPress={() => {
-                if (NavigationState === true) {
-                  handleBackNavigation();
-                } else {
+            {NavigationState ? (
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => {
                   setNavigationState(false);
                   WebViewRef?.goBack();
-                }
-              }}
-            >
-              <AntDesign
-                name="left"
-                size={24}
-                color={Colors.primaryGround900}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity style={[styles.button,{marginRight:22}]}>
-            <ShareIcon/>
+                }}
+              >
+                <AntDesign
+                  name="left"
+                  size={24}
+                  color={Colors.primaryGround900}
+                />
+              </TouchableOpacity>
+            ) : (
+              <View></View>
+            )}
+            <TouchableOpacity style={[styles.button, { marginRight: 22 }]}>
+              <ShareIcon />
             </TouchableOpacity>
           </View>
         </View>
@@ -92,24 +80,25 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
           )}
           <WebView
             onLoad={() => setLoading(false)}
-            ref={(WEBVIEW_REF) => {WebViewRef = WEBVIEW_REF;}}
+            ref={(WEBVIEW_REF) => {
+              WebViewRef = WEBVIEW_REF;
+            }}
             source={{
               uri: "https://www.dashboard.earth/partners-2",
             }}
-            pagingEnabled
             mediaPlaybackRequiresUserAction={true}
             allowsInlineMediaPlayback={true}
             allowsFullscreenVideo={true}
             domStorageEnabled={true}
             allowFileAccess={false}
             onNavigationStateChange={(navState) => {
-              console.log(navState)
-              setLoading(navState?.loading)
               if (navState?.canGoBack === false) {
-                setNavigationState(true);
-              }
-              else if(navState?.canGoForward===true||navState?.canGoBack===true){
                 setNavigationState(false);
+              } else if (
+                navState?.canGoForward === true ||
+                navState?.canGoBack === true
+              ) {
+                setNavigationState(true);
               }
             }}
           />
