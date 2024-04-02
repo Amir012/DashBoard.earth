@@ -11,6 +11,9 @@ import Screen from "components/Screen";
 import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./styles";
 import ShareIcon from "../../assets/svg/ShareIcon.svg";
+import { sharingService } from "services/sharing";
+import { useQuery } from "@apollo/client";
+import { CURRENT_USER_DATA } from "modules/Auth";
 interface Props {
   navigation: any;
   route: any;
@@ -21,6 +24,19 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
   const insets = useSafeAreaInsets();
   const [NavigationState, setNavigationState] = useState(false);
   const decodedUrl =route?.params?.params? decodeURIComponent(route?.params?.params)?.slice():null;
+  const { data: userData } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: "network-only",
+  });
+  const onPress = async () => {
+    
+    const inviteText =
+    "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
+      sharingService.share(
+        decodedUrl?decodedUrl:"https://www.dashboard.earth/partners-2",
+        `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
+        inviteText
+      );
+  }
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -59,7 +75,7 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
             ) : (
               <View></View>
             )}
-            <TouchableOpacity style={[styles.button, { marginRight: 22 }]}>
+            <TouchableOpacity style={[styles.button, { marginRight: 22 }]} onPress={onPress}>
               <ShareIcon />
             </TouchableOpacity>
           </View>
