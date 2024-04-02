@@ -647,17 +647,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
-
-      updateSprouts();
-      incrementStreak();
-
       await updateCompostUserAction({
         variables: {
           userActionId: compostId,
           actionCompleteDate: dateIs,
         },
       });
-
+      updateSprouts();
+      incrementStreak();
       if (compostUserActionWeek && compostUserActionWeek?.length > 0) {
         let actionWeekIs =
           compostUserActionWeek?.lastActionCompletionWeek ||
