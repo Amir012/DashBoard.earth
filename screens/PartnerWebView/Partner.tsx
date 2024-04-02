@@ -23,18 +23,18 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const insets = useSafeAreaInsets();
   const [NavigationState, setNavigationState] = useState(false);
+  const [url,setUrl]=useState("");
   const decodedUrl =route?.params?.params? decodeURIComponent(route?.params?.params)?.slice():null;
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
-  const onPress = async () => {
-    
-    const inviteText =
+  const inviteText =
     "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
+  const onPress = async () => {
       sharingService.share(
-        decodedUrl?decodedUrl:"https://www.dashboard.earth/partners-2",
+        url?url:decodedUrl?decodedUrl:"https://www.dashboard.earth/partners-2",
         `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
-        inviteText
+        inviteText,
       );
   }
   let WebViewRef: WebView<{
@@ -109,6 +109,7 @@ const PartnerWebView: React.FC<Props> = ({ navigation, route }) => {
             domStorageEnabled={true}
             allowFileAccess={false}
             onNavigationStateChange={(navState) => {
+              setUrl(navState?.url)
               if (navState?.canGoBack === false) {
                 setNavigationState(false);
               } else if (
