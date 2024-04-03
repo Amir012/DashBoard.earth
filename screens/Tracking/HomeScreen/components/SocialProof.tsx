@@ -4,6 +4,7 @@ import CompostMemberAvatars from "components/CompostMemberAvatars"; // Adjust im
 import Typography from "constants/Typography";// Adjust import path as per your project structure
 import Colors from "constants/Colors";
 import {styles} from '../../HomeScreen/styles'
+import useScreenHeight from "components/UserscreenHeight";
 
 interface WeeklyLoggedTextProps {
   filteredData?: any[];
@@ -16,18 +17,19 @@ const WeeklyLoggedText: React.FC<WeeklyLoggedTextProps> = ({
   compostCount,
   Description,
 }) => {
+  const isScreenHeightLessThan700 = useScreenHeight();
+  const value=isScreenHeightLessThan700?28:32
   return (
     <View style={styles.weeklyLoggedText}>
       <CompostMemberAvatars
         members={filteredData}
         totalMembers={compostCount}
-        imageSize={24}
+        imageSize={value}
         imageRadius={30}
         descriptionStyle={[
-          Typography.Beta_terms_condition,
+          Typography.gilorymed_14_line16,
           {
             color: Colors?.primaryGround900,
-            opacity: 0.6,
           },
         ]}
       />
