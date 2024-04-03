@@ -30,6 +30,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 20.8,
   },
+  giloryMedium_20_line26: {
+    fontSize: 20,
+    fontFamily: "gilroy-medium",
+    lineHeight: 26,
+  },
   giloryMedium_16_line21: {
     fontSize: 16,
     fontFamily: "gilroy-medium",
@@ -541,6 +546,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 16.80,
   },
+  gilorymed_14_line16:{
+    fontSize: 14,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16.80,
+  },
   gilroy_medium_3:{
     fontSize: 18,
     fontFamily: "gilroy-medium",
@@ -573,6 +583,11 @@ export default {
     fontSize:12,
     fontFamily:"gilroy-extrabold",
     lineHeight:16,
+  },
+  GiloryEB_27_line_35:{
+    fontSize:27,
+    fontFamily:"gilroy-extrabold",
+    lineHeight:35.10,
   },
   Label: {
     fontSize: 14,
