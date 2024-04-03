@@ -66,7 +66,7 @@ import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import useScreenHeight from "components/UserscreenHeight";
 import { TooltipStep } from "components/CompostActionTooltip";
-import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageCompoent";
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 interface Props {
   navigation: any;
   route: any;
