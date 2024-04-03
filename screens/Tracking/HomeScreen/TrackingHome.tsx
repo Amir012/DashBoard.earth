@@ -1,15 +1,19 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   View,
   Text,
-  Animated,
   Dimensions,
   BackHandler,
   AppState,
   ScrollView,
   Keyboard,
   TextInput,
-  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -34,7 +38,6 @@ import {
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
-import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
@@ -59,17 +62,17 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import TrackingActions from "./components/TrackingActions";
-import TrackTooltip, {
-  TooltipArrowPosition,
-  TooltipOveraly,
-} from "../../../components/TrackTooltip";
+import { TooltipOveraly } from "../../../components/TrackTooltip";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
 import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import useScreenHeight from "components/UserscreenHeight";
-import { TooltipStep } from "components/CompostActionTooltip";
+import { TooltipStep } from "types/tooltip";
+import LargePrimaryButton from "components/LargePrimaryButton";
+import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import TrackActionButton from "screens/Tracking/components/TrackActionButton";
 
 interface Props {
   navigation: any;
@@ -86,7 +89,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const [CompostLoading, setCompostLoading] = useState(false);
-  const [CompostData,setCompostData]=useState();
+  const [CompostData, setCompostData] = useState();
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const setEWasteValue = useSetRecoilState(setEWaste);
@@ -116,9 +119,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
   const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
   const [TransitLoading, setTransitLoading] = useState(false);
-  const [PlantBasedData,setPlantBasedData]=useState();
-  const [TransitData,setTransitData]=useState();
-  
+  const [PlantBasedData, setPlantBasedData] = useState();
+  const [TransitData, setTransitData] = useState();
+
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -145,10 +148,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   } = useTrackActions();
 
   const isScreenHeightLessThan700 = useScreenHeight();
-  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
-    useUserSettings();
+  const { showTrackingTooltip, tooltipStep } = useUserSettings();
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
+  const bottomSheetRef = useRef<BottomSheet>(null);
+
   useEffect(() => {
     if (getDefaultTab) {
       setDefaultTab(false);
@@ -383,7 +387,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setNotificationModal(false);
   };
   const handleTransitAction = async (item: any) => {
-    setTransitData(item)
+    setTransitData(item);
     let UserAction = null;
     if (item?.onBoardingCompleted === true) {
       item?.userActions?.map((data: any) => {
@@ -503,7 +507,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostedAction = async (item: any) => {
-    setCompostData(item)
+    setCompostData(item);
     setCompostLoading(true);
     if (
       compostUserAction &&
@@ -793,9 +797,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
-      eventProperties:{
-        action_name:TransitData?.name,
-      }
+      eventProperties: {
+        action_name: TransitData?.name,
+      },
     });
     setTransitModal(false);
   };
@@ -803,9 +807,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
-      eventProperties:{
-        action_name:PlantBasedData?.name,
-      }
+      eventProperties: {
+        action_name: PlantBasedData?.name,
+      },
     });
     setPlantBaseModal(false);
   };
@@ -814,9 +818,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
-      eventProperties:{
-        action_name:CompostData?.name,
-      }
+      eventProperties: {
+        action_name: CompostData?.name,
+      },
     });
     setCompostComplete(value);
     setMeTabModal(false);
@@ -825,6 +829,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       animated: true,
     });
   };
+
+  const openButtomSheet = useCallback(() => {
+    bottomSheetRef.current?.expand();
+  }, []);
+
+  const snapPoints = useMemo(() => ["25%", "50%", "70%"], []);
 
   return (
     <View style={styles.main_container_CompostHome}>
@@ -860,6 +870,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   }}
                 />
               )}
+            </View>
+            <View style={{paddingHorizontal: 15}}>
+              <LargePrimaryButton
+                titleText={"Tracking actions"}
+                onPress={openButtomSheet}
+              />
             </View>
             <View style={{ paddingHorizontal: 15 }}>
               <TrackingActions
@@ -937,6 +953,25 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </ScrollView>
         </View>
       )}
+      <BottomSheet
+        index={-1}
+        ref={bottomSheetRef}
+        snapPoints={snapPoints}
+        enablePanDownToClose={true}
+      >
+        <BottomSheetView
+          style={{
+            flex: 1,
+            padding: 24,
+          }}
+        >
+          <TrackActionButton
+            titleText="Separate Food Scraps"
+            sproutsCount={1}
+            onPress={openButtomSheet}
+          />
+        </BottomSheetView>
+      </BottomSheet>
       <CompleteionModal
         loggedInUserId={loggedInUserId}
         meTabModal={meTabModal}

@@ -1,4 +1,3 @@
-import ForkNext from "../Tracking/components/ForkNext";
 import { Progress } from "../Tracking/components/HeaderComponent";
 import { storageService } from "services/storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -19,8 +18,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
-import { TooltipStep } from "components/CompostActionTooltip";
-import { useUserSettings } from "context/UserProvider";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,

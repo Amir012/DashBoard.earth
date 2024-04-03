@@ -18,6 +18,8 @@ import MenuIconHeader from "../../../components/MenuIconHeader";
 import SproutsHeader from "../../../components/SproutsHeader";
 import WeeklyLoggedText from "../../../screens/Tracking/HomeScreen/components/SocialProof";
 import { RenderTabs } from "../../../screens/Tracking/HomeScreen/components/ImpactTab";
+import TrackActionButton from "../../../screens/Tracking/components/TrackActionButton";
+
 export default {
   title: "Tracking/Components",
 };
@@ -279,6 +281,26 @@ export const TrackStackButtontsSectionStory = {
           onPress={() => {}}
         />
       </TrackButtonsSection>
+    </View>
+  ),
+};
+
+export const TrackActionButtonStory = {
+  name: "Track action button",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+      }}
+    >
+      <TrackActionButton
+        titleText="Separate Food Scraps"
+        sproutsCount={1}
+        onPress={() => {}}
+      />
     </View>
   ),
 };
