@@ -156,21 +156,18 @@ export const styles = StyleSheet.create({
   },
   featured: {
     width: "100%",
-    paddingVertical: 22,
-    paddingHorizontal: "10%",
-    alignSelf: "center",
-    color: Colors.primaryGround900,
+    marginTop:10,
+    paddingHorizontal: 28,
+    color: Colors.white,
     textAlign: "center",
-    ...Typography.gilroy_semibold28,
+    ...Typography.GiloryEB_27_line_35,
   },
   featuredforsmallDevice:{
     width: "100%",
-    paddingVertical: 12,
-    paddingHorizontal: "10%",
-    alignSelf: "center",
-    color: Colors.primaryGround900,
+    paddingHorizontal: 28,
+    color: Colors.white,
     textAlign: "center",
-    ...Typography.gilroysemi_24_line28,
+    ...Typography.GiloryEB_27_line_35,
   },
   gradient: {
     width: "100%",
@@ -188,16 +185,9 @@ export const styles = StyleSheet.create({
     textAlign:'left'
   },
   weeklyLoggedText: {
-    height: 40,
-    borderRadius: 200,
-    backgroundColor: "#EEEFEF",
-    paddingLeft: 8,
-    paddingRight: 10,
-    alignSelf: "center",
-    justifyContent: "center",
+    height: 32,
     alignItems: "center",
     flexDirection: "row",
-    marginTop: 15,
   },
   weeklyLoggedText_2: {
     height: 40,
@@ -214,8 +204,8 @@ export const styles = StyleSheet.create({
     ...Typography.Beta_terms_condition,
   },
   component_text: {
-    ...Typography.Beta_terms_condition,
-    opacity: 0.6,
+    textTransform:'capitalize',
+    ...Typography.gilorymed_14_line16,
     color: Colors.primaryGround900,
   },
   scrollView: {

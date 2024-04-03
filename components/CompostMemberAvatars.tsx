@@ -22,7 +22,7 @@ interface Props {
   descriptionStyle?: any;
 }
 
-const AVATARS_DISPLAYED = 2;
+const AVATARS_DISPLAYED = 3;
 
 const CompostMemberAvatars: React.FC<Props> = ({
   members,
@@ -41,7 +41,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
         <View
           style={[
             styles.avatarsContainer,
-            { width: (members.length - 2) * (imageSize * 0.6) + imageSize },
+            { width: (members.length - 0.4) * (imageSize * 0.6) + imageSize },
           ]}
         >
           {members?.slice(0, AVATARS_DISPLAYED).map((member, i) => {
@@ -57,7 +57,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
                     height: imageSize + 4,
                     width: imageSize + 4,
                     borderRadius: (imageSize + 4) / 2,
-                    left: i * (imageSize * 0.6),
+                    left: i * (imageSize * 0.8),
                   },
                 ]}
               >
@@ -86,7 +86,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
                   },
                   styles.noAvatar,
                   {
-                    right: i * 10,
+                    right: i * 7,
                     backgroundColor: stringToColor(member?.displayName),
                   },
                 ]}
@@ -120,7 +120,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    paddingLeft:8,
   },
   avatarsContainer: {
     flexDirection: "row",
@@ -135,13 +134,13 @@ const styles = StyleSheet.create({
   imageBackground: {
     justifyContent: "center",
     alignItems: "center",
-    borderColor: Colors.greyBorderColor,
+    borderColor: "#D4E2E1",
     position: "absolute",
     borderWidth: 4,
   },
   image: {
-    width: 30,
-    height: 30,
+    width: 32,
+    height: 32,
     resizeMode: "cover",
   },
   noAvatarText: {
@@ -154,10 +153,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   descriptionText: {
-    color: Colors.lightGround400,
+    color: Colors.primaryGround900,
     justifyContent: "center",
-    opacity: 0.7,
-    paddingLeft: 8,
+    ...Typography.gilorymed_14_line16,
+    paddingLeft: 15,
   },
 });
 
