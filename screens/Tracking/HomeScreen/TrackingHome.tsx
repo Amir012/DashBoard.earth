@@ -1,15 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View,
-  Text,
-  Animated,
   Dimensions,
   BackHandler,
   AppState,
   ScrollView,
   Keyboard,
   TextInput,
-  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -34,7 +31,6 @@ import {
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
-import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
@@ -70,7 +66,7 @@ import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import useScreenHeight from "components/UserscreenHeight";
 import { TooltipStep } from "components/CompostActionTooltip";
-
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageCompoent";
 interface Props {
   navigation: any;
   route: any;
@@ -118,7 +114,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [TransitLoading, setTransitLoading] = useState(false);
   const [PlantBasedData,setPlantBasedData]=useState();
   const [TransitData,setTransitData]=useState();
-  
+
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -841,26 +837,22 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             style={[styles.mainScrollView]}
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
+            bounces={false}
           >
-            <View>
-              <Text
-                style={[
-                  isScreenHeightLessThan700
-                    ? styles.featuredforsmallDevice
-                    : styles.featured,
-                ]}
-                numberOfLines={3}
-              >
-                {LanguageTranslation("TRACK_TAB_HEADER", language)}
-              </Text>
-              {tooltipStep === TooltipStep.COMPOST && (
-                <TooltipOveraly
-                  style={{
-                    bottom: 0,
-                  }}
-                />
-              )}
-            </View>
+            <TrackImageComponent
+              ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
+              onInfoPress={() => {navigation.navigate("Reward")}}
+              ImageBody={LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+              imageURL={require("../../../assets/images/TrackImage.png")}
+              description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+              filterdata={filteredData}
+              compostCount={compostCount?.getCurrentActionWeek?.length}
+              headerTextStyle={[
+                isScreenHeightLessThan700
+                  ? styles.featuredforsmallDevice
+                  : styles.featured,
+              ]}
+            />
             <View style={{ paddingHorizontal: 15 }}>
               <TrackingActions
                 DailyActionData={recurringActions}
@@ -901,14 +893,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 />
               )}
             </View>
-            <WeeklyLoggedText
-              filteredData={filteredData}
-              compostCount={compostCount?.getCurrentActionWeek?.length}
-              Description={
-                LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
-                "Angelenos have logged this week"
-              }
-            />
             <RenderTabs
               scrollTabsRef={scrollTabsRef}
               selectedItem={selectedItem}
