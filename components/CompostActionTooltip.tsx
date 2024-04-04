@@ -19,6 +19,7 @@ import Colors from "constants/Colors";
 import { useUserSettings } from "context/UserProvider";
 import { hasDynamicIsland } from "react-native-device-info";
 import { TooltipStep } from "types/tooltip";
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 
 interface Props {
   onTooltipClose: () => void;
@@ -63,22 +64,30 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
           }}
         >
           <View style={{ opacity: 0 }}>
-            <Text
-              style={[
+            <TrackImageComponent
+              ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
+              onInfoPress={() => {
+              }}
+              ImageBody={LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              )}
+              imageURL={require("../assets/images/TrackImage.png")}
+              description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+              filterdata={[]}
+              compostCount={1}
+              headerTextStyle={[
                 isScreenHeightLessThan700
                   ? styles.featuredforsmallDevice
                   : styles.featured,
               ]}
-              numberOfLines={3}
-            >
-              {LanguageTranslation("TRACK_TAB_HEADER", language)}
-            </Text>
+            />
           </View>
           <View
             style={{
               position: "absolute",
-              bottom: isScreenHeightLessThan700 ? -10 : -22,
-              zIndex: 2,
+              bottom: isScreenHeightLessThan700 ? 10 : 25,
+              zIndex: 3,
               justifyContent: "flex-end",
               right: 30,
             }}
@@ -129,15 +138,6 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             arrowPosition={TooltipArrowPosition.RIGHT_TOP}
           />
         </View>
-      )}
-      {tooltipStep === TooltipStep.COMPOST && (
-        <TooltipOveraly
-          style={{
-            height: hasDynamicIsland()
-              ? defaultHeaderHeight - 5
-              : defaultHeaderHeight,
-          }}
-        />
       )}
     </View>
   );
