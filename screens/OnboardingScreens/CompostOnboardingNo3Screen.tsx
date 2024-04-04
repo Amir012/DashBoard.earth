@@ -45,11 +45,10 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   };
 
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [getCompostCount] =
-    useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
-      client: apiClient2,
-      fetchPolicy: "no-cache",
-    });
+  const [getCompostCount] = useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
+    client: apiClient2,
+    fetchPolicy: "no-cache",
+  });
 
   const createUserAction = async (trackId: any, actionId: any) => {
     await createCompostUserAction({
@@ -66,6 +65,12 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     setLoading(false);
     navigation.replace("TrackingRoot", {
       screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
+        },
+      },
     });
   };
 

@@ -68,6 +68,12 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
     setLoading(false);
     navigation.replace("TrackingRoot", {
       screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
+        },
+      },
     });
   };
 

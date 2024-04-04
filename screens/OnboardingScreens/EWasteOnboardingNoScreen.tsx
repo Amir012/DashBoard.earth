@@ -25,6 +25,12 @@ const EWasteOnboardingNoScreen: React.FC<Props> = ({ navigation }) => {
     });
     navigation.replace("TrackingRoot", {
       screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
+        },
+      },
     });
   };
 

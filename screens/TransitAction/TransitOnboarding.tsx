@@ -10,15 +10,15 @@ import { useMutation } from "@apollo/client";
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import useTrackActions from "hooks/useTrackActions";
 import { useState } from "react";
-interface Props{
-  route?:any;
+interface Props {
+  route?: any;
 }
-const TransitOnBoarding : React.FC<Props> =({route}) =>{
+const TransitOnBoarding: React.FC<Props> = ({ route }) => {
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [Loading,setLoading]=useState(false)
+  const [Loading, setLoading] = useState(false);
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
   const onBackPress = () => {
@@ -27,22 +27,29 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
 
   const onNextPress = () => {
     setLoading(true);
-    createTrackMembership(route?.params?.trackId)
+    createTrackMembership(route?.params?.trackId);
   };
   const createUserAction = async (trackId: any, actionId: any) => {
-    await createCompostUserAction({
-      variables: {
-        trackId: trackId,
-        userId: loggedInUserId,
-        actionId: actionId,
-      },
-    }).then((res)=>{
+    try {
+      const result = await createCompostUserAction({
+        variables: {
+          trackId: trackId,
+          userId: loggedInUserId,
+          actionId: actionId,
+        },
+      });
       navigation.replace("TrackingRoot", {
         screen: "Track",
+        params: {
+          screen: "TrackingHome",
+          params: {
+            openActionSheet: true,
+          },
+        },
       });
-    }).catch((error)=>{
-      setLoading(false)
-    });
+    } catch (error) {
+      setLoading(false);
+    }
   };
   const createTrackMembership = async (trackId: any) => {
     createUserMembershipForComposttrack({
@@ -55,12 +62,11 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
     }).then((item) => {
       const compostAction =
         item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-          
           (item: any) => item?.dataTags?.includes("transit-action")
         );
       createUserAction(
         item?.data?.createUserTrack?.userTrack?.track?.id,
-        compostAction?.action?.id ||route?.params?.id
+        compostAction?.action?.id || route?.params?.id
       );
     });
   };
@@ -69,12 +75,10 @@ const TransitOnBoarding : React.FC<Props> =({route}) =>{
     ? { uri: ImageTranslation("TRANSIT_ONBORADING_IMAGE", language) }
     : require("../../assets/images/Transit.png");
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: Colors.white }}
-    >
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <OhmOnboarding1
         Loading={Loading}
-        imageIs = {imageIs}
+        imageIs={imageIs}
         bodyText={LanguageTranslation("TRANSIT_ONBOARDING_BODY", language)}
         continueText={LanguageTranslation("TRANSIT_ONBOARDING_CTA", language)}
         titleText={LanguageTranslation("TRANSIT_ONBOARDING_HEADER", language)}
