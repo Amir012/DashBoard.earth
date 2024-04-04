@@ -67,15 +67,11 @@ import { RenderTabs } from "../HomeScreen/components/ImpactTab";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import LargePrimaryButton from "components/LargePrimaryButton";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
-import PrizeBadge from "screens/Tracking/HomeScreen/components/PrizeBadge";
-import SocialActionsBadge from "screens/Tracking/HomeScreen/components/SocialActionsBadge";
-import CompostHeader from "components/CompostHeader";
-import MenuIconHeader from "components/MenuIconHeader";
-import SproutsHeader from "components/SproutsHeader";
-import { SafeAreaView } from "react-native-safe-area-context";
 import useScreenHeight from "components/UserscreenHeight";
-
 import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
+import { TooltipOveraly } from "components/TrackTooltip";
+import { TooltipStep } from "types/tooltip";
+
 interface Props {
   navigation: any;
   route: any;
@@ -152,6 +148,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const isScreenHeightLessThan700 = useScreenHeight();
+  const {
+    showTrackingTooltip,
+    tooltipStep,
+    setFirstLaunchCompleted,
+    tryShowTrackingTooltip,
+    tryHideTrackingTooltip,
+  } = useUserSettings();
 
   useEffect(() => {
     if (getDefaultTab) {
@@ -163,7 +166,10 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
+      tryShowTrackingTooltip();
       callActions();
+    } else {
+      tryHideTrackingTooltip();
     }
   }, [isFocused]);
 
@@ -268,6 +274,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         await checkPushPermission();
         global.onBoardingNotification = false;
       }
+
+      if (isFocused) {
+        tryShowTrackingTooltip();
+      }
+    } else {
+      if (isFocused) {
+        tryShowTrackingTooltip();
+      }
     }
   };
 
@@ -306,7 +320,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const notificationPrompt = async () => {
     try {
       checkPushPermission();
-    } catch (error) {}
+    } catch (error) {
+      console.log("error", error);
+    }
+
+    if (isFocused) {
+      tryShowTrackingTooltip();
+    }
   };
 
   useEffect(() => {
@@ -823,7 +843,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading || compostLoading || isLoading || ActionsLoading ? (
+      {!showTrackingTooltip &&
+      (loading || compostLoading || isLoading || ActionsLoading) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -857,14 +878,26 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               ]}
             />
             <View
-              style={{
-                paddingHorizontal: 15,
-                paddingTop: 28,
-                paddingBottom: 20,
-              }}
+              style={[
+                {
+                  paddingHorizontal: 15,
+                  paddingTop: 28,
+                  paddingBottom: 20,
+                  backgroundColor: Colors.white,
+                },
+                {
+                  zIndex:
+                    showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
+                      ? 2
+                      : 0,
+                },
+              ]}
             >
               <LargePrimaryButton
-                titleText={LanguageTranslation("TRACK_ACTIONS_BUTTON",language)||"Track Actions"}
+                titleText={
+                  LanguageTranslation("TRACK_ACTIONS_BUTTON", language) ||
+                  "Track Actions"
+                }
                 onPress={openButtomSheet}
               />
             </View>
@@ -886,6 +919,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
+            {showTrackingTooltip && <TooltipOveraly style={{bottom: 0}} />}
           </ScrollView>
           <BottomSheet
             index={-1}
@@ -895,7 +929,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             <BottomSheetView
               style={{
-              flex:1
+                flex: 1,
               }}
             >
               <View style={{ paddingHorizontal: 20 }}>

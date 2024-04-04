@@ -112,7 +112,7 @@ const TrackingActions: React.FC<Props> = ({
             subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={PlantLoading}
-            key={`optionstack-plant-based-${id}`}
+            key={`trackbutton-plant-based-completed-${id}`}
           />
         );
       } else {
@@ -125,6 +125,7 @@ const TrackingActions: React.FC<Props> = ({
             loading={PlantLoading}
             Yes={YesText}
             No={NoText}
+            key={`trackbutton-plant-based-${id}`}
           />
         );
       }
@@ -137,7 +138,7 @@ const TrackingActions: React.FC<Props> = ({
             subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={TransitLoading}
-            key={`optionstack-transit-${id}`}
+            key={`trackbutton-transit-completed-${id}`}
           />
         );
       } else {
@@ -150,7 +151,7 @@ const TrackingActions: React.FC<Props> = ({
             loading={TransitLoading}
             Yes={YesText}
             No={NoText}
-            key={`optionstack-plant-based-${id}`}
+            key={`trackbutton-plant-based-completed-${id}`}
           />
         );
       }
@@ -163,6 +164,7 @@ const TrackingActions: React.FC<Props> = ({
             subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={PlantLoading}
+            key={`trackbutton-compost-mvp-${id}`}
           />
         );
       } else {
@@ -175,7 +177,7 @@ const TrackingActions: React.FC<Props> = ({
             loading={PlantLoading}
             Yes={YesText}
             No={NoText}
-            key={`optionstack-compost-mvp-${id}`}
+            key={`trackbutton-compost-mvp-${id}`}
           />
         );
       }
@@ -196,7 +198,7 @@ const TrackingActions: React.FC<Props> = ({
             sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
             loading={false}
-            key={`optionstack-plant-based-${id}`}
+            key={`trackbutton-plant-based-${id}`}
           />
         );
       }
@@ -223,6 +225,7 @@ const TrackingActions: React.FC<Props> = ({
             subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={false}
+            key={`trackbutton-completed-${id}`}
           />
         );
       } else {
@@ -232,6 +235,7 @@ const TrackingActions: React.FC<Props> = ({
             sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
             loading={false}
+            key={`trackbutton-onetime-${id}`}
           />
         );
       }
@@ -244,6 +248,7 @@ const TrackingActions: React.FC<Props> = ({
             subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={false}
+            key={`trackbutton-completed-${id}`}
           />
         );
       } else {
@@ -253,6 +258,7 @@ const TrackingActions: React.FC<Props> = ({
             sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
             loading={false}
+            key={`trackbutton-initial-${id}`}
           />
         );
       }
@@ -265,7 +271,7 @@ const TrackingActions: React.FC<Props> = ({
         <TrackButtonsSection titleText={DailyAction}>
           {DailyActionData?.map((item: any) => {
             return (
-              <View>
+              <View key={`daily-action-${item?.id}`}>
                 {renderItem({ item })}
                 <SectionSeparator />
               </View>
@@ -276,7 +282,7 @@ const TrackingActions: React.FC<Props> = ({
         <TrackButtonsSection titleText={OneTimeActionText}>
           {OnetimeData?.map((item: any) => {
             return (
-              <View>
+              <View key={`onetime-action-${item?.id}`}>
                 {renderItemOnetime({ item })}
                 <SectionSeparator />
               </View>

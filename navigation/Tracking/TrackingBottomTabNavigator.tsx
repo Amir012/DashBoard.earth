@@ -24,6 +24,9 @@ import MenuIconHeader from "components/MenuIconHeader";
 import SproutsHeader from "components/SproutsHeader";
 import { useNavigation } from "@react-navigation/native";
 import PartnerWebView from "screens/PartnerWebView/Partner";
+import { useUserSettings } from "context/UserProvider";
+import CompostActionTooltip from "components/CompostActionTooltip";
+import { TooltipStep } from "types/tooltip";
 
 type BottomTabParamList = {
   Track: undefined;
@@ -39,12 +42,15 @@ export default function TrackingBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
+    useUserSettings();
 
   const insets = useSafeAreaInsets();
 
   const HandleNavigationUserProfile = () => {
     navigation.navigate("UserProfile");
   };
+
   const handleNavigationStreak = () => {
     analyticsService.track({
       event: "clicked_streaks",
@@ -53,6 +59,7 @@ export default function TrackingBottomTabNavigator() {
     setDefaultTab(true);
     navigation.navigate("Reward");
   };
+
   const handleNavigationSprout = () => {
     analyticsService.track({
       event: "clicked_sprouts",
@@ -61,6 +68,11 @@ export default function TrackingBottomTabNavigator() {
     setDefaultTab(true);
     navigation.navigate("Reward");
   };
+
+  const closeTooltip = () => {
+    setFirstLaunchCompleted();
+  };
+
   return (
     <>
       <BottomTab.Navigator
@@ -110,7 +122,9 @@ export default function TrackingBottomTabNavigator() {
             headerStyle: {
               backgroundColor: Colors.white,
             },
-            headerBackground: () => <View style={styles.headerbackgroundTrack} />,
+            headerBackground: () => (
+              <View style={styles.headerbackgroundTrack} />
+            ),
             headerTitleContainerStyle: styles.headerTitle_2,
             headerTitle: () => (
               <CompostHeader
@@ -260,6 +274,12 @@ export default function TrackingBottomTabNavigator() {
           }}
         />
       </BottomTab.Navigator>
+      {showTrackingTooltip && tooltipStep !== undefined ? (
+        <CompostActionTooltip
+          onTooltipClose={closeTooltip}
+          step={TooltipStep.COMPOST}
+        />
+      ) : null}
     </>
   );
 }
@@ -273,8 +293,8 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: Colors.LightGreen,
   },
-  headerbackgroundTrack:{
-    flex:1,
+  headerbackgroundTrack: {
+    flex: 1,
     backgroundColor: Colors.LightGreen,
   },
   bottomSheetLabel: {
