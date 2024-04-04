@@ -7,10 +7,12 @@ import {
 } from "react-native";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 import Colors from "constants/Colors";
+import SproutAction from "../../../../assets/svg/SproutAction.svg";
 
 interface Props {
   titleText: string;
-  subTitleText: string;
+  subTitleText?: string;
+  sproutsCount: number;
   loading: boolean;
   onPress: () => void;
 }
@@ -18,35 +20,43 @@ interface Props {
 const TrackButtonCompleted = ({
   titleText,
   subTitleText,
+  sproutsCount,
   loading = false,
   onPress,
 }: Props) => {
   return (
-    <View style={styles.optionButton}>
-      <TouchableOpacity style={styles.buttonBody} onPress={onPress}>
-        <View style={styles.description}>
-          <View>
-            <Text style={styles.title} numberOfLines={3}>
-              {titleText}
-            </Text>
-            <Text style={styles.subTitle} numberOfLines={2}>
-              {subTitleText}
-            </Text>
+    <TouchableOpacity style={styles.container} onPress={onPress}>
+      <View style={styles.description}>
+        <View>
+          <Text style={styles.title} numberOfLines={3}>
+            {titleText}
+          </Text>
+          {subTitleText && <Text style={styles.subTitle} numberOfLines={2}>
+            {subTitleText}
+          </Text>}
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Text style={{
+                fontFamily: "gilroy-bold",
+                fontSize: 14,
+                fontWeight: "700",
+                lineHeight: 18,
+            }}>{`+${sproutsCount}`}</Text>
+            <SproutAction />
           </View>
         </View>
-        <View style={styles.options}>
-          {loading ? (
-            <ActivityIndicator
-              color={Colors.boldGreenGround}
-              size="small"
-              style={{ flex: 1 }}
-            />
-          ) : (
-            <CheckboxCircle />
-          )}
-        </View>
-      </TouchableOpacity>
-    </View>
+      </View>
+      <View style={styles.options}>
+        {loading ? (
+          <ActivityIndicator
+            color={Colors.boldGreenGround}
+            size="small"
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <CheckboxCircle />
+        )}
+      </View>
+    </TouchableOpacity>
   );
 };
 
@@ -60,15 +70,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  optionButton: {
-    height: 78,
-    width: "99.5%",
-    borderRadius: 8,
+  container: {
+    width: "100%",
+    borderRadius: 100,
     flexDirection: "row",
-    borderWidth: 3,
-    borderColor: "#8DC9BC",
+    borderWidth: 2,
+    borderColor: "#01BEAA",
     marginHorizontal: 1,
-    padding: 12,
+    paddingVertical: 13,
+    paddingRight: 12,
+    paddingLeft: 32,
     borderStyle: "dashed",
   },
   subTitle: {

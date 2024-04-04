@@ -1,10 +1,11 @@
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from "react-native";
 import OptionCircle from "../../../../assets/svg/OptionCircle.svg";
 import Colors from "constants/Colors";
+import SproutAction from "../../../../assets/svg/SproutAction.svg";
 
 interface Props {
   titleText: string;
-  subTitleText: string;
+  sproutsCount?: number;
   loading: boolean;
   onYesSelected: () => void;
   onNoSelected: () => void;
@@ -12,50 +13,71 @@ interface Props {
 
 const TrackButtonOptions = ({
   titleText,
-  subTitleText,
+  sproutsCount,
   loading = false,
   onYesSelected,
   onNoSelected,
 }: Props) => {
   return (
-    <View style={styles.optionButton}>
-      <View style={styles.buttonBody}>
-        <View style={styles.description}>
-          <View>
-            <Text style={styles.title} numberOfLines={3}>
-              {titleText}
-            </Text>
-            <Text style={styles.subTitle} numberOfLines={2}>
-              {subTitleText}
-            </Text>
-          </View>
-        </View>
-        <View style={styles.options}>
-          {loading ? (
-            <ActivityIndicator
-              color={Colors.boldGreenGround}
-              size="small"
-              style={{ flex: 1 }}
-            />
-          ) : (
-            <View style={{flexDirection: 'row'}}>
-              <TouchableOpacity onPress={onYesSelected} style={styles.option}>
-                <OptionCircle />
-                <Text>Yes</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={onNoSelected} style={styles.optionRight}>
-                <OptionCircle />
-                <Text>No</Text>
-              </TouchableOpacity>
+    <View style={styles.container}>
+      <View style={styles.description}>
+        <View>
+          <Text style={styles.title} numberOfLines={3}>
+            {titleText}
+          </Text>
+          {sproutsCount !== undefined && (
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Text
+                style={{
+                  fontFamily: "gilroy-bold",
+                  fontSize: 14,
+                  fontWeight: "700",
+                  lineHeight: 18,
+                }}
+              >{`+${sproutsCount}`}</Text>
+              <SproutAction />
             </View>
           )}
         </View>
+      </View>
+      <View style={styles.options}>
+        {loading ? (
+          <ActivityIndicator
+            color={Colors.boldGreenGround}
+            size="small"
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <View style={{flexDirection: 'row'}}>
+            <TouchableOpacity onPress={onYesSelected} style={styles.option}>
+              <OptionCircle />
+              <Text>Yes</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={onNoSelected} style={styles.optionRight}>
+              <OptionCircle />
+              <Text>No</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderWidth: 2,
+    borderColor: "#8DC9BC",
+    marginHorizontal: 1,
+    borderRadius: 100,
+    paddingVertical: 13,
+    paddingLeft: 32,
+    paddingRight: 12,
+  },
   option: {
     alignItems: "center",
   },

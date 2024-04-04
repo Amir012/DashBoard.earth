@@ -1,69 +1,85 @@
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+} from "react-native";
 import PlusCircle from "../../../../assets/svg/PlusCircle.svg";
 import Colors from "constants/Colors";
+import SproutAction from "../../../../assets/svg/SproutAction.svg";
 
 interface Props {
   titleText: string;
-  subTitleText: string;
+  sproutsCount: number;
   loading: boolean;
   onPress: () => void;
 }
 
 const TrackButtonNonRecurring = ({
   titleText,
-  subTitleText,
+  sproutsCount,
   loading = false,
   onPress,
 }: Props) => {
   return (
-    <View style={styles.optionButton}>
-      <TouchableOpacity style={styles.buttonBody} onPress={onPress}>
-        <View style={styles.description}>
-          <View>
-            <Text style={styles.title} numberOfLines={3}>
-              {titleText}
-            </Text>
-            <Text style={styles.subTitle} numberOfLines={2}>
-              {subTitleText}
-            </Text>
-          </View>
+    <TouchableOpacity style={styles.container} onPress={onPress}>
+      <View style={styles.description}>
+        <View>
+          <Text style={styles.title} numberOfLines={3}>
+            {titleText}
+          </Text>
+          {sproutsCount !== undefined && (
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Text
+                style={{
+                  fontFamily: "gilroy-bold",
+                  fontSize: 14,
+                  fontWeight: "700",
+                  lineHeight: 18,
+                }}
+              >{`+${sproutsCount}`}</Text>
+              <SproutAction />
+            </View>
+          )}
         </View>
-        <View
-          style={styles.options}
-        >
-          {loading ? (
-              <ActivityIndicator
-                color={Colors.boldGreenGround}
-                size="small"
-                style={{ flex: 1 }}
-              />
-            ) : (
-              <PlusCircle />
-            )}
-        </View>
-      </TouchableOpacity>
-    </View>
+      </View>
+      <View style={styles.options}>
+        {loading ? (
+          <ActivityIndicator
+            color={Colors.boldGreenGround}
+            size="small"
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <PlusCircle />
+        )}
+      </View>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderWidth: 2,
+    borderColor: "#8DC9BC",
+    marginHorizontal: 1,
+    borderRadius: 100,
+    paddingVertical: 13,
+    paddingLeft: 32,
+    paddingRight: 12,
+  },
   option: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   options: {
     width: 40,
     flexDirection: "row",
     justifyContent: "space-between",
-  },
-  optionButton: {
-    height: 78,
-    width: "99.5%",
-    borderRadius: 8,
-    flexDirection: "row",
-    borderWidth: 3,
-    borderColor: "#8DC9BC",
-    marginHorizontal: 1,
-    padding: 12,
   },
   subTitle: {
     fontSize: 12,
@@ -83,11 +99,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     lineHeight: 20,
     color: "#253837",
-  },
-  buttonBody: {
-    flex: 1,
-    flexDirection: "row",
-    justifyContent: "space-between",
   },
 });
 

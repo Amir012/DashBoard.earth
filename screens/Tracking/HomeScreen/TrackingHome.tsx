@@ -7,7 +7,6 @@ import React, {
 } from "react";
 import {
   View,
-  Text,
   Dimensions,
   BackHandler,
   AppState,
@@ -62,17 +61,19 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import TrackingActions from "./components/TrackingActions";
-import { TooltipOveraly } from "../../../components/TrackTooltip";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
-import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
-import useScreenHeight from "components/UserscreenHeight";
-import { TooltipStep } from "types/tooltip";
 import LargePrimaryButton from "components/LargePrimaryButton";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
-import TrackActionButton from "screens/Tracking/components/TrackActionButton";
+import PrizeBadge from "screens/Tracking/HomeScreen/components/PrizeBadge";
+import SocialActionsBadge from "screens/Tracking/HomeScreen/components/SocialActionsBadge";
+import CompostHeader from "components/CompostHeader";
+import MenuIconHeader from "components/MenuIconHeader";
+import SproutsHeader from "components/SproutsHeader";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 
 interface Props {
   navigation: any;
@@ -100,7 +101,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
   const setTrackingState = useSetRecoilState(trackingState);
-  const { tryShowTrackingTooltip, tryHideTrackingTooltip } = useUserSettings();
 
   useScrollToTop(scrollRef);
   const [updateCompostUserActionWeek] = useMutation(
@@ -147,8 +147,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     createCompostUserActionWeek,
   } = useTrackActions();
 
-  const isScreenHeightLessThan700 = useScreenHeight();
-  const { showTrackingTooltip, tooltipStep } = useUserSettings();
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
   const bottomSheetRef = useRef<BottomSheet>(null);
@@ -163,10 +161,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
-      tryShowTrackingTooltip();
       callActions();
-    } else {
-      tryHideTrackingTooltip();
     }
   }, [isFocused]);
 
@@ -271,14 +266,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         await checkPushPermission();
         global.onBoardingNotification = false;
       }
-
-      if (isFocused) {
-        tryShowTrackingTooltip();
-      }
-    } else {
-      if (isFocused) {
-        tryShowTrackingTooltip();
-      }
     }
   };
 
@@ -318,10 +305,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     try {
       checkPushPermission();
     } catch (error) {}
-
-    if (isFocused) {
-      tryShowTrackingTooltip();
-    }
   };
 
   useEffect(() => {
@@ -837,46 +820,120 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const snapPoints = useMemo(() => ["25%", "50%", "70%"], []);
 
   return (
-    <View style={styles.main_container_CompostHome}>
-      {!showTrackingTooltip &&
-      (loading || compostLoading || isLoading || ActionsLoading) ? (
-        <ActivityIndicator
-          color={Colors.boldGreenGround}
-          size="small"
-          style={{ flex: 1 }}
-        />
-      ) : (
-        <View style={{ flex: 1 }}>
-          <ScrollView
-            style={[styles.mainScrollView]}
-            showsVerticalScrollIndicator={false}
-            ref={scrollRef}
-          >
-            <View>
-              <Text
-                style={[
-                  isScreenHeightLessThan700
-                    ? styles.featuredforsmallDevice
-                    : styles.featured,
-                ]}
-                numberOfLines={3}
-              >
-                {LanguageTranslation("TRACK_TAB_HEADER", language)}
-              </Text>
-              {tooltipStep === TooltipStep.COMPOST && (
-                <TooltipOveraly
-                  style={{
-                    bottom: 0,
-                  }}
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: "#E1EFED", }}
+      edges={["top"]}
+    >
+      <View style={styles.main_container_CompostHome}>
+        {loading || compostLoading || isLoading ? (
+          <ActivityIndicator
+            color={Colors.boldGreenGround}
+            size="small"
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <View style={{ flex: 1 }}>
+            <CompostHeader
+              containerStyle={{ backgroundColor: "#E1EFED", paddingHorizontal: 15 }}
+              leftAction={<MenuIconHeader onPress={() => {}} />}
+              rightAction={
+                <SproutsHeader
+                  SingleSproutCount={LanguageTranslation(
+                    "HOME_POINT_COUNTER_SINGLE",
+                    language
+                  )}
+                  MultipleSproutCount={LanguageTranslation(
+                    "HOME_POINT_COUNTER_MULTIPLE",
+                    language
+                  )}
+                  StreakCount={LanguageTranslation(
+                    "MVP_STREAK_COUNTER",
+                    language
+                  )}
+                  OnpresStreak={() => {}}
+                  OnpressSprout={() => {}}
                 />
-              )}
-            </View>
-            <View style={{paddingHorizontal: 15}}>
-              <LargePrimaryButton
-                titleText={"Tracking actions"}
-                onPress={openButtomSheet}
+              }
+            />
+            <ScrollView
+              style={[styles.mainScrollView]}
+              showsVerticalScrollIndicator={false}
+              ref={scrollRef}
+            >
+              <View
+                style={{
+                  backgroundColor: "#E1EFED",
+                  paddingHorizontal: 15,
+                }}
+              >
+                <PrizeBadge
+                  headerText={"This week’s prize:"}
+                  prizeDescriptionText={
+                    "Heal the Bay aquarium Membership & Lorem ipsum "
+                  }
+                />
+                <View
+                  style={{
+                    justifyContent: "center",
+                    paddingVertical: 16,
+                    alignItems: "center",
+                  }}
+                >
+                  <SocialActionsBadge
+                    members={filteredData}
+                    totalMembers={compostCount?.getCurrentActionWeek?.length}
+                    description={
+                      LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
+                      "Angelenos have logged this week"
+                    }
+                  />
+                </View>
+              </View>
+              <View
+                style={{
+                  paddingHorizontal: 15,
+                  paddingTop: 28,
+                  paddingBottom: 20,
+                }}
+              >
+                <LargePrimaryButton
+                  titleText={"Tracking actions"}
+                  onPress={openButtomSheet}
+                />
+              </View>
+              <RenderTabs
+                scrollTabsRef={scrollTabsRef}
+                selectedItem={selectedItem}
+                userNeighborhood={currentNeighborhood}
+                handleItemClick={handleItemClick}
+                neighborhoodText={LanguageTranslation(
+                  "HOME_NEIGHBORHOOD_IMPACT",
+                  language
+                )}
+                ImpactText={LanguageTranslation(
+                  "HOME_INDIVIDUAL_IMPACT",
+                  language
+                )}
+                LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
               />
-            </View>
+              <View style={{ marginVertical: 10 }}>
+                {renderSelectedTab(selectedItem)}
+              </View>
+            </ScrollView>
+          </View>
+        )}
+        <BottomSheet
+          index={-1}
+          ref={bottomSheetRef}
+          snapPoints={snapPoints}
+          enablePanDownToClose={true}
+        >
+          <BottomSheetView
+            style={{
+              flex: 1,
+              padding: 24,
+            }}
+          >
             <View style={{ paddingHorizontal: 15 }}>
               <TrackingActions
                 DailyActionData={recurringActions}
@@ -907,95 +964,35 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 }
                 YesText={LanguageTranslation("YES_CAP", language)}
                 NoText={LanguageTranslation("NO_CAP", language)}
-                TrackingTooltipState={showTrackingTooltip}
               />
-              {showTrackingTooltip && tooltipStep === TooltipStep.COMPOST && (
-                <TooltipOveraly
-                  style={{
-                    height: 35,
-                  }}
-                />
-              )}
             </View>
-            <WeeklyLoggedText
-              filteredData={filteredData}
-              compostCount={compostCount?.getCurrentActionWeek?.length}
-              Description={
-                LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
-                "Angelenos have logged this week"
-              }
-            />
-            <RenderTabs
-              scrollTabsRef={scrollTabsRef}
-              selectedItem={selectedItem}
-              userNeighborhood={currentNeighborhood}
-              handleItemClick={handleItemClick}
-              neighborhoodText={LanguageTranslation(
-                "HOME_NEIGHBORHOOD_IMPACT",
-                language
-              )}
-              ImpactText={LanguageTranslation(
-                "HOME_INDIVIDUAL_IMPACT",
-                language
-              )}
-              LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
-            />
-            <View style={{ marginVertical: 10 }}>
-              {renderSelectedTab(selectedItem)}
-            </View>
-            {showTrackingTooltip && tooltipStep === TooltipStep.SPROUTS && (
-              <TooltipOveraly
-                style={{
-                  bottom: 0,
-                }}
-              />
-            )}
-          </ScrollView>
-        </View>
-      )}
-      <BottomSheet
-        index={-1}
-        ref={bottomSheetRef}
-        snapPoints={snapPoints}
-        enablePanDownToClose={true}
-      >
-        <BottomSheetView
-          style={{
-            flex: 1,
-            padding: 24,
-          }}
-        >
-          <TrackActionButton
-            titleText="Separate Food Scraps"
-            sproutsCount={1}
-            onPress={openButtomSheet}
-          />
-        </BottomSheetView>
-      </BottomSheet>
-      <CompleteionModal
-        loggedInUserId={loggedInUserId}
-        meTabModal={meTabModal}
-        handleCompostModal={handleCompostModal}
-      />
-      <CompleteionModal
-        loggedInUserId={loggedInUserId}
-        PlantBasedCompleteion={PlantBaseModal}
-        handlePlantBasedModal={handlePlantModal}
-      />
-      <CompleteionModal
-        loggedInUserId={loggedInUserId}
-        TransitCompleteion={TransitModal}
-        handleTransitModal={handleTransitModal}
-      />
-      <LogoutModal
-        navigation={navigation}
-        hide={closeNotificationModal}
-        allow={() => notificationPrompt()}
-        isVisible={notificationModal}
-        homeScreen={true}
-        setNotificationModal={setNotificationModal}
-      />
-    </View>
+          </BottomSheetView>
+        </BottomSheet>
+        <CompleteionModal
+          loggedInUserId={loggedInUserId}
+          meTabModal={meTabModal}
+          handleCompostModal={handleCompostModal}
+        />
+        <CompleteionModal
+          loggedInUserId={loggedInUserId}
+          PlantBasedCompleteion={PlantBaseModal}
+          handlePlantBasedModal={handlePlantModal}
+        />
+        <CompleteionModal
+          loggedInUserId={loggedInUserId}
+          TransitCompleteion={TransitModal}
+          handleTransitModal={handleTransitModal}
+        />
+        <LogoutModal
+          navigation={navigation}
+          hide={closeNotificationModal}
+          allow={() => notificationPrompt()}
+          isVisible={notificationModal}
+          homeScreen={true}
+          setNotificationModal={setNotificationModal}
+        />
+      </View>
+    </SafeAreaView>
   );
 };
 export default TrackingHomeScreen;

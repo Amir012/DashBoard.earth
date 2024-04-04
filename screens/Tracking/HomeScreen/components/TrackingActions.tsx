@@ -1,19 +1,15 @@
 import React from "react";
-import {
-  View,
-  StyleSheet,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  Pressable,
-} from "react-native";
+import { View, StyleSheet } from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
 import TrackStackButton from "./TrackStackButton";
 import OptionStackButton from "../components/OptionStackButton";
 import OneTimeActionButton from "../components/OneTimeActionButton";
-import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
+import TrackButtonCompleted from "../components/TrackButtonCompleted";
+import TrackButtonNonRecurring from "../components/TrackButtonNonRecurring";
+import TrackButtonInitial from "../components/TrackButtonInitial";
+import TrackButtonOptions from "../components/TrackButtonOptions";
 
 interface Props {
   onPressCompostAction: (item: any) => void;
@@ -80,7 +76,7 @@ const TrackingActions: React.FC<Props> = ({
       }
     });
   };
-  const renderItem = ({ item}: { item: any }) => {
+  const renderItem = ({ item }: { item: any }) => {
     const {
       id,
       rewardAmount,
@@ -91,99 +87,116 @@ const TrackingActions: React.FC<Props> = ({
       completedActionText,
       callToAction,
     } = item;
-    return (
-      <View key={id}>
-        {dataTags.includes("plant-based-meals") && onBoardingCompleted ? (
-          <OptionStackButton
-            TrackingTooltipState={TrackingTooltipState}
-            loading={PlantLoading}
-            CompostActionIcon={onBoardingCompleted}
+
+    const platbasedCompleted = actionCompleted
+      ? actionCompleted
+      : PlantBaseActionCompleteion
+      ? PlantBaseActionCompleteion
+      : null;
+
+    const transitCompleted = actionCompleted
+      ? actionCompleted
+      : TranitNoCompleteion
+      ? TranitNoCompleteion
+      : null;
+
+    const compostCompleted = actionCompleted
+      ? actionCompleted
+      : CompostNoCompleteion
+      ? CompostNoCompleteion
+      : null;
+
+    if (dataTags.includes("plant-based-meals") && onBoardingCompleted) {
+      if (platbasedCompleted) {
+        return (
+          <TrackButtonCompleted
             titleText={localeString?.title}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            CompletedStateText={completedActionText}
-            completed={
-              actionCompleted
-                ? actionCompleted
-                : PlantBaseActionCompleteion
-                ? PlantBaseActionCompleteion
-                : null
-            }
+            sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
-            callToAction={callToAction}
-            OnPressNo={() => handlePlantBaseActionCompleteion(item)}
-            YesText={YesText}
-            NoText={NoText}
+            loading={PlantLoading}
             key={`optionstack-plant-based-${id}`}
           />
-        ) : dataTags.includes("transit-action") && onBoardingCompleted ? (
-          <OptionStackButton
-            TrackingTooltipState={TrackingTooltipState}
-            loading={TransitLoading}
-            CompostActionIcon={onBoardingCompleted}
+        );
+      } else {
+        return (
+          <TrackButtonOptions
             titleText={localeString?.title}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            callToAction={callToAction}
-            CompletedStateText={completedActionText}
-            completed={
-              actionCompleted
-                ? actionCompleted
-                : TranitNoCompleteion
-                ? TranitNoCompleteion
-                : null
-            }
+            sproutsCount={rewardAmount}
+            onYesSelected={() => handleNavigation(item)}
+            onNoSelected={() => handlePlantBaseActionCompleteion(item)}
+            loading={PlantLoading}
+          />
+        );
+      }
+    } else if (dataTags.includes("transit-action") && onBoardingCompleted) {
+      if (transitCompleted) {
+        return (
+          <TrackButtonCompleted
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
-            OnPressNo={() => handleTransitCompleteion(item)}
+            loading={PlantLoading}
             key={`optionstack-transit-${id}`}
-            YesText={YesText}
-            NoText={NoText}
           />
-        ) : dataTags.includes("compost-mvp") && onBoardingCompleted ? (
-          <OptionStackButton
-            TrackingTooltipState={TrackingTooltipState}
-            loading={CompostLoading}
-            CompostActionIcon={onBoardingCompleted}
+        );
+      } else {
+        return (
+          <TrackButtonOptions
             titleText={localeString?.title}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            callToAction={callToAction}
-            CompletedStateText={completedActionText}
-            completed={
-              actionCompleted
-                ? actionCompleted
-                : CompostNoCompleteion
-                ? CompostNoCompleteion
-                : null
-            }
-            onPress={() => handleNavigation(item)}
-            OnPressNo={() => handleCompostCompleteion(item)}
-            key={`optionstack-mvp-${id}`}
-            YesText={YesText}
-            NoText={NoText}
+            sproutsCount={rewardAmount}
+            onYesSelected={() => handleNavigation(item)}
+            onNoSelected={() => handleTransitCompleteion(item)}
+            loading={PlantLoading}
+            key={`optionstack-plant-based-${id}`}
           />
-        ) : (
-          <TrackStackButton
-            TrackingTooltipState={TrackingTooltipState}
+        );
+      }
+    } else if (dataTags.includes("compost-mvp") && onBoardingCompleted) {
+      if (compostCompleted) {
+        return (
+          <TrackButtonCompleted
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
+            onPress={() => handleNavigation(item)}
+            loading={PlantLoading}
+          />
+        );
+      } else {
+        return (
+          <TrackButtonOptions
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
+            onYesSelected={() => handleNavigation(item)}
+            onNoSelected={() => handleCompostCompleteion(item)}
+            loading={PlantLoading}
+            key={`optionstack-compost-mvp-${id}`}
+          />
+        );
+      }
+    } else {
+      if (actionCompleted ?? false) {
+        return (
+          <TrackButtonCompleted
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
+            onPress={() => handleNavigation(item)}
+            loading={PlantLoading}
+          />
+        );
+      } else {
+        return (
+          <TrackButtonInitial
+            titleText={localeString?.titl}
+            sproutsCount={rewardAmount}
+            onPress={() => handleNavigation(item)}
             loading={false}
-            CompostActionIcon={onBoardingCompleted}
-            titleText={localeString?.title}
-            CompletedStateText={completedActionText}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            completed={actionCompleted ?? false}
-            onPress={() => handleNavigation(item)}
-            key={`trackstack-${id}`}
+            key={`optionstack-plant-based-${id}`}
           />
-        )}
-        <SectionSeparator />
-      </View>
-    );
+        );
+      }
+    }
   };
+
   const renderItemOnetime = ({ item }: { item: any }) => {
     const {
       id,
@@ -195,40 +208,47 @@ const TrackingActions: React.FC<Props> = ({
       callToAction,
     } = item;
 
-    return (
-      <View key={id}>
-        {onBoardingCompleted ? (
-          <OneTimeActionButton
-            TrackingTooltipState={TrackingTooltipState}
-            CompostActionIcon={onBoardingCompleted}
+    if (onBoardingCompleted) {
+      if (actionCompleted) {
+        return (
+          <TrackButtonCompleted
             titleText={localeString?.title}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            CompletedStateText={completedActionText}
-            completed={actionCompleted}
+            sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
-            callToAction={callToAction}
-            key={`onetime-action-${id}`}
+            loading={PlantLoading}
           />
-        ) : (
-          <TrackStackButton
-            TrackingTooltipState={TrackingTooltipState}
+        );
+      } else {
+        return (
+          <TrackButtonNonRecurring
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
+            onPress={() => handleNavigation(item)}
             loading={false}
-            CompostActionIcon={onBoardingCompleted}
-            titleText={localeString?.title}
-            CompletedStateText={completedActionText}
-            subTitleText={
-              "+" + rewardAmount + " " + localeString?.rewardAmountText
-            }
-            completed={actionCompleted ?? false}
-            onPress={() => handleNavigation(item)}
-            key={`track-stack-${id}`}
           />
-        )}
-        <SectionSeparator />
-      </View>
-    );
+        );
+      }
+    } else {
+      if (actionCompleted ?? false) {
+        return (
+          <TrackButtonCompleted
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
+            onPress={() => handleNavigation(item)}
+            loading={PlantLoading}
+          />
+        );
+      } else {
+        return (
+          <TrackButtonInitial
+            titleText={localeString?.title}
+            sproutsCount={rewardAmount}
+            onPress={() => handleNavigation(item)}
+            loading={false}
+          />
+        );
+      }
+    }
   };
 
   return (
@@ -236,13 +256,23 @@ const TrackingActions: React.FC<Props> = ({
       <View style={styles.container}>
         <TrackButtonsSection titleText={DailyAction}>
           {DailyActionData?.map((item: any) => {
-            return renderItem({ item });
+            return (
+              <View>
+                {renderItem({ item })}
+                <SectionSeparator />
+              </View>
+            );
           })}
           <SectionSeparator />
         </TrackButtonsSection>
         <TrackButtonsSection titleText={OneTimeActionText}>
           {OnetimeData?.map((item: any) => {
-            return renderItemOnetime({ item });
+            return (
+              <View>
+                {renderItemOnetime({ item })}
+                <SectionSeparator />
+              </View>
+            );
           })}
         </TrackButtonsSection>
       </View>
