@@ -34,7 +34,7 @@ interface props {
 const OhmImageUploadScreen = ({ route }: props) => {
   const getEnergyBillValue = useRecoilValue(setEnergyBill);
   const language = useRecoilValue(LanguageData);
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
   const setOhmConnectCompletion = useSetRecoilState(OhmConnectCompletion);
@@ -100,13 +100,14 @@ const OhmImageUploadScreen = ({ route }: props) => {
         action_name:getEnergyBillValue?.name,
       },
     });
-    navigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: "TrackingRoot",
+    navigation.replace("TrackingRoot", {
+      screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
         },
-      ],
+      },
     });
   };
 

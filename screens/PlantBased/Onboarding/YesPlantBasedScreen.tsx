@@ -29,19 +29,29 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
     createTrackMembership(route?.params?.trackId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {
-    await createCompostUserAction({
-      variables: {
-        trackId: trackId,
-        userId: loggedInUserId,
-        actionId: actionId,
-      },
-    }).then((res)=>{
+    try
+    {
+      const result = await createCompostUserAction({
+        variables: {
+          trackId: trackId,
+          userId: loggedInUserId,
+          actionId: actionId,
+        },
+      });
+
       navigation.replace("TrackingRoot", {
         screen: "Track",
+        params: {
+          screen: "TrackingHome",
+          params: {
+            openActionSheet: true,
+          },
+        },
       });
-    }).catch((error)=>{
+    }
+    catch(error) {
       setLoading(false)
-    });
+    }
   };
   const createTrackMembership = async (trackId: any) => {
     createUserMembershipForComposttrack({

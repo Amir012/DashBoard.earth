@@ -54,6 +54,8 @@ import { useUserSettings } from "context/UserProvider";
 import {
   useFocusEffect,
   useIsFocused,
+  useNavigationState,
+  useRoute,
   useScrollToTop,
 } from "@react-navigation/native";
 import { storageService } from "services/storage";
@@ -71,13 +73,13 @@ import useScreenHeight from "components/UserscreenHeight";
 import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 import { TooltipOveraly } from "components/TrackTooltip";
 import { TooltipStep } from "types/tooltip";
+import { useNavigation } from "@react-navigation/native";
 
-interface Props {
-  navigation: any;
-  route: any;
-}
-
-const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
+const TrackingHomeScreen: React.FC = () => {
+  const navigation = useNavigation<any>();
+  const route = useRoute<any>();
+  const navigationState = useNavigationState((state) => state);
+  
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
@@ -98,6 +100,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
   const setTrackingState = useSetRecoilState(trackingState);
+  const [buttomSheetIndex, setButtomSheetIndex] = useState(-1);
 
   useScrollToTop(scrollRef);
   const [updateCompostUserActionWeek] = useMutation(
@@ -480,6 +483,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(true);
       fetchCurrentDate();
       setLoading(false);
+      if (route?.params?.openActionSheet) {
+        setButtomSheetIndex(2);
+        navigation.setParams({ openActionSheet: false });
+      } else {
+        setButtomSheetIndex(-1);
+      }
     }
   }, [isFocused]);
 
@@ -836,10 +845,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const openButtomSheet = useCallback(() => {
-    bottomSheetRef.current?.expand();
+    setButtomSheetIndex(2);
+    bottomSheetRef.current?.expand();    
   }, []);
 
-  const snapPoints = useMemo(() => ["25%", "50%", "70%"], []);
+  const snapPoints = useMemo(() => ["25%", "65%", "84%"], []);
 
   return (
     <View style={styles.main_container_CompostHome}>
@@ -922,7 +932,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             {showTrackingTooltip && <TooltipOveraly style={{bottom: 0}} />}
           </ScrollView>
           <BottomSheet
-            index={-1}
+            index={buttomSheetIndex}
             ref={bottomSheetRef}
             snapPoints={snapPoints}
             enablePanDownToClose={true}

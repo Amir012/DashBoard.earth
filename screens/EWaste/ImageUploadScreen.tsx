@@ -27,7 +27,7 @@ interface props {
 const ImageUploadScreen = ({ route }: props) => {
   const getEasteValue = useRecoilValue(setEWaste);
   const language = useRecoilValue(LanguageData);
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
   const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
@@ -104,13 +104,14 @@ const ImageUploadScreen = ({ route }: props) => {
       },
       userId: loggedInUserId,
     });
-    navigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: "TrackingRoot",
+    navigation.replace("TrackingRoot", {
+      screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
         },
-      ],
+      },
     });
   };
 
