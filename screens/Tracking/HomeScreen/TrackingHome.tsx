@@ -864,7 +864,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               }}
             >
               <LargePrimaryButton
-                titleText={"Tracking actions"}
+                titleText={LanguageTranslation("TRACK_ACTIONS_BUTTON",language)||"Track Actions"}
                 onPress={openButtomSheet}
               />
             </View>
@@ -895,11 +895,10 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             <BottomSheetView
               style={{
-                flex: 1,
-                padding: 24,
+              flex:1
               }}
             >
-              <View style={{ paddingHorizontal: 15 }}>
+              <ScrollView style={{ paddingHorizontal: 20 }} showsVerticalScrollIndicator={false} bounces={false}>
                 <TrackingActions
                   DailyActionData={recurringActions}
                   OnetimeData={nonRecurringActions}
@@ -930,7 +929,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   YesText={LanguageTranslation("YES_CAP", language)}
                   NoText={LanguageTranslation("NO_CAP", language)}
                 />
-              </View>
+              </ScrollView>
             </BottomSheetView>
           </BottomSheet>
         </View>

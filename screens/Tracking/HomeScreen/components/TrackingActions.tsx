@@ -3,9 +3,6 @@ import { View, StyleSheet } from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import TrackButtonsSection, { SectionSeparator } from "./TrackButtonsSection";
-import TrackStackButton from "./TrackStackButton";
-import OptionStackButton from "../components/OptionStackButton";
-import OneTimeActionButton from "../components/OneTimeActionButton";
 import TrackButtonCompleted from "../components/TrackButtonCompleted";
 import TrackButtonNonRecurring from "../components/TrackButtonNonRecurring";
 import TrackButtonInitial from "../components/TrackButtonInitial";
@@ -112,6 +109,7 @@ const TrackingActions: React.FC<Props> = ({
           <TrackButtonCompleted
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
+            subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={PlantLoading}
             key={`optionstack-plant-based-${id}`}
@@ -120,11 +118,13 @@ const TrackingActions: React.FC<Props> = ({
       } else {
         return (
           <TrackButtonOptions
-            titleText={localeString?.title}
+            titleText={callToAction}
             sproutsCount={rewardAmount}
             onYesSelected={() => handleNavigation(item)}
             onNoSelected={() => handlePlantBaseActionCompleteion(item)}
             loading={PlantLoading}
+            Yes={YesText}
+            No={NoText}
           />
         );
       }
@@ -134,19 +134,22 @@ const TrackingActions: React.FC<Props> = ({
           <TrackButtonCompleted
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
+            subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
-            loading={PlantLoading}
+            loading={TransitLoading}
             key={`optionstack-transit-${id}`}
           />
         );
       } else {
         return (
           <TrackButtonOptions
-            titleText={localeString?.title}
+            titleText={callToAction}
             sproutsCount={rewardAmount}
             onYesSelected={() => handleNavigation(item)}
             onNoSelected={() => handleTransitCompleteion(item)}
-            loading={PlantLoading}
+            loading={TransitLoading}
+            Yes={YesText}
+            No={NoText}
             key={`optionstack-plant-based-${id}`}
           />
         );
@@ -157,6 +160,7 @@ const TrackingActions: React.FC<Props> = ({
           <TrackButtonCompleted
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
+            subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
             loading={PlantLoading}
           />
@@ -164,11 +168,13 @@ const TrackingActions: React.FC<Props> = ({
       } else {
         return (
           <TrackButtonOptions
-            titleText={localeString?.title}
+            titleText={callToAction}
             sproutsCount={rewardAmount}
             onYesSelected={() => handleNavigation(item)}
             onNoSelected={() => handleCompostCompleteion(item)}
             loading={PlantLoading}
+            Yes={YesText}
+            No={NoText}
             key={`optionstack-compost-mvp-${id}`}
           />
         );
@@ -186,7 +192,7 @@ const TrackingActions: React.FC<Props> = ({
       } else {
         return (
           <TrackButtonInitial
-            titleText={localeString?.titl}
+            titleText={localeString?.title}
             sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
             loading={false}
@@ -214,14 +220,15 @@ const TrackingActions: React.FC<Props> = ({
           <TrackButtonCompleted
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
+            subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
-            loading={PlantLoading}
+            loading={false}
           />
         );
       } else {
         return (
           <TrackButtonNonRecurring
-            titleText={localeString?.title}
+            titleText={callToAction}
             sproutsCount={rewardAmount}
             onPress={() => handleNavigation(item)}
             loading={false}
@@ -234,8 +241,9 @@ const TrackingActions: React.FC<Props> = ({
           <TrackButtonCompleted
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
+            subTitleText={completedActionText}
             onPress={() => handleNavigation(item)}
-            loading={PlantLoading}
+            loading={false}
           />
         );
       } else {
