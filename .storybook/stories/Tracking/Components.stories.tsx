@@ -22,6 +22,7 @@ import TrackActionButton from "../../../screens/Tracking/components/TrackActionB
 import PrizeBadge from "../../../screens/Tracking/HomeScreen/components/PrizeBadge";
 import SocialActionsBadge from "../../../screens/Tracking/HomeScreen/components/SocialActionsBadge";
 
+import TrackImageComponent from "../../../screens/Tracking/HomeScreen/components/TrackImageComponent";
 export default {
   title: "Tracking/Components",
 };
@@ -53,9 +54,24 @@ export const SocialProofStory = {
   name: "Social Proof",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <View style={{backgroundColor:"#E1EFED",paddingHorizontal:10,borderRadius:20}}>
       <WeeklyLoggedText
         compostCount={26}
         Description={"Angelenos have been logged this week"}
+      />
+      </View>
+    </View>
+  ),
+};
+export const NewTrackPrize = {
+  name: "Track Prize",
+  render: () => (
+    <View style={{ flex: 1 }}>
+      <TrackImageComponent
+        ImageTitle={"This week’s prize:"}
+        onInfoPress={() => {}}
+        ImageBody={"Heal the Bay aquarium Membership & Lorem ipsum"}
+        imageURL={require("../../../assets/images/TrackImage.png")}
       />
     </View>
   ),
