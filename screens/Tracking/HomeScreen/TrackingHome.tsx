@@ -73,8 +73,9 @@ import CompostHeader from "components/CompostHeader";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsHeader from "components/SproutsHeader";
 import { SafeAreaView } from "react-native-safe-area-context";
+import useScreenHeight from "components/UserscreenHeight";
 
-
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 interface Props {
   navigation: any;
   route: any;
@@ -150,6 +151,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const isScreenHeightLessThan700 = useScreenHeight();
 
   useEffect(() => {
     if (getDefaultTab) {
@@ -820,179 +822,143 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const snapPoints = useMemo(() => ["25%", "50%", "70%"], []);
 
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: "#E1EFED", }}
-      edges={["top"]}
-    >
-      <View style={styles.main_container_CompostHome}>
-        {loading || compostLoading || isLoading ? (
-          <ActivityIndicator
-            color={Colors.boldGreenGround}
-            size="small"
-            style={{ flex: 1 }}
-          />
-        ) : (
-          <View style={{ flex: 1 }}>
-            <CompostHeader
-              containerStyle={{ backgroundColor: "#E1EFED", paddingHorizontal: 15 }}
-              leftAction={<MenuIconHeader onPress={() => {}} />}
-              rightAction={
-                <SproutsHeader
-                  SingleSproutCount={LanguageTranslation(
-                    "HOME_POINT_COUNTER_SINGLE",
-                    language
-                  )}
-                  MultipleSproutCount={LanguageTranslation(
-                    "HOME_POINT_COUNTER_MULTIPLE",
-                    language
-                  )}
-                  StreakCount={LanguageTranslation(
-                    "MVP_STREAK_COUNTER",
-                    language
-                  )}
-                  OnpresStreak={() => {}}
-                  OnpressSprout={() => {}}
-                />
-              }
-            />
-            <ScrollView
-              style={[styles.mainScrollView]}
-              showsVerticalScrollIndicator={false}
-              ref={scrollRef}
-            >
-              <View
-                style={{
-                  backgroundColor: "#E1EFED",
-                  paddingHorizontal: 15,
-                }}
-              >
-                <PrizeBadge
-                  headerText={"This week’s prize:"}
-                  prizeDescriptionText={
-                    "Heal the Bay aquarium Membership & Lorem ipsum "
-                  }
-                />
-                <View
-                  style={{
-                    justifyContent: "center",
-                    paddingVertical: 16,
-                    alignItems: "center",
-                  }}
-                >
-                  <SocialActionsBadge
-                    members={filteredData}
-                    totalMembers={compostCount?.getCurrentActionWeek?.length}
-                    description={
-                      LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
-                      "Angelenos have logged this week"
-                    }
-                  />
-                </View>
-              </View>
-              <View
-                style={{
-                  paddingHorizontal: 15,
-                  paddingTop: 28,
-                  paddingBottom: 20,
-                }}
-              >
-                <LargePrimaryButton
-                  titleText={"Tracking actions"}
-                  onPress={openButtomSheet}
-                />
-              </View>
-              <RenderTabs
-                scrollTabsRef={scrollTabsRef}
-                selectedItem={selectedItem}
-                userNeighborhood={currentNeighborhood}
-                handleItemClick={handleItemClick}
-                neighborhoodText={LanguageTranslation(
-                  "HOME_NEIGHBORHOOD_IMPACT",
-                  language
-                )}
-                ImpactText={LanguageTranslation(
-                  "HOME_INDIVIDUAL_IMPACT",
-                  language
-                )}
-                LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
-              />
-              <View style={{ marginVertical: 10 }}>
-                {renderSelectedTab(selectedItem)}
-              </View>
-            </ScrollView>
-          </View>
-        )}
-        <BottomSheet
-          index={-1}
-          ref={bottomSheetRef}
-          snapPoints={snapPoints}
-          enablePanDownToClose={true}
-        >
-          <BottomSheetView
-            style={{
-              flex: 1,
-              padding: 24,
-            }}
+    <View style={styles.main_container_CompostHome}>
+      {loading || compostLoading || isLoading || ActionsLoading ? (
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          size="small"
+          style={{ flex: 1 }}
+        />
+      ) : (
+        <View style={{ flex: 1 }}>
+          <ScrollView
+            style={[styles.mainScrollView]}
+            showsVerticalScrollIndicator={false}
+            ref={scrollRef}
+            bounces={false}
           >
-            <View style={{ paddingHorizontal: 15 }}>
-              <TrackingActions
-                DailyActionData={recurringActions}
-                OnetimeData={nonRecurringActions}
-                TransitLoading={TransitLoading}
-                PlantLoading={PlantBaseLoading}
-                CompostLoading={CompostLoading}
-                DailyAction={LanguageTranslation(
-                  "DAILY_ACTIONS_HEADER",
-                  language
-                )}
-                OneTimeActionText={LanguageTranslation(
-                  "ONE_TIME_ACTIONS_HEADER",
-                  language
-                )}
-                onPressEWasteAction={handleEWasteAction}
-                OnPressOHMAction={handleElectricityAction}
-                onPressCompostAction={handleCompostedAction}
-                OnPressPlantBased={handlePlantBased}
-                OnpressTransitAction={handleTransitAction}
-                PlantBaseActionCompleteion={PlantBaseActionCompleteion}
-                TranitNoCompleteion={TranitNoCompleteion}
-                CompostNoCompleteion={CompostNoCompleteion}
-                handleTransitCompleteion={handleTransitCompleteion}
-                handleCompostCompleteion={handleCompostCompleteion}
-                handlePlantBaseActionCompleteion={
-                  handlePlantBaseActionCompleteion
-                }
-                YesText={LanguageTranslation("YES_CAP", language)}
-                NoText={LanguageTranslation("NO_CAP", language)}
+            <TrackImageComponent
+              ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
+              onInfoPress={() => {
+                navigation.navigate("Reward");
+              }}
+              ImageBody={LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              )}
+              imageURL={require("../../../assets/images/TrackImage.png")}
+              description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+              filterdata={filteredData}
+              compostCount={compostCount?.getCurrentActionWeek?.length}
+              headerTextStyle={[
+                isScreenHeightLessThan700
+                  ? styles.featuredforsmallDevice
+                  : styles.featured,
+              ]}
+            />
+            <View
+              style={{
+                paddingHorizontal: 15,
+                paddingTop: 28,
+                paddingBottom: 20,
+              }}
+            >
+              <LargePrimaryButton
+                titleText={"Tracking actions"}
+                onPress={openButtomSheet}
               />
             </View>
-          </BottomSheetView>
-        </BottomSheet>
-        <CompleteionModal
-          loggedInUserId={loggedInUserId}
-          meTabModal={meTabModal}
-          handleCompostModal={handleCompostModal}
-        />
-        <CompleteionModal
-          loggedInUserId={loggedInUserId}
-          PlantBasedCompleteion={PlantBaseModal}
-          handlePlantBasedModal={handlePlantModal}
-        />
-        <CompleteionModal
-          loggedInUserId={loggedInUserId}
-          TransitCompleteion={TransitModal}
-          handleTransitModal={handleTransitModal}
-        />
-        <LogoutModal
-          navigation={navigation}
-          hide={closeNotificationModal}
-          allow={() => notificationPrompt()}
-          isVisible={notificationModal}
-          homeScreen={true}
-          setNotificationModal={setNotificationModal}
-        />
-      </View>
-    </SafeAreaView>
+            <RenderTabs
+              scrollTabsRef={scrollTabsRef}
+              selectedItem={selectedItem}
+              userNeighborhood={currentNeighborhood}
+              handleItemClick={handleItemClick}
+              neighborhoodText={LanguageTranslation(
+                "HOME_NEIGHBORHOOD_IMPACT",
+                language
+              )}
+              ImpactText={LanguageTranslation(
+                "HOME_INDIVIDUAL_IMPACT",
+                language
+              )}
+              LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
+            />
+            <View style={{ marginVertical: 10 }}>
+              {renderSelectedTab(selectedItem)}
+            </View>
+          </ScrollView>
+          <BottomSheet
+            index={-1}
+            ref={bottomSheetRef}
+            snapPoints={snapPoints}
+            enablePanDownToClose={true}
+          >
+            <BottomSheetView
+              style={{
+                flex: 1,
+                padding: 24,
+              }}
+            >
+              <View style={{ paddingHorizontal: 15 }}>
+                <TrackingActions
+                  DailyActionData={recurringActions}
+                  OnetimeData={nonRecurringActions}
+                  TransitLoading={TransitLoading}
+                  PlantLoading={PlantBaseLoading}
+                  CompostLoading={CompostLoading}
+                  DailyAction={LanguageTranslation(
+                    "DAILY_ACTIONS_HEADER",
+                    language
+                  )}
+                  OneTimeActionText={LanguageTranslation(
+                    "ONE_TIME_ACTIONS_HEADER",
+                    language
+                  )}
+                  onPressEWasteAction={handleEWasteAction}
+                  OnPressOHMAction={handleElectricityAction}
+                  onPressCompostAction={handleCompostedAction}
+                  OnPressPlantBased={handlePlantBased}
+                  OnpressTransitAction={handleTransitAction}
+                  PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+                  TranitNoCompleteion={TranitNoCompleteion}
+                  CompostNoCompleteion={CompostNoCompleteion}
+                  handleTransitCompleteion={handleTransitCompleteion}
+                  handleCompostCompleteion={handleCompostCompleteion}
+                  handlePlantBaseActionCompleteion={
+                    handlePlantBaseActionCompleteion
+                  }
+                  YesText={LanguageTranslation("YES_CAP", language)}
+                  NoText={LanguageTranslation("NO_CAP", language)}
+                />
+              </View>
+            </BottomSheetView>
+          </BottomSheet>
+        </View>
+      )}
+      <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        meTabModal={meTabModal}
+        handleCompostModal={handleCompostModal}
+      />
+      <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        PlantBasedCompleteion={PlantBaseModal}
+        handlePlantBasedModal={handlePlantModal}
+      />
+      <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        TransitCompleteion={TransitModal}
+        handleTransitModal={handleTransitModal}
+      />
+      <LogoutModal
+        navigation={navigation}
+        hide={closeNotificationModal}
+        allow={() => notificationPrompt()}
+        isVisible={notificationModal}
+        homeScreen={true}
+        setNotificationModal={setNotificationModal}
+      />
+    </View>
   );
 };
 export default TrackingHomeScreen;

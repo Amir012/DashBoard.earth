@@ -107,7 +107,36 @@ export default function TrackingBottomTabNavigator() {
               }`}</Text>
             ),
             tabBarHideOnKeyboard: true,
-            headerShown: false,
+            headerStyle: {
+              backgroundColor: Colors.white,
+            },
+            headerBackground: () => <View style={styles.headerbackgroundTrack} />,
+            headerTitleContainerStyle: styles.headerTitle_2,
+            headerTitle: () => (
+              <CompostHeader
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
+              />
+            ),
             tabBarIcon: ({ focused }) =>
               focused ? <TrackFocused /> : <Track />,
           }}
@@ -239,6 +268,14 @@ const styles = StyleSheet.create({
   headerTitle: {
     width: "100%",
     backgroundColor: Colors.fff_white,
+  },
+  headerTitle_2: {
+    width: "100%",
+    backgroundColor: Colors.LightGreen,
+  },
+  headerbackgroundTrack:{
+    flex:1,
+    backgroundColor: Colors.LightGreen,
   },
   bottomSheetLabel: {
     textTransform: "none",
