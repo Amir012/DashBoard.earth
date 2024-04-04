@@ -898,7 +898,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               flex:1
               }}
             >
-              <ScrollView style={{ paddingHorizontal: 20 }} showsVerticalScrollIndicator={false} bounces={false}>
+              <View style={{ paddingHorizontal: 20 }}>
                 <TrackingActions
                   DailyActionData={recurringActions}
                   OnetimeData={nonRecurringActions}
@@ -929,7 +929,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   YesText={LanguageTranslation("YES_CAP", language)}
                   NoText={LanguageTranslation("NO_CAP", language)}
                 />
-              </ScrollView>
+              </View>
             </BottomSheetView>
           </BottomSheet>
         </View>
