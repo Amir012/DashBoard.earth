@@ -9,6 +9,8 @@ interface Props {
   loading: boolean;
   onYesSelected: () => void;
   onNoSelected: () => void;
+  Yes?: string;
+  No?: string;
 }
 
 const TrackButtonOptions = ({
@@ -17,12 +19,14 @@ const TrackButtonOptions = ({
   loading = false,
   onYesSelected,
   onNoSelected,
+  Yes,
+  No
 }: Props) => {
   return (
     <View style={styles.container}>
       <View style={styles.description}>
         <View>
-          <Text style={styles.title} numberOfLines={3}>
+          <Text style={styles.title} numberOfLines={2}>
             {titleText}
           </Text>
           {sproutsCount !== undefined && (
@@ -50,12 +54,12 @@ const TrackButtonOptions = ({
         ) : (
           <View style={{flexDirection: 'row'}}>
             <TouchableOpacity onPress={onYesSelected} style={styles.option}>
-              <OptionCircle />
-              <Text>Yes</Text>
+              <OptionCircle/>
+              <Text>{Yes}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={onNoSelected} style={styles.optionRight}>
               <OptionCircle />
-              <Text>No</Text>
+              <Text>{No}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -110,7 +114,6 @@ const styles = StyleSheet.create({
   description: {
     flex: 1,
     justifyContent: "center",
-    paddingLeft: 9,
   },
   title: {
     fontFamily: "gilroy-bold",

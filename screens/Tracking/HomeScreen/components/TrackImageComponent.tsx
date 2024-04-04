@@ -57,7 +57,7 @@ const TrackImageComponent: React.FC<TrackImageProps> = ({
             />
           </View>
           <Text style={styles.titleText}>{ImageTitle}</Text>
-          <Text style={[headerTextStyle]} numberOfLines={3}>
+          <Text style={[headerTextStyle,styles.LoggedText]} numberOfLines={3}>
             {ImageBody}
           </Text>
         </ImageBackground>
@@ -101,6 +101,14 @@ const styles = StyleSheet.create({
     ...Typography.giloryMedium_20_line26,
     color: Colors.white,
     textAlign: "center",
+  },
+  LoggedText: {
+    width: "100%",
+    marginTop:10,
+    paddingHorizontal: 18,
+    color: Colors.white,
+    textAlign: "center",
+    ...Typography.GiloryEB_27_line_35,
   },
 });
 export default TrackImageComponent;

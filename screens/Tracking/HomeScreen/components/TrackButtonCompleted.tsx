@@ -92,7 +92,6 @@ const styles = StyleSheet.create({
   description: {
     flex: 1,
     justifyContent: "center",
-    paddingLeft: 9,
   },
   title: {
     fontFamily: "gilroy-bold",

@@ -1,5 +1,5 @@
 import { TouchableOpacity, Text, StyleSheet } from "react-native";
-
+import Typography from "constants/Typography";
 interface Props {
     titleText: string;
     onPress: () => void;
@@ -17,17 +17,15 @@ export default LargePrimaryButton;
 
 const styles = StyleSheet.create({
   title: {
-    fontFamily: "gilroy-bold",
-    fontSize: 22,
-    fontWeight: "700",
-    lineHeight: 28,
+    ...Typography.giloryBold_23_29,
     color: "#FFFFFF",
   },
   container: {
     backgroundColor: "#253837",
     justifyContent: "center",
     alignItems: "center",
-    width: '100%',
+    alignSelf:'center',
+    width: '97%',
     paddingVertical: 13,
     borderRadius: 100,
   },
