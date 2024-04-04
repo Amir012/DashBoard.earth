@@ -4,6 +4,7 @@ import {
   StyleSheet,
   StyleProp,
   ViewStyle,
+  Dimensions,
 } from "react-native";
 
 interface Props {
@@ -35,6 +36,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingTop: 10,
     paddingBottom: 10,
+    width: '100%'
   },
   actionRow: {
     flexDirection: "row",

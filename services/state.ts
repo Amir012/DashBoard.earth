@@ -16,7 +16,7 @@ export const ProgramJoin = atom({
   default: false,
 });
 export const EWasteCompletion = atom({
-  key: "EWaste",
+  key: "EWasteCompletion",
   default: false,
 });
 export const OhmConnectCompletion = atom({

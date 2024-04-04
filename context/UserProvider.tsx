@@ -21,7 +21,7 @@ import { Neighborhood } from "types/userTypes";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LocationTypeData } from "services/state";
 import { GET_TOTAL_ACTION_WEEKS } from "modules/Objects";
-import { TooltipStep } from "components/CompostActionTooltip";
+import { TooltipStep } from "types/tooltip";
 
 interface UserSettingsValue {
   syncTimezone: () => void;

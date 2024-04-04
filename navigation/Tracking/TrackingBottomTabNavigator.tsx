@@ -1,7 +1,5 @@
 import React from "react";
-import {
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -12,11 +10,7 @@ import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
-import CompostActionTooltip, { TooltipStep } from "components/CompostActionTooltip";
-import { useUserSettings } from "context/UserProvider";
-import ActionsNavigator from "navigation/tabs/actions";
 import global from "../../services/global";
-import PartnersNavigator from "navigation/tabs/partners";
 import Track from "../../assets/svg/Track.svg";
 import TrackFocused from "../../assets/svg/TrackFocused.svg";
 import Reward from "../../assets/svg/Reward.svg";
@@ -45,14 +39,9 @@ export default function TrackingBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
-    useUserSettings();
 
   const insets = useSafeAreaInsets();
 
-  const closeTooltip = () => {
-    setFirstLaunchCompleted();
-  };
   const HandleNavigationUserProfile = () => {
     navigation.navigate("UserProfile");
   };
@@ -110,7 +99,7 @@ export default function TrackingBottomTabNavigator() {
             },
           })}
           options={{
-            tabBarLabel: ({ focused }) => (
+            tabBarLabel: ({}) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
               >{`${
@@ -215,7 +204,7 @@ export default function TrackingBottomTabNavigator() {
                 navigation.replace("ActionFirstScreen");
               } else {
                 const url = "https://www.dashboard.earth/discover";
-                navigation.navigate("ExploreWebView",{params:url});
+                navigation.navigate("ExploreWebView", { params: url });
                 analyticsService.track({
                   event: "action_tab_tapped",
                   userId: loggedInUserId,
@@ -234,7 +223,7 @@ export default function TrackingBottomTabNavigator() {
                 LanguageTranslation("NAVBAR_EXPLORE", language) || "Explore"
               }`}</Text>
             ),
-           headerShown:false,
+            headerShown: false,
             tabBarIcon: ({ focused }) =>
               focused ? <ExploreFocused /> : <Explore />,
           }}
@@ -264,19 +253,13 @@ export default function TrackingBottomTabNavigator() {
                 "Partners"
               }`}</Text>
             ),
-            headerShown:false,
+            headerShown: false,
             tabBarHideOnKeyboard: false,
             tabBarIcon: ({ focused }) =>
               focused ? <PartnersFocused /> : <Partners />,
           }}
         />
       </BottomTab.Navigator>
-      { showTrackingTooltip && tooltipStep !== undefined ? (
-        <CompostActionTooltip
-          onTooltipClose={closeTooltip}
-          step={TooltipStep.COMPOST}
-        />
-      ) : null}
     </>
   );
 }

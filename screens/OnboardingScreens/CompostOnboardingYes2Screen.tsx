@@ -18,8 +18,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
-import { useUserSettings } from "context/UserProvider";
-import { TooltipStep } from "components/CompostActionTooltip";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,

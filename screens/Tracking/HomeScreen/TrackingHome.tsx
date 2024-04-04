@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   View,
   Dimensions,
@@ -55,17 +61,20 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import TrackingActions from "./components/TrackingActions";
-import TrackTooltip, {
-  TooltipArrowPosition,
-  TooltipOveraly,
-} from "../../../components/TrackTooltip";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
-import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
+import LargePrimaryButton from "components/LargePrimaryButton";
+import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import PrizeBadge from "screens/Tracking/HomeScreen/components/PrizeBadge";
+import SocialActionsBadge from "screens/Tracking/HomeScreen/components/SocialActionsBadge";
+import CompostHeader from "components/CompostHeader";
+import MenuIconHeader from "components/MenuIconHeader";
+import SproutsHeader from "components/SproutsHeader";
+import { SafeAreaView } from "react-native-safe-area-context";
 import useScreenHeight from "components/UserscreenHeight";
-import { TooltipStep } from "components/CompostActionTooltip";
+
 import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 interface Props {
   navigation: any;
@@ -82,7 +91,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const [CompostLoading, setCompostLoading] = useState(false);
-  const [CompostData,setCompostData]=useState();
+  const [CompostData, setCompostData] = useState();
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const setEWasteValue = useSetRecoilState(setEWaste);
@@ -93,7 +102,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
   const setTrackingState = useSetRecoilState(trackingState);
-  const { tryShowTrackingTooltip, tryHideTrackingTooltip } = useUserSettings();
 
   useScrollToTop(scrollRef);
   const [updateCompostUserActionWeek] = useMutation(
@@ -112,8 +120,8 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
   const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
   const [TransitLoading, setTransitLoading] = useState(false);
-  const [PlantBasedData,setPlantBasedData]=useState();
-  const [TransitData,setTransitData]=useState();
+  const [PlantBasedData, setPlantBasedData] = useState();
+  const [TransitData, setTransitData] = useState();
 
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
@@ -140,11 +148,11 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     createCompostUserActionWeek,
   } = useTrackActions();
 
-  const isScreenHeightLessThan700 = useScreenHeight();
-  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
-    useUserSettings();
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
+  const bottomSheetRef = useRef<BottomSheet>(null);
+  const isScreenHeightLessThan700 = useScreenHeight();
+
   useEffect(() => {
     if (getDefaultTab) {
       setDefaultTab(false);
@@ -155,10 +163,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
-      tryShowTrackingTooltip();
       callActions();
-    } else {
-      tryHideTrackingTooltip();
     }
   }, [isFocused]);
 
@@ -263,14 +268,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         await checkPushPermission();
         global.onBoardingNotification = false;
       }
-
-      if (isFocused) {
-        tryShowTrackingTooltip();
-      }
-    } else {
-      if (isFocused) {
-        tryShowTrackingTooltip();
-      }
     }
   };
 
@@ -310,10 +307,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     try {
       checkPushPermission();
     } catch (error) {}
-
-    if (isFocused) {
-      tryShowTrackingTooltip();
-    }
   };
 
   useEffect(() => {
@@ -379,7 +372,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setNotificationModal(false);
   };
   const handleTransitAction = async (item: any) => {
-    setTransitData(item)
+    setTransitData(item);
     let UserAction = null;
     if (item?.onBoardingCompleted === true) {
       item?.userActions?.map((data: any) => {
@@ -499,7 +492,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostedAction = async (item: any) => {
-    setCompostData(item)
+    setCompostData(item);
     setCompostLoading(true);
     if (
       compostUserAction &&
@@ -789,9 +782,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
-      eventProperties:{
-        action_name:TransitData?.name,
-      }
+      eventProperties: {
+        action_name: TransitData?.name,
+      },
     });
     setTransitModal(false);
   };
@@ -799,9 +792,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
-      eventProperties:{
-        action_name:PlantBasedData?.name,
-      }
+      eventProperties: {
+        action_name: PlantBasedData?.name,
+      },
     });
     setPlantBaseModal(false);
   };
@@ -810,9 +803,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
-      eventProperties:{
-        action_name:CompostData?.name,
-      }
+      eventProperties: {
+        action_name: CompostData?.name,
+      },
     });
     setCompostComplete(value);
     setMeTabModal(false);
@@ -822,10 +815,15 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const openButtomSheet = useCallback(() => {
+    bottomSheetRef.current?.expand();
+  }, []);
+
+  const snapPoints = useMemo(() => ["25%", "50%", "70%"], []);
+
   return (
     <View style={styles.main_container_CompostHome}>
-      {!showTrackingTooltip &&
-      (loading || compostLoading || isLoading || ActionsLoading) ? (
+      {loading || compostLoading || isLoading || ActionsLoading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -841,8 +839,13 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             <TrackImageComponent
               ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
-              onInfoPress={() => {navigation.navigate("Reward")}}
-              ImageBody={LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+              onInfoPress={() => {
+                navigation.navigate("Reward");
+              }}
+              ImageBody={LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              )}
               imageURL={require("../../../assets/images/TrackImage.png")}
               description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
               filterdata={filteredData}
@@ -853,45 +856,17 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   : styles.featured,
               ]}
             />
-            <View style={{ paddingHorizontal: 15 }}>
-              <TrackingActions
-                DailyActionData={recurringActions}
-                OnetimeData={nonRecurringActions}
-                TransitLoading={TransitLoading}
-                PlantLoading={PlantBaseLoading}
-                CompostLoading={CompostLoading}
-                DailyAction={LanguageTranslation(
-                  "DAILY_ACTIONS_HEADER",
-                  language
-                )}
-                OneTimeActionText={LanguageTranslation(
-                  "ONE_TIME_ACTIONS_HEADER",
-                  language
-                )}
-                onPressEWasteAction={handleEWasteAction}
-                OnPressOHMAction={handleElectricityAction}
-                onPressCompostAction={handleCompostedAction}
-                OnPressPlantBased={handlePlantBased}
-                OnpressTransitAction={handleTransitAction}
-                PlantBaseActionCompleteion={PlantBaseActionCompleteion}
-                TranitNoCompleteion={TranitNoCompleteion}
-                CompostNoCompleteion={CompostNoCompleteion}
-                handleTransitCompleteion={handleTransitCompleteion}
-                handleCompostCompleteion={handleCompostCompleteion}
-                handlePlantBaseActionCompleteion={
-                  handlePlantBaseActionCompleteion
-                }
-                YesText={LanguageTranslation("YES_CAP", language)}
-                NoText={LanguageTranslation("NO_CAP", language)}
-                TrackingTooltipState={showTrackingTooltip}
+            <View
+              style={{
+                paddingHorizontal: 15,
+                paddingTop: 28,
+                paddingBottom: 20,
+              }}
+            >
+              <LargePrimaryButton
+                titleText={"Tracking actions"}
+                onPress={openButtomSheet}
               />
-              {showTrackingTooltip && tooltipStep === TooltipStep.COMPOST && (
-                <TooltipOveraly
-                  style={{
-                    height: 35,
-                  }}
-                />
-              )}
             </View>
             <RenderTabs
               scrollTabsRef={scrollTabsRef}
@@ -911,14 +886,53 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
-            {showTrackingTooltip && tooltipStep === TooltipStep.SPROUTS && (
-              <TooltipOveraly
-                style={{
-                  bottom: 0,
-                }}
-              />
-            )}
           </ScrollView>
+          <BottomSheet
+            index={-1}
+            ref={bottomSheetRef}
+            snapPoints={snapPoints}
+            enablePanDownToClose={true}
+          >
+            <BottomSheetView
+              style={{
+                flex: 1,
+                padding: 24,
+              }}
+            >
+              <View style={{ paddingHorizontal: 15 }}>
+                <TrackingActions
+                  DailyActionData={recurringActions}
+                  OnetimeData={nonRecurringActions}
+                  TransitLoading={TransitLoading}
+                  PlantLoading={PlantBaseLoading}
+                  CompostLoading={CompostLoading}
+                  DailyAction={LanguageTranslation(
+                    "DAILY_ACTIONS_HEADER",
+                    language
+                  )}
+                  OneTimeActionText={LanguageTranslation(
+                    "ONE_TIME_ACTIONS_HEADER",
+                    language
+                  )}
+                  onPressEWasteAction={handleEWasteAction}
+                  OnPressOHMAction={handleElectricityAction}
+                  onPressCompostAction={handleCompostedAction}
+                  OnPressPlantBased={handlePlantBased}
+                  OnpressTransitAction={handleTransitAction}
+                  PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+                  TranitNoCompleteion={TranitNoCompleteion}
+                  CompostNoCompleteion={CompostNoCompleteion}
+                  handleTransitCompleteion={handleTransitCompleteion}
+                  handleCompostCompleteion={handleCompostCompleteion}
+                  handlePlantBaseActionCompleteion={
+                    handlePlantBaseActionCompleteion
+                  }
+                  YesText={LanguageTranslation("YES_CAP", language)}
+                  NoText={LanguageTranslation("NO_CAP", language)}
+                />
+              </View>
+            </BottomSheetView>
+          </BottomSheet>
         </View>
       )}
       <CompleteionModal

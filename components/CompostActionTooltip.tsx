@@ -18,11 +18,7 @@ import {
 import Colors from "constants/Colors";
 import { useUserSettings } from "context/UserProvider";
 import { hasDynamicIsland } from "react-native-device-info";
-
-export enum TooltipStep {
-  SPROUTS = "sprouts",
-  COMPOST = "compost",
-}
+import { TooltipStep } from "types/tooltip";
 
 interface Props {
   onTooltipClose: () => void;

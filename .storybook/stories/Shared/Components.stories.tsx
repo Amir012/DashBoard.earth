@@ -4,6 +4,7 @@ import ChoiceButton from "../../../components/ChoiceButton";
 import NextButton from "../../../components/NextButton";
 import PrimaryButton from "../../../components/PrimaryButton";
 import StreakCounter from "../../../components/StreakComponent";
+import LargePrimaryButton from "../../../components/LargePrimaryButton";
 
 // import StreakCounter from "components/StreakComponent";
 export default {
@@ -53,11 +54,21 @@ export const PrimaryButtonStory = {
     )
   },
 };
+
 export const Sprout = {
   name: "Sprout",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <StreakCounter currentStreak={0} streakText={""} reward={"sprouts"} />
+    </View>
+  ),
+};
+
+export const LargePrimaryButtonStory = {
+  name: "Large Primary Button",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center", paddingHorizontal: 15 }}>
+      <LargePrimaryButton titleText={"Text"} onPress={() => {}} />
     </View>
   ),
 };
