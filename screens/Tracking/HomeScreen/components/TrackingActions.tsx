@@ -110,7 +110,7 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            loading={PlantLoading}
+            loading={false}
             key={`trackbutton-plant-based-completed-${id}`}
           />
         );
@@ -135,7 +135,7 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            loading={TransitLoading}
+            loading={false}
             key={`trackbutton-transit-completed-${id}`}
           />
         );
@@ -160,7 +160,7 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            loading={PlantLoading}
+            loading={false}
             key={`trackbutton-compost-mvp-${id}`}
           />
         );
