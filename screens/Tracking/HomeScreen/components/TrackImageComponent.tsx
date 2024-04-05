@@ -6,7 +6,6 @@ import {
   Text,
   TouchableOpacity,
   StyleProp,
-  ViewStyle,
   ImageSourcePropType,
   TextStyle,
   StyleSheet,
@@ -20,7 +19,6 @@ interface TrackImageProps {
   ImageBody: string;
   imageURL: ImageSourcePropType;
   description: string;
-  containerStyle?: StyleProp<ViewStyle>;
   headerTextStyle?: StyleProp<TextStyle>;
   filterdata?: any;
   compostCount?: any;
@@ -34,19 +32,18 @@ const TrackImageComponent: React.FC<TrackImageProps> = ({
   filterdata,
   imageURL,
   description,
-  containerStyle,
   headerTextStyle,
   ImageTitle,
 }) => {
   return (
-    <View style={[styles.Container, containerStyle]}>
-      <TouchableOpacity onPress={onInfoPress}>
+    <View style={[styles.Container]}>
+      <TouchableOpacity style={{width:'100%',borderRadius:35}} onPress={onInfoPress}>
         <ImageBackground
           source={imageURL}
           style={styles.ImageBackground}
-          resizeMode="contain"
+          resizeMode="stretch"
         >
-          <TouchableOpacity style={styles.Icon} onPress={onInfoPress}>
+         <TouchableOpacity style={styles.Icon} onPress={onInfoPress}>
             <Info fontSize={14} color={"#007569"} />
           </TouchableOpacity>
           <View style={styles.recycle}>
@@ -56,7 +53,7 @@ const TrackImageComponent: React.FC<TrackImageProps> = ({
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.titleText}>{ImageTitle}</Text>
+          <Text style={styles.titleText} numberOfLines={1}>{ImageTitle}</Text>
           <Text style={[headerTextStyle,styles.LoggedText]} numberOfLines={3}>
             {ImageBody}
           </Text>
@@ -97,7 +94,7 @@ const styles = StyleSheet.create({
     borderRadius: 50,
   },
   titleText: {
-    marginTop: 16,
+    marginTop: 20,
     ...Typography.giloryMedium_20_line26,
     color: Colors.white,
     textAlign: "center",
