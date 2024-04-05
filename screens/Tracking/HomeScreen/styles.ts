@@ -204,6 +204,7 @@ export const styles = StyleSheet.create({
     ...Typography.Beta_terms_condition,
   },
   component_text: {
+    flex:1,
     textTransform:'capitalize',
     ...Typography.gilorymed_14_line16,
     color: Colors.primaryGround900,
