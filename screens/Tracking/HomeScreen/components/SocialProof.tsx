@@ -33,7 +33,7 @@ const WeeklyLoggedText: React.FC<WeeklyLoggedTextProps> = ({
           },
         ]}
       />
-      <Text style={styles.component_text}>
+      <Text style={styles.component_text} numberOfLines={1}>
         {Description}
       </Text>
     </View>

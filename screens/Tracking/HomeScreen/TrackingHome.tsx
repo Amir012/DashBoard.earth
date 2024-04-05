@@ -849,7 +849,7 @@ const TrackingHomeScreen: React.FC = () => {
     bottomSheetRef.current?.expand();    
   }, []);
 
-  const snapPoints = useMemo(() => ["25%", "65%", "84%"], []);
+  const snapPoints = useMemo(() => ["30%", "65%", "84%"], []);
 
   return (
     <View style={styles.main_container_CompostHome}>
