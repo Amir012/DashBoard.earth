@@ -19,7 +19,7 @@ interface Props {
   handleCompostCompleteion: (item: any) => void;
   OnpressTransitAction: (item: any) => void;
   CompostNoCompleteion?: any;
-  CompostLoading?: boolean;
+  CompostLoading: boolean;
   DailyAction?: any;
   OneTimeActionText?: any;
   DailyActionData?: any;
@@ -110,7 +110,6 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            onPress={() => handleNavigation(item)}
             loading={PlantLoading}
             key={`trackbutton-plant-based-completed-${id}`}
           />
@@ -136,7 +135,6 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            onPress={() => handleNavigation(item)}
             loading={TransitLoading}
             key={`trackbutton-transit-completed-${id}`}
           />
@@ -162,7 +160,6 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            onPress={() => handleNavigation(item)}
             loading={PlantLoading}
             key={`trackbutton-compost-mvp-${id}`}
           />
@@ -174,7 +171,7 @@ const TrackingActions: React.FC<Props> = ({
             sproutsCount={rewardAmount}
             onYesSelected={() => handleNavigation(item)}
             onNoSelected={() => handleCompostCompleteion(item)}
-            loading={PlantLoading}
+            loading={CompostLoading}
             Yes={YesText}
             No={NoText}
             key={`trackbutton-compost-mvp-${id}`}
@@ -187,7 +184,6 @@ const TrackingActions: React.FC<Props> = ({
           <TrackButtonCompleted
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
-            onPress={() => handleNavigation(item)}
             loading={PlantLoading}
           />
         );
@@ -223,7 +219,6 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            onPress={() => handleNavigation(item)}
             loading={false}
             key={`trackbutton-completed-${id}`}
           />
@@ -246,7 +241,6 @@ const TrackingActions: React.FC<Props> = ({
             titleText={localeString?.title}
             sproutsCount={rewardAmount}
             subTitleText={completedActionText}
-            onPress={() => handleNavigation(item)}
             loading={false}
             key={`trackbutton-completed-${id}`}
           />

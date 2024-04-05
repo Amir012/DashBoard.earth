@@ -16,7 +16,7 @@ interface Props {
 const TrackButtonOptions = ({
   titleText,
   sproutsCount,
-  loading = false,
+  loading,
   onYesSelected,
   onNoSelected,
   Yes,

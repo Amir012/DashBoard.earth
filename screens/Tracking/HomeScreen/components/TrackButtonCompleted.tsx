@@ -14,7 +14,6 @@ interface Props {
   subTitleText?: string;
   sproutsCount: number;
   loading: boolean;
-  onPress: () => void;
 }
 
 const TrackButtonCompleted = ({
@@ -22,10 +21,9 @@ const TrackButtonCompleted = ({
   subTitleText,
   sproutsCount,
   loading = false,
-  onPress,
 }: Props) => {
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <View style={styles.container}>
       <View style={styles.description}>
         <View>
           <Text style={styles.title} numberOfLines={3}>
@@ -56,7 +54,7 @@ const TrackButtonCompleted = ({
           <CheckboxCircle />
         )}
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 
