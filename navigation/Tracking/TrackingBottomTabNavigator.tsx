@@ -27,6 +27,7 @@ import PartnerWebView from "screens/PartnerWebView/Partner";
 import { useUserSettings } from "context/UserProvider";
 import CompostActionTooltip from "components/CompostActionTooltip";
 import { TooltipStep } from "types/tooltip";
+import ExploreWebView from "screens/ExploreWebView/ExploreWebView";
 
 type BottomTabParamList = {
   Track: undefined;
@@ -209,7 +210,7 @@ export default function TrackingBottomTabNavigator() {
         />
         <BottomTab.Screen
           name={"ExploreWebView"}
-          component={PartnerWebView}
+          component={ExploreWebView}
           listeners={({ navigation }) => ({
             tabPress: () => {
               global.modal_previous_screen = "Action_tab";
@@ -217,8 +218,7 @@ export default function TrackingBottomTabNavigator() {
                 global.partnerTabclicked = false;
                 navigation.replace("ActionFirstScreen");
               } else {
-                const url = "https://www.dashboard.earth/discover";
-                navigation.navigate("ExploreWebView", { params: url });
+                navigation.navigate("ExploreWebView");
                 analyticsService.track({
                   event: "action_tab_tapped",
                   userId: loggedInUserId,

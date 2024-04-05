@@ -107,6 +107,7 @@ import YesPlantBasedScreen from "screens/PlantBased/Onboarding/YesPlantBasedScre
 import NoPlantBasedScreen from "screens/PlantBased/Onboarding/NoPlantBasedScreen";
 import TransitOnBoarding from "screens/TransitAction/TransitOnboarding";
 import PartnerWebView from "screens/PartnerWebView/Partner";
+import ExploreWebView from "screens/ExploreWebView/ExploreWebView";
 
 const Stack = createStackNavigator();
 
@@ -613,7 +614,7 @@ const RootNavigator = () => {
       />
       <Stack.Screen
         name="ExploreWebView"
-        component={PartnerWebView}
+        component={ExploreWebView}
         options={{
           headerShown: false,
         }}
