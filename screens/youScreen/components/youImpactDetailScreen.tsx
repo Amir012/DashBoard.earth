@@ -102,7 +102,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       body: JSON.stringify({
         branch_key:
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-          Constants?.manifest?.extra?.branchApiKey,
+          Constants?.expoConfig?.extra?.branchApiKey,
         data: {
           admin_title: "refferal-" + loggedInUserId,
           feature: "referral",

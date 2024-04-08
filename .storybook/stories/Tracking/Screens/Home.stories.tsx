@@ -7,6 +7,7 @@ import SproutsHeader from "../../../../components/SproutsHeader";
 import MenuIconHeader from "../../../../components/MenuIconHeader";
 import CompostHeader from "../../../../components/CompostHeader";
 import EmptyStateComponent from "../../../../screens/Tracking/HomeScreen/components/EmptyImpactCard";
+import TrackImageComponent from "../../../../screens/Tracking/HomeScreen/components/TrackImageComponent";
 export default {
   title: "Tracking/Screens",
 };
@@ -41,7 +42,7 @@ export const HomeStoryComplete = {
 
     return (
     <ScrollView>
-      <View style={{ flex: 1, paddingHorizontal: 15 }}>
+      <View style={{ flex: 1, paddingHorizontal: 15,backgroundColor:"#E1EFED" }}>
       <CompostHeader
         leftAction={<MenuIconHeader/>}
         rightAction={
@@ -53,21 +54,15 @@ export const HomeStoryComplete = {
       />
     </View>
         <View style={{flex:1}}>
-        <TrackingActions
-          CompostActionHeading="Win $100 at REI"
-          titleCompostText="Compost"
-          descriptionCompostText="+1 sprout"
-          onPressCompostAction={() => {}}
-          titleEWasteText="E-Waste"
-          descriptionEWasteText="+20 sprout"
-          onPressEWasteAction={() => {}}
-          Electricitytitle={"Lower your energy bill"}
-          Electricitydesc={"+20 sprout"}
-      />
-      <WeeklyLoggedText
-        compostCount={26}
-        Description={"Angelenos have been logged this week"}
-      />
+        <TrackImageComponent
+              ImageTitle={"This week’s prize:"}
+              onInfoPress={() => {}}
+              ImageBody={"Heal the Bay aquarium Membership & Lorem ipsum"}
+              imageURL={require("../../../../assets/images/TrackImage.png")}
+              description={"120 Angelenos have logged this week"}
+              filterdata={""}
+              compostCount={""}
+            />
         </View>
 
     <RenderTabs

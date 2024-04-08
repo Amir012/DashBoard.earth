@@ -7,7 +7,8 @@ import Colors from "constants/Colors";
 import YesPlantBased from "../Component/PlantOnBoarding";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useMutation } from "@apollo/client";
-import { CREATE_COMPOST_USER_ACTION } from "modules/Actions";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
+import { useState } from "react";
 interface Props{
   route?:any;
 }
@@ -15,6 +16,7 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [Loading,setLoading]=useState(false)
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
   const navigation = useNavigation<any>();
@@ -23,16 +25,33 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
   };
 
   const onNextPress = () => {
+    setLoading(true);
     createTrackMembership(route?.params?.trackId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {
-    await createCompostUserAction({
-      variables: {
-        trackId: trackId,
-        userId: loggedInUserId,
-        actionId: actionId,
-      },
-    });
+    try
+    {
+      const result = await createCompostUserAction({
+        variables: {
+          trackId: trackId,
+          userId: loggedInUserId,
+          actionId: actionId,
+        },
+      });
+
+      navigation.replace("TrackingRoot", {
+        screen: "Track",
+        params: {
+          screen: "TrackingHome",
+          params: {
+            openActionSheet: true,
+          },
+        },
+      });
+    }
+    catch(error) {
+      setLoading(false)
+    }
   };
   const createTrackMembership = async (trackId: any) => {
     createUserMembershipForComposttrack({
@@ -53,15 +72,16 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         compostAction?.action?.id
       );
     });
-    navigation.replace("TrackingRoot", {
-      screen: "Track",
-    });
+   
   };
-  let imageIs = ImageTranslation("PLANTBASED_ONBOARDING_IMAGE", language)
-    && { uri: ImageTranslation("PLANTBASED_ONBOARDING_IMAGE", language) }
+
+    let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)
+    ? { uri: ImageTranslation("PLANTBASED_ONBOARING_IMAGE", language) }
+    : require("../../../assets/images/PlantBased2.png");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <YesPlantBased
+      Loading={Loading}
         image={imageIs}
         bodyText={
           LanguageTranslation("PLANTBASED_ONBOARDING_YES_FLOW_BODY", language)

@@ -9,6 +9,7 @@ interface OhmOnboarding1Props {
   continueText: string;
   language?: any;
   imageIs?:any;
+  Loading?:boolean
 }
 
 const OhmOnboarding1 = ({
@@ -19,9 +20,11 @@ const OhmOnboarding1 = ({
   onNextPress,
   imageIs,
   language,
+  Loading,
 }: OhmOnboarding1Props) => {  
   return (
     <OhmOnboarding
+      Loading={Loading}
       imageSource={imageIs}
       onBackPress={onBackPress}
       titleText={titleText}

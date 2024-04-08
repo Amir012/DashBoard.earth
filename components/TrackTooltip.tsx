@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useCallback } from "react";
 
 import Colors from "constants/Colors";
-import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
+import { View, StyleSheet, Text, TouchableOpacity, ViewStyle } from "react-native";
 import TooltipTopArrow from "assets/svg/TooltipTopArrow.svg";
 import TooltipTopArrow1 from "assets/svg/TooltipTopArrow1.svg";
 import Typography from "constants/Typography";
+import { V } from "@storybook/react-native/dist/View-425d6066";
 export enum TooltipArrowPosition {
-  LEFT = "left",
-  RIGHT = "right",
+  LEFT_TOP = "left-top",
+  RIGHT_TOP = "right-top",
+  LEFT_BOTTOM = "left-bottom",
+  RIGHT_BOTTOM = "right-bottom",
 }
 
 interface Props {
@@ -16,7 +19,28 @@ interface Props {
   body: string;
   buttonText: string;
   arrowPosition?: TooltipArrowPosition;
+  OneTimeAction?: boolean;
 }
+
+interface TooltipOveralyProps {
+  style?: ViewStyle;
+}
+
+export const TooltipOveraly = ({style}: TooltipOveralyProps) => {
+  return (
+    <View
+      style={[
+        {
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          backgroundColor: "rgba(37, 55, 56, 0.8)",
+        }, style
+      ]}
+    />
+  );
+};
 
 const TrackTooltip = ({
   onClose,
@@ -24,15 +48,34 @@ const TrackTooltip = ({
   title,
   body,
   buttonText,
+  OneTimeAction,
 }: Props) => {
-  const arrowPositionStyle =
-    arrowPosition === TooltipArrowPosition.LEFT
-      ? { top: 0, left: 18 }
-      : { top: 0, right: 18 };
+  const getArrowPosition = useCallback(() => {
+    switch (arrowPosition) {
+      case TooltipArrowPosition.LEFT_TOP:
+        return { top: -18, left: 18 };
+      case TooltipArrowPosition.RIGHT_TOP:
+        return { top: -18, right: 18 };
+      case TooltipArrowPosition.LEFT_BOTTOM:
+        return { bottom: -23, left: 18, transform: [{ rotate: "180deg" }] };
+      case TooltipArrowPosition.RIGHT_BOTTOM:
+        return { bottom: -23, right: 18, transform: [{ rotate: "180deg" }] };
+      default:
+        return { top: 0, left: 18 };
+    }
+  }, [arrowPosition]);
+
+  const arrowPositionStyle = getArrowPosition();
 
   return (
-    <View style={{ paddingTop: 23 }}>
-      <View style={styles.tooltipContainer}>
+    <View style={styles.container}>
+      <View
+        style={
+          OneTimeAction
+            ? styles.tooltipContainerForOneTimeAction
+            : styles.tooltipContainer
+        }
+      >
         <View style={styles.compostActionToolTip}>
           <View>
             <Text style={styles.compostActionToolTipHeader}>{title}</Text>
@@ -69,19 +112,30 @@ const TrackTooltip = ({
 };
 
 const styles = StyleSheet.create({
+  container: {
+    paddingTop: 5,
+  },
+  tooltipContainerForOneTimeAction: {
+    width: 209,
+    backgroundColor: "#FFF",
+    borderRadius: 10,
+    borderColor: "#9B9B9B",
+    borderWidth: 1,
+  },
   tooltipContainer: {
     width: 240,
     backgroundColor: "#FFF",
     borderRadius: 10,
     borderColor: "#9B9B9B",
     borderWidth: 1,
+    paddingBottom: 10,
   },
   arrowContainer: { flexDirection: "row", width: 240 },
   compostActionToolTip: {
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 17,
-    paddingVertical: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
   compostActionToolTipContent: {
     borderRadius: 10,
@@ -97,12 +151,18 @@ const styles = StyleSheet.create({
   compostActionToolTipBody: {
     paddingTop: 8,
   },
-  compostActionToolTipBodyText: { textAlign: "center",...Typography.gilorymedium_14_line18,color:Colors.primaryGround900 },
+  compostActionToolTipBodyText: {
+    paddingHorizontal: 9,
+    textAlign: "left",
+    ...Typography.gilorymedium_14_line18,
+    color: Colors.primaryGround900,
+  },
   compostActionToolTipAction: { paddingTop: 12 },
   compostActionToolTipButton: {
     paddingVertical: 8,
-    paddingHorizontal: 32,
+    paddingHorizontal: 25,
     borderRadius: 30,
+    width: 150,
     backgroundColor: Colors.primaryGround900,
     alignSelf: "center",
     justifyContent: "center",

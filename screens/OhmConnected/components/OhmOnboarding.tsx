@@ -2,6 +2,8 @@ import { View, Image, Text, StyleSheet } from "react-native";
 import CustomHeader from "../../Tracking/components/HeaderComponent";
 import PrimaryButton from "components/PrimaryButton";
 import Typography from "../../../constants/Typography";
+import { ActivityIndicator } from "react-native-paper";
+import Colors from "constants/Colors";
 interface OhmOnboarding1Props {
   imageSource: any;
   onBackPress: () => void;
@@ -9,6 +11,7 @@ interface OhmOnboarding1Props {
   bodyText: string;
   continueText: string;
   onNextPress: () => void;
+  Loading?:boolean;
 }
 
 const OhmOnboarding1 = ({
@@ -18,6 +21,7 @@ const OhmOnboarding1 = ({
   bodyText,
   continueText,
   onNextPress,
+  Loading
 }: OhmOnboarding1Props) => {
   return (
     <View style={styles.container}>
@@ -43,7 +47,13 @@ const OhmOnboarding1 = ({
         </View>
       </View>
       <View style={styles.actionContainer}>
-        <PrimaryButton titleText={continueText} onPress={onNextPress} />
+      {Loading ? (
+          <ActivityIndicator
+            color={Colors.primaryGround900}
+            size="small"
+            style={{ flex: 1 }}
+          />
+        ) : ( <PrimaryButton titleText={continueText} onPress={onNextPress} />)}
       </View>
     </View>
   );

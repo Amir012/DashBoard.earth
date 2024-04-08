@@ -117,8 +117,8 @@ android {
         applicationId 'com.dbe.dashboardearth.v2'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5340
-        versionName "5.3.4"
+        versionCode 5350
+        versionName "5.3.5"
 
         manifestPlaceholders = [
             // [Custom]: Required for expo-app-auth

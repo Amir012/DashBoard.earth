@@ -16,7 +16,7 @@ export const ProgramJoin = atom({
   default: false,
 });
 export const EWasteCompletion = atom({
-  key: "EWaste",
+  key: "EWasteCompletion",
   default: false,
 });
 export const OhmConnectCompletion = atom({
@@ -187,7 +187,14 @@ export const setDefaultTabKey = atom({
   key: "tabKey",
   default: false,
 });
-
+export const setEnergyBill = atom({
+  key: "EnergyBill",
+  default: {},
+});
+export const setEWaste = atom({
+  key: "EWaste",
+  default: {},
+});
 export const UserInfo = atom({
   key: "UserInfo",
   default: {},

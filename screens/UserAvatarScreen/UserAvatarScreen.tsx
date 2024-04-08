@@ -114,7 +114,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     <Screen style={styles.container}>
       <View style={styles.header}>
         <View style={styles.back}>
-          <TouchableOpacity onPress={() => navigation.navigate("MyDashboard")}>
+          <TouchableOpacity onPress={() => navigation.navigate("UserSettingScreen")}>
             <Back width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
         </View>

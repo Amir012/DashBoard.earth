@@ -23,8 +23,9 @@ const PlantBasedOnboarding: React.FC<Props> = ({route}) => {
     navigation.navigate("NoPlantBasedScreen",route?.params)
   };
   const isScreenHeightLessThan700 = useScreenHeight();
-  let imageIs = ImageTranslation("PLANTBASED_ONBOARDING_FORK_IMAGE", language)
-    && { uri: ImageTranslation("PLANTBASED_ONBOARDING_FORK_IMAGE", language)}
+    let imageIs = ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language)
+    ? { uri: ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language) }
+    : require("../../../assets/images/PlantBased1.png");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Fork

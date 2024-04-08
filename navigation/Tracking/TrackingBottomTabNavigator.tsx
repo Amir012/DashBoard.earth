@@ -4,21 +4,13 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import {
-  LanguageData,
-  LoggedInUserId,
-  setDefaultTabKey,
-} from "services/state";
+import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
 import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
-import CompostActionTooltip from "components/CompostActionTooltip";
-import { useUserSettings } from "context/UserProvider";
-import ActionsNavigator from "navigation/tabs/actions";
 import global from "../../services/global";
-import PartnersNavigator from "navigation/tabs/partners";
 import Track from "../../assets/svg/Track.svg";
 import TrackFocused from "../../assets/svg/TrackFocused.svg";
 import Reward from "../../assets/svg/Reward.svg";
@@ -31,6 +23,11 @@ import CompostHeader from "components/CompostHeader";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsHeader from "components/SproutsHeader";
 import { useNavigation } from "@react-navigation/native";
+import PartnerWebView from "screens/PartnerWebView/Partner";
+import { useUserSettings } from "context/UserProvider";
+import CompostActionTooltip from "components/CompostActionTooltip";
+import { TooltipStep } from "types/tooltip";
+import ExploreWebView from "screens/ExploreWebView/ExploreWebView";
 
 type BottomTabParamList = {
   Track: undefined;
@@ -46,24 +43,24 @@ export default function TrackingBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } = useUserSettings();
+  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } =
+    useUserSettings();
 
   const insets = useSafeAreaInsets();
 
-  const closeTooltip = () => {
-    setFirstLaunchCompleted();
+  const HandleNavigationUserProfile = () => {
+    navigation.navigate("UserProfile");
   };
-  const HandleNavigationUserProfile=()=>{
-    navigation.navigate("UserProfile")
-  }
-  const handleNavigationStreak=()=>{
+
+  const handleNavigationStreak = () => {
     analyticsService.track({
       event: "clicked_streaks",
       userId: loggedInUserId,
     });
     setDefaultTab(true);
     navigation.navigate("Reward");
-  }
+  };
+
   const handleNavigationSprout = () => {
     analyticsService.track({
       event: "clicked_sprouts",
@@ -72,6 +69,11 @@ export default function TrackingBottomTabNavigator() {
     setDefaultTab(true);
     navigation.navigate("Reward");
   };
+
+  const closeTooltip = () => {
+    setFirstLaunchCompleted();
+  };
+
   return (
     <>
       <BottomTab.Navigator
@@ -92,7 +94,7 @@ export default function TrackingBottomTabNavigator() {
             textTransform: "uppercase",
           },
         }}
-        initialRouteName= "Track"
+        initialRouteName="Track"
       >
         <BottomTab.Screen
           name={"Track"}
@@ -110,7 +112,7 @@ export default function TrackingBottomTabNavigator() {
             },
           })}
           options={{
-            tabBarLabel: ({ focused }) => (
+            tabBarLabel: ({}) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
               >{`${
@@ -121,17 +123,33 @@ export default function TrackingBottomTabNavigator() {
             headerStyle: {
               backgroundColor: Colors.white,
             },
-            headerBackground: () => <View style={styles.headerBackground} />,
-            headerTitleContainerStyle: styles.headerTitle,
+            headerBackground: () => (
+              <View style={styles.headerbackgroundTrack} />
+            ),
+            headerTitleContainerStyle: styles.headerTitle_2,
             headerTitle: () => (
               <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
               />
             ),
             tabBarIcon: ({ focused }) =>
@@ -162,13 +180,27 @@ export default function TrackingBottomTabNavigator() {
             headerTitleContainerStyle: styles.headerTitle,
             headerTitle: () => (
               <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
+                leftAction={
+                  <MenuIconHeader onPress={HandleNavigationUserProfile} />
+                }
+                rightAction={
+                  <SproutsHeader
+                    SingleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_SINGLE",
+                      language
+                    )}
+                    MultipleSproutCount={LanguageTranslation(
+                      "HOME_POINT_COUNTER_MULTIPLE",
+                      language
+                    )}
+                    StreakCount={LanguageTranslation(
+                      "MVP_STREAK_COUNTER",
+                      language
+                    )}
+                    OnpresStreak={handleNavigationStreak}
+                    OnpressSprout={handleNavigationSprout}
+                  />
+                }
               />
             ),
             tabBarHideOnKeyboard: true,
@@ -177,8 +209,8 @@ export default function TrackingBottomTabNavigator() {
           }}
         />
         <BottomTab.Screen
-          name={"Explore"}
-          component={ActionsNavigator}
+          name={"ExploreWebView"}
+          component={ExploreWebView}
           listeners={({ navigation }) => ({
             tabPress: () => {
               global.modal_previous_screen = "Action_tab";
@@ -186,7 +218,7 @@ export default function TrackingBottomTabNavigator() {
                 global.partnerTabclicked = false;
                 navigation.replace("ActionFirstScreen");
               } else {
-                navigation.navigate("ActionFirstScreen");
+                navigation.navigate("ExploreWebView");
                 analyticsService.track({
                   event: "action_tab_tapped",
                   userId: loggedInUserId,
@@ -205,27 +237,14 @@ export default function TrackingBottomTabNavigator() {
                 LanguageTranslation("NAVBAR_EXPLORE", language) || "Explore"
               }`}</Text>
             ),
-            headerBackground: () => <View style={styles.headerBackground} />,
-            headerTitleContainerStyle: styles.headerTitle,
-            headerTitle: () => (
-              <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
-              />
-            ),
-            tabBarHideOnKeyboard: true,
+            headerShown: false,
             tabBarIcon: ({ focused }) =>
               focused ? <ExploreFocused /> : <Explore />,
           }}
         />
         <BottomTab.Screen
-          name={"Partners"}
-          component={PartnersNavigator}
+          name={"PartnerWebView"}
+          component={PartnerWebView}
           listeners={{
             tabPress: () => {
               global.modal_previous_screen = "localPartner_tab";
@@ -248,28 +267,18 @@ export default function TrackingBottomTabNavigator() {
                 "Partners"
               }`}</Text>
             ),
-            headerBackground: () => <View style={styles.headerBackground} />,
-            headerTitleContainerStyle: styles.headerTitle,
-            headerTitle: () => (
-              <CompostHeader
-                leftAction={<MenuIconHeader onPress={HandleNavigationUserProfile}/>}
-                rightAction={<SproutsHeader 
-                  SingleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}
-                  MultipleSproutCount={LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}
-                  StreakCount={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-                  OnpresStreak={handleNavigationStreak}
-                  OnpressSprout={handleNavigationSprout}/>}
-              />
-            ),
-            tabBarHideOnKeyboard: true,
+            headerShown: false,
+            tabBarHideOnKeyboard: false,
             tabBarIcon: ({ focused }) =>
               focused ? <PartnersFocused /> : <Partners />,
-            title: LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language),
           }}
         />
       </BottomTab.Navigator>
       {showTrackingTooltip && tooltipStep !== undefined ? (
-        <CompostActionTooltip onTooltipClose={closeTooltip} step={tooltipStep} />
+        <CompostActionTooltip
+          onTooltipClose={closeTooltip}
+          step={TooltipStep.COMPOST}
+        />
       ) : null}
     </>
   );
@@ -279,6 +288,14 @@ const styles = StyleSheet.create({
   headerTitle: {
     width: "100%",
     backgroundColor: Colors.fff_white,
+  },
+  headerTitle_2: {
+    width: "100%",
+    backgroundColor: Colors.LightGreen,
+  },
+  headerbackgroundTrack: {
+    flex: 1,
+    backgroundColor: Colors.LightGreen,
   },
   bottomSheetLabel: {
     textTransform: "none",

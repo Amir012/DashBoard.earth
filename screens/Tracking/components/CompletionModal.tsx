@@ -10,11 +10,15 @@ interface Props {
     EWasteActionCompletion?:any;
     meTabModal?:any;
     handleCompostModal?:()=>void;
+    handlePlantBasedModal?:()=>void;
+    handleTransitModal?:()=>void;
     loading?:boolean;
+    PlantBasedCompleteion?:boolean;
+    TransitCompleteion?:boolean;
     OHMModal?:any;
   }
   
-const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWasteModal, EWasteActionCompletion, meTabModal, handleCompostModal,OHMModal }) => {
+const CompleteionModal: React.FC<Props> = ({ handleTransitModal,loggedInUserId,loading,TransitCompleteion, closeEWasteModal, handlePlantBasedModal, EWasteActionCompletion, meTabModal,PlantBasedCompleteion, handleCompostModal,OHMModal }) => {
     const language = useRecoilValue(LanguageData);
     return (
     <>
@@ -63,6 +67,32 @@ const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWaste
         buttonText={LanguageTranslation("OHM_NICE_WORK_CTA", language)}
         rewardText={LanguageTranslation("OHM_SPROUT_VALUE", language)+"\t"+LanguageTranslation("REWARD_SPROUT", language)}
         eWasteCompleteion={OHMModal}
+      />}
+      {PlantBasedCompleteion&&<CompostImpactModal
+        hide={handlePlantBasedModal}
+        isVisible={PlantBasedCompleteion}
+        onButtonPress={()=>{handlePlantBasedModal()}}
+        userId={loggedInUserId}
+        PlantBaseStyle={true}
+        header={LanguageTranslation("PLANTBASED_SHEET_HEADER", language)}
+        description={LanguageTranslation("PLANTBASED_SHEET_BODY", language)}
+        buttonText={LanguageTranslation("PLANTBASED_SHEET_CTA", language)}
+        streakText={LanguageTranslation("PLANTBASED_SHEET_STREAK_COUNTER", language)}
+        rewardText={LanguageTranslation("PLANTBASED_SPROUT_VALUE", language)+" "+LanguageTranslation("REWARD_SPROUT", language)}
+        ShareButton={PlantBasedCompleteion}
+      />}
+      {TransitCompleteion&&<CompostImpactModal
+        hide={handleTransitModal}
+        isVisible={TransitCompleteion}
+        onButtonPress={()=>{handleTransitModal()}}
+        userId={loggedInUserId}
+        PlantBaseStyle={true}
+        header={LanguageTranslation("TRANSIT_SHEET_HEADER", language)}
+        description={LanguageTranslation("TRANSIT_SHEET_BODY", language)}
+        buttonText={LanguageTranslation("TRANSIT_SHEET_CTA", language)}
+        streakText={LanguageTranslation("TRANSIT_SHEET_STREAK_COUNTER", language)}
+        rewardText={LanguageTranslation("TRANSIT_SPROUT_VALUE", language)+" "+LanguageTranslation("REWARD_SPROUT", language)}
+        ShareButton={TransitCompleteion}
       />}
     </>
   );

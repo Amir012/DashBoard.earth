@@ -18,8 +18,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
-import { useUserSettings } from "context/UserProvider";
-import { TooltipStep } from "components/CompostActionTooltip";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
@@ -39,7 +37,6 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { requestShowTooltip } = useUserSettings();
   const trackingStateData = useRecoilValue(trackingState);
   const [loading, setLoading] = useState(false);
   const { getUserImpacts } = useImpacts();
@@ -71,6 +68,12 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
     setLoading(false);
     navigation.replace("TrackingRoot", {
       screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
+        },
+      },
     });
   };
 
@@ -79,8 +82,6 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
-
-    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
 
     if (compostTrack?.tracks?.nodes?.length > 0) {
       setLoading(true);

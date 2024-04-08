@@ -223,17 +223,21 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only");
       }
-      await LoginManager.logInWithPermissions(["public_profile", "email"])
-        .then(async (result: any) => {
-          if (result.isCancelled) {
-            setFaceBookLoading(false);
-          } else {
-            setFaceBookLoginSuccess(true);
-          }
-        })
-        .catch((e) => {
+      try {
+        const result = await LoginManager.logInWithPermissions([
+          "public_profile",
+          "email",
+        ]);
+
+        if (result.isCancelled) {
           setFaceBookLoading(false);
-        });
+        } else {
+          setFaceBookLoginSuccess(true);
+        }
+      } catch (e) {
+        setFaceBookLoading(false);
+        console.log("Facebook Error", e);
+      }
     } catch (e) {
       setFaceBookLoading(false);
     }
@@ -501,26 +505,19 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
         const userId = response?.socialSignon?.result?.apitoken?.userId;
-        analyticsService.setCioUserProfile(
-          userId,
-          {
-            language_code: localStoreLanguage ?? "",
-            first_name: firstName,
-            last_name: lastName,
-            email: userEmail,
-          }
-        );
+        analyticsService.setCioUserProfile(userId, {
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          email: userEmail,
+        });
         analyticsService.setMixpanelUserId(userId, {});
-        analyticsService.setMixpanelUserProfile(
-          {
-            language_code: localStoreLanguage ?? "",
-            first_name: firstName,
-            last_name: lastName,
-            $email: userEmail,
-          }
-        );
-
-
+        analyticsService.setMixpanelUserProfile({
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          $email: userEmail,
+        });
 
         analyticsService.track({
           event: "onboarding_account_created",
@@ -738,7 +735,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               email,
               firstName,
               lastName,
-            }
+            },
           });
 
           analyticsService.track({

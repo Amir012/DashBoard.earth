@@ -3,26 +3,36 @@ import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import CheckboxCircle from "../../../../assets/svg/CheckboxCircle.svg";
 import Colors from "constants/Colors";
+import { ActivityIndicator } from "react-native-paper";
+import Typography from "constants/Typography";
 interface Props {
   completed: boolean;
   titleText: string;
   subTitleText: string;
   CompostActionIcon?: any;
-  CompletedStateTitle?: string;
   CompletedStateText?: string;
   loading?: any;
   onPress?: () => void;
-  OnPressNo:()=>void;
+  OnPressNo?:()=>void;
+  callToAction?:string;
+  YesText?:any;
+  NoText?:any;
+  TrackingTooltipState?:boolean;
 }
 
 const OptionStackButton = ({
+  TrackingTooltipState,
   completed,
   titleText,
   subTitleText,
-  CompletedStateTitle,
   CompletedStateText,
+  CompostActionIcon,
+  loading,
+  callToAction,
   OnPressNo,
   onPress,
+  YesText,
+  NoText,
 }: Props) => {
   return completed ? (
     <View style={styles.completedButton}>
@@ -59,8 +69,8 @@ const OptionStackButton = ({
         >
           <View style={styles.description}>
             <View>
-              <Text style={styles.title} numberOfLines={1}>
-                {titleText}
+              <Text style={styles.title} numberOfLines={2}>
+                {CompostActionIcon?callToAction:titleText}
               </Text>
               <Text style={styles.subTitle} numberOfLines={2}>
                 {subTitleText}
@@ -69,27 +79,31 @@ const OptionStackButton = ({
           </View>
           <View style={styles.rightAction}>
             <View style={styles.container}>
-              <View style={styles.radioButtonsContainer}>
-                <TouchableOpacity
-                  style={[
-                    styles.radioButton,
-                  ]}
-                  onPress={onPress}
-                >
-                  <View style={styles.circle} />
-                  <Text style={styles.radioButtonText}>Yes</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.radioButton,
-                    { marginLeft: 20 },
-                  ]}
-                  onPress={OnPressNo}
-                >
-                  <View style={styles.circle} />
-                  <Text style={styles.radioButtonText}>No</Text>
-                </TouchableOpacity>
-              </View>
+            {loading?<ActivityIndicator  color={Colors.boldGreenGround} size="small"style={{ flex: 1 }}/>:
+            ( <View style={styles.radioButtonsContainer}>
+             <TouchableOpacity
+             disabled={TrackingTooltipState}
+               style={[
+                 styles.radioButton,
+               ]}
+               onPress={onPress}
+             >
+               <View style={styles.circle} />
+               <Text style={styles.radioButtonText}>{YesText}</Text>
+             </TouchableOpacity>
+             <TouchableOpacity
+               disabled={TrackingTooltipState}
+               style={[
+                 styles.radioButton,
+                 { marginLeft: 20 },
+               ]}
+               onPress={OnPressNo}
+             >
+               <View style={styles.circle} />
+               <Text style={styles.radioButtonText}>{NoText}</Text>
+             </TouchableOpacity>
+           </View>)}
+             
             </View>
           </View>
         </View>
@@ -138,6 +152,7 @@ const styles = StyleSheet.create({
     color: "#253837",
   },
   description: {
+    flex:1,
     justifyContent: "center",
     paddingLeft: 12,
   },
@@ -156,9 +171,9 @@ const styles = StyleSheet.create({
     // flex: 1,
     backgroundColor: Colors.fff_white,
     height: "95%",
-    width: "98.5%",
+    width: "99%",
     alignSelf: "center",
-    borderRadius: 8,
+    borderRadius: 7,
     flexDirection: "row",
     justifyContent: "space-between",
   },
@@ -180,11 +195,11 @@ const styles = StyleSheet.create({
     height: 35,
     borderRadius: 20,
     borderWidth: 0.7,
-    borderColor: Colors.primaryGround900, // Change the color as needed
+    borderColor: Colors.primaryGround900,
     marginBottom: 3,
   },
   radioButtonText: {
-    fontSize: 16,
-    color: Colors.primaryGround900, // Change the color as needed
+    ...Typography.gilorybold_14_line18,
+    color: Colors.primaryGround900, 
   },
 });

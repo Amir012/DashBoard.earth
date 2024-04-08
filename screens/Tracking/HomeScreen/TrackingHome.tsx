@@ -1,9 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   View,
-  Text,
-  Image,
-  Animated,
   Dimensions,
   BackHandler,
   AppState,
@@ -15,12 +18,12 @@ import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
-  EWasteCompletion,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
-  compostTrackExist,
   setDefaultTabKey,
+  setEWaste,
+  setEnergyBill,
   trackingState,
 } from "services/state";
 import Colors from "constants/Colors";
@@ -28,21 +31,18 @@ import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
+  All_Track_Action,
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
-  CREATE_COMPOST_USER_ACTION_WEEK,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
-import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
-
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
 import ImpactTab from "./Tabs/ImpactTab";
 import NeighborhoodTab from "./Tabs/NeighborhoodTab";
 import SelectNeighborhoodTab from "./Tabs/SelectNeighborhoodTab";
-
 import { apiClient2 } from "services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
@@ -54,6 +54,8 @@ import { useUserSettings } from "context/UserProvider";
 import {
   useFocusEffect,
   useIsFocused,
+  useNavigationState,
+  useRoute,
   useScrollToTop,
 } from "@react-navigation/native";
 import { storageService } from "services/storage";
@@ -64,35 +66,41 @@ import TrackingActions from "./components/TrackingActions";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
-import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
+import LargePrimaryButton from "components/LargePrimaryButton";
+import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import useScreenHeight from "components/UserscreenHeight";
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
+import { TooltipOveraly } from "components/TrackTooltip";
+import { TooltipStep } from "types/tooltip";
+import { useNavigation } from "@react-navigation/native";
 
-interface Props {
-  navigation: any;
-  route: any;
-}
-
-const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
+const TrackingHomeScreen: React.FC = () => {
+  const navigation = useNavigation<any>();
+  const route = useRoute<any>();
+  const navigationState = useNavigationState((state) => state);
+  
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
-  const [EWasteComplete, setEWasteComplete] = useState(false);
-  const [OHMComplete, setOHMComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const [CompostLoading, setCompostLoading] = useState(false);
+  const [CompostData, setCompostData] = useState();
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
+  const setEWasteValue = useSetRecoilState(setEWaste);
+  const setEnergyBillValue = useSetRecoilState(setEnergyBill);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
   const { initCustomerIO, checkPushPermission } = useNotifications();
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
   const setTrackingState = useSetRecoilState(trackingState);
-  const { tryShowTrackingTooltip, tryHideTrackingTooltip } = useUserSettings();
+  const [buttomSheetIndex, setButtomSheetIndex] = useState(-1);
 
   useScrollToTop(scrollRef);
   const [updateCompostUserActionWeek] = useMutation(
@@ -101,13 +109,19 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
-
-  const [actionHeight] = useState(new Animated.Value(233));
-  const [actionWidth] = useState(new Animated.Value(233));
+  const { impacts } = useImpacts();
   const [filteredData, setFilteredData] = useState([]);
-  const [impactList, setImpactList] = useState(0);
-  const [PlantBaseModal,setPlantBaseModal]=useState(false);
-  const [PlantBaseActionCompleteion,setPLantBaseActionCompleteion]=useState(false);
+  const [PlantBaseModal, setPlantBaseModal] = useState(false);
+  const [TransitModal, setTransitModal] = useState(false);
+  const [PlantBaseActionCompleteion, setPLantBaseActionCompleteion] =
+    useState(false);
+  const [TranitNoCompleteion, setTranitNoCompleteion] = useState(false);
+  const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
+  const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
+  const [TransitLoading, setTransitLoading] = useState(false);
+  const [PlantBasedData, setPlantBasedData] = useState();
+  const [TransitData, setTransitData] = useState();
+
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -118,7 +132,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const appState = useRef(AppState.currentState);
   const {
     loadMVPCompostTrack,
-    loadTrackAction,
     mvpTrackData,
     ewasteAction,
     eWasteUserActionExist,
@@ -130,12 +143,21 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     isLoading,
     ohmConnectAction,
     ohmConnectActionExist,
-    recurringActions,
-    nonRecurringActions,
     ohmConnectUserAction,
-    PlantMealUserAction,
     createCompostUserActionWeek,
   } = useTrackActions();
+
+  const [recurringActions, setRecurringActions] = useState([]);
+  const [nonRecurringActions, setNonRecurringActions] = useState([]);
+  const bottomSheetRef = useRef<BottomSheet>(null);
+  const isScreenHeightLessThan700 = useScreenHeight();
+  const {
+    showTrackingTooltip,
+    tooltipStep,
+    setFirstLaunchCompleted,
+    tryShowTrackingTooltip,
+    tryHideTrackingTooltip,
+  } = useUserSettings();
 
   useEffect(() => {
     if (getDefaultTab) {
@@ -148,6 +170,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
       tryShowTrackingTooltip();
+      callActions();
     } else {
       tryHideTrackingTooltip();
     }
@@ -170,50 +193,19 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useAppState(onAppStateChange);
 
-  useEffect(() => {
-    if (mvpTrackData?.tracks?.nodes?.length > 0) {
-      const result = mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
-        (item: any) => item?.dataTags && item?.dataTags?.includes("E-waste MVP")
-      );
-      if (
-        result?.action?.userActions?.nodes?.length > 0 &&
-        result?.action?.userActions?.nodes[0]?.complete === true
-      ) {
-        setEWasteComplete(true);
-      }
-      const ohmConnectResult =
-        mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes.find(
-          (item: any) =>
-            item?.dataTags && item?.dataTags?.includes("OhmconnectMVP")
-        );
-      if (
-        ohmConnectResult?.action?.userActions?.nodes?.length > 0 &&
-        ohmConnectResult?.action?.userActions?.nodes[0]?.complete === true
-      ) {
-        setOHMComplete(true);
-      }
-      setImpactList(
-        parseInt(
-          mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-            ?.userActionWeeks?.nodes[0]?.actionWeeks
-        )
-      );
-    }
-  }, [mvpTrackData]);
-
   const callCompostTrack = async () => {
     if (loggedInUserId) {
       await loadMVPCompostTrack(loggedInUserId);
     }
   };
-  const callActions=async()=>{
-    await loadTrackAction()
-  }
+  const callActions = () => {
+    getActions();
+  };
 
   useEffect(() => {
+    callActions();
     getUserNeighborhoodData();
     callCompostTrack();
-    callActions();
   }, []);
 
   useEffect(() => {
@@ -228,6 +220,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           if (compostMVP) {
             callCompostTrack();
           }
+          callActions();
         }
         appState.current = nextAppState;
       }
@@ -243,12 +236,33 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     });
 
-  const { data: userData, loading: userDataLLoading } = useQuery(
+  const { data: userData, loading: userDataLoading } = useQuery(
     CURRENT_USER_DISPLAY_NAME,
     {
       fetchPolicy: "no-cache",
     }
   );
+  const [getActions, { data: Actions, loading: ActionsLoading }] = useLazyQuery(
+    All_Track_Action,
+    {
+      client: apiClient2,
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  useEffect(() => {
+    if (!ActionsLoading && Actions) {
+      const actionsArray = Actions.getActionDetails;
+
+      const recurring = actionsArray.filter((action) => action?.isRecurring);
+      const nonRecurring = actionsArray.filter(
+        (action) => !action?.isRecurring
+      );
+
+      setRecurringActions(recurring);
+      setNonRecurringActions(nonRecurring);
+    }
+  }, [Actions, ActionsLoading]);
 
   useEffect(() => {
     initCustomerIO();
@@ -279,11 +293,20 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useDelayedMountHook(() => {
     handleNotificationPermissions();
   });
-
+  const Action_Tapped_Analytics = (item: any) => {
+    analyticsService.track({
+      event: "action_tapped",
+      userId: loggedInUserId,
+      eventProperties: {
+        action_name: item?.name || "",
+        recurring: item?.isRecurring,
+      },
+    });
+  };
   useEffect(() => {
     (async () => {
       if (!global.onBoardingNotification) {
-        if (userData && !userDataLLoading && loggedInUserId) {
+        if (userData && !userDataLoading && loggedInUserId) {
           LogRocket.identify(loggedInUserId, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
             email: loggedInUserEmail,
@@ -300,7 +323,9 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const notificationPrompt = async () => {
     try {
       checkPushPermission();
-    } catch (error) {}
+    } catch (error) {
+      console.log("error", error);
+    }
 
     if (isFocused) {
       tryShowTrackingTooltip();
@@ -326,55 +351,6 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setFilteredData(filteredDataCount);
     }
   }, [compostLoading, compostCount]);
-
-  function actionAnimateZoomIn(terminator: any) {
-    if (terminator) {
-      clearTimeout(global.actionZoomInTimeout);
-    } else {
-      Animated.timing(actionHeight, {
-        toValue: 253,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      Animated.timing(actionWidth, {
-        toValue: 253,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      global.actionZoomInTimeout = setTimeout(function () {
-        actionAnimateZoomOut(false);
-      }, 3000);
-    }
-  }
-
-  function actionAnimateZoomOut(terminator: any) {
-    if (terminator) {
-      clearTimeout(global.actionZoomOutTimeout);
-    } else {
-      Animated.timing(actionHeight, {
-        toValue: 233,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      Animated.timing(actionWidth, {
-        toValue: 233,
-        duration: 1500,
-        useNativeDriver: false,
-      }).start();
-      global.actionZoomOutTimeout = setTimeout(function () {
-        actionAnimateZoomIn(false);
-      }, 3000);
-    }
-  }
-
-  useEffect(() => {
-    if (!compostComplete) {
-      actionAnimateZoomIn(false);
-    } else {
-      actionAnimateZoomOut(true);
-      actionAnimateZoomIn(true);
-    }
-  }, [compostComplete]);
 
   const handleItemClick = (itemId: any) => {
     if (itemId === 0) {
@@ -404,88 +380,155 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       scrollTabsRef.current.scrollTo({ x: xOffset, animated: true });
     }
   };
+  const Logged_climate_action_Analytic = (item: any, value: any) => {
+    analyticsService.track({
+      event: "logged_climate_action",
+      eventProperties: {
+        action_name: item?.name || "",
+        recurring: item?.isRecurring,
+        yes_or_no: value,
+      },
+      userId: loggedInUserId,
+    });
+  };
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
-  const handlePlantBased = async (item:any) => {
-    let UserAction=null;
-    if(item?.onBoardingCompleted===true){
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      item?.userActions?.map((data:any)=>{
-        if(data?.actionCompleteDate==dateIs){
-          UserAction=data
+  const handleTransitAction = async (item: any) => {
+    setTransitData(item);
+    let UserAction = null;
+    if (item?.onBoardingCompleted === true) {
+      item?.userActions?.map((data: any) => {
+        if (data?.complete === false) {
+          UserAction = data;
         }
-      })
-      UpdatePlantBasedUserAction(UserAction,item)
-    }else{
-      navigation.navigate("PlantBasedOnboarding",item);
+      });
+      Logged_climate_action_Analytic(item, "yes");
+      setTransitLoading(true);
+      setTransitModal(true);
+      UpdatePlantBasedUserAction(UserAction, item);
+    } else {
+      Action_Tapped_Analytics(item);
+      navigation.navigate("TransitOnBoarding", item);
     }
   };
-  const handlePlantBaseActionCompleteion=()=>{
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      AsyncStorage.setItem('currentDate', dateIs);
-      setPLantBaseActionCompleteion(true);
-  }
-  useEffect(() => {
-    const fetchCurrentDate = async () => {
-      try {
-        let dateIs = moment(new Date()).format("MM/DD/YYYY");
-        const storedDate = await AsyncStorage.getItem('currentDate');
-        if (storedDate==dateIs) {
-          setPLantBaseActionCompleteion(true);
-          console.log('Retrieved date from AsyncStorage:', storedDate);
+  const handlePlantBased = async (item: any) => {
+    let UserAction = null;
+    if (item?.onBoardingCompleted === true) {
+      item?.userActions?.map((data: any) => {
+        if (data?.complete === false) {
+          UserAction = data;
         }
-        else{
-          setPLantBaseActionCompleteion(false);
-        }
-      } catch (error) {
-      }
-    };
+      });
+      Logged_climate_action_Analytic(item, "yes");
+      setPlantBaseLoading(true);
+      setPlantBasedData(item);
+      setPlantBaseModal(true);
+      UpdatePlantBasedUserAction(UserAction, item);
+    } else {
+      Action_Tapped_Analytics(item);
+      navigation.navigate("PlantBasedOnboarding", item);
+    }
+  };
 
-    fetchCurrentDate();
-  }, []);
-  const UpdatePlantBasedUserAction= async(data:any,item:any)=>{
-    let PlantBasedId=null;
+  const handlePlantBaseActionCompleteion = async (item: any) => {
+    console.log(`handleTransitCompleteion`, item);
+    Logged_climate_action_Analytic(item, "no");
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
-    if(data===null){
-      const createActionResult = await createCompostUserAction({
+    await AsyncStorage.setItem("currentDate", dateIs);
+    setPLantBaseActionCompleteion(true);
+  };
+
+  const handleTransitCompleteion = async (item: any) => {
+    console.log(`handleTransitCompleteion`, item);
+    Logged_climate_action_Analytic(item, "no");
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    await AsyncStorage.setItem("currentDateForTransit", dateIs);
+    setTranitNoCompleteion(true);
+  };
+
+  const handleCompostCompleteion = async (item: any) => {
+    Logged_climate_action_Analytic(item, "no");
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    await AsyncStorage.setItem("currentDateForCompost", dateIs);
+    setCompostNoCompleteion(true);
+  };
+
+  const fetchCurrentDate = async () => {
+    try {
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
+      const storedDate = await AsyncStorage.getItem("currentDate");
+      const TranitDate = await AsyncStorage.getItem("currentDateForTransit");
+      const CompostDate = await AsyncStorage.getItem("currentDateForCompost");
+      if (storedDate == dateIs) {
+        setPLantBaseActionCompleteion(true);
+      } else {
+        setPLantBaseActionCompleteion(false);
+      }
+      if (TranitDate == dateIs) {
+        setTranitNoCompleteion(true);
+      } else {
+        setTranitNoCompleteion(false);
+      }
+      if (CompostDate == dateIs) {
+        setCompostNoCompleteion(true);
+      } else {
+        setCompostNoCompleteion(false);
+      }
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    if (isFocused) {
+      setLoading(true);
+      fetchCurrentDate();
+      setLoading(false);
+      if (route?.params?.openActionSheet) {
+        setButtomSheetIndex(2);
+        navigation.setParams({ openActionSheet: false });
+      } else {
+        setButtomSheetIndex(-1);
+      }
+    }
+  }, [isFocused]);
+
+  const UpdatePlantBasedUserAction = async (UserAction: any, item: any) => {
+    let PlantBasedId = null;
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    if (UserAction === null) {
+      await createCompostUserAction({
         variables: {
-          trackId: PlantMealUserAction?.track?.id,
+          trackId: item?.trackId,
           userId: loggedInUserId,
           actionId: item?.id,
         },
+      }).then((res) => {
+        PlantBasedId = res?.data?.createUserAction?.userAction?.id;
       });
-      PlantBasedId=createActionResult?.data?.createUserAction?.userAction?.id;
     }
     await updateCompostUserAction({
       variables: {
-        userActionId: data?.id||PlantBasedId,
+        userActionId: UserAction?.id || PlantBasedId,
         actionCompleteDate: dateIs,
       },
-      refetchQueries: [GET_USER_ACTION_COUNT],
     });
     callActions();
     updateSprouts();
     incrementStreak();
     getUserImpacts();
-    setPlantBaseModal(true);
-  }
-  const handleCompostedAction = async () => {
-    setCompostLoading(true);
-    analyticsService.track({
-      event: "clicked_compost_action",
-      userId: loggedInUserId,
-    });
+    setTransitLoading(false);
+    setPlantBaseLoading(false);
+  };
 
+  const handleCompostedAction = async (item: any) => {
+    setCompostData(item);
+    setCompostLoading(true);
     if (
       compostUserAction &&
       (!compostUserAction?.complete || compostUserAction?.complete)
     ) {
+      Logged_climate_action_Analytic(item, "yes");
       await createAndUpdateCompostAction();
-      analyticsService.track({
-        event: "MVP_homescreen_log_action_clicked",
-        userId: loggedInUserId,
-      });
       setMeTabModal(true);
       getUserNeighborhoodData();
       handleItemClick(0);
@@ -499,6 +542,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         compostUserAction: compostUserAction,
         mvpTrackExists: mvpTrackExists,
       });
+      Action_Tapped_Analytics(item);
       setCompostLoading(false);
       navigation.navigate("CompostOnboardingForkScreen");
     }
@@ -507,7 +551,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const renderSelectedTab = (selectedIndex?: number) => {
     switch (selectedIndex) {
       case 0:
-        if (impactList >= 0) {
+        if (impacts.length >= 1) {
           return (
             <View>
               <ImpactTab />
@@ -621,18 +665,14 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
-
-      updateSprouts();
-      incrementStreak();
-
       await updateCompostUserAction({
         variables: {
           userActionId: compostId,
           actionCompleteDate: dateIs,
         },
-        refetchQueries: [GET_USER_ACTION_COUNT],
       });
-
+      updateSprouts();
+      incrementStreak();
       if (compostUserActionWeek && compostUserActionWeek?.length > 0) {
         let actionWeekIs =
           compostUserActionWeek?.lastActionCompletionWeek ||
@@ -746,14 +786,10 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const handleEWasteAction = () => {
-    analyticsService.track({
-      event: "clicked_ewaste_action",
-      userId: loggedInUserId,
-    });
-
+  const handleEWasteAction = (item: any) => {
+    Action_Tapped_Analytics(item);
     updateTrackingState();
-
+    setEWasteValue(item);
     if (eWasteUserActionExist) {
       navigation.navigate("EWasteActionScreen");
     } else {
@@ -761,41 +797,64 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const handleElectricityAction = () => {
-    analyticsService.track({
-      event: "clicked_ohmconnect_action",
-      userId: loggedInUserId,
-    });
-
+  const handleElectricityAction = (item: any) => {
+    Action_Tapped_Analytics(item);
     updateTrackingState();
-
+    setEnergyBillValue(item);
     if (ohmConnectActionExist) {
       navigation.navigate("OhmConnectStepsScreen");
     } else {
       navigation.navigate("OhmOnboarding1Screen");
     }
   };
-  const handlePlantModal=()=>{
+  const handleTransitModal = () => {
+    analyticsService.track({
+      event: "MVP_nice_work_modal_left",
+      userId: loggedInUserId,
+      eventProperties: {
+        action_name: TransitData?.name,
+      },
+    });
+    setTransitModal(false);
+  };
+  const handlePlantModal = () => {
+    analyticsService.track({
+      event: "MVP_nice_work_modal_left",
+      userId: loggedInUserId,
+      eventProperties: {
+        action_name: PlantBasedData?.name,
+      },
+    });
     setPlantBaseModal(false);
-  }
+  };
   const handleCompostModal = (value?: any) => {
     setCompostLoading(false);
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
+      eventProperties: {
+        action_name: CompostData?.name,
+      },
     });
     setCompostComplete(value);
     setMeTabModal(false);
-    handleItemClick(0);
     scrollRef.current?.scrollTo({
       y: 0,
       animated: true,
     });
   };
 
+  const openButtomSheet = useCallback(() => {
+    setButtomSheetIndex(2);
+    bottomSheetRef.current?.expand();    
+  }, []);
+
+  const snapPoints = useMemo(() => ["30%", "65%", "84%"], []);
+
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading || compostLoading || isLoading ? (
+      {!showTrackingTooltip &&
+      (loading || compostLoading || isLoading || ActionsLoading) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -804,113 +863,52 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       ) : (
         <View style={{ flex: 1 }}>
           <ScrollView
-            style={styles.mainScrollView}
+            style={[styles.mainScrollView]}
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
+            bounces={false}
           >
-            <View style={{ flex: 1 }}>
-              <TrackingActions
-                DailyActionData={recurringActions}
-                CompostActionHeading={LanguageTranslation(
-                  "TRACK_TAB_HEADER",
-                  language
-                )}
-                DailyAction={LanguageTranslation(
-                  "DAILY_ACTIONS_HEADER",
-                  language
-                )}
-                OneTimeActionText={LanguageTranslation(
-                  "ONE_TIME_ACTIONS_HEADER",
-                  language
-                )}
-                OnetimeData={nonRecurringActions}
-                onPressEWasteAction={handleEWasteAction}
-                OnPressOHMAction={handleElectricityAction}
-                onPressCompostAction={handleCompostedAction}
-                OnPressPlantBased={handlePlantBased}
-                PlantBaseActionCompleteion={PlantBaseActionCompleteion}
-                handlePlantBaseActionCompleteion={handlePlantBaseActionCompleteion}
-              />
-              {/* <TrackingActions
-                CompostLoading={CompostLoading}
-                DailyAction={LanguageTranslation(
-                  "DAILY_ACTIONS_HEADER",
-                  language
-                )}
-                OneTimeActionText={LanguageTranslation(
-                  "ONE_TIME_ACTIONS_HEADER",
-                  language
-                )}
-                PlantBasedTitle={LanguageTranslation("PLANTBASED_BUTTON",language)}
-                PlantBasedDesc={LanguageTranslation("PLANTBASED_SPROUTS",language)}
-                OnPressPlantBased={handlePlantBased}
-                CompostActionHeading={LanguageTranslation(
-                  "TRACK_TAB_HEADER",
-                  language
-                )}
-                CompostCompleteionTitle={LanguageTranslation(
-                  "TRACK_COMPOST_BUTTON",
-                  language
-                )}
-                CompostCompleteiondesc={LanguageTranslation(
-                  "TRACK_COMPOST_COMPLETE",
-                  language
-                )}
-                EWasteCompleteionText={LanguageTranslation(
-                  "TRACK_EWASTE_BUTTON",
-                  language
-                )}
-                EWasteCompleteionText2={LanguageTranslation(
-                  "TRACK_EWASTE_COMPLETED",
-                  language
-                )}
-                CompostActionIcon={compostUserAction}
-                onPressCompostAction={handleCompostedAction}
-                trackingComplete={compostComplete}
-                onPressEWasteAction={handleEWasteAction}
-                EWasteComplete={EWasteComplete}
-                OHMCompletion={OHMComplete}
-                OnPressOHMAction={handleElectricityAction}
-                titleCompostText={LanguageTranslation(
-                  "TRACK_COMPOST_BUTTON",
-                  language
-                )}
-                OHMCompletionTitle={LanguageTranslation(
-                  "TRACK_OHMCONNECT_BUTTON",
-                  language
-                )}
-                OHMCompletiondesc={LanguageTranslation(
-                  "TRACK_OHMCONNECT_COMPLETED",
-                  language
-                )}
-                OHMtitle={LanguageTranslation(
-                  "TRACK_OHMCONNECT_BUTTON",
-                  language
-                )}
-                OHMdesc={LanguageTranslation(
-                  "TRACK_OHMCONNECT_SPROUTS",
-                  language
-                )}
-                descriptionCompostText={LanguageTranslation(
-                  "TRACK_COMPOST_SPROUT",
-                  language
-                )}
-                titleEWasteText={LanguageTranslation(
-                  "TRACK_EWASTE_BUTTON",
-                  language
-                )}
-                descriptionEWasteText={LanguageTranslation(
-                  "TRACK_EWASTE_SPROUTS",
-                  language
-                )}
-              /> */}
-              <WeeklyLoggedText
-                filteredData={filteredData}
-                compostCount={compostCount?.getCurrentActionWeek?.length}
-                Description={
-                  LanguageTranslation("HOME_SOCIAL_COUNTER", language) ||
-                  "Angelenos have logged this week"
+            <TrackImageComponent
+              ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
+              onInfoPress={() => {
+                navigation.navigate("Reward");
+              }}
+              ImageBody={LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              )}
+              imageURL={require("../../../assets/images/TrackImage.png")}
+              description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+              filterdata={filteredData}
+              compostCount={compostCount?.getCurrentActionWeek?.length}
+              headerTextStyle={[
+                isScreenHeightLessThan700
+                  ? styles.featuredforsmallDevice
+                  : styles.featured,
+              ]}
+            />
+            <View
+              style={[
+                {
+                  paddingHorizontal: 15,
+                  paddingTop: 28,
+                  paddingBottom: 20,
+                  backgroundColor: Colors.white,
+                },
+                {
+                  zIndex:
+                    showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
+                      ? 2
+                      : 0,
+                },
+              ]}
+            >
+              <LargePrimaryButton
+                titleText={
+                  LanguageTranslation("TRACK_ACTIONS_BUTTON", language) ||
+                  "Track Actions"
                 }
+                onPress={openButtomSheet}
               />
             </View>
             <RenderTabs
@@ -931,7 +929,53 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
+            {showTrackingTooltip && <TooltipOveraly style={{bottom: 0}} />}
           </ScrollView>
+          <BottomSheet
+            index={buttomSheetIndex}
+            ref={bottomSheetRef}
+            snapPoints={snapPoints}
+            enablePanDownToClose={true}
+          >
+            <BottomSheetView
+              style={{
+                flex: 1,
+              }}
+            >
+              <View style={{ paddingHorizontal: 20 }}>
+                <TrackingActions
+                  DailyActionData={recurringActions}
+                  OnetimeData={nonRecurringActions}
+                  TransitLoading={TransitLoading}
+                  PlantLoading={PlantBaseLoading}
+                  CompostLoading={CompostLoading}
+                  DailyAction={LanguageTranslation(
+                    "DAILY_ACTIONS_HEADER",
+                    language
+                  )}
+                  OneTimeActionText={LanguageTranslation(
+                    "ONE_TIME_ACTIONS_HEADER",
+                    language
+                  )}
+                  onPressEWasteAction={handleEWasteAction}
+                  OnPressOHMAction={handleElectricityAction}
+                  onPressCompostAction={handleCompostedAction}
+                  OnPressPlantBased={handlePlantBased}
+                  OnpressTransitAction={handleTransitAction}
+                  PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+                  TranitNoCompleteion={TranitNoCompleteion}
+                  CompostNoCompleteion={CompostNoCompleteion}
+                  handleTransitCompleteion={handleTransitCompleteion}
+                  handleCompostCompleteion={handleCompostCompleteion}
+                  handlePlantBaseActionCompleteion={
+                    handlePlantBaseActionCompleteion
+                  }
+                  YesText={LanguageTranslation("YES_CAP", language)}
+                  NoText={LanguageTranslation("NO_CAP", language)}
+                />
+              </View>
+            </BottomSheetView>
+          </BottomSheet>
         </View>
       )}
       <CompleteionModal
@@ -939,12 +983,16 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         meTabModal={meTabModal}
         handleCompostModal={handleCompostModal}
       />
-       <CompleteionModal
+      <CompleteionModal
         loggedInUserId={loggedInUserId}
-        meTabModal={PlantBaseModal}
-        handleCompostModal={handlePlantModal}
+        PlantBasedCompleteion={PlantBaseModal}
+        handlePlantBasedModal={handlePlantModal}
       />
-      
+      <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        TransitCompleteion={TransitModal}
+        handleTransitModal={handleTransitModal}
+      />
       <LogoutModal
         navigation={navigation}
         hide={closeNotificationModal}

@@ -105,6 +105,9 @@ import OhmImageUploadScreen from "screens/OhmConnected/OhmImageUploadScreen";
 import PlantBasedOnboarding from "screens/PlantBased/Onboarding/PlantBasedOnboarding1Screen";
 import YesPlantBasedScreen from "screens/PlantBased/Onboarding/YesPlantBasedScreen";
 import NoPlantBasedScreen from "screens/PlantBased/Onboarding/NoPlantBasedScreen";
+import TransitOnBoarding from "screens/TransitAction/TransitOnboarding";
+import PartnerWebView from "screens/PartnerWebView/Partner";
+import ExploreWebView from "screens/ExploreWebView/ExploreWebView";
 
 const Stack = createStackNavigator();
 
@@ -603,6 +606,20 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
+        name="PartnerWebView"
+        component={PartnerWebView}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ExploreWebView"
+        component={ExploreWebView}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
         name="WebViewEWaste"
         component={WebViewEWaste}
         options={{
@@ -799,6 +816,14 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
+       <Stack.Screen
+        name="TransitOnBoarding"
+        component={TransitOnBoarding}
+        options={{
+          headerShown: false,
+        }}
+      />
+      
       <Stack.Screen
         name="PlantBasedOnboarding"
         component={PlantBasedOnboarding}

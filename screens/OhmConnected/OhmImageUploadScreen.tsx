@@ -4,6 +4,7 @@ import {
   OhmConnectCompletion,
   LanguageData,
   LoggedInUserId,
+  setEnergyBill,
 } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -31,8 +32,9 @@ interface props {
 }
 
 const OhmImageUploadScreen = ({ route }: props) => {
+  const getEnergyBillValue = useRecoilValue(setEnergyBill);
   const language = useRecoilValue(LanguageData);
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
   const setOhmConnectCompletion = useSetRecoilState(OhmConnectCompletion);
@@ -83,16 +85,29 @@ const OhmImageUploadScreen = ({ route }: props) => {
 
     setOhmConnectCompletion(true);
     analyticsService.track({
-      event: "closed_ohmconnect_nice_work_modal",
+      event: "logged_climate_action",
+      eventProperties: {
+        action_name:getEnergyBillValue?.name || "E-Waste",
+        recurring:getEnergyBillValue?.isRecurring||"false",
+        yes_or_no:"Yes",
+      },
       userId: loggedInUserId,
     });
-    navigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: "TrackingRoot",
+    analyticsService.track({
+      event: "MVP_nice_work_modal_left",
+      userId: loggedInUserId,
+      eventProperties: {
+        action_name:getEnergyBillValue?.name,
+      },
+    });
+    navigation.replace("TrackingRoot", {
+      screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
         },
-      ],
+      },
     });
   };
 

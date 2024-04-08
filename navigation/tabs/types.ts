@@ -12,7 +12,7 @@ export type ActionsTabParamList = {
 };
 
 export type DashboardTabParamList = {
-  MyDashboard: undefined;
+  UserSettingScreen: undefined;
   Settings: undefined;
   EditProfile: undefined;
   RewardScreen: undefined;

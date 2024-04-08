@@ -11,10 +11,7 @@ import EWasteSteps from "./components/EWasteSteps";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { Platform } from "react-native";
 import { useMutation } from "@apollo/client";
-import {
-  CREATE_COMPOST_USER_ACTION,
-  GET_USER_ACTIONS,
-} from "modules/Actions";
+import { CREATE_COMPOST_USER_ACTION, GET_USER_ACTIONS } from "modules/Actions";
 import { analyticsService } from "services/analytics";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
@@ -47,18 +44,20 @@ const EWasteActionScreen = ({ route }: Props) => {
   }, [trackingStateData]);
 
   const createTrackMembership = async (trackId: any) => {
-     await createUserMembershipForComposttrack({
+    await createUserMembershipForComposttrack({
       variables: {
         trackId,
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS, GET_USER_ACTIONS],
-    }).then((res)=>{
-      createUserActionAfterTrack(res)
-      }).catch((error)=>{
-      console.log(JSON?.stringify(error))
-    });
+    })
+      .then((res) => {
+        createUserActionAfterTrack(res);
+      })
+      .catch((error) => {
+        console.log(JSON?.stringify(error));
+      });
   };
 
   const createUserActionAfterTrack = async (item: any) => {
@@ -73,9 +72,7 @@ const EWasteActionScreen = ({ route }: Props) => {
         userId: loggedInUserId,
         actionId: eWasteAction?.action?.id,
       },
-      refetchQueries: [
-        GET_USER_ACTIONS,
-      ],
+      refetchQueries: [GET_USER_ACTIONS],
     });
     setUserActionCreated(true);
     setTrackingState({
@@ -114,9 +111,7 @@ const EWasteActionScreen = ({ route }: Props) => {
           userId: loggedInUserId,
           actionId: actionId,
         },
-        refetchQueries: [
-          GET_USER_ACTIONS,
-        ],
+        refetchQueries: [GET_USER_ACTIONS],
       });
       setUserActionCreated(true);
       setTrackingState({
@@ -171,9 +166,14 @@ const EWasteActionScreen = ({ route }: Props) => {
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
       onBackPress={() => {
         if (route?.params?.onboardingFlow && userActionCreated) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "TrackingRoot" }],
+          navigation.replace("TrackingRoot", {
+            screen: "Track",
+            params: {
+              screen: "TrackingHome",
+              params: {
+                openActionSheet: true,
+              },
+            },
           });
         } else {
           navigation.goBack();

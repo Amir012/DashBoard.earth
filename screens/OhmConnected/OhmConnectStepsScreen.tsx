@@ -50,9 +50,14 @@ const OhmConnectStepsScreen = () => {
 
   const onBackPress = () => {
     if (userActionCreated) {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "TrackingRoot" }],
+      navigation.replace("TrackingRoot", {
+        screen: "Track",
+        params: {
+          screen: "TrackingHome",
+          params: {
+            openActionSheet: true,
+          },
+        },
       });
     } else {
       navigation.goBack();

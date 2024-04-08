@@ -15,9 +15,11 @@ interface Props {
   CompletedStateText?: string;
   loading?:any;
   onPress?: () => void;
+  TrackingTooltipState?:boolean;
 }
 
 const TrackStackButton = ({
+  TrackingTooltipState,
   completed,
   titleText,
   subTitleText,
@@ -54,7 +56,7 @@ const TrackStackButton = ({
       colors={["#89c6b4", "#a3dbf4"]}
       end={{ x: 1, y: 0 }}
     >
-      <TouchableOpacity onPress={onPress} style={styles.buttonBody} disabled={loading&&true}>
+      <TouchableOpacity onPress={onPress}  style={styles.buttonBody} disabled={loading&&true||TrackingTooltipState}>
         <View style={styles.description}>
           <View>
             <Text style={styles.title} numberOfLines={1}>

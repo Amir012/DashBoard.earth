@@ -21,12 +21,13 @@ import { Neighborhood } from "types/userTypes";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LocationTypeData } from "services/state";
 import { GET_TOTAL_ACTION_WEEKS } from "modules/Objects";
-import { TooltipStep } from "components/CompostActionTooltip";
+import { TooltipStep } from "types/tooltip";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
-  showTrackingTooltip: boolean,
+  showTrackingTooltip: boolean;
   tooltipStep: TooltipStep | undefined;
+  setTooltipStep: (step: TooltipStep) => void;
   requestShowTooltip: (step: TooltipStep) => void;
   tryShowTrackingTooltip: () => void;
   tryHideTrackingTooltip: () => void;
@@ -44,6 +45,7 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   syncTimezone: () => {},
   showTrackingTooltip: false,
   tooltipStep: undefined,
+  setTooltipStep: () => {},
   requestShowTooltip: () => {},
   tryShowTrackingTooltip: () => {},
   tryHideTrackingTooltip: () => {},
@@ -59,7 +61,8 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [shouldShowTooltip, setShouldShowTooltip] = useState<boolean>(true);
-  const [showTrackingTooltip, setShowTrackingTooltip] = useState<boolean>(false);
+  const [showTrackingTooltip, setShowTrackingTooltip] =
+    useState<boolean>(false);
   const [tooltipStep, setTooltipStep] = useState<TooltipStep | undefined>();
   const [totalActionWeeks, setTotalActionWeeks] = useState<number | undefined>(
     undefined
@@ -196,20 +199,24 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     await storageService.setCompostFirstLaunch(false);
     setShouldShowTooltip(false);
     setTooltipStep(undefined);
+    setShowTrackingTooltip(false);
   }, []);
 
   const reset = useCallback(async () => {
     setCurrentNeighborhood("");
   }, []);
 
-  const tryShowTrackingTooltip = useCallback((step?: TooltipStep) => {
-    if (shouldShowTooltip) {
-      if (step) {
-        setTooltipStep(step);
+  const tryShowTrackingTooltip = useCallback(
+    (step?: TooltipStep) => {
+      if (shouldShowTooltip) {
+        if (step) {
+          setTooltipStep(step);
+        }
+        setShowTrackingTooltip(true);
       }
-      setShowTrackingTooltip(true);
-    }
-  }, [shouldShowTooltip]);
+    },
+    [shouldShowTooltip]
+  );
 
   const tryHideTrackingTooltip = useCallback(() => {
     if (showTrackingTooltip) {
@@ -269,6 +276,7 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         requestShowTooltip,
         showTrackingTooltip,
         tooltipStep,
+        setTooltipStep,
         updateCurrentNeighborhood,
         currentNeighborhood,
         reset,

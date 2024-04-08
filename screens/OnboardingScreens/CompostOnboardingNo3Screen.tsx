@@ -1,4 +1,3 @@
-import ForkNext from "../Tracking/components/ForkNext";
 import { Progress } from "../Tracking/components/HeaderComponent";
 import { storageService } from "services/storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -19,8 +18,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
-import { TooltipStep } from "components/CompostActionTooltip";
-import { useUserSettings } from "context/UserProvider";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
@@ -40,7 +37,6 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { requestShowTooltip } = useUserSettings();
   const [loading, setLoading] = useState(false);
   const trackingStateData = useRecoilValue(trackingState);
   const { getUserImpacts } = useImpacts();
@@ -49,11 +45,10 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   };
 
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [getCompostCount] =
-    useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
-      client: apiClient2,
-      fetchPolicy: "no-cache",
-    });
+  const [getCompostCount] = useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
+    client: apiClient2,
+    fetchPolicy: "no-cache",
+  });
 
   const createUserAction = async (trackId: any, actionId: any) => {
     await createCompostUserAction({
@@ -70,6 +65,12 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     setLoading(false);
     navigation.replace("TrackingRoot", {
       screen: "Track",
+      params: {
+        screen: "TrackingHome",
+        params: {
+          openActionSheet: true,
+        },
+      },
     });
   };
 
@@ -130,8 +131,6 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         compostAction?.action?.id
       );
     });
-
-    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
   };
 
   const onText1Press = (expanded: boolean) => {
