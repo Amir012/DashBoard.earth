@@ -854,7 +854,7 @@ const TrackingHomeScreen: React.FC = () => {
     if (isScreenHeightLessThan700) {
       return ['50%', '75%', '100%']; 
     } else {
-      return ['35%', '65%', '70%']; 
+      return ['35%', '65%', '88%']; 
     }
   }, [isScreenHeightLessThan700]);
   
