@@ -206,6 +206,7 @@ const TrackingHomeScreen: React.FC = () => {
     callActions();
     getUserNeighborhoodData();
     callCompostTrack();
+    getUserImpacts();
   }, []);
 
   useEffect(() => {
