@@ -206,6 +206,7 @@ const TrackingHomeScreen: React.FC = () => {
     callActions();
     getUserNeighborhoodData();
     callCompostTrack();
+    getUserImpacts();
   }, []);
 
   useEffect(() => {
@@ -853,7 +854,7 @@ const TrackingHomeScreen: React.FC = () => {
     if (isScreenHeightLessThan700) {
       return ['50%', '75%', '100%']; 
     } else {
-      return ['35%', '65%', '88%']; 
+      return ['35%', '65%', '70%']; 
     }
   }, [isScreenHeightLessThan700]);
   
