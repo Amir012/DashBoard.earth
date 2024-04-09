@@ -25,7 +25,7 @@ const WeeklyLoggedText: React.FC<WeeklyLoggedTextProps> = ({
         members={filteredData}
         totalMembers={compostCount}
         imageSize={value}
-        imageRadius={30}
+        imageRadius={value}
         descriptionStyle={[
           Typography.gilorymed_14_line16,
           {
