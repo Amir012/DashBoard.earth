@@ -114,7 +114,6 @@ android {
 
     namespace "com.dbe.dashboardearth.v2"
     defaultConfig {
-        applicationId 'com.dbe.dashboardearth.v2'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 5360
