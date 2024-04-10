@@ -206,6 +206,7 @@ const TrackingHomeScreen: React.FC = () => {
     callActions();
     getUserNeighborhoodData();
     callCompostTrack();
+    getUserImpacts();
   }, []);
 
   useEffect(() => {
@@ -849,8 +850,14 @@ const TrackingHomeScreen: React.FC = () => {
     bottomSheetRef.current?.expand();    
   }, []);
 
-  const snapPoints = useMemo(() => ["30%", "65%", "84%"], []);
-
+  const snapPoints = useMemo(() => {
+    if (isScreenHeightLessThan700) {
+      return ['50%', '75%', '100%']; 
+    } else {
+      return ['35%', '65%', '88%']; 
+    }
+  }, [isScreenHeightLessThan700]);
+  
   return (
     <View style={styles.main_container_CompostHome}>
       {!showTrackingTooltip &&
