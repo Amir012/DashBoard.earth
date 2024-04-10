@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import {
   SafeAreaView,
@@ -14,6 +14,8 @@ import ShareIcon from "../../assets/svg/ShareIcon.svg";
 import { sharingService } from "services/sharing";
 import { useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
+import { useAppState } from "hooks/useAppState";
+
 interface Props {
   navigation: any;
   route: any;
@@ -27,8 +29,10 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
+
   const inviteText =
     "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
+  
   const onPress = async () => {
       sharingService.share(
         url?url:"https://www.dashboard.earth/discover",
@@ -36,6 +40,15 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
         inviteText,
       );
   }
+
+  const onAppStateChange = useCallback(async (appState: string) => {
+    if (appState === "active") {
+      WebViewRef?.reload();
+    } 
+  }, []);
+
+  useAppState(onAppStateChange);
+  
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -45,6 +58,7 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
     domStorageEnabled: true;
     allowFileAccess: false;
   }> | null;
+
   return (
     <Screen style={styles.container}>
       <View
