@@ -854,7 +854,7 @@ const TrackingHomeScreen: React.FC = () => {
   return (
     <View style={styles.main_container_CompostHome}>
       {!showTrackingTooltip &&
-      (loading || compostLoading || isLoading || ActionsLoading) ? (
+      (loading || compostLoading || isLoading ) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
