@@ -119,7 +119,7 @@ export default () => ({
     android: {
       package: "com.dbe.dashboardearth.v2",
       googleServicesFile: "./google-services.json",
-      versionCode: 5350,
+      versionCode: 5353,
       useNextNotificationsApi: true,
       permissions: [
         "ACCESS_FINE_LOCATION",
