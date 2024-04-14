@@ -13,110 +13,108 @@
   },
   "build": {
     "development": {
-      "channel": "production-535",
+      "channel": "production-536",
       "developmentClient": true,
       "distribution": "internal",
       "env": {
         "APP_ENV": "production"
       },
       "ios": {
-        "scheme": "Dashboard.Earth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "candidate": {
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-535-final",
+      "channel": "production-536-final",
       "ios": {
+        "scheme": "DashboardEarth",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleProdRelease"
       }
     },
     "production": {
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-535",
+      "channel": "production-536",
       "ios": {
+        "scheme": "DashboardEarth",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleProdRelease"
       }
     },
     "staging": {
-      "channel": "staging-535",
+      "channel": "staging-536",
       "env": {
         "APP_ENV": "staging"
       },
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "dev": {
-      "channel": "dev-535",
+      "channel": "dev-536",
       "env": {
         "APP_ENV": "dev"
       },
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
     },
     "storybook": {
       "env": {
         "APP_ENV": "storybook"
       },
-      "channel": "storybook-535",
+      "channel": "storybook-536",
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       }
-    },
-    "preview2": {
-      "android": {
-        "gradleCommand": ":app:assembleRelease"
-      }
-    },
-    "preview3": {
-      "developmentClient": true
     },
     "stage-internal": {
-      "channel": "staging-535",
+      "channel": "staging-536",
       "env": {
         "APP_ENV": "staging"
       },
       "ios": {
+        "scheme": "DashboardEarth.Stage",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleStageRelease"
       },
       "distribution": "internal"
     },
@@ -124,14 +122,15 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-535",
+      "channel": "production-536",
       "ios": {
+        "scheme": "DashboardEarth",
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
         "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
+        "gradleCommand": ":app:assembleProdRelease"
       },
       "distribution": "internal"
     }

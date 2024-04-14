@@ -30,15 +30,15 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
-            <key>CFBundleTypeRole</key>
-            <string>Editor</string>
-            <key>CFBundleURLSchemes</key>
-            <array>
-                <string>dashboard-earth</string>
-            </array>
-            <key>CFBundleURLName</key>
-            <string>com.dbe.dashboardearth</string>
-        </dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.dbe.dashboardearth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>dashboard-earth</string>
+			</array>
+		</dict>
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
@@ -60,14 +60,13 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb6a09f0ce6765a7be2361556c64d5b13e</string> 
+				<string>fb6a09f0ce6765a7be2361556c64d5b13e</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAdvertiserIDCollectionEnabled</key>
-
 	<false/>
 	<key>FacebookAppID</key>
 	<string>502763768214419</string>
@@ -96,6 +95,8 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAdvertisingAttributionReportEndpoint</key>
+	<string>https://appsflyer-skadnetwork.com/</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -109,8 +110,6 @@
 			</dict>
 		</dict>
 	</dict>
-	<key>NSAdvertisingAttributionReportEndpoint</key>
-	<string>https://appsflyer-skadnetwork.com/</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your calendars</string>
 	<key>NSCameraUsageDescription</key>
@@ -129,6 +128,8 @@
 	<string>Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
 	<key>NSRemindersUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your reminders</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>App would like to access IDFA for tracking purpose</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
@@ -202,7 +203,5 @@
 		<string>dashboardearth.test-app.link</string>
 		<string>dashboardearth-alternate.test-app.link</string>
 	</array>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>App would like to access IDFA for tracking purpose</string>	
 </dict>
 </plist>

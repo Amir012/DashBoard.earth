@@ -28,4 +28,4 @@ jobs:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
       - run: yarn install
-      - run: yarn stage:env && ENVFILE=.env.app eas update --branch production-535 --auto
+      - run: yarn stage:env && ENVFILE=.env.app eas update --branch production-536 --auto

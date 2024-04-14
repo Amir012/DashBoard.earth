@@ -8,6 +8,8 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # react-native-reanimated
+-keep class com.dbe.dashboardearth.v2.stage.debug.BuildConfig { *; }
+-keep class com.dbe.dashboardearth.v2.stage.BuildConfig { *; }
 -keep class com.swmansion.reanimated.** { *; }
 -keep class com.facebook.react.turbomodule.** { *; }
 -keep class com.dbe.dashboardearth.v2.BuildConfig { *; }

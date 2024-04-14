@@ -22,4 +22,4 @@ jobs:
         with:
           node-version: 18.19.0
       - run: yarn install
-      - run: yarn stage:env && ENVFILE=.env.app eas update --branch staging-535 --auto
+      - run: yarn stage:env && ENVFILE=.env.app eas update --branch staging-536 --auto

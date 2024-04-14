@@ -1,0 +1,57 @@
+name: Deploy
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      name:
+        required: true
+        type: string
+      cmd:
+        required: true
+        type: string
+    secrets:
+      GSDE:
+        required: true
+      EAS_BUILD_TOKEN:
+        required: true
+      APPLE_ID:
+        required: true
+      APPLE_TEAM_ID:
+        required: true
+      ASC_APP_ID:
+        required: true
+jobs:
+  version-updates:
+    name: ${{inputs.name}}
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Run Custom Script
+        run: INCREMENT=${{inputs.version}} APPLE_ID=${{secrets.APPLE_ID}} ASC_APP_ID=${{secrets.ASC_APP_ID}} APPLE_TEAM_ID=${{secrets.APPLE_TEAM_ID}} node scripts/index.js
+
+      - name: Create Google Service For Deploy
+        id: create-json-2
+        uses: jsdaniell/create-json@v1.2.3
+        with:
+          name: "google-service-dashboard-earth.json"
+          json: ${{ secrets.GSDE }}
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EAS_BUILD_TOKEN }}
+
+      - name: Install Dependencies
+        run: yarn install
+
+      - name: Build & Submit iOS
+        run: yarn ${{inputs.cmd}}

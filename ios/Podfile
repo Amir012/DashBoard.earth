@@ -20,7 +20,23 @@ podfile_properties = JSON.parse(File.read('./Podfile.properties.json')) rescue {
 ENV['EX_DEV_CLIENT_NETWORK_INSPECTOR'] = podfile_properties['EX_DEV_CLIENT_NETWORK_INSPECTOR']
 prepare_react_native_project!
 
-target 'DashboardEarth' do
+def shared_pods_extension
+  pod "FirebaseCore", :modular_headers => true
+  pod "FirebaseMessaging", :modular_headers => true
+  pod "GoogleUtilities", :modular_headers => true
+  
+  pod 'react-native-config/Extension', :path => '../node_modules/react-native-config'
+
+  pod 'CustomerIO-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOCommon-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingInApp-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingPush-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingPushAPN-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingPushFCM-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOTracking-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+end
+
+abstract_target 'DashboardEarthBase' do
   use_expo_modules!
 
   config = use_native_modules!
@@ -30,17 +46,6 @@ target 'DashboardEarth' do
 
   # Flags change depending on the env values.
   flags = get_default_flags()
-
-  use_react_native!(
-    :path => config[:reactNativePath],
-    # Hermes is now enabled by default. Disable by setting this flag to false.
-    # Upcoming versions of React Native may rely on get_default_flags(), but
-    # we make it explicit here to aid in the React Native upgrade process.
-    :hermes_enabled => true,
-    :fabric_enabled => flags[:fabric_enabled],
-    # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
-  )
 
   rn_maps_path = '../node_modules/react-native-maps'
   pod 'react-native-google-maps', :path => rn_maps_path
@@ -59,13 +64,14 @@ target 'DashboardEarth' do
   pod 'CustomerIOMessagingPushAPN-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
   pod 'CustomerIOMessagingPushFCM-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
   pod 'CustomerIOTracking-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-
+ 
   post_install do |installer|
     react_native_post_install(
       installer,
-    config[:reactNativePath],
-      :mac_catalyst_enabled => false
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
     )
+
     installer.pods_project.targets.each do |target|
         target.build_configurations.each do |config|
             #config.build_settings['OTHER_SWIFT_FLAGS'] = '$(inherited) -no-verify-emitted-module-interface'
@@ -94,20 +100,39 @@ target 'DashboardEarth' do
       Pod::UI.warn e
     end
   end
+
+  target 'DashboardEarth' do
+    use_react_native!(
+    :path => config[:reactNativePath],
+    # Hermes is now enabled by default. Disable by setting this flag to false.
+    # Upcoming versions of React Native may rely on get_default_flags(), but
+    # we make it explicit here to aid in the React Native upgrade process.
+    :hermes_enabled => true,
+    :fabric_enabled => flags[:fabric_enabled],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+  end
+
+  target 'DashboardEarth.Stage' do
+    use_react_native!(
+    :path => config[:reactNativePath],
+    # Hermes is now enabled by default. Disable by setting this flag to false.
+    # Upcoming versions of React Native may rely on get_default_flags(), but
+    # we make it explicit here to aid in the React Native upgrade process.
+    :hermes_enabled => true,
+    :fabric_enabled => flags[:fabric_enabled],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+  end
 end
 
 target 'NotificationServiceExtension' do
-  pod "FirebaseCore", :modular_headers => true
-  pod "FirebaseMessaging", :modular_headers => true
-  pod "GoogleUtilities", :modular_headers => true
-  
-  pod 'react-native-config/Extension', :path => '../node_modules/react-native-config'
-
-  pod 'CustomerIO-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-  pod 'CustomerIOCommon-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-  pod 'CustomerIOMessagingInApp-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-  pod 'CustomerIOMessagingPush-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-  pod 'CustomerIOMessagingPushAPN-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-  pod 'CustomerIOMessagingPushFCM-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-  pod 'CustomerIOTracking-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  shared_pods_extension
 end
+
+target 'NotificationServiceExtension.Stage' do
+  shared_pods_extension
+end
+
