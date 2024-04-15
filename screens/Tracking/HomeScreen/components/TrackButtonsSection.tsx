@@ -1,5 +1,6 @@
+import Typography from "constants/Typography";
 import { View, Text, StyleSheet } from "react-native";
-
+import Colors from "constants/Colors";
 interface TrackButtonsSectionProps {
     titleText: string;
     children: React.ReactNode;
@@ -30,13 +31,10 @@ export default TrackButtonsSection;
 
 const styles = StyleSheet.create({
   sectionTitle: {
-    color: "#253837",
-    fontFamily: "gilroy-semibold",
-    fontSize: 16,
-    fontWeight: "600",
-    lineHeight: 20,
+    color: Colors.primaryGround900,
+    ...Typography.giloryBold_18_23,
     paddingHorizontal:15,
-    paddingBottom: 7,
+    paddingBottom: 12,
   },
   section: {
     width: '100%',
