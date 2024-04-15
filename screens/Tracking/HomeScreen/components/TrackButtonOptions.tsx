@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from "rea
 import OptionCircle from "../../../../assets/svg/OptionCircle.svg";
 import Colors from "constants/Colors";
 import SproutAction from "../../../../assets/svg/SproutAction.svg";
+import Typography from "constants/Typography";
 
 interface Props {
   titleText: string;
@@ -55,11 +56,11 @@ const TrackButtonOptions = ({
           <View style={{flexDirection: 'row'}}>
             <TouchableOpacity onPress={onYesSelected} style={styles.option}>
               <OptionCircle/>
-              <Text>{Yes}</Text>
+              <Text style={styles.ConditionText}>{Yes}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={onNoSelected} style={styles.optionRight}>
               <OptionCircle />
-              <Text>{No}</Text>
+              <Text style={styles.ConditionText}>{No}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -82,15 +83,20 @@ const styles = StyleSheet.create({
     paddingLeft: 32,
     paddingRight: 12,
   },
+  ConditionText:{
+    color:Colors.primaryGround900,
+    ...Typography.gilorybold_14_line18,
+  },
   option: {
     alignItems: "center",
+    marginRight:10,
   },
   optionRight: {
     alignItems: "center",
     paddingLeft: 6
   },
   options: {
-    width: 75,
+    width:"30%",
     flexDirection: "row",
     justifyContent: "space-between",
   },
