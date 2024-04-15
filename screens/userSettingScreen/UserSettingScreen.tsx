@@ -11,11 +11,12 @@ import { default as ProgressImage } from "react-native-image-progress";
 import { styles } from "./styles";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  UserInfo,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
@@ -36,6 +37,7 @@ interface Props {
 }
 
 const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
+  const setUserInfo = useSetRecoilState(UserInfo);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const { Segment } = useSegment();
@@ -159,6 +161,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       setFirstLetter(array[0]?.charAt(0)?.toUpperCase());
       setSecondLetter(array[1]?.charAt(0)?.toUpperCase());
     }
+    setUserInfo(userImpactData)
   }, [userImpactData]);
   return (
     <View style={styles.settingMain}>
