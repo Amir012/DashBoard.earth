@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     justifyContent: "center",
     ...Typography.gilorymed_14_line16,
-    paddingLeft: 15,
+    paddingLeft: 10,
   },
 });
 
