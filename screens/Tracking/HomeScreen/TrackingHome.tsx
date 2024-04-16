@@ -13,6 +13,7 @@ import {
   ScrollView,
   Keyboard,
   TextInput,
+  findNodeHandle,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -54,7 +55,6 @@ import { useUserSettings } from "context/UserProvider";
 import {
   useFocusEffect,
   useIsFocused,
-  useNavigationState,
   useRoute,
   useScrollToTop,
 } from "@react-navigation/native";
@@ -78,18 +78,17 @@ import { useNavigation } from "@react-navigation/native";
 const TrackingHomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const navigationState = useNavigationState((state) => state);
-  
+
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [compostComplete, setCompostComplete] = useState(false);
+  const [, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const [CompostLoading, setCompostLoading] = useState(false);
-  const [CompostData, setCompostData] = useState();
+  const [CompostData, setCompostData] = useState<any>(null);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const setEWasteValue = useSetRecoilState(setEWaste);
@@ -119,8 +118,8 @@ const TrackingHomeScreen: React.FC = () => {
   const [CompostNoCompleteion, setCompostNoCompleteion] = useState(false);
   const [PlantBaseLoading, setPlantBaseLoading] = useState(false);
   const [TransitLoading, setTransitLoading] = useState(false);
-  const [PlantBasedData, setPlantBasedData] = useState();
-  const [TransitData, setTransitData] = useState();
+  const [PlantBasedData, setPlantBasedData] = useState<any>(null);
+  const [TransitData, setTransitData] = useState<any>(null);
 
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
@@ -154,7 +153,6 @@ const TrackingHomeScreen: React.FC = () => {
   const {
     showTrackingTooltip,
     tooltipStep,
-    setFirstLaunchCompleted,
     tryShowTrackingTooltip,
     tryHideTrackingTooltip,
   } = useUserSettings();
@@ -255,9 +253,11 @@ const TrackingHomeScreen: React.FC = () => {
     if (!ActionsLoading && Actions) {
       const actionsArray = Actions.getActionDetails;
 
-      const recurring = actionsArray.filter((action) => action?.isRecurring);
+      const recurring = actionsArray.filter(
+        (action: any) => action?.isRecurring
+      );
       const nonRecurring = actionsArray.filter(
-        (action) => !action?.isRecurring
+        (action: any) => !action?.isRecurring
       );
 
       setRecurringActions(recurring);
@@ -750,25 +750,29 @@ const TrackingHomeScreen: React.FC = () => {
     inputRef: React.RefObject<TextInput>,
     keyboardHeight: number
   ) => {
-    if (inputRef.current && scrollRef.current) {
-      inputRef.current?.measureLayout(
-        scrollRef.current,
-        (x, y) => {
-          if (y - keyboardHeight < 0) {
-            return;
-          } else {
-            const { height } = Dimensions.get("screen");
-            const keyboardScreenY = keyboardHeight;
-            let scrollOffsetY = y - keyboardScreenY + (height * 11) / 100;
-            scrollRef.current?.scrollTo({
-              x: 0,
-              animated: true,
-              y: scrollOffsetY,
-            });
-          }
-        },
-        () => {}
-      );
+    if (scrollRef.current) {
+      const scrollRefHandle = findNodeHandle(scrollRef.current);
+
+      if (inputRef.current && scrollRefHandle) {
+        inputRef.current?.measureLayout(
+          scrollRefHandle,
+          (_, y) => {
+            if (y - keyboardHeight < 0) {
+              return;
+            } else {
+              const { height } = Dimensions.get("screen");
+              const keyboardScreenY = keyboardHeight;
+              let scrollOffsetY = y - keyboardScreenY + (height * 11) / 100;
+              scrollRef.current?.scrollTo({
+                x: 0,
+                animated: true,
+                y: scrollOffsetY,
+              });
+            }
+          },
+          () => {}
+        );
+      }
     }
   };
 
@@ -813,7 +817,7 @@ const TrackingHomeScreen: React.FC = () => {
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
       eventProperties: {
-        action_name: TransitData?.name,
+        action_name: TransitData?.name ?? "",
       },
     });
     setTransitModal(false);
@@ -823,7 +827,7 @@ const TrackingHomeScreen: React.FC = () => {
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
       eventProperties: {
-        action_name: PlantBasedData?.name,
+        action_name: PlantBasedData?.name ?? "",
       },
     });
     setPlantBaseModal(false);
@@ -834,7 +838,7 @@ const TrackingHomeScreen: React.FC = () => {
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
       eventProperties: {
-        action_name: CompostData?.name,
+        action_name: CompostData?.name ?? "",
       },
     });
     setCompostComplete(value);
@@ -847,21 +851,20 @@ const TrackingHomeScreen: React.FC = () => {
 
   const openButtomSheet = useCallback(() => {
     setButtomSheetIndex(2);
-    bottomSheetRef.current?.expand();    
+    bottomSheetRef.current?.expand();
   }, []);
 
   const snapPoints = useMemo(() => {
     if (isScreenHeightLessThan700) {
-      return ['50%', '75%', '100%']; 
+      return ["50%", "75%", "100%"];
     } else {
-      return ['35%', '65%', '88%']; 
+      return ["35%", "65%", "88%"];
     }
   }, [isScreenHeightLessThan700]);
-  
+
   return (
     <View style={styles.main_container_CompostHome}>
-      {!showTrackingTooltip &&
-      (loading || compostLoading || isLoading ) ? (
+      {!showTrackingTooltip && (loading || compostLoading || isLoading) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -899,7 +902,7 @@ const TrackingHomeScreen: React.FC = () => {
                 {
                   paddingHorizontal: 15,
                   paddingTop: 28,
-                  paddingBottom: 20,
+                  paddingBottom: 10,
                   backgroundColor: Colors.white,
                 },
                 {
@@ -936,7 +939,7 @@ const TrackingHomeScreen: React.FC = () => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
-            {showTrackingTooltip && <TooltipOveraly style={{bottom: 0}} />}
+            {showTrackingTooltip && <TooltipOveraly style={{ bottom: 0 }} />}
           </ScrollView>
           <BottomSheet
             index={buttomSheetIndex}
