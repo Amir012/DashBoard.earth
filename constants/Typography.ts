@@ -12,7 +12,7 @@ export default {
   giloryBold_55_line60: {
     fontSize: 55,
     fontFamily: "gilroy-bold",
-    lineHeight: 60.50,
+    lineHeight: 60.5,
   },
   giloryBold_18_line17: {
     fontSize: 18,
@@ -50,22 +50,22 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 18.2,
   },
-  gilroyBold_10_line14:{
+  gilroyBold_10_line14: {
     fontSize: 10.85,
     fontFamily: "gilroy-bold",
     lineHeight: 14.1,
   },
-  gilroy_medium_8_10:{
+  gilroy_medium_8_10: {
     fontSize: 8,
     fontFamily: "gilroy-medium",
     lineHeight: 10.4,
   },
-  gilroy_medium_9_12:{
+  gilroy_medium_9_12: {
     fontSize: 9.85,
     fontFamily: "gilroy-medium",
     lineHeight: 12.81,
   },
-  gilroy_medium_12_15:{
+  gilroy_medium_12_15: {
     fontSize: 12,
     fontFamily: "gilroy-medium",
     lineHeight: 15.6,
@@ -75,22 +75,22 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 16,
   },
-  gilroy_semibold15_line20:{
+  gilroy_semibold15_line20: {
     fontSize: 15,
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
-  gilroy_semibold30_line36:{
+  gilroy_semibold30_line36: {
     fontSize: 30,
     fontFamily: "gilroy-semibold",
     lineHeight: 36,
   },
-  gilroy_semibold16_line20:{
+  gilroy_semibold16_line20: {
     fontSize: 16,
     fontFamily: "gilroy-semibold",
     lineHeight: 20.8,
   },
-  gilroysemibold_18_line17:{
+  gilroysemibold_18_line17: {
     fontSize: 18,
     fontFamily: "gilroy-semibold",
     lineHeight: 17,
@@ -113,9 +113,9 @@ export default {
   gilorysemibold_32_line35: {
     fontSize: 32,
     fontFamily: "gilroy-semibold",
-    lineHeight: 35.20,
+    lineHeight: 35.2,
   },
-    gilorysemi_12_line14: {
+  gilorysemi_12_line14: {
     fontSize: 12,
     fontFamily: "gilroy-semibold",
     lineHeight: 14.4,
@@ -230,92 +230,92 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 13,
   },
-  gilroy_bold_32_384:{
+  gilroy_bold_32_384: {
     fontSize: 32,
     fontFamily: "gilroy-bold",
-    lineHeight: 38.40,
+    lineHeight: 38.4,
   },
-  gilroy_bold_32_48:{
+  gilroy_bold_32_48: {
     fontSize: 32,
     fontFamily: "gilroy-bold",
     lineHeight: 48,
   },
-  gilroy_semibold:{
+  gilroy_semibold: {
     fontSize: 16,
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
-  gilroyBold_16_line21:{
+  gilroyBold_16_line21: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
-  gilroy_semibold_32_38:{
+  gilroy_semibold_32_38: {
     fontSize: 32.039,
     fontFamily: "gilroy-semibold",
     lineHeight: 38.446,
   },
-  gilroy_semibold_32_384:{
+  gilroy_semibold_32_384: {
     fontSize: 32,
     fontFamily: "gilroy-semibold",
-    lineHeight: 38.40,
+    lineHeight: 38.4,
   },
-  dropdownText_deading:{
+  dropdownText_deading: {
     fontSize: 18,
     fontFamily: "gilroy-semibold",
     lineHeight: 21.6,
   },
-  gilroy_medium:{
+  gilroy_medium: {
     fontSize: 16,
     fontFamily: "gilroy-medium",
     lineHeight: 22,
   },
-  gilorymed_15_line21:{
+  gilorymed_15_line21: {
     fontSize: 15,
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
-  giloryMed_18_line_25:{
+  giloryMed_18_line_25: {
     fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 25.2,
   },
-  gilroy_medium_line_height:{
+  gilroy_medium_line_height: {
     fontSize: 14,
     fontFamily: "gilroy-medium",
     lineHeight: 17,
   },
-  giloryMed_16_line22:{
+  giloryMed_16_line22: {
     fontSize: 16,
     fontFamily: "gilroy-medium",
     lineHeight: 22.4,
   },
-  gilroy_medium_selected:{
+  gilroy_medium_selected: {
     fontSize: 14,
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
-  forget_passoword:{
+  forget_passoword: {
     fontSize: 12,
     fontFamily: "gilroy-medium",
     lineHeight: 16,
   },
-  gilroy_medium_fork_heading:{
+  gilroy_medium_fork_heading: {
     fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 25,
   },
-  gilorymed_18_line25:{
+  gilorymed_18_line25: {
     fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 25.2,
   },
-  gilroy_medium20:{
+  gilroy_medium20: {
     fontSize: 20,
     fontFamily: "gilroy-medium",
     lineHeight: 24,
   },
-  gilroy_medium24_line:{
+  gilroy_medium24_line: {
     fontSize: 24,
     fontFamily: "gilroy-medium",
     lineHeight: 21.03,
@@ -466,62 +466,62 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
-  gilroy_semibold28:{
+  gilroy_semibold28: {
     fontSize: 28,
     fontFamily: "gilroy-semibold",
     lineHeight: 33,
   },
-  gilroysemi_28_line33:{
+  gilroysemi_28_line33: {
     fontSize: 28,
     fontFamily: "gilroy-semibold",
     lineHeight: 33.6,
   },
-  sprout_Text:{
+  sprout_Text: {
     fontSize: 14,
     fontFamily: "gilroy-semibold",
     lineHeight: 14,
   },
-  Nice_work:{
+  Nice_work: {
     fontSize: 32,
     fontFamily: "gilroy-semibold",
     lineHeight: 41,
   },
-  Horizontal_text:{
+  Horizontal_text: {
     fontSize: 20,
     fontFamily: "gilroy-semibold",
     lineHeight: 25,
   },
-  gilroy_semibold_2:{
+  gilroy_semibold_2: {
     fontSize: 24,
     fontFamily: "gilroy-semibold",
     lineHeight: 28.6,
   },
-  gilroy_semibold_26_line_28:{
+  gilroy_semibold_26_line_28: {
     fontSize: 26,
     fontFamily: "gilroy-semibold",
     lineHeight: 28.6,
   },
-  gilroy_semibold_22_line24:{
+  gilroy_semibold_22_line24: {
     fontSize: 22,
     fontFamily: "gilroy-semibold",
-    lineHeight: 24.20,
+    lineHeight: 24.2,
   },
-  gilroy_semibold_22_line26:{
+  gilroy_semibold_22_line26: {
     fontSize: 22,
     fontFamily: "gilroy-semibold",
-    lineHeight: 26.40,
+    lineHeight: 26.4,
   },
-  gilroysemi_24_line28:{
+  gilroysemi_24_line28: {
     fontSize: 24,
     fontFamily: "gilroy-semibold",
     lineHeight: 28.8,
   },
-  gilroyhavey_24_line28:{
+  gilroyhavey_24_line28: {
     fontSize: 24,
     fontFamily: "Gilroy-Heavy",
     lineHeight: 28.8,
   },
-  gilroyhavey_15_line16:{
+  gilroyhavey_15_line16: {
     fontSize: 15,
     fontFamily: "Gilroy-Heavy",
     lineHeight: 16,
@@ -531,42 +531,42 @@ export default {
     fontFamily: "Gilroy-Heavy",
     lineHeight: 22,
   },
-  gilroy_semibold_1:{
+  gilroy_semibold_1: {
     fontSize: 18,
     fontFamily: "gilroy-semibold",
     lineHeight: 18,
   },
-  gilroy_semibold_displayText:{
+  gilroy_semibold_displayText: {
     fontSize: 14,
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
-  gilroysemibold_16_line17:{
+  gilroysemibold_16_line17: {
     fontSize: 16,
     fontFamily: "gilroy-semibold",
     lineHeight: 17,
   },
-  Beta_terms_condition:{
+  Beta_terms_condition: {
     fontSize: 12,
     fontFamily: "gilroy-medium",
-    lineHeight: 16.80,
+    lineHeight: 16.8,
   },
-  gilorymed_14_line16:{
+  gilorymed_14_line16: {
     fontSize: 14,
     fontFamily: "gilroy-medium",
-    lineHeight: 16.80,
+    lineHeight: 16.8,
   },
-  gilroy_medium_3:{
+  gilroy_medium_3: {
     fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
-  girlorymed_18_line22:{
+  girlorymed_18_line22: {
     fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 22,
   },
-  gilroy_medium2:{
+  gilroy_medium2: {
     fontSize: 16,
     fontFamily: "gilroy-medium",
     lineHeight: 16,
@@ -584,15 +584,15 @@ export default {
     fontSize: 11,
     fontFamily: "karla-bold",
   },
-  GiloryEB_12_line_16:{
-    fontSize:12,
-    fontFamily:"gilroy-extrabold",
-    lineHeight:16,
+  GiloryEB_12_line_16: {
+    fontSize: 12,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 16,
   },
-  GiloryEB_27_line_35:{
-    fontSize:27,
-    fontFamily:"gilroy-extrabold",
-    lineHeight:35.10,
+  GiloryEB_27_line_35: {
+    fontSize: 27,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 35.1,
   },
   Label: {
     fontSize: 14,
@@ -683,7 +683,12 @@ export default {
   giloryBold_23_29: {
     fontSize: 23,
     fontFamily: "gilroy-bold",
-    lineHeight: 29.90,
+    lineHeight: 29.9,
+  },
+  giloryBold_20_29: {
+    fontSize: 20,
+    fontFamily: "gilroy-bold",
+    lineHeight: 29.9,
   },
   Headinglarge: {
     fontSize: 35,
@@ -708,7 +713,7 @@ export default {
   gilorySB_32_line_38: {
     fontFamily: "gilroy-semibold",
     fontSize: 32.039,
-    lineHeight: 38.446, /* 38.446px */
+    lineHeight: 38.446 /* 38.446px */,
   },
   HeadingSmall: {
     fontSize: 20,
