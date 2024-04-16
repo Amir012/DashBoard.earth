@@ -791,7 +791,7 @@ const TrackingHomeScreen: React.FC = () => {
     Action_Tapped_Analytics(item);
     updateTrackingState();
     setEWasteValue(item);
-    if (eWasteUserActionExist) {
+    if (item?.onBoardingCompleted) {
       navigation.navigate("EWasteActionScreen");
     } else {
       navigation.navigate("EWasteOnboardingForkScreen");
@@ -802,7 +802,7 @@ const TrackingHomeScreen: React.FC = () => {
     Action_Tapped_Analytics(item);
     updateTrackingState();
     setEnergyBillValue(item);
-    if (ohmConnectActionExist) {
+    if (item?.onBoardingCompleted) {
       navigation.navigate("OhmConnectStepsScreen");
     } else {
       navigation.navigate("OhmOnboarding1Screen");
@@ -857,7 +857,7 @@ const TrackingHomeScreen: React.FC = () => {
       return ['35%', '65%', '88%']; 
     }
   }, [isScreenHeightLessThan700]);
-  
+
   return (
     <View style={styles.main_container_CompostHome}>
       {!showTrackingTooltip &&

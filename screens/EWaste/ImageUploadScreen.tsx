@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { EWasteCompletion, LanguageData, LoggedInUserId, setEWaste } from "services/state";
+import {
+  EWasteCompletion,
+  LanguageData,
+  LoggedInUserId,
+  setEWaste,
+} from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
@@ -21,6 +26,7 @@ import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
 import CompleteionModal from "screens/Tracking/components/CompletionModal";
+import { apiClient2 } from "services/api";
 interface props {
   route?: any;
 }
@@ -35,84 +41,74 @@ const ImageUploadScreen = ({ route }: props) => {
   const [completeUserAction] = useMutation(COMPLETE_ACTION_WITH_DATE);
   const languagevalue = useRecoilState(LanguageData);
   const [Image, setImage] = useState(null);
-  const [location, setlocation] = useState("");
   const { showActionSheetWithOptions } = useActionSheet();
   const [ImageLoading, setImageLoading] = useState(false);
   const [modal,setModal]=useState(false);
-    const handleEWasteCompleteion = async () => {
+  const handleEWasteCompleteion = async () => {
     setLoading(true);
-    let d = new Date();
-    const orignalDate = moment(d).format("YYYY-MM-DD");
-    let substr = orignalDate.substring(0, 10);
-    let date = substr.split(":").join("-");
-
-    let locationData = location || {
-      type: "Point",
-      coordinates: [0, 0],
-    };
     try {
       await completeActionItem({
         variables: {
           userActionItemId:
-            route?.params?.userAction?.userActionItems?.nodes[0]?.id,
-          image: Image,
-          location: locationData,
-          DateTime: date,
+            route?.params?.userAction?.userActionItems[0]?.id ||
+            getEasteValue?.userActions[0]?.userActionItems[0]?.id,
+          file: Image,
+          complete: true,
         },
+        client: apiClient2,
+      }).then((res) => {
+        let dateIs = moment(new Date()).format("MM/DD/YYYY");
+        completeUserAction({
+          variables: {
+            userActionId:
+              route?.params?.userAction?.userActionItems[0]?.userActionId ||
+              getEasteValue?.userActions[0]?.id,
+            actionCompleteDate: dateIs,
+          },
+          refetchQueries: [GET_USER_ACTION_COUNT, INCREMENT_STREAK],
+        })
+          .then((res) => {
+            analyticsService.track({
+              event: "logged_climate_action",
+              eventProperties: {
+                action_name: getEasteValue?.name || "E-Waste",
+                recurring: getEasteValue?.isRecurring || "false",
+                yes_or_no: "Yes",
+              },
+              userId: loggedInUserId,
+            });
+            analyticsService.track({
+              event: "MVP_nice_work_modal_left",
+              userId: loggedInUserId,
+              eventProperties: {
+                action_name: getEasteValue?.name,
+              },
+            });
+            analyticsService.track({
+              event: "photo_submitted_ewaste",
+              eventProperties: {
+                user_action_item_id:
+                  route?.params?.userAction?.userActionItems[0]?.id ||
+                  getEasteValue?.userActions[0]?.userActionItems[0]?.id,
+              },
+              userId: loggedInUserId,
+            });
+            navigation.replace("TrackingRoot", {
+              screen: "Track",
+              params: {
+                screen: "TrackingHome",
+                params: {
+                  openActionSheet: true,
+                },
+              },
+            });
+          })
       });
-
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      await completeUserAction({
-        variables: {
-          userActionId: route?.params?.userAction?.id,
-          actionCompleteDate: dateIs,
-        },
-        refetchQueries: [
-          GET_USER_ACTION_COUNT,
-          INCREMENT_STREAK,
-        ],
-      });
-
     } catch (error) {
       console.log("ImageUploadError completeActionItem", error);
       alert("Something went wrong, please try again");
       setLoading(false);
     }
-    
-    setEWasteCompletion(true);
-    analyticsService.track({
-      event: "logged_climate_action",
-      eventProperties: {
-        action_name:getEasteValue?.name || "E-Waste",
-        recurring:getEasteValue?.isRecurring||"false",
-        yes_or_no:"Yes",
-      },
-      userId: loggedInUserId,
-    });
-    analyticsService.track({
-      event: "MVP_nice_work_modal_left",
-      userId: loggedInUserId,
-      eventProperties: {
-        action_name:getEasteValue?.name,
-      },
-    });
-    analyticsService.track({
-      event: "photo_submitted_ewaste",
-      eventProperties: {
-        user_action_item_id:
-          route?.params?.userAction?.userActionItems?.nodes[0]?.id || "",
-      },
-      userId: loggedInUserId,
-    });
-    navigation.replace("TrackingRoot", {
-      screen: "Track",
-      params: {
-        screen: "TrackingHome",
-        params: {
-          openActionSheet: true,
-        },
-      },
-    });
   };
 
   const handleImageUpload = async () => {
@@ -235,10 +231,6 @@ const ImageUploadScreen = ({ route }: props) => {
       }
 
       const files = generateRNFile(manip?.uri, `picture-${Date.now()}`);
-      setlocation({
-        type: "Point",
-        coordinates: [latitude, longitude],
-      });
       setImage(files);
       setImageLoading(false);
     }
@@ -262,7 +254,9 @@ const ImageUploadScreen = ({ route }: props) => {
           language
         )}
         titleText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_HEADER", language)}
-        OnCTAPress={()=>{setModal(true)}}
+        OnCTAPress={() => {
+          setModal(true);
+        }}
         ImageLoading={ImageLoading}
       />
       <CompleteionModal
