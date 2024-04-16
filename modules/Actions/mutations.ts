@@ -67,22 +67,6 @@ export const COMPLETE_ACTION_WITH_DATE = gql`
   }
 `;
 
-export const CREATE_COMPOST_UPDATE_USER_ACTION_WEEK = gql`
-  mutation updateUserActionsWeek(
-    $userActionWeekId: UUID!
-    $actionWeek: Int
-    $lastActionCompletionWeek: String
-  ) {
-    updateUserActionWeek(
-      input: {
-        id: $userActionWeekId
-        patch: {actionWeeks: $actionWeek, lastActionCompletionWeek: $lastActionCompletionWeek }
-      }
-    ) {
-      clientMutationId
-    }
-  }
-`;
 
 export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
   mutation createUserActionWeek(
@@ -140,11 +124,61 @@ mutation createUserAction(
 }
 `;
 export const UPDATE_COMPOST_USER_ACTION = gql`
-  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
-    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate} }) {
-      clientMutationId
+mutation completeUserAction(
+  $userActionId: String
+  $actionCompleteDate: String
+  $complete: Boolean
+) {
+  upsertUserActionAndActionItem(
+    userActionInput: {
+      id: $userActionId
+      actionCompleteDate: $actionCompleteDate
+      complete: $complete
+    }
+  ) {
+    id
+    userId
+    trackId
+    actionId
+    complete
+    actionCompleteDate
+    userActionItems {
+      id
+      userActionId
+      actionItemId
+      complete
     }
   }
+}
+`;
+export const COMPLETE_COMPOST_USER_ACTION = gql`
+mutation completeUserAction(
+  $userActionId: String
+  $actionCompleteDate: String
+  $complete: Boolean
+) {
+  upsertUserActionAndActionItem(
+    userActionInput: {
+      id: $userActionId
+      actionCompleteDate: $actionCompleteDate
+      complete: $complete
+    }
+    isCompostMVP: true
+  ) {
+    id
+    userId
+    trackId
+    actionId
+    complete
+    actionCompleteDate
+    userActionItems {
+      id
+      userActionId
+      actionItemId
+      complete
+    }
+  }
+}
 `;
 
 export const DELETE_SAVE_ACTION = gql`
