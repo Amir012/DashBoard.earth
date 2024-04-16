@@ -8,7 +8,7 @@ import { analyticsService } from "services/analytics";
 import { useMutation } from "@apollo/client";
 import { CREATE_COMPOST_USER_ACTION, GET_USER_ACTIONS } from "modules/Actions";
 import { apiClient2 } from "services/api";
-import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
+import { useState } from "react";
 
 interface Props {
   navigation: any;
@@ -18,9 +18,8 @@ const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
   const getEasteValue = useRecoilValue(setEWaste);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [loading,setLoading]=useState(false);
   const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
   const onBackPress = () => {
     navigation.goBack();
   };
@@ -30,34 +29,26 @@ const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
       event: "clicked_next_ewaste_LAonboarding",
       userId: loggedInUserId,
     });
+    setLoading(true);
     let data = getEasteValue;
     createTrackMembership(data);
   };
 
   const createTrackMembership = async (data: any) => {
-     createUserMembershipForComposttrack({
+    createEWasteUserAction({
       variables: {
         trackId: data?.trackId,
         userId: loggedInUserId,
-        joinedAt: new Date(),
+        actionId: data?.id,
       },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
+      client: apiClient2,
+      refetchQueries: [GET_USER_ACTIONS],
+    }).then((res)=>{
+      navigation.navigate("EWasteActionScreen",res);
     })
-      .then((item) => {
-          createEWasteUserAction({
-          variables: {
-            trackId: data?.trackId,
-            userId: loggedInUserId,
-            actionId: data?.id,
-          },
-          client: apiClient2,
-          refetchQueries: [GET_USER_ACTIONS],
-        }).then((res)=>{
-          navigation.navigate("EWasteActionScreen",res);
-        });
-      })
       .catch((error) => {
-        alert(JSON?.stringify(error, null, 2));
+        setLoading(false)
+        alert("Something Went Wrong");
       });
   };
 
@@ -67,6 +58,7 @@ const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
       edges={["top"]}
     >
       <ForkNext
+        loading={loading}
         onBackPress={onBackPress}
         onNextPress={onNavigateNext}
         bodyText1={LanguageTranslation(

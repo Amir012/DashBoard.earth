@@ -49,6 +49,7 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
       ...headers,
       "Accept-Language": localStoreLanguage,
       authorization: accessToken ? `Bearer ${accessToken}` : "",
+      'Apollo-Require-Preflight': 'true',
     },
   };
 });
