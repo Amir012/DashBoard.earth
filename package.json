@@ -39,7 +39,15 @@
     "update-storybook": "STORYBOOK_ENABLED='true' eas update --branch storybook-536",
     "storybook-ios": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app expo run:ios --scheme DashboardEarth.Stage",
     "storybook-generate": "sb-rn-get-stories",
-    "storybook-watch": "sb-rn-watcher"
+    "storybook-watch": "sb-rn-watcher",
+    "bs-android-storybook": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app eas build  --clear-cache -p android --profile storybook --non-interactive",
+    "bs-android-dev": "yarn stage:env && eas build --clear-cache -p android --profile dev --non-interactive ",
+    "bs-android-stage": "yarn stage:env && eas build -p android --profile staging --non-interactive",
+    "bs-android-prod": "yarn prod:env && eas build  --clear-cache -p android --profile production --non-interactive --auto-submit",
+    "bs-ios-storybook": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app eas build --clear-cache -p ios --profile storybook --non-interactive --auto-submit",
+    "bs-ios-dev": "yarn stage:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile dev --non-interactive --auto-submit",
+    "bs-ios-stage": "yarn stage:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile staging --non-interactive --auto-submit",
+    "bs-ios-prod": "yarn prod:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile production --non-interactive --auto-submit"
   },
   "dependencies": {
     "@expo-google-fonts/lato": "^0.2.3",
@@ -177,5 +185,6 @@
   "engines": {
     "node": ">=18"
   },
-  "private": true
+  "private": true,
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }

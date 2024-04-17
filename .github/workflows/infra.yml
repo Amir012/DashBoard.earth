@@ -15,7 +15,7 @@ on:
     secrets:
       GSDE:
         required: true
-      EAS_BUILD_TOKEN:
+      EXPO_TOKEN:
         required: true
       APPLE_ID:
         required: true
@@ -48,7 +48,7 @@ jobs:
         uses: expo/expo-github-action@v8
         with:
           eas-version: latest
-          token: ${{ secrets.EAS_BUILD_TOKEN }}
+          token: ${{ secrets.EXPO_TOKEN }}
 
       - name: Install Dependencies
         run: yarn install
