@@ -26,6 +26,7 @@ import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
 import CompleteionModal from "screens/Tracking/components/CompletionModal";
+import { apiClient2 } from "services/api";
 
 interface props {
   route?: any;
@@ -42,37 +43,30 @@ const OhmImageUploadScreen = ({ route }: props) => {
   const [completeUserAction] = useMutation(COMPLETE_ACTION_WITH_DATE);
   const languagevalue = useRecoilState(LanguageData);
   const [Image, setImage] = useState(null);
-  const [location, setlocation] = useState("");
   const { showActionSheetWithOptions } = useActionSheet();
   const [ImageLoading, setImageLoading] = useState(false);
   const [modal, setModal] = useState(false);
 
   const handleOhmConnectCompleteion = async () => {
     setLoading(true);
-    let d = new Date();
-    const orignalDate = moment(d).format("YYYY-MM-DD");
-    let substr = orignalDate.substring(0, 10);
-    let date = substr.split(":").join("-");
-
-    let locationData = location || {
-      type: "Point",
-      coordinates: [0, 0],
-    };
     try {
       await completeActionItem({
         variables: {
           userActionItemId:
-            route?.params?.userAction?.userActionItems?.nodes[0]?.id,
-          image: Image,
-          location: locationData,
-          DateTime: date,
+          route?.params?.userAction?.userActionItems[0]?.id ||
+          getEnergyBillValue?.userActions[0]?.userActionItems[0]?.id,
+            file: Image,
+          complete:true,
         },
+        client:apiClient2
       });
 
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       await completeUserAction({
         variables: {
-          userActionId: route?.params?.userAction?.id,
+          userActionId:
+          route?.params?.userAction?.userActionItems[0]?.userActionId ||
+          getEnergyBillValue?.userActions[0]?.id,
           actionCompleteDate: dateIs,
         },
         refetchQueries: [GET_USER_ACTION_COUNT, INCREMENT_STREAK],
@@ -235,10 +229,6 @@ const OhmImageUploadScreen = ({ route }: props) => {
       }
 
       const files = generateRNFile(manip?.uri, `picture-${Date.now()}`);
-      setlocation({
-        type: "Point",
-        coordinates: [latitude, longitude],
-      });
       setImage(files);
       setImageLoading(false);
     }

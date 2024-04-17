@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilState, useRecoilValue } from "recoil";
 import {
-  EWasteCompletion,
   LanguageData,
   LoggedInUserId,
   setEWaste,
@@ -36,7 +35,6 @@ const ImageUploadScreen = ({ route }: props) => {
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
-  const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
   const [completeActionItem] = useMutation(COMPLETE_USER_ACTION);
   const [completeUserAction] = useMutation(COMPLETE_ACTION_WITH_DATE);
   const languagevalue = useRecoilState(LanguageData);
