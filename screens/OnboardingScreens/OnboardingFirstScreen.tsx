@@ -1,17 +1,16 @@
-import React, { useEffect } from "react";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
-import { analytics, analyticsService } from "services/analytics";
+import { AppsFlyer } from "constants/AppsFlyer";
 import { useSegment } from "hooks/useSegment";
-import { OnboardingFirstDefault } from "./components/OnBoardingFirstVarients/OnboardingFirst_Default";
+import React, { useEffect } from "react";
+import { useRecoilValue } from "recoil";
+import { analytics, analyticsService } from "services/analytics";
 import { remoteConfigService } from "services/remoteConfig";
+import { LanguageData } from "services/state";
+import { storageService } from "services/storage";
+import { LanguageTranslation } from "utils/LanguageData";
 import { OnboardingFirstVarient_A } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_A";
 import { OnboardingFirstVarient_B } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_B";
 import { OnboardingFirstVarient_C } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_C";
-import { storageService } from "services/storage";
-import Colors from "constants/Colors";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { OnboardingFirstDefault } from "./components/OnBoardingFirstVarients/OnboardingFirst_Default";
 
 interface Props {
   navigation: any;
@@ -24,9 +23,12 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   const { Segment } = useSegment();
 
   const handleNavigation = () => {
+    const eventName = "get_started_clicked";
+    AppsFlyer(`af_${eventName}`, {});
     analyticsService.track({
-      event: "get_started_clicked",
+      event: eventName,
     });
+
     navigation.navigate("Onboarding2");
   };
   useEffect(() => {

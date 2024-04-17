@@ -1,3 +1,36 @@
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
+import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import LogRocket from "@logrocket/react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  useFocusEffect,
+  useIsFocused,
+  useNavigation,
+  useNavigationState,
+  useRoute,
+  useScrollToTop,
+} from "@react-navigation/native";
+import LargePrimaryButton from "components/LargePrimaryButton";
+import LogoutModal from "components/LogoutModal";
+import { TooltipOveraly } from "components/TrackTooltip";
+import useScreenHeight from "components/UserscreenHeight";
+import { AppsFlyer } from "constants/AppsFlyer";
+import Colors from "constants/Colors";
+import { useImpacts } from "context/ImpactProvider";
+import { useNotifications } from "context/NotificationsProvider";
+import { useSprouts } from "context/SproutsProvider";
+import { useUserSettings } from "context/UserProvider";
+import { useAppState } from "hooks/useAppState";
+import useTrackActions from "hooks/useTrackActions";
+import {
+  All_Track_Action,
+  CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
+  CREATE_COMPOST_USER_ACTION,
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
+  UPDATE_COMPOST_USER_ACTION,
+} from "modules/Actions";
+import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
+import moment from "moment";
 import React, {
   useCallback,
   useEffect,
@@ -6,17 +39,19 @@ import React, {
   useState,
 } from "react";
 import {
-  View,
-  Dimensions,
-  BackHandler,
   AppState,
-  ScrollView,
+  BackHandler,
+  Dimensions,
   Keyboard,
+  ScrollView,
   TextInput,
+  View,
 } from "react-native";
-import { styles } from "./styles";
+import { ActivityIndicator } from "react-native-paper";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageTranslation } from "utils/LanguageData";
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
+import { analyticsService } from "services/analytics";
+import { apiClient2 } from "services/api";
 import {
   LanguageData,
   LoggedInUserEmail,
@@ -26,60 +61,26 @@ import {
   setEnergyBill,
   trackingState,
 } from "services/state";
-import Colors from "constants/Colors";
-import { analyticsService } from "services/analytics";
+import { storageService } from "services/storage";
+import { TooltipStep } from "types/tooltip";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useDelayedMountHook } from "utils/hooks";
 import global from "../../../services/global";
-import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
-import {
-  All_Track_Action,
-  CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
-  CREATE_COMPOST_USER_ACTION,
-  GET_COMPOST_ACTION_COMPLETEION_COUNT,
-  UPDATE_COMPOST_USER_ACTION,
-} from "modules/Actions";
-import moment from "moment";
-import { ActivityIndicator } from "react-native-paper";
-import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
+import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
+import { RenderTabs } from "../HomeScreen/components/ImpactTab";
+import CompleteionModal from "../components/CompletionModal";
 import ImpactTab from "./Tabs/ImpactTab";
+import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
 import NeighborhoodTab from "./Tabs/NeighborhoodTab";
 import SelectNeighborhoodTab from "./Tabs/SelectNeighborhoodTab";
-import { apiClient2 } from "services/api";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import LogoutModal from "components/LogoutModal";
-import LogRocket from "@logrocket/react-native";
-import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
-import { useSprouts } from "context/SproutsProvider";
-import { useDelayedMountHook } from "utils/hooks";
-import { useUserSettings } from "context/UserProvider";
-import {
-  useFocusEffect,
-  useIsFocused,
-  useNavigationState,
-  useRoute,
-  useScrollToTop,
-} from "@react-navigation/native";
-import { storageService } from "services/storage";
-import { useNotifications } from "context/NotificationsProvider";
-import { useAppState } from "hooks/useAppState";
-import { useImpacts } from "context/ImpactProvider";
 import TrackingActions from "./components/TrackingActions";
-import useTrackActions from "hooks/useTrackActions";
-import CompleteionModal from "../components/CompletionModal";
-import { RenderTabs } from "../HomeScreen/components/ImpactTab";
-import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
-import LargePrimaryButton from "components/LargePrimaryButton";
-import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
-import useScreenHeight from "components/UserscreenHeight";
-import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
-import { TooltipOveraly } from "components/TrackTooltip";
-import { TooltipStep } from "types/tooltip";
-import { useNavigation } from "@react-navigation/native";
+import { styles } from "./styles";
 
 const TrackingHomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const navigationState = useNavigationState((state) => state);
-  
+
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
@@ -382,14 +383,27 @@ const TrackingHomeScreen: React.FC = () => {
     }
   };
   const Logged_climate_action_Analytic = (item: any, value: any) => {
+    const eventName = "logged_climate_action";
+    const eventValues = {
+      action_name: item?.name || "",
+      recurring: item?.isRecurring,
+      yes_or_no: value,
+    };
     analyticsService.track({
-      event: "logged_climate_action",
-      eventProperties: {
-        action_name: item?.name || "",
-        recurring: item?.isRecurring,
-        yes_or_no: value,
-      },
+      event: eventName,
+      eventProperties: eventValues,
       userId: loggedInUserId,
+    });
+
+    AppsFlyer(`af_${eventName}`, {
+      ...eventValues,
+      ...{
+        weekly_prize: LanguageTranslation(
+          "REWARDS_PRIZE_DESCRIPTION",
+          language
+        ),
+        action_reward_amount: item?.rewardAmount || "",
+      },
     });
   };
   const closeNotificationModal = () => {
@@ -846,22 +860,31 @@ const TrackingHomeScreen: React.FC = () => {
   };
 
   const openButtomSheet = useCallback(() => {
+    const eventName = "actions_viewed";
+    const eventValues = {
+      weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
+    };
+    analyticsService.track({
+      event: eventName,
+      eventProperties: eventValues,
+      userId: loggedInUserId,
+    });
+    AppsFlyer(`af_${eventName}`, eventValues);
     setButtomSheetIndex(2);
-    bottomSheetRef.current?.expand();    
+    bottomSheetRef.current?.expand();
   }, []);
 
   const snapPoints = useMemo(() => {
     if (isScreenHeightLessThan700) {
-      return ['50%', '75%', '100%']; 
+      return ["50%", "75%", "100%"];
     } else {
-      return ['35%', '65%', '88%']; 
+      return ["35%", "65%", "88%"];
     }
   }, [isScreenHeightLessThan700]);
-  
+
   return (
     <View style={styles.main_container_CompostHome}>
-      {!showTrackingTooltip &&
-      (loading || compostLoading || isLoading ) ? (
+      {!showTrackingTooltip && (loading || compostLoading || isLoading) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -936,7 +959,7 @@ const TrackingHomeScreen: React.FC = () => {
             <View style={{ marginVertical: 10 }}>
               {renderSelectedTab(selectedItem)}
             </View>
-            {showTrackingTooltip && <TooltipOveraly style={{bottom: 0}} />}
+            {showTrackingTooltip && <TooltipOveraly style={{ bottom: 0 }} />}
           </ScrollView>
           <BottomSheet
             index={buttomSheetIndex}
