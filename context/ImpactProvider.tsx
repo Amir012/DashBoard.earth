@@ -30,13 +30,8 @@ const ImpactProvider: React.FC<PropsWithChildren> = ({ children }) => {
     refetch();
   });
   useEffect(() => {
-    if (
-      userImpacts &&
-      userImpacts.getUserActionWeekImpact &&
-      userImpacts.getUserActionWeekImpact.length > 0 &&
-      userImpacts.getUserActionWeekImpact[0].impacts
-    ) {
-      setImpacts(userImpacts?.getUserActionWeekImpact?.[0].impacts ?? []);
+    if (userImpacts?.getUserActionWeekImpact?.[0]?.impacts != null) {
+      setImpacts(userImpacts.getUserActionWeekImpact[0].impacts);
     }
   }, [userImpacts]);
 

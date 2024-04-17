@@ -18,24 +18,12 @@ export const HomeStory = {
       <TrackingActions
         onPressCompostAction={() => {}}
         onPressEWasteAction={() => {}}
-        OnPressOHMAction={function (item: any): void {
-          throw new Error("Function not implemented.");
-        }}
-        OnPressPlantBased={function (item: any): void {
-          throw new Error("Function not implemented.");
-        }}
-        handlePlantBaseActionCompleteion={function (item: any): void {
-          throw new Error("Function not implemented.");
-        }}
-        handleTransitCompleteion={function (item: any): void {
-          throw new Error("Function not implemented.");
-        }}
-        handleCompostCompleteion={function (item: any): void {
-          throw new Error("Function not implemented.");
-        }}
-        OnpressTransitAction={function (item: any): void {
-          throw new Error("Function not implemented.");
-        }}
+        OnPressOHMAction={() => {}}
+        OnPressPlantBased={() => {}}
+        handlePlantBaseActionCompleteion={() => {}}
+        handleTransitCompleteion={() => {}}
+        handleCompostCompleteion={() => {}}
+        OnpressTransitAction={() => {}}
         CompostLoading={false}
         TransitLoading={false}
         PlantLoading={false}
