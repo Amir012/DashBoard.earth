@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import TrackingActions from "../../../../screens/Tracking/HomeScreen/components/TrackingActions";
-import { RenderTabs } from "../../../../screens/Tracking/HomeScreen/components/ImpactTab";
-import WeeklyLoggedText from "../../../../screens/Tracking/HomeScreen/components/SocialProof";
+import { RenderTabs } from "../../../../screens/Tracking/HomeScreen/components/RenderTabs";
 import { ScrollView, View } from "react-native";
 import SproutsHeader from "../../../../components/SproutsHeader";
 import MenuIconHeader from "../../../../components/MenuIconHeader";
@@ -15,19 +14,33 @@ export default {
 export const HomeStory = {
   name: "Home (under construction)",
   render: () => (
-   <ScrollView>
-     <TrackingActions
-      CompostActionHeading={"This week’s prize is $100 to REI"}
-      onPressCompostAction={()=>{}}
-      trackingComplete={false}
-      onPressEWasteAction={()=>{}}
-      EWasteComplete={false}
-      titleCompostText={"Compost"}
-      descriptionCompostText={"+1 sprout"}
-      titleEWasteText={"Recycle e-waste"}
-      descriptionEWasteText={"Completed!"}
-    />
-   </ScrollView>
+    <ScrollView>
+      <TrackingActions
+        onPressCompostAction={() => {}}
+        onPressEWasteAction={() => {}}
+        OnPressOHMAction={function (item: any): void {
+          throw new Error("Function not implemented.");
+        }}
+        OnPressPlantBased={function (item: any): void {
+          throw new Error("Function not implemented.");
+        }}
+        handlePlantBaseActionCompleteion={function (item: any): void {
+          throw new Error("Function not implemented.");
+        }}
+        handleTransitCompleteion={function (item: any): void {
+          throw new Error("Function not implemented.");
+        }}
+        handleCompostCompleteion={function (item: any): void {
+          throw new Error("Function not implemented.");
+        }}
+        OnpressTransitAction={function (item: any): void {
+          throw new Error("Function not implemented.");
+        }}
+        CompostLoading={false}
+        TransitLoading={false}
+        PlantLoading={false}
+      />
+    </ScrollView>
   ),
 };
 export const HomeStoryComplete = {
@@ -35,48 +48,57 @@ export const HomeStoryComplete = {
   render: () => {
     const [selectedItemId, setSelectedItemId] = useState(0);
 
-    const handleItemClick = (itemId:any) => {
-      setSelectedItemId(itemId)
+    const handleItemClick = (itemId: any) => {
+      setSelectedItemId(itemId);
       // Handle item click logic here
     };
 
     return (
-    <ScrollView>
-      <View style={{ flex: 1, paddingHorizontal: 15,backgroundColor:"#E1EFED" }}>
-      <CompostHeader
-        leftAction={<MenuIconHeader/>}
-        rightAction={
-          <SproutsHeader
-            SingleSproutCount={"Sprouts"}
-            MultipleSproutCount={""}
+      <ScrollView>
+        <View
+          style={{ flex: 1, paddingHorizontal: 15, backgroundColor: "#E1EFED" }}
+        >
+          <CompostHeader
+            leftAction={<MenuIconHeader />}
+            rightAction={
+              <SproutsHeader
+                SingleSproutCount={"Sprouts"}
+                MultipleSproutCount={""}
+              />
+            }
           />
-        }
-      />
-    </View>
-        <View style={{flex:1}}>
-        <TrackImageComponent
-              ImageTitle={"This week’s prize:"}
-              onInfoPress={() => {}}
-              ImageBody={"Heal the Bay aquarium Membership & Lorem ipsum"}
-              imageURL={require("../../../../assets/images/TrackImage.png")}
-              description={"120 Angelenos have logged this week"}
-              filterdata={""}
-              compostCount={""}
-            />
+        </View>
+        <View style={{ flex: 1 }}>
+          <TrackImageComponent
+            ImageTitle={"This week’s prize:"}
+            onInfoPress={() => {}}
+            ImageBody={"Heal the Bay aquarium Membership & Lorem ipsum"}
+            imageURL={require("../../../../assets/images/TrackImage.png")}
+            description={"120 Angelenos have logged this week"}
+            filterdata={""}
+            compostCount={""}
+          />
         </View>
 
-    <RenderTabs
+        <RenderTabs
           selectedItem={selectedItemId}
           neighborhoodText={"Impact Tab"}
           LAText={"LA Country"}
           ImpactText={"Your Impact"}
           handleItemClick={handleItemClick}
+          userNeighborhood={"Neighborhood"}
         />
-      {selectedItemId===0 &&
-      ( <EmptyStateComponent
-        headerText={"Log for the first time to see your impact and earn rewards."}
-        bodyText={"Earn 1 sprout every time you log your compost. Collect sprouts to increase your odds in our weekly raffle."}
-      />)}
-    </ScrollView>
-  )},
+        {selectedItemId === 0 && (
+          <EmptyStateComponent
+            headerText={
+              "Log for the first time to see your impact and earn rewards."
+            }
+            bodyText={
+              "Earn 1 sprout every time you log your compost. Collect sprouts to increase your odds in our weekly raffle."
+            }
+          />
+        )}
+      </ScrollView>
+    );
+  },
 };

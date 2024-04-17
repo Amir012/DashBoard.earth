@@ -1,82 +1,99 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, Image } from "react-native";
-import { styles } from "../styles";
-import { useRecoilValue } from "recoil";
-import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import React, { useCallback } from "react";
 
-interface Props {
-  image: any;
-  ImageStyle: any;
-  title: any;
-  text: any;
-  selectedItem?: any;
-}
-const ImpactCard: React.FC<Props> = ({
-  image,
-  ImageStyle,
-  title,
-  text,
-  selectedItem,
+import { Image, TouchableOpacity, StyleSheet } from "react-native";
+import { useRecoilValue } from "recoil";
+
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { sharingService } from "services/sharing";
+import { imageUrlToBase64 } from "utils/image";
+import Share from "assets/svg/Share.svg";
+import { analyticsService } from "services/analytics";
+import { UserImpact } from "modules/Objects/types";
+
+type Props = {
+  setActionModal: React.Dispatch<React.SetStateAction<boolean>>;
+  setSelectedImpact: React.Dispatch<
+    React.SetStateAction<UserImpact | undefined>
+  >;
+  impact: UserImpact;
+};
+
+export const ImpactCard: React.FC<Props> = ({
+  setActionModal,
+  setSelectedImpact,
+  impact,
 }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const [disabled, setDisabled] = React.useState(false);
+
+  const handleModalNavigation = (item: UserImpact) => {
+    analyticsService.track({
+      event: "clicked_impact_explanation",
+      userId: loggedInUserId,
+    });
+    setActionModal(true);
+    setSelectedImpact(item);
+  };
+
+  const onShare = useCallback(async (impact: UserImpact) => {
+    setDisabled(true);
+    const response = await imageUrlToBase64(impact.image.url);
+    const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
+    sharingService.share(response, description, description).finally(() => {
+      setDisabled(false);
+    });
+
+    analyticsService.track({
+      event: "clicked_social_media_share",
+      userId: loggedInUserId,
+    });
+  }, []);
+
   return (
-    <View
-      style={{
-        flex: 1,
-        marginTop: 10,
-        marginHorizontal: 16,
-        height: 324,
-        backgroundColor: "#EEEFEF",
-        borderRadius: 16,
-        justifyContent: "center", 
-        alignItems: "center" 
+    <TouchableOpacity
+      key={impact.id}
+      onPress={() => {
+        handleModalNavigation(impact);
       }}
+      style={styles.container}
     >
-        {!ImageStyle ? (
-          <View
-            style={{
-              height: 78,
-              width: 78,
-              backgroundColor: "white",
-              borderRadius: 200,
-              justifyContent: "center",
-            }}
-          >
-            <Image
-              style={{
-                height: 44,
-                width: 44,
-                alignSelf: "center",
-                justifyContent: "center",
-              }}
-              source={image}
-            />
-          </View>
-        ) : (
-          <Image style={ImageStyle} source={image} />
-        )}
-        <View style={{ marginTop: 30 }}>
-          <Text
-            style={[
-              selectedItem === 1
-                ? styles.YourImpact_card_Text_selcted
-                : styles.YourImpact_card_Text,
-            ]}
-          >
-            {LanguageTranslation(title, language) || title}
-          </Text>
-          <Text
-            style={[
-              selectedItem === 1
-                ? styles.YourImpact_card_text_selected
-                : styles.YourImpact_card_text_2,
-            ]}
-          >
-            {LanguageTranslation(text, language) || text}
-          </Text>
-        </View>
-    </View>
+      <Image
+        source={{
+          uri: impact.pureImage ? impact.pureImage.url : impact.image.url,
+        }}
+        style={styles.image}
+      />
+      <TouchableOpacity
+        onPress={() => {
+          onShare(impact);
+        }}
+        style={styles.share}
+        disabled={disabled}
+      >
+        <Share />
+      </TouchableOpacity>
+    </TouchableOpacity>
   );
 };
-export default ImpactCard;
+
+const styles = StyleSheet.create({
+  share: {
+    position: "absolute",
+    left: 25,
+    top: 20,
+  },
+  container: {
+    width: "100%",
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  image: {
+    height: undefined,
+    width: "100%",
+    aspectRatio: 1,
+    borderRadius: 16,
+  },
+});

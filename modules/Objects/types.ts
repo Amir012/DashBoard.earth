@@ -1,4 +1,4 @@
-import { Duration, Nodes, File } from 'modules/types';
+import { Duration, Nodes, File } from "modules/types";
 
 export interface Actions {
   actions: Nodes<Action>;
@@ -128,3 +128,24 @@ export interface ActionItem {
   embedCode: string;
   description: string;
 }
+
+export type Image = {
+  url: string;
+};
+
+export type UserImpact = {
+  id: string;
+  name: string;
+  dataTags: string[];
+  image: Image;
+  richDescription: string;
+  pureImage: Image;
+};
+
+export type UserActionWeekImpact = {
+  id: string;
+  userId: string;
+  actionWeeks: string[];
+  lastActionCompletionWeek: string;
+  impacts: UserImpact[];
+};

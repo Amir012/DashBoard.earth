@@ -65,7 +65,7 @@ import { useImpacts } from "context/ImpactProvider";
 import TrackingActions from "./components/TrackingActions";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
-import { RenderTabs } from "../HomeScreen/components/ImpactTab";
+import { RenderTabs } from "./components/RenderTabs";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import LargePrimaryButton from "components/LargePrimaryButton";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
