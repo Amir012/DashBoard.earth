@@ -1,0 +1,1 @@
+module.exports = { VERSION: { version: "5.3.6", buildNumber: 1 } };

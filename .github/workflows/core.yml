@@ -17,7 +17,7 @@ jobs:
       name: "iOS Build Storybook"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -30,7 +30,7 @@ jobs:
       name: "iOS Build Dev"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -43,7 +43,7 @@ jobs:
       name: "iOS Build Stage"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -57,7 +57,7 @@ jobs:
       name: "iOS Build Prod 🎉"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -70,7 +70,7 @@ jobs:
       name: "Android Build Storybook"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -83,7 +83,7 @@ jobs:
       name: "Android Build Dev"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -96,7 +96,7 @@ jobs:
       name: "Android Build Stage"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
@@ -111,7 +111,7 @@ jobs:
       name: "Android Build Prod 🎉"
     secrets:
       GSDE: ${{ secrets.GSDE }}
-      EAS_BUILD_TOKEN: ${{ secrets.EAS_BUILD_TOKEN }}
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
