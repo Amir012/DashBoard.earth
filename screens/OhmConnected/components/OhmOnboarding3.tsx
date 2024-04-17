@@ -8,6 +8,7 @@ interface OhmOnboarding3Props {
   onBackPress: () => void;
   onNextPress: () => void;
   language?: any;
+  loading?:boolean;
 }
 
 const OhmOnboarding3 = ({
@@ -17,6 +18,7 @@ const OhmOnboarding3 = ({
   onBackPress,
   onNextPress,
   language,
+  loading,
 }: OhmOnboarding3Props) => {
   let imageIs = require("../../../assets/images/Ohm1.png");
   return (
@@ -27,6 +29,7 @@ const OhmOnboarding3 = ({
       bodyText={bodyText}
       continueText={continueText}
       onNextPress={onNextPress}
+      Loading={loading}
     />
   );
 };
