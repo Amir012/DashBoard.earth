@@ -1,13 +1,3 @@
-import { AppsFlyer } from "constants/AppsFlyer";
-import Colors from "constants/Colors";
-import {
-  All_Track_Action,
-  CREATE_COMPOST_USER_ACTION,
-  GET_COMPOST_ACTION_COMPLETEION_COUNT,
-  UPDATE_COMPOST_USER_ACTION,
-  COMPLETE_COMPOST_USER_ACTION,
-} from "modules/Actions";
-import moment from "moment";
 import React, {
   useCallback,
   useEffect,
@@ -16,18 +6,18 @@ import React, {
   useState,
 } from "react";
 import {
-  AppState,
-  BackHandler,
-  Dimensions,
-  Keyboard,
-  ScrollView,
-  TextInput,
   View,
+  Dimensions,
+  BackHandler,
+  AppState,
+  ScrollView,
+  Keyboard,
+  TextInput,
   findNodeHandle,
 } from "react-native";
-import { ActivityIndicator } from "react-native-paper";
+import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { analyticsService } from "services/analytics";
+import { LanguageTranslation } from "utils/LanguageData";
 import {
   CompostRecoilData,
   LanguageData,
@@ -37,11 +27,21 @@ import {
   setEWaste,
   setEnergyBill,
 } from "services/state";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useDelayedMountHook } from "utils/hooks";
+import Colors from "constants/Colors";
+import { analyticsService } from "services/analytics";
+import global from "../../../services/global";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
-import ImpactTab from "./Tabs/ImpactTab";
+import {
+  All_Track_Action,
+  COMPLETE_COMPOST_USER_ACTION,
+  CREATE_COMPOST_USER_ACTION,
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
+  UPDATE_COMPOST_USER_ACTION,
+} from "modules/Actions";
+import moment from "moment";
+import { ActivityIndicator } from "react-native-paper";
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
+import ImpactTab from "./Tabs/ImpactTab";
 import NeighborhoodTab from "./Tabs/NeighborhoodTab";
 import SelectNeighborhoodTab from "./Tabs/SelectNeighborhoodTab";
 import { apiClient2 } from "services/api";
@@ -50,6 +50,7 @@ import LogoutModal from "components/LogoutModal";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
+import { useDelayedMountHook } from "utils/hooks";
 import { useUserSettings } from "context/UserProvider";
 import {
   useFocusEffect,
@@ -57,6 +58,7 @@ import {
   useRoute,
   useScrollToTop,
 } from "@react-navigation/native";
+import { storageService } from "services/storage";
 import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
@@ -71,6 +73,7 @@ import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackIma
 import { TooltipOveraly } from "components/TrackTooltip";
 import { TooltipStep } from "types/tooltip";
 import { useNavigation } from "@react-navigation/native";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 const TrackingHomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
