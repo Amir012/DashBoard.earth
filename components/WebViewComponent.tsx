@@ -33,10 +33,6 @@ const WebViewComponent: React.FC<WebViewComponentProps> = ({ route, url }) => {
   }> | null;
 
   const handleBackNavigation = () => {
-    analyticsService.track({
-      event: "clicked_x_map_ewaste",
-      userId: loggedInUserId,
-    });
     navigation.goBack();
   };
 
