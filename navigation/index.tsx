@@ -170,7 +170,6 @@ export const RootNavigator = () => {
         cardOverlayEnabled: true,
         ...TransitionPresets.SlideFromRightIOS,
       }}
-      data-testid="navigation-root"
     >
       <Stack.Screen
         name="AppAutoUpdateScreen"
