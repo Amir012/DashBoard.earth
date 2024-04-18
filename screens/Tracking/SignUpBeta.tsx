@@ -46,6 +46,7 @@ import { useUserSettings } from "context/UserProvider";
 import * as LinkingExpo from "expo-linking";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 interface Props {
   navigation: any;
@@ -175,6 +176,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               },
               userId,
             });
+
+            const eventValues = {
+              authentication_source: "email",
+            }
+
+            AppsFlyer("af_onboarding_account_created",eventValues )
 
             setUserEmail(email);
           }

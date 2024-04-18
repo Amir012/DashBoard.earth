@@ -1,0 +1,125 @@
+name: Build ios apps
+
+on:
+  workflow_dispatch:
+  #push:
+    #tags:
+    #  - "v**"
+
+jobs:
+  storybook-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install Dependencies
+        run: yarn install
+      - name: Install required Ruby Gems & Bundle Install
+        id: set_up_fastlane
+        run: |
+          cd ./ios/
+          gem install bundler
+          bundle update
+          bundle install
+          bundle exec pod repo update
+      - name: Fastlane version update
+        run: |-
+          cd ./ios/
+          bundle exec fastlane ios ci_version_update
+      - name: Build iOS Storybook
+        run: |-
+          yarn ci-android-storybook
+      - name: Rename IPA
+        run: |-
+          mv build-*.apk stage-build.ipa
+      # - name: Fastlane upload to testflight
+      #   run: |-
+      #     cd ./ios/
+      #     bundle exec fastlane ios upload_testflight_stage
+
+  # dev-ios:
+  #   name: "📱"
+  #   uses: ./.github/workflows/infra.yml
+  #   with:
+  #     version: "2"
+  #     cmd: "ci-ios-dev"
+  #     name: "iOS Build Dev"
+  #   secrets:
+  #     GSDE: ${{ secrets.GSDE }}
+  #     EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+  #     APPLE_ID: ${{ secrets.APPLE_ID }}
+  #     APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+  #     ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+  # stage-ios:
+  #   name: "📱"
+  #   uses: ./.github/workflows/infra.yml
+  #   with:
+  #     version: "3"
+  #     cmd: "ci-ios-stage"
+  #     name: "iOS Build Stage"
+  #   secrets:
+  #     GSDE: ${{ secrets.GSDE }}
+  #     EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+  #     APPLE_ID: ${{ secrets.APPLE_ID }}
+  #     APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+  #     ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+  # prod-ios:
+  #   name: "📱"
+  #   needs: [stage-ios, dev-ios, storybook-ios]
+  #   uses: ./.github/workflows/infra.yml
+  #   with:
+  #     version: "4"
+  #     cmd: "ci-ios-prod"
+  #     name: "iOS Build Prod 🎉"
+  #   secrets:
+  #     GSDE: ${{ secrets.GSDE }}
+  #     EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+  #     APPLE_ID: ${{ secrets.APPLE_ID }}
+  #     APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+  #     ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+  # version-updates:
+  #   name: "Version Release 🎉"
+  #   needs: [prod-ios]
+  #   runs-on: macos-latest
+
+  #   steps:
+  #     - name: Checkout Repository
+  #       uses: actions/checkout@v4
+  #       with:
+  #         ref: ${{ github.head_ref }}
+  #         fetch-depth: 0
+  #         persist-credentials: false
+  #     - name: Get current tag
+  #       id: tag
+  #       run: echo "::set-output name=TAG::$(git describe --tags --abbrev=0)"
+
+  #     - name: Set up Node.js
+  #       uses: actions/setup-node@v4
+  #       with:
+  #         node-version: 18
+  #     - name: Run Custom Script
+  #       run: INCREMENT=4 RELEASE=1 node scripts/index.js
+  #     - name: Commit files
+  #       run: |
+  #         git config --local user.email "${{secrets.GIT_EMAIL}}"
+  #         git config --local user.name "${{secrets.GIT_NAME}}"
+  #         git tag -d $GITHUB_REF_NAME
+  #         git tag $GITHUB_REF_NAME
+  #         git commit -a -m "Release: ${{ steps.tag.outputs.TAG }} 🎉🎉🎉"
+  #     - name: Push changes
+  #       uses: ad-m/github-push-action@master
+  #       with:
+  #         force: true
+  #         tags: true
+  #         github_token: ${{ secrets.GITHUB_TOKEN }}

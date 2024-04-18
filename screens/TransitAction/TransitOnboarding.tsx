@@ -10,6 +10,7 @@ import { useMutation } from "@apollo/client";
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import useTrackActions from "hooks/useTrackActions";
 import { useState } from "react";
+import { apiClient2 } from "services/api";
 interface Props {
   route?: any;
 }
@@ -19,56 +20,42 @@ const TransitOnBoarding: React.FC<Props> = ({ route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [Loading, setLoading] = useState(false);
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNextPress = () => {
     setLoading(true);
-    createTrackMembership(route?.params?.trackId);
+    let actionId=route?.params?.id;
+    let track_Id=route?.params?.trackId;
+    createUserAction(track_Id,actionId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {
     try {
-      const result = await createCompostUserAction({
+      await createCompostUserAction({
         variables: {
           trackId: trackId,
           userId: loggedInUserId,
           actionId: actionId,
         },
-      });
-      navigation.replace("TrackingRoot", {
-        screen: "Track",
-        params: {
-          screen: "TrackingHome",
+        client:apiClient2
+      }).then((res)=>{
+        navigation.replace("TrackingRoot", {
+          screen: "Track",
           params: {
-            openActionSheet: true,
+            screen: "TrackingHome",
+            params: {
+              openActionSheet: true,
+            },
           },
-        },
+        })
+      }).catch((error)=>{
+        alert(JSON?.stringify(error,null,2))
       });
     } catch (error) {
+      alert(JSON?.stringify(error,null,2))
       setLoading(false);
     }
-  };
-  const createTrackMembership = async (trackId: any) => {
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: loggedInUserId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((item) => {
-      const compostAction =
-        item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-          (item: any) => item?.dataTags?.includes("transit-action")
-        );
-      createUserAction(
-        item?.data?.createUserTrack?.userTrack?.track?.id,
-        compostAction?.action?.id || route?.params?.id
-      );
-    });
   };
 
   let imageIs = ImageTranslation("TRANSIT_ONBORDING_IMAGE", language)

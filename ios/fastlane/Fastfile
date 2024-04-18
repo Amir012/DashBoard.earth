@@ -1,0 +1,51 @@
+default_platform(:ios)
+
+platform :ios do
+
+  lane :ci_version_update_stage do
+    version = get_version_number(xcodeproj: "DashboardEarth.xcodeproj", target: "DashboardEarth.Stage")
+    build_number = get_build_number(xcodeproj: "DashboardEarth.xcodeproj")
+    increment_build_number({
+      build_number: latest_testflight_build_number({
+        app_identifier: "com.dbe.dashboardearth.stage",
+      }) + 1,
+    })
+  end
+
+  lane :ci_version_update do
+    version = get_version_number(xcodeproj: "DashboardEarth.xcodeproj", target: "DashboardEarth")
+    build_number = get_build_number(xcodeproj: "DashboardEarth.xcodeproj")
+    increment_build_number({
+      build_number: latest_testflight_build_number({
+        app_identifier: "com.dbe.dashboardearth",
+      }) + 1,
+    })
+  end
+
+  lane :upload_testflight_stage do |options|
+    app_store_connect_api_key(
+      key_id: "D383SF739",
+      issuer_id: "6053b7fe-68a8-4acb-89be-165aa6465141",
+      key_filepath: "./AuthKey_D383SF739.p8",
+      duration: 1200, # optional (maximum 1200)
+      in_house: false # optional but may be required if using match/sigh
+    )
+    
+    upload_to_testflight({
+      skip_waiting_for_build_processing: true,
+      ipa: './stage-build.ipa',
+      app_identifier: "com.dbe.dashboardearth.stage",
+      apple_id: "6479709827",
+    })
+  end
+
+  lane :upload_testflight do |options|
+    upload_to_testflight({
+      skip_waiting_for_build_processing: true,
+      ipa: './prod-build.ipa',
+      app_identifier: "com.dbe.dashboardearth",
+      apple_id: "1444355623",
+    })
+  end
+
+end

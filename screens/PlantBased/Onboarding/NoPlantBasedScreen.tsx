@@ -5,10 +5,10 @@ import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import YesPlantBasedScreen from "../Component/PlantOnBoarding";
-import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
-import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
+import { CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import { useMutation } from "@apollo/client";
 import { useState } from "react";
+import { apiClient2 } from "services/api";
 interface Props {
   route?: any;
 }
@@ -18,24 +18,24 @@ const NoPlantBasedScreen: React.FC<Props> = ({ route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [Loading, setLoading] = useState(false);
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNextPress = () => {
     setLoading(true);
-    createTrackMembership(route?.params?.trackId);
+    let actionId=route?.params?.id;
+    let track_Id=route?.params?.trackId;
+    createUserAction(track_Id,actionId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {
     try {
-      const result = await createCompostUserAction({
+       await createCompostUserAction({
         variables: {
           trackId: trackId,
           userId: loggedInUserId,
           actionId: actionId,
-        },
+        }, client:apiClient2,
       });
 
       navigation.replace("TrackingRoot", {
@@ -51,25 +51,7 @@ const NoPlantBasedScreen: React.FC<Props> = ({ route }) => {
       setLoading(false);
     }
   };
-  const createTrackMembership = async (trackId: any) => {
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: loggedInUserId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((item) => {
-      const compostAction =
-        item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-          (item: any) => item?.dataTags?.includes("plant-based-meals")
-        );
-      createUserAction(
-        item?.data?.createUserTrack?.userTrack?.track?.id,
-        compostAction?.action?.id
-      );
-    });
-  };
+
   let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)
     ? { uri: ImageTranslation("PLANTBASED_ONBOARING_IMAGE", language) }
     : require("../../../assets/images/PlantBased2.png");
