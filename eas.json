@@ -2,13 +2,24 @@
   "submit": {
     "production": {
       "ios": {
-        "appName": "Dashboard.Earth",
-        "bundleIdentifier": "com.dbe.dashboardearth"
+        "appleId": "$APPLE_ID",
+        "ascAppId": "$ASC_APP_ID",
+        "appleTeamId": "$APPLE_TEAM_ID"
       },
+
       "android": {
-        "serviceAccountKeyPath": "./google-services.json",
+        "serviceAccountKeyPath": "./google-service.json",
         "track": "internal"
       }
+    },
+    "staging": {
+      "extends": "production"
+    },
+    "storybook": {
+      "extends": "production"
+    },
+    "dev": {
+      "extends": "production"
     }
   },
   "build": {
@@ -20,8 +31,10 @@
         "APP_ENV": "production"
       },
       "ios": {
+       "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth.Stage",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
@@ -34,23 +47,27 @@
       },
       "channel": "production-536-final",
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleProdRelease"
       }
     },
+
     "production": {
       "env": {
         "APP_ENV": "production"
       },
       "channel": "production-536",
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth",
-        "image": "macos-monterey-12.4-xcode-13.4",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
@@ -63,9 +80,10 @@
         "APP_ENV": "staging"
       },
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth.Stage",
-        "image": "macos-monterey-12.4-xcode-13.4",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
@@ -78,9 +96,10 @@
         "APP_ENV": "dev"
       },
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth.Stage",
-        "image": "macos-monterey-12.4-xcode-13.4",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
@@ -93,14 +112,23 @@
       },
       "channel": "storybook-536",
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth.Stage",
-        "image": "macos-monterey-12.4-xcode-13.4",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleStageRelease"
       }
+    },
+    "preview2": {
+      "android": {
+        "gradleCommand": ":app:assembleRelease"
+      }
+    },
+    "preview3": {
+      "developmentClient": true
     },
     "stage-internal": {
       "channel": "staging-536",
@@ -108,9 +136,10 @@
         "APP_ENV": "staging"
       },
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth.Stage",
-        "image": "macos-monterey-12.4-xcode-13.4",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",
@@ -124,9 +153,10 @@
       },
       "channel": "production-536",
       "ios": {
+        "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth",
-        "image": "macos-monterey-12.4-xcode-13.4",
-        "simulator": false
+        "simulator": false,
+        "cocoapods": "1.14.3"
       },
       "android": {
         "buildType": "apk",

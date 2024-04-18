@@ -3,15 +3,12 @@ import ForkNext from "../Tracking/components/ForkNext";
 import { Progress } from "../Tracking/components/HeaderComponent";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
-  compostTrackData,
+  CompostRecoilData,
   compostTrackExist,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
-  trackingState,
 } from "services/state";
-import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
-import { storageService } from "services/storage";
 import { analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -32,17 +29,13 @@ interface Props {
 
 const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
   const secondExperiment = remoteConfigService.getString("Varients");
+  const CompostData = useRecoilValue(CompostRecoilData);
   const language = useRecoilValue(LanguageData);
   const setCompostTrack = useSetRecoilState(compostTrackExist);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const trackingStateData = useRecoilValue(trackingState);
   const [loading, setLoading] = useState(false);
   const { getUserImpacts } = useImpacts();
-
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [getCompostCount] = useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
     client: apiClient2,
@@ -60,8 +53,19 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
         actionId: actionId,
       },
+      client:apiClient2,
     });
-
+    if (loggedInUserId) {
+      setFirebaseVersionAndUserProfile(loggedInUserId, secondExperiment);
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        enrolled_in_MVP: true,
+        email: loggedInUserEmail,
+      });
+      analyticsService.track({
+        event: "enrolled_in_MVP",
+        userId: loggedInUserId,
+      });
+    }
     getUserImpacts();
     getCompostCount();
     setCompostTrack(true);
@@ -82,57 +86,12 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
-
-    if (compostTrack?.tracks?.nodes?.length > 0) {
+    let CompostTrackID=CompostData?.trackId;
+    let ActionId=CompostData?.id;
       setLoading(true);
-      if (trackingStateData?.mvpTrackExists) {
-        createUserAction(
-          trackingStateData?.mvpTrackId,
-          trackingStateData?.mvpCompostAction?.actionId
-        );
-      } else {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      }
-    } else {
-      navigation.navigate("BetaSocialSignUp");
-    }
+      createUserAction(CompostTrackID,ActionId);
   };
 
-  const createTrackMembership = async (trackId: any) => {
-    await storageService.setCompostMVP("true");
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: loggedInUserId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((item) => {
-      analyticsService.setMixpanelUserProfile({
-        enrolled_in_MVP: true,
-      });
-      if (loggedInUserId) {
-        setFirebaseVersionAndUserProfile(loggedInUserId, secondExperiment);
-        analyticsService.setCioUserProfile(loggedInUserId, {
-          enrolled_in_MVP: true,
-          email: loggedInUserEmail,
-        });
-        analyticsService.track({
-          event: "enrolled_in_MVP",
-          userId: loggedInUserId,
-        });
-      }
-
-      const compostAction =
-        item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-          (item: any) => item?.dataTags?.includes("compost-mvp")
-        );
-      createUserAction(
-        item?.data?.createUserTrack?.userTrack?.track?.id,
-        compostAction?.action?.id
-      );
-    });
-  };
 
   return (
     <SafeAreaView

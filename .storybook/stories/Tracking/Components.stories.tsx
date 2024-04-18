@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { ScrollView, View } from "react-native";
-import TrackingAction from "../../../screens/Tracking/HomeScreen/components/TrackingAction";
 import TrackingActions from "../../../screens/Tracking/HomeScreen/components/TrackingActions";
 import TrackTooltip, {
   TooltipArrowPosition,
@@ -17,7 +16,7 @@ import CompostHeader from "../../../components/CompostHeader";
 import MenuIconHeader from "../../../components/MenuIconHeader";
 import SproutsHeader from "../../../components/SproutsHeader";
 import WeeklyLoggedText from "../../../screens/Tracking/HomeScreen/components/SocialProof";
-import { RenderTabs } from "../../../screens/Tracking/HomeScreen/components/ImpactTab";
+import { RenderTabs } from "../../../screens/Tracking/HomeScreen/components/RenderTabs";
 import TrackActionButton from "../../../screens/Tracking/components/TrackActionButton";
 import PrizeBadge from "../../../screens/Tracking/HomeScreen/components/PrizeBadge";
 import SocialActionsBadge from "../../../screens/Tracking/HomeScreen/components/SocialActionsBadge";
@@ -54,11 +53,17 @@ export const SocialProofStory = {
   name: "Social Proof",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <View style={{backgroundColor:"#E1EFED",paddingHorizontal:10,borderRadius:20}}>
-      <WeeklyLoggedText
-        compostCount={26}
-        Description={"Angelenos have been logged this week"}
-      />
+      <View
+        style={{
+          backgroundColor: "#E1EFED",
+          paddingHorizontal: 10,
+          borderRadius: 20,
+        }}
+      >
+        <WeeklyLoggedText
+          compostCount={26}
+          Description={"Angelenos have been logged this week"}
+        />
       </View>
     </View>
   ),
@@ -72,6 +77,7 @@ export const NewTrackPrize = {
         onInfoPress={() => {}}
         ImageBody={"Heal the Bay aquarium Membership & Lorem ipsum"}
         imageURL={require("../../../assets/images/TrackImage.png")}
+        description={""}
       />
     </View>
   ),
@@ -228,7 +234,6 @@ export const TrackButtonCompletedStory = {
         titleText="Did you separate your food scraps today?"
         subTitleText="Come back tomorrow to log again!"
         sproutsCount={1}
-        onPress={() => {}}
         loading={false}
       />
     </View>

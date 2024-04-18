@@ -1,16 +1,22 @@
-import React, { useCallback, useEffect } from "react";
+import React from "react";
 import { View, Text, TouchableOpacity, ScrollView } from "react-native";
-import { styles } from "../../HomeScreen/styles";
+import { styles } from "../styles";
 
 interface RenderTabsProps {
   selectedItem: number;
   userNeighborhood: string;
-  handleItemClick?: (itemId: number) => void;
+  handleItemClick: (itemId: number) => void;
   scrollTabsRef?: any;
   neighborhoodText?: string;
   ImpactText?: string;
   LAText?: string;
 }
+
+type Tab = {
+  id: number;
+  text: string | null;
+  translationText: string | null | undefined;
+};
 
 export const RenderTabs: React.FC<RenderTabsProps> = ({
   selectedItem,
@@ -21,25 +27,26 @@ export const RenderTabs: React.FC<RenderTabsProps> = ({
   ImpactText,
   LAText,
 }) => {
-  
-  const getTabs = useCallback(() => {
+  const getTabs = (): Tab[] => {
     const neighborhoodTab = userNeighborhood
-      ? { id: 1, text: userNeighborhood }
-      : { id: 1, translationText: neighborhoodText };
+      ? { id: 1, text: userNeighborhood, translationText: null }
+      : { id: 1, translationText: neighborhoodText, text: "Neighborhood" };
 
     return [
-      { id: 0, translationText: ImpactText },
+      { id: 0, translationText: ImpactText, text: "Your impact" },
       neighborhoodTab,
-      { id: 2, translationText: LAText },
+      { id: 2, translationText: LAText, text: "LA County" },
     ];
-  }, [userNeighborhood, neighborhoodText, ImpactText, LAText]);
-  const parseHeaderText = (text?: string) => {
-    if (!text) return text;
+  };
+
+  const parseHeaderText = (text?: string | null) => {
+    if (text == null) return text;
 
     return text?.length < 23 ? text : `${text?.substring(0, 22)}...`;
   };
 
   const items = getTabs();
+
   return (
     <View>
       <ScrollView
@@ -50,17 +57,18 @@ export const RenderTabs: React.FC<RenderTabsProps> = ({
       >
         <View style={styles.CompostContainer}>
           {items?.map((item) => {
-            const title = item.translationText
-              ? item?.translationText
-              : parseHeaderText(item?.text) ?? "Tab name missing";
+            const title =
+              item.translationText !== undefined
+                ? item.translationText
+                : parseHeaderText(item.text ?? null) ?? "Tab name missing";
             return (
               <TouchableOpacity
-                key={item?.id}
-                onPress={() => handleItemClick(item?.id)}
+                key={item.id}
+                onPress={() => handleItemClick(item.id)}
                 style={[
                   styles.item,
-                  selectedItem === item?.id && styles?.selectedItem,
-                  { paddingRight: item?.id === 3 ? 30 : 16 },
+                  selectedItem === item.id && styles?.selectedItem,
+                  { paddingRight: item.id === 3 ? 30 : 16 },
                 ]}
               >
                 <Text
@@ -68,7 +76,7 @@ export const RenderTabs: React.FC<RenderTabsProps> = ({
                   ellipsizeMode="tail"
                   style={[
                     styles.itemText,
-                    { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                    { opacity: selectedItem === item.id ? 1 : 0.5 },
                   ]}
                 >
                   {title}
