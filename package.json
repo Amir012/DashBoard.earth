@@ -47,7 +47,7 @@
     "ci-ios-storybook": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app eas build --clear-cache -p ios --profile storybook --non-interactive --auto-submit",
     "ci-ios-dev": "yarn stage:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile dev --non-interactive --auto-submit",
     "ci-ios-stage": "yarn stage:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile staging --non-interactive --auto-submit",
-    "ci-ios-prod": "yarn prod:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile production --non-interactive --auto-submit"
+    "ci-ios-prod": "yarn prod:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile production --non-interactive --auto-submit",
     "bs-android-storybook": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app eas build  --clear-cache -p android --profile storybook --non-interactive",
     "bs-android-dev": "yarn stage:env && eas build --clear-cache -p android --profile dev --non-interactive ",
     "bs-android-stage": "yarn stage:env && eas build -p android --profile staging --non-interactive",
