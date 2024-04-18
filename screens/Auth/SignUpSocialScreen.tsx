@@ -501,8 +501,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             });
 
             callBranchWithoutVariable("onboarding_account_created");
-            const eventName = "af_complete_registration";
-            const eventValues = { af_registration_method: socialLoginPlatform };
+            const eventName = "af_onboarding_account_created";
+            const eventValues = { authentication_source: socialLoginPlatform };
             AppsFlyer(eventName, eventValues);
             const displayName = `${firstName} ${lastName
               ?.charAt(0)

@@ -127,9 +127,6 @@ const RootNavigator = () => {
       if (latestAppState.current == "background" && nextAppState === "active") {
         analyticsService.track({ event: "session_started", userId });
 
-        const eventName = "af_session_started";
-        const eventValues = {};
-        AppsFlyer(eventName, eventValues);
       } else if (
         latestAppState.current.match(/inactive|active/) &&
         nextAppState === "background"

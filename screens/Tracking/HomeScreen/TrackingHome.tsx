@@ -73,6 +73,7 @@ import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackIma
 import { TooltipOveraly } from "components/TrackTooltip";
 import { TooltipStep } from "types/tooltip";
 import { useNavigation } from "@react-navigation/native";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 const TrackingHomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -356,14 +357,27 @@ const TrackingHomeScreen: React.FC = () => {
     }
   };
   const Logged_climate_action_Analytic = (item: any, value: any) => {
+    const eventName = "logged_climate_action";
+    const eventValues = {
+      action_name: item?.name || "",
+      recurring: item?.isRecurring,
+      yes_or_no: value,
+    };
     analyticsService.track({
-      event: "logged_climate_action",
-      eventProperties: {
-        action_name: item?.name || "",
-        recurring: item?.isRecurring,
-        yes_or_no: value,
-      },
+      event: eventName,
+      eventProperties: eventValues,
       userId: loggedInUserId,
+    });
+
+    AppsFlyer(`af_${eventName}`, {
+      ...eventValues,
+      ...{
+        weekly_prize: LanguageTranslation(
+          "REWARDS_PRIZE_DESCRIPTION",
+          language
+        ),
+        action_reward_amount: item?.rewardAmount || "",
+      },
     });
   };
   const closeNotificationModal = () => {
@@ -711,6 +725,16 @@ const TrackingHomeScreen: React.FC = () => {
   };
 
   const openButtomSheet = useCallback(() => {
+    const eventName = "actions_viewed";
+    const eventValues = {
+      weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
+    };
+    analyticsService.track({
+      event: eventName,
+      eventProperties: eventValues,
+      userId: loggedInUserId,
+    });
+    AppsFlyer(`af_${eventName}`, eventValues);
     setButtomSheetIndex(2);
     bottomSheetRef.current?.expand();
   }, []);

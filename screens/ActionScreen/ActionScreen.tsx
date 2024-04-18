@@ -504,9 +504,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         action_name: data?.action?.name,
       };
       callBranchWithoutVariable("action_opened", dataIs);
-      const eventName = "action_opened";
-      const eventValues = { af_action_name: data?.action?.name };
-      AppsFlyer(eventName, eventValues);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);

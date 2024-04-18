@@ -50,6 +50,7 @@ import { isNameValid } from "./helpers";
 import { analyticsService } from "./../../services/analytics";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 interface Props {
   navigation: any;
@@ -252,6 +253,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         const userId = response?.socialSignon?.result?.apitoken?.userId;
+        const eventName = "onboarding_account_created"
+        const eventValues = {
+          authentication_source: "Apple",
+        }
 
         analyticsService.setCioUserProfile(userId, {
           language_code: localStoreLanguage ?? "",
@@ -268,12 +273,11 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           date: new Date().toDateString(),
         });
         analyticsService.track({
-          event: "onboarding_account_created",
-          eventProperties: {
-            authentication_source: "Apple",
-          },
+          event: eventName,
+          eventProperties: eventValues,
           userId: userId,
         });
+        AppsFlyer(`af_${eventName}`,eventValues)
         callBranchWithoutVariable("onboarding_account_created");
       }
       if (ParamsList?.orgId) {
