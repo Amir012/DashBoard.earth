@@ -41,6 +41,13 @@ jobs:
       - name: Build iOS Storybook
         run: |-
           yarn ci-android-storybook
+      - name: Rename IPA
+        run: |-
+          mv build-*.apk stage-build.ipa
+      # - name: Fastlane upload to testflight
+      #   run: |-
+      #     cd ./ios/
+      #     bundle exec fastlane ios upload_testflight_stage
 
   # dev-ios:
   #   name: "📱"
