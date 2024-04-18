@@ -25,6 +25,7 @@ const ImpactTab: React.FC = () => {
               setActionModal={setActionModal}
               setSelectedImpact={setSelectedImpact}
               impact={impact}
+              key={impact.id}
             />
           );
         }
