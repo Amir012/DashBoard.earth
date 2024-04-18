@@ -8,7 +8,7 @@
       },
 
       "android": {
-        "serviceAccountKeyPath": "./google-service-dashboard-earth.json",
+        "serviceAccountKeyPath": "./google-service.json",
         "track": "internal"
       }
     },
@@ -32,7 +32,7 @@
       },
       "ios": {
        "image": "macos-ventura-13.6-xcode-15.2",
-        "scheme": "DashboardEarth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false,
         "cocoapods": "1.14.3"
       },
@@ -81,7 +81,7 @@
       },
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
-        "scheme": "DashboardEarth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false,
         "cocoapods": "1.14.3"
       },
@@ -97,7 +97,7 @@
       },
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
-        "scheme": "DashboardEarth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false,
         "cocoapods": "1.14.3"
       },
@@ -113,7 +113,7 @@
       "channel": "storybook-536",
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
-        "scheme": "DashboardEarth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false,
         "cocoapods": "1.14.3"
       },
@@ -137,7 +137,7 @@
       },
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
-        "scheme": "DashboardEarth",
+        "scheme": "DashboardEarth.Stage",
         "simulator": false,
         "cocoapods": "1.14.3"
       },
