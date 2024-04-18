@@ -19,13 +19,13 @@ import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
+  CompostRecoilData,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
   setDefaultTabKey,
   setEWaste,
   setEnergyBill,
-  trackingState,
 } from "services/state";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
@@ -33,7 +33,7 @@ import global from "../../../services/global";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   All_Track_Action,
-  CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
+  COMPLETE_COMPOST_USER_ACTION,
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
@@ -63,7 +63,6 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import TrackingActions from "./components/TrackingActions";
-import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "../HomeScreen/components/ImpactTab";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
@@ -83,7 +82,7 @@ const TrackingHomeScreen: React.FC = () => {
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [, setCompostComplete] = useState(false);
+
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
@@ -92,22 +91,20 @@ const TrackingHomeScreen: React.FC = () => {
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const setEWasteValue = useSetRecoilState(setEWaste);
+  const setCompost = useSetRecoilState(CompostRecoilData);
   const setEnergyBillValue = useSetRecoilState(setEnergyBill);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
   const { initCustomerIO, checkPushPermission } = useNotifications();
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
-  const setTrackingState = useSetRecoilState(trackingState);
   const [buttomSheetIndex, setButtomSheetIndex] = useState(-1);
 
   useScrollToTop(scrollRef);
-  const [updateCompostUserActionWeek] = useMutation(
-    CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
-  );
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction]  = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction]=useMutation(COMPLETE_COMPOST_USER_ACTION);
+  const [updatePLantAndTransitUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
   const { impacts } = useImpacts();
   const [filteredData, setFilteredData] = useState([]);
   const [PlantBaseModal, setPlantBaseModal] = useState(false);
@@ -129,22 +126,6 @@ const TrackingHomeScreen: React.FC = () => {
     getUserNeighborhoodData,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
-  const {
-    loadMVPCompostTrack,
-    mvpTrackData,
-    ewasteAction,
-    eWasteUserActionExist,
-    eWasteUserAction,
-    mvpTrackExists,
-    compostUserAction,
-    compostUserActionWeek,
-    mvpCompostAction,
-    isLoading,
-    ohmConnectAction,
-    ohmConnectActionExist,
-    ohmConnectUserAction,
-    createCompostUserActionWeek,
-  } = useTrackActions();
 
   const [recurringActions, setRecurringActions] = useState([]);
   const [nonRecurringActions, setNonRecurringActions] = useState([]);
@@ -191,11 +172,6 @@ const TrackingHomeScreen: React.FC = () => {
 
   useAppState(onAppStateChange);
 
-  const callCompostTrack = async () => {
-    if (loggedInUserId) {
-      await loadMVPCompostTrack(loggedInUserId);
-    }
-  };
   const callActions = () => {
     getActions();
   };
@@ -203,7 +179,6 @@ const TrackingHomeScreen: React.FC = () => {
   useEffect(() => {
     callActions();
     getUserNeighborhoodData();
-    callCompostTrack();
     getUserImpacts();
   }, []);
 
@@ -215,10 +190,6 @@ const TrackingHomeScreen: React.FC = () => {
           appState.current.match(/inactive|background/) &&
           nextAppState === "active"
         ) {
-          const compostMVP: any = await storageService.getCompostMVP();
-          if (compostMVP) {
-            callCompostTrack();
-          }
           callActions();
         }
         appState.current = nextAppState;
@@ -503,15 +474,18 @@ const TrackingHomeScreen: React.FC = () => {
           userId: loggedInUserId,
           actionId: item?.id,
         },
+        client:apiClient2,
       }).then((res) => {
-        PlantBasedId = res?.data?.createUserAction?.userAction?.id;
+        PlantBasedId = res?.data?.upsertUserActionAndActionItem?.id;
       });
     }
-    await updateCompostUserAction({
+    await updatePLantAndTransitUserAction({
       variables: {
         userActionId: UserAction?.id || PlantBasedId,
         actionCompleteDate: dateIs,
+        complete:true,
       },
+      client:apiClient2
     });
     callActions();
     updateSprouts();
@@ -524,25 +498,23 @@ const TrackingHomeScreen: React.FC = () => {
   const handleCompostedAction = async (item: any) => {
     setCompostData(item);
     setCompostLoading(true);
-    if (
-      compostUserAction &&
-      (!compostUserAction?.complete || compostUserAction?.complete)
-    ) {
+    
+    if (item?.onBoardingCompleted===true) {
+      let UserAction=null;
+      item?.userActions?.map((data: any) => {
+        if (data?.complete === false) {
+          UserAction = data;
+        }
+      });
       Logged_climate_action_Analytic(item, "yes");
-      await createAndUpdateCompostAction();
+      await createAndUpdateCompostAction(UserAction,item);
       setMeTabModal(true);
       getUserNeighborhoodData();
       handleItemClick(0);
       updateImpact();
       callActions();
-      callCompostTrack();
     } else {
-      setTrackingState({
-        mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
-        mvpCompostAction: mvpCompostAction,
-        compostUserAction: compostUserAction,
-        mvpTrackExists: mvpTrackExists,
-      });
+      setCompost(item);
       Action_Tapped_Analytics(item);
       setCompostLoading(false);
       navigation.navigate("CompostOnboardingForkScreen");
@@ -590,132 +562,36 @@ const TrackingHomeScreen: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!isLoading) {
-      if (!mvpTrackExists || !compostUserAction) {
-        setLoading(false);
-        return;
-      } else if (compostUserAction) {
-        let currentDate = moment(new Date()).startOf("day");
-        const firstTrackActionUserAction = compostUserAction;
-        let actionCompletionDate = undefined;
-        if (compostUserAction?.actionCompleteDate) {
-          actionCompletionDate = moment(
-            firstTrackActionUserAction?.actionCompleteDate,
-            "MM/DD/YYYY"
-          );
-        }
-        setCompostComplete(true);
-        if (
-          actionCompletionDate === undefined ||
-          actionCompletionDate.isBefore(currentDate)
-        ) {
-          setCompostComplete(false);
-        }
-        setLoading(false);
-      }
-    }
-  }, [compostUserAction, isLoading]);
-
-  useEffect(() => {
     if (route?.params?.storybook) {
       setLoading(false);
     }
   }, []);
 
-  function getPreviousMonday() {
-    var date = new Date();
-    var day = date.getDay();
-    var prevMonday = new Date();
-    if (date.getDay() == 0) {
-      prevMonday.setDate(date.getDate() - 7);
-    } else {
-      prevMonday.setDate(date.getDate() - (day - 1));
-    }
-    return prevMonday;
-  }
-
-  const createAndUpdateCompostAction = async () => {
-    let compostId = compostUserAction?.id;
-    if (compostUserAction?.complete) {
-      const createActionResult = await createCompostUserAction({
+  const createAndUpdateCompostAction = async (UserAction:any,item:any) => {
+    let UserActionId=null;
+    if (UserAction === null) {
+       await createCompostUserAction({
         variables: {
-          trackId: compostUserAction?.track?.id,
+          trackId: item?.trackId,
           userId: loggedInUserId,
-          actionId: compostUserAction?.actionId,
+          actionId: item?.id,
         },
+        client:apiClient2
+      }).then((res) => {
+        UserActionId = res?.data?.upsertUserActionAndActionItem?.id;
       });
-      compostId = createActionResult?.data?.createUserAction?.userAction?.id;
     }
-
-    if (compostId) {
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      if (compostUserActionWeek?.length <= 0) {
-        let dayIs = new Date().getDay();
-        dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
-        if (dayIs == 1) {
-          dateIs = moment(new Date()).format("MM/DD/YYYY");
-        }
-        await createCompostUserActionWeek({
-          variables: {
-            trackId: mvpTrackData?.tracks?.nodes[0]?.id,
-            actionWeeks: 1,
-            userId: loggedInUserId,
-            actionId: compostUserAction?.actionId,
-            lastActionCompletionWeek: dateIs,
-          },
-        });
-      }
-      dateIs = moment(new Date()).format("MM/DD/YYYY");
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
       await updateCompostUserAction({
         variables: {
-          userActionId: compostId,
+          userActionId: UserAction?.id || UserActionId,
           actionCompleteDate: dateIs,
+          complete:true,
         },
+        client:apiClient2
       });
-      updateSprouts();
-      incrementStreak();
-      if (compostUserActionWeek && compostUserActionWeek?.length > 0) {
-        let actionWeekIs =
-          compostUserActionWeek?.lastActionCompletionWeek ||
-          compostUserActionWeek[0]?.lastActionCompletionWeek;
-        let dateArray = actionWeekIs.split("/");
-        let month = parseInt(dateArray[0]) - 1;
-        let day = parseInt(dateArray[1]);
-        let year = parseInt(dateArray[2]);
-
-        let lastActionWeekDate = new Date(year, month, day);
-        let currentDate = new Date();
-        const timeDifferenceMs =
-          currentDate.getTime() - lastActionWeekDate.getTime();
-        const daysDifference = Math.floor(
-          timeDifferenceMs / (1000 * 60 * 60 * 24)
-        );
-        if (daysDifference >= 7) {
-          let dayIs = new Date().getDay();
-          let dateForMonday = moment(getPreviousMonday()).format("MM/DD/YYYY");
-          if (dayIs == 1) {
-            dateForMonday = moment(new Date()).format("MM/DD/YYYY");
-          }
-          let actionWeekIs = 0;
-          let actionWeeks =
-            compostUserActionWeek?.actionWeeks ||
-            compostUserActionWeek[0]?.actionWeeks;
-          if (actionWeeks === null) {
-            actionWeekIs = 1;
-          } else {
-            actionWeekIs = parseInt(actionWeeks) + 1;
-          }
-          await updateCompostUserActionWeek({
-            variables: {
-              userActionWeekId:
-                compostUserActionWeek?.id || compostUserActionWeek[0]?.id,
-              actionWeek: actionWeekIs,
-              lastActionCompletionWeek: dateForMonday,
-            },
-          });
-        }
-      }
-    }
+    updateSprouts();
+    incrementStreak();
     getUserImpacts();
     getCompostCount();
   };
@@ -776,26 +652,10 @@ const TrackingHomeScreen: React.FC = () => {
     }
   };
 
-  const updateTrackingState = () => {
-    setTrackingState({
-      mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
-      eWasteActionId: ewasteAction?.actionId,
-      eWasteUserActionid: eWasteUserAction?.id,
-      eWasteUserAction: eWasteUserAction,
-      eWasteUserActionExists: eWasteUserActionExist,
-      mvpTrackExists: mvpTrackExists,
-      OhmConnectActionId: ohmConnectAction?.actionId,
-      OhmConnectUserActionid: ohmConnectUserAction?.id,
-      OhmConnectUserActionExists: ohmConnectActionExist,
-      OhmConnectUserAction: ohmConnectUserAction,
-    });
-  };
-
   const handleEWasteAction = (item: any) => {
     Action_Tapped_Analytics(item);
-    updateTrackingState();
     setEWasteValue(item);
-    if (eWasteUserActionExist) {
+    if (item?.onBoardingCompleted) {
       navigation.navigate("EWasteActionScreen");
     } else {
       navigation.navigate("EWasteOnboardingForkScreen");
@@ -804,9 +664,8 @@ const TrackingHomeScreen: React.FC = () => {
 
   const handleElectricityAction = (item: any) => {
     Action_Tapped_Analytics(item);
-    updateTrackingState();
     setEnergyBillValue(item);
-    if (ohmConnectActionExist) {
+    if (item?.onBoardingCompleted) {
       navigation.navigate("OhmConnectStepsScreen");
     } else {
       navigation.navigate("OhmOnboarding1Screen");
@@ -841,7 +700,6 @@ const TrackingHomeScreen: React.FC = () => {
         action_name: CompostData?.name ?? "",
       },
     });
-    setCompostComplete(value);
     setMeTabModal(false);
     scrollRef.current?.scrollTo({
       y: 0,
@@ -864,7 +722,7 @@ const TrackingHomeScreen: React.FC = () => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {!showTrackingTooltip && (loading || compostLoading || isLoading) ? (
+      {!showTrackingTooltip && (loading || compostLoading ) ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"

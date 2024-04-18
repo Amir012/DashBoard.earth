@@ -1,19 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   LanguageData,
   LoggedInUserId,
-  compostTrackData,
-  trackingState,
 } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import EWasteSteps from "./components/EWasteSteps";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue } from "recoil";
 import { Platform } from "react-native";
-import { useMutation } from "@apollo/client";
-import { CREATE_COMPOST_USER_ACTION, GET_USER_ACTIONS } from "modules/Actions";
 import { analyticsService } from "services/analytics";
-import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
   route: any;
 }
@@ -22,116 +17,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const navigation = useNavigation<any>();
-  const [userActionCreated, setUserActionCreated] = useState(false);
-  const compostTrack = useRecoilValue(compostTrackData);
-  const [loading, setLoading] = useState(false);
-  const [currentUserAction, setCurrentUserAction] = useState();
-  const trackingStateData = useRecoilValue(trackingState);
-  const setTrackingState = useSetRecoilState(trackingState);
-  const [EWasteLoading, setEWasteLoading] = useState(false);
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
-  const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-
-  useEffect(() => {
-    if (trackingStateData?.mvpTrackExists == false) {
-      setEWasteLoading(true);
-      createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-    } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
-      setEWasteLoading(true);
-      createUserAction();
-    }
-  }, [trackingStateData]);
-
-  const createTrackMembership = async (trackId: any) => {
-    await createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: loggedInUserId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS, GET_USER_ACTIONS],
-    })
-      .then((res) => {
-        createUserActionAfterTrack(res);
-      })
-      .catch((error) => {
-        console.log(JSON?.stringify(error));
-      });
-  };
-
-  const createUserActionAfterTrack = async (item: any) => {
-    const eWasteAction =
-      item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-        (item: any) => item?.dataTags?.includes("E-waste MVP")
-      );
-
-    const result = await createEWasteUserAction({
-      variables: {
-        trackId: item?.data?.createUserTrack?.userTrack?.track?.id,
-        userId: loggedInUserId,
-        actionId: eWasteAction?.action?.id,
-      },
-      refetchQueries: [GET_USER_ACTIONS],
-    });
-    setUserActionCreated(true);
-    setTrackingState({
-      mvpTrackId: item?.data?.createUserTrack?.userTrack?.id,
-      eWasteActionId: eWasteAction?.action?.id,
-      eWasteUserActionid: result?.data?.createUserAction?.userAction?.id,
-      eWasteUserActionExists: true,
-      eWasteUserAction: result?.data?.createUserAction?.userAction,
-      mvpTrackExists: true,
-    });
-
-    setCurrentUserAction(result?.data?.createUserAction?.userAction);
-    setEWasteLoading(false);
-  };
-
-  const createUserAction = async () => {
-    if (!trackingStateData) {
-      return;
-    }
-
-    if (
-      !trackingStateData.eWasteUserActionExists ||
-      trackingStateData.eWasteUserAction?.complete == true
-    ) {
-      let actionId = trackingStateData.eWasteActionId;
-      if (!actionId) {
-        let dataIs = compostTrack?.tracks?.nodes[0]?.trackActions?.nodes?.find(
-          (item: any) => item?.dataTags?.includes("E-waste MVP")
-        );
-        actionId = dataIs?.action?.id;
-      }
-
-      const result = await createEWasteUserAction({
-        variables: {
-          trackId: trackingStateData.mvpTrackId,
-          userId: loggedInUserId,
-          actionId: actionId,
-        },
-        refetchQueries: [GET_USER_ACTIONS],
-      });
-      setUserActionCreated(true);
-      setTrackingState({
-        mvpTrackId: trackingStateData.mvpTrackId,
-        eWasteActionId: "",
-        eWasteUserActionid: result?.data?.createUserAction?.userAction?.id,
-        eWasteUserActionExists: true,
-        mvpTrackExists: true,
-      });
-      setCurrentUserAction(result?.data?.createUserAction?.userAction);
-      setEWasteLoading(false);
-    } else if (trackingStateData?.eWasteUserAction) {
-      setCurrentUserAction(trackingStateData?.eWasteUserAction);
-      setEWasteLoading(false);
-    }
-  };
 
   const handleNavigation = async () => {
     navigation.navigate("ImageUploadScreen", {
-      userAction: currentUserAction,
+      userAction: route?.params?.data?.upsertUserActionAndActionItem,
     });
   };
   const openFullScreenMap = () => {
@@ -165,7 +54,6 @@ const EWasteActionScreen = ({ route }: Props) => {
     <EWasteSteps
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
       onBackPress={() => {
-        if (route?.params?.onboardingFlow && userActionCreated) {
           navigation.replace("TrackingRoot", {
             screen: "Track",
             params: {
@@ -175,12 +63,7 @@ const EWasteActionScreen = ({ route }: Props) => {
               },
             },
           });
-        } else {
-          navigation.goBack();
-        }
       }}
-      EWasteLoading={EWasteLoading}
-      loading={loading}
       headerText={LanguageTranslation("EWASTE_HEADER", language)}
       step1Title={LanguageTranslation("EWASTE_STEP_1", language)}
       step1HeaderTitle={LanguageTranslation("EWASTE_STEP_1_HEADER", language)}

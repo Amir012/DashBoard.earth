@@ -195,6 +195,10 @@ export const setEWaste = atom({
   key: "EWaste",
   default: {},
 });
+export const CompostRecoilData = atom({
+  key: "Compost",
+  default: {},
+});
 export const UserInfo = atom({
   key: "UserInfo",
   default: {},
