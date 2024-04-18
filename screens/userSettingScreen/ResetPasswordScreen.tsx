@@ -39,7 +39,7 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
     (async () => {
       await forgotPassword({ variables: { email } }).then((res) => {
         if (res?.data?.forgotPassword === "EMAIL_NOT_FOUND") {
-          Alert.alert("EMAIL_NOT_FOUND");
+          Alert.alert("Email Not Found");
         } else {
           alert("link in email goes to website for pasword update");
           navigation.goBack();
