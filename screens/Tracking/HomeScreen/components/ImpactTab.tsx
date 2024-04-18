@@ -29,7 +29,7 @@ export const RenderTabs: React.FC<RenderTabsProps> = ({
 }) => {
   const getTabs = (): Tab[] => {
     const neighborhoodTab = userNeighborhood
-      ? { id: 1, text: userNeighborhood, translationText: null }
+      ? { id: 1, text: userNeighborhood, translationText: userNeighborhood }
       : { id: 1, translationText: neighborhoodText, text: "Neighborhood" };
 
     return [
