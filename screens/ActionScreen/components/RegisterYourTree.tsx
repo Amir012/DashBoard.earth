@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from "react";
 import {
   ScrollView,
   View,
@@ -8,42 +8,50 @@ import {
   Platform,
   StyleSheet,
   TouchableOpacity,
-} from 'react-native';
-import Container from 'native-base';
-import { SPECIES_LIST } from 'modules/Objects/queries';
-import RegularText from 'components/RegularText';
-import Button from 'components/Button';
-import Colors from 'constants/Colors';
-import { RouteProp } from '@react-navigation/native';
-import { ParamList } from 'navigation/tabs/types';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ActivityIndicator } from 'react-native-paper';
-import Markdown from 'react-native-markdown-renderer';
-import { StackActions } from '@react-navigation/native';
-import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
+} from "react-native";
+import Container from "native-base";
+import { SPECIES_LIST } from "modules/Objects/queries";
+import RegularText from "components/RegularText";
+import Button from "components/Button";
+import Colors from "constants/Colors";
+import { ActivityIndicator } from "react-native-paper";
+import Markdown from "react-native-markdown-renderer";
+import { StackActions } from "@react-navigation/native";
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   COMPLETE_USER_ACTION,
   CREATE_USER_ACTIONS,
   INCOMPLETE_USER_ACTIONS,
   TREES_COMPLETE_ACTION,
-} from 'modules/Actions';
-import { images } from 'assets/images';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useTheme } from 'react-native-paper';
-import ArrowDown from 'assets/svg/arrow-down-orange.svg';
-import { CreateObject, AddAttributes } from 'modules/Objects/mutations';
-import { OBJECT_LIST } from 'modules/Objects';
-import Screen from 'components/Screen';
-import Modal from 'react-native-modal';
-import get from 'lodash.get';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId, OwnerID, TrackTypeData } from 'services/state';
-import { FILTERD_TRACKS_ACTION_LIST, GET_ALL_ACTIONS, GET_All_Track_and_Action, GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+} from "modules/Actions";
+import { images } from "assets/images";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useTheme } from "react-native-paper";
+import ArrowDown from "assets/svg/arrow-down-orange.svg";
+import { CreateObject, AddAttributes } from "modules/Objects/mutations";
+import { OBJECT_LIST } from "modules/Objects";
+import Screen from "components/Screen";
+import Modal from "react-native-modal";
+import get from "lodash.get";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilState, useRecoilValue } from "recoil";
+import {
+  LanguageData,
+  LoggedInUserId,
+  OwnerID,
+  TrackTypeData,
+} from "services/state";
+import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
+  GET_PROGRAM_OBJECT_CARE_ACTIONS,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from "modules/Program";
 
 interface Props {
-  route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
-  navigation: StackNavigationProp<ParamList, 'MoreInfoActionDetail'>;
+  route: any;
+  navigation: any;
 }
 
 const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
@@ -61,18 +69,18 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
   const popAction = StackActions.pop(1);
   const theme = useTheme();
   const { colors } = theme;
-  const [treeName, setTreeName] = useState('');
+  const [treeName, setTreeName] = useState("");
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const trackTypeData = useRecoilValue(TrackTypeData);
   const ownerId = useRecoilValue(OwnerID);
 
   const [visible, setVisible] = useState(false);
-  const [selectedSpecies, setselectedSpecies] = useState('');
+  const [selectedSpecies, setselectedSpecies] = useState("");
   const [objectId, setObjectId] = useState(null);
   const [actionValueId, setactionValueId] = useState(null);
-  const [selectedSpeciesId, setselectedSpeciesId] = useState('');
+  const [selectedSpeciesId, setselectedSpeciesId] = useState("");
   const [selectSpecieImage, setselectSpecieImage] = useState(null);
-  const [selectSpecieDescription, setSelectSpecieDescription] = useState('');
+  const [selectSpecieDescription, setSelectSpecieDescription] = useState("");
   const [loadingMutation, setLoadingMutation] = useState(false);
 
   const [createUserActions] = useMutation(CREATE_USER_ACTIONS);
@@ -84,10 +92,12 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
-  const [getProgramTreeCare, { data: TreesData, loading: TreesLoading, error: TreesError }] =
-    useLazyQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
-      fetchPolicy: 'network-only',
-    });
+  const [
+    getProgramTreeCare,
+    { data: TreesData, loading: TreesLoading, error: TreesError },
+  ] = useLazyQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
+    fetchPolicy: "network-only",
+  });
 
   const [
     getUserActions,
@@ -97,13 +107,13 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
       loading: InCompleteuserActionsLoading,
     },
   ] = useLazyQuery(INCOMPLETE_USER_ACTIONS, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const [treesCompletion] = useMutation(TREES_COMPLETE_ACTION);
 
   const { loading, data } = useQuery(SPECIES_LIST, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
   const selectSpecies =
     ({
@@ -117,13 +127,13 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
       id: string;
       description: string;
     }) =>
-      () => {
-        setVisible(false);
-        setselectedSpecies(name);
-        setselectedSpeciesId(id);
-        setselectSpecieImage(photo);
-        setSelectSpecieDescription(description);
-      };
+    () => {
+      setVisible(false);
+      setselectedSpecies(name);
+      setselectedSpeciesId(id);
+      setselectSpecieImage(photo);
+      setSelectSpecieDescription(description);
+    };
 
   useEffect(() => {
     if (actionValueId) {
@@ -159,11 +169,11 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (!TreesLoading && TreesData) {
       let indexValue = 0;
-      const treeFirstAction = TreesData?.tracks?.nodes[indexValue]?.objects?.nodes[
+      const treeFirstAction = TreesData?.tracks?.nodes[
         indexValue
-      ]?.type?.tracks?.nodes[indexValue]?.trackActions?.nodes?.find(
-        (item) => item?.trackOrder === 0
-      );
+      ]?.objects?.nodes[indexValue]?.type?.tracks?.nodes[
+        indexValue
+      ]?.trackActions?.nodes?.find((item) => item?.trackOrder === 0);
       if (treeFirstAction) {
         setactionValueId(treeFirstAction?.action?.id);
       }
@@ -183,7 +193,7 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
         INCOMPLETE_USER_ACTIONS,
       ],
     }).then((response) => {
-      navigation.navigate('ActionScreenNew', { id: actionId });
+      navigation.navigate("ActionScreenNew", { id: actionId });
     });
   };
 
@@ -202,30 +212,40 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
           text: selectedSpecies,
           image: selectSpecieImage,
           description: selectSpecieDescription,
-          objectId: get(res, 'data.createObject.object.id'),
-          attrId: '393ff77f-40d3-55de-93db-0a53969b400b', // species
+          objectId: get(res, "data.createObject.object.id"),
+          attrId: "393ff77f-40d3-55de-93db-0a53969b400b", // species
           valueId: selectedSpeciesId, // which species
         },
       }).then((response) => {
         getProgramTreeCare({
-          variables: { trackId, userId: loggedInUserId, orgId: ownerId, typeId: trackTypeData?.id },
+          variables: {
+            trackId,
+            userId: loggedInUserId,
+            orgId: ownerId,
+            typeId: trackTypeData?.id,
+          },
         });
         completeUserAction({
           variables: { userActionItemId: id },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,         
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
             GET_All_Track_and_Action,
             FILTERD_TRACKS_ACTION_LIST,
-            GET_ALL_ACTIONS],
-        }).then((respons) => { });
+            GET_ALL_ACTIONS,
+          ],
+        }).then((respons) => {});
         (async () => {
-          await AsyncStorage.setItem('TREE_ID', res?.data?.createObject?.object?.id);
+          await AsyncStorage.setItem(
+            "TREE_ID",
+            res?.data?.createObject?.object?.id
+          );
         })();
       });
     });
   };
 
   const handleButton = () => {
-    if (treeName != '' && selectedSpecies != '') return false;
+    if (treeName != "" && selectedSpecies != "") return false;
     return true;
   };
 
@@ -235,7 +255,7 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
 
   const handleOwnerLink = useCallback(() => {
     if (urlLink) {
-      navigation.navigate('WebView', {
+      navigation.navigate("WebView", {
         uri: urlLink,
       });
     }
@@ -244,16 +264,24 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
     <Screen style={styles.mainContainer}>
       <ScrollView contentContainerStyle={styles.container}>
         <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
-          <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
+          <Image
+            source={images.backIcon}
+            style={{ tintColor: Colors.mainlyGreen }}
+          />
         </TouchableOpacity>
         {stepData?.image ? (
           <>
-            <Image style={styles.image} source={{ uri: stepData?.image?.url }} />
+            <Image
+              style={styles.image}
+              source={{ uri: stepData?.image?.url }}
+            />
             <View style={styles.flexDirection}>
               <RegularText style={styles.source}>
                 Provided by
                 <TouchableOpacity onPress={handleOwnerLink}>
-                  <RegularText style={styles.link}>{link ?? 'undefined'}</RegularText>
+                  <RegularText style={styles.link}>
+                    {link ?? "undefined"}
+                  </RegularText>
                 </TouchableOpacity>
               </RegularText>
             </View>
@@ -261,13 +289,15 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
         <View style={styles.content}>
           <View>
-            <Markdown style={mdStyles}>{stepData?.richDescription ?? ''}</Markdown>
+            <Markdown style={mdStyles}>
+              {stepData?.richDescription ?? ""}
+            </Markdown>
             <RegularText style={styles.nameTreeTitle}>
-              {LanguageTranslation('name_your_tree', language[0])}
+              {LanguageTranslation("name_your_tree", language[0])}
             </RegularText>
             <TextInput
               value={treeName}
-              placeholder={LanguageTranslation('name_your_tree', language[0])}
+              placeholder={LanguageTranslation("name_your_tree", language[0])}
               placeholderTextColor="grey"
               style={{
                 borderBottomWidth: 1,
@@ -276,19 +306,19 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
                 color: Colors.black,
                 paddingBottom: 5,
               }}
-              returnKeyType={Platform.OS === 'ios' ? 'next' : 'go'}
+              returnKeyType={Platform.OS === "ios" ? "next" : "go"}
               onChangeText={(text) => setTreeName(text)}
             />
             <TouchableOpacity onPress={() => setVisible(true)}>
               <View style={styles.species}>
                 <RegularText style={styles.nameTreeTitle}>
-                  {LanguageTranslation('species', language[0])}
+                  {LanguageTranslation("species", language[0])}
                 </RegularText>
                 <ArrowDown />
               </View>
               <TextInput
                 value={selectedSpecies}
-                placeholder={LanguageTranslation('species', language[0])}
+                placeholder={LanguageTranslation("species", language[0])}
                 placeholderTextColor="grey"
                 editable={false}
                 style={{
@@ -305,17 +335,27 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
                 <Text style={styles.modalTitle}>Please select a species</Text>
                 <Container keyboardShouldPersistTaps="handled">
                   {loading === false && data ? (
-                    get(data, 'objectType.attrs.nodes[0].values.nodes').map(
+                    get(data, "objectType.attrs.nodes[0].values.nodes").map(
                       ({ name, id, photo, description }, key) => (
                         <>
                           <TouchableOpacity
                             style={styles.buttonSelection}
                             key={key}
-                            onPress={selectSpecies({ description, name, id, photo })}
+                            onPress={selectSpecies({
+                              description,
+                              name,
+                              id,
+                              photo,
+                            })}
                           >
                             <Text style={styles.children}>{name}</Text>
                           </TouchableOpacity>
-                          <View style={{ borderColor: Colors.warmNaturalType, borderWidth: 0.5 }} />
+                          <View
+                            style={{
+                              borderColor: Colors.warmNaturalType,
+                              borderWidth: 0.5,
+                            }}
+                          />
                         </>
                       )
                     )
@@ -330,7 +370,10 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
             {loadingMutation && <ActivityIndicator color={Colors.boldBlue} />}
             <Button
               style={styles.button}
-              label={stepData?.completedButtonText ?? `${LanguageTranslation('NEXT', language[0])}`}
+              label={
+                stepData?.completedButtonText ??
+                `${LanguageTranslation("NEXT", language[0])}`
+              }
               disabled={handleButton()}
               onPress={handleGetStarted}
             />
@@ -345,8 +388,8 @@ const mdStyles = StyleSheet.create({
   heading2: {
     fontSize: 18,
     lineHeight: 20,
-    fontWeight: '700',
-    textTransform: 'uppercase',
+    fontWeight: "700",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -357,7 +400,7 @@ const mdStyles = StyleSheet.create({
   heading3: {
     fontSize: 18,
     lineHeight: 20,
-    fontWeight: '700',
+    fontWeight: "700",
     color: Colors.primaryGround900,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -365,7 +408,7 @@ const mdStyles = StyleSheet.create({
   text: {
     fontSize: 16,
     lineHeight: 18,
-    fontWeight: '700',
+    fontWeight: "700",
     color: Colors.primaryGround900,
     marginBottom: 0,
   },
@@ -382,28 +425,28 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 14,
     flex: 1,
-    textTransform: 'uppercase',
-    fontWeight: 'bold',
+    textTransform: "uppercase",
+    fontWeight: "bold",
     fontFamily: null,
-    textAlign: 'center',
+    textAlign: "center",
     marginEnd: 55,
     marginStart: 5,
     color: Colors.white,
   },
   containerHeader: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   species: {
     marginTop: 13,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   modalTitle: {
     padding: 16,
     fontSize: 20,
-    fontWeight: 'bold',
-    color: 'white',
+    fontWeight: "bold",
+    color: "white",
   },
   button: {
     marginVertical: 20,
@@ -411,30 +454,30 @@ const styles = StyleSheet.create({
   },
   buttonSelection: {
     marginLeft: 16,
-    justifyContent: 'center',
+    justifyContent: "center",
     height: 60,
   },
   children: {
-    fontWeight: 'bold',
-    color: 'white',
+    fontWeight: "bold",
+    color: "white",
   },
   dropStyles: {
-    borderColor: 'white',
-    justifyContent: 'flex-end',
-    color: 'white',
+    borderColor: "white",
+    justifyContent: "flex-end",
+    color: "white",
   },
   image: {
-    width: '100%',
+    width: "100%",
     height: undefined,
     aspectRatio: 1.7,
-    alignSelf: 'center',
-    resizeMode: 'stretch',
+    alignSelf: "center",
+    resizeMode: "stretch",
     borderTopLeftRadius: 16,
     borderBottomRightRadius: 16,
   },
   nameTreeTitle: {
     color: Colors.lightGreen,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontSize: 14,
     lineHeight: 16,
   },
@@ -447,8 +490,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.warmNaturalType,
   },
   flexDirection: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
+    flexDirection: "row",
+    justifyContent: "flex-end",
   },
   modal: {
     borderRadius: 8,
@@ -463,12 +506,12 @@ const styles = StyleSheet.create({
   },
   link: {
     color: Colors.boldBlue,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     marginLeft: 5,
   },
   content: {
     flex: 1,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     paddingTop: 10,
     marginBottom: 30,
   },

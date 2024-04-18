@@ -1,9 +1,4 @@
-import {
-  Text,
-  View,
-  TouchableOpacity,
-  ScrollView,
-} from "react-native";
+import { Text, View, TouchableOpacity, ScrollView } from "react-native";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import React, { useEffect, useState } from "react";
@@ -31,11 +26,14 @@ import {
 } from "modules/Program";
 import TitleText from "components/TitleText";
 import Morepathdummy from "screens/Action/Morepathdummy";
-interface Props {
-  navigation: any;
-  route: any;
-  programList: any;
-  }
+
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<
+  RootStackParamList,
+  "IndividualPartner" | "PartnerDetailScreen"
+>;
 
 const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -48,7 +46,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const [trackExist, setTrackExist] = useState(false);
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
-  const [trackListUnique, setTrackListUnique] = useState(null);
+  const [trackListUnique, setTrackListUnique] = useState<any[]>([]);
   const setPartnerData = useSetRecoilState(PartnerData);
   useEffect(() => {
     if (route?.params?.orgId) {
@@ -82,13 +80,13 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackListUnique?.length >= 0 && deepLink) {
-      let exist = trackListUnique?.find(
+      const exist = trackListUnique?.find(
         (item: any) => item?.id === deepLink?.trackId
       );
-      if (exist) {
+      if (exist != null) {
         navigation.navigate("PathPreview", {
           previousScreen: true,
-          trackId: exist?.id,
+          trackId: exist.id,
           GroupsData,
         });
       } else {
@@ -122,7 +120,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       setLoadingTrack(false);
     }
   }, [trackData, userJoinedData]);
-
 
   useEffect(() => {
     if (trackData) {
@@ -170,7 +167,10 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           {trackData?.organizationProfile?.organization?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
-                <ActivityIndicator color={Colors.primaryGround900} size="small" />
+                <ActivityIndicator
+                  color={Colors.primaryGround900}
+                  size="small"
+                />
               )}
               borderRadius={64}
               style={styles.animatedImage_IndividualPartner}
@@ -193,18 +193,18 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           </Text>
         </View>
         <View style={styles.avtarImage}></View>
-        {trackData?.organizationProfile?.localeStrings?.description ?
-         <View style={styles.individualDescription}>
-         <Text style={styles.individualTextTitle} numberOfLines={3}>
-           {trackData?.organizationProfile?.localeStrings?.description}
-         </Text>
-       </View>:null}
-       
+        {trackData?.organizationProfile?.localeStrings?.description ? (
+          <View style={styles.individualDescription}>
+            <Text style={styles.individualTextTitle} numberOfLines={3}>
+              {trackData?.organizationProfile?.localeStrings?.description}
+            </Text>
+          </View>
+        ) : null}
       </View>
     );
   };
 
-const ListEmpty = () => {
+  const ListEmpty = () => {
     return (
       <View style={styles.emptylist_Container}>
         <Text style={styles.emptylist_Heading}>
@@ -223,32 +223,31 @@ const ListEmpty = () => {
 
   return (
     <View style={styles.individualPartnerContainer}>
-       <View style={styles.header}>
-         <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => {
-              if (route?.name === "PartnerDetailScreen") {
-                navigation.replace("TrackingRoot", {
-                  screen: "Partners",
-                });
-              } else if (!route?.params?.hasOwnProperty("path")) {
-                navigation.navigate("Partners", {
-                  screen: "LocalPartners",
-                });
-              } else {
-                navigation.goBack();
-              }
-            }}
-          >
-            <BackWhite />
-          </TouchableOpacity>
-          </View>
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => {
+            if (route?.name === "PartnerDetailScreen") {
+              navigation.replace("TrackingRoot", {
+                screen: "Partners",
+              });
+            } else if (!route?.params?.hasOwnProperty("path")) {
+              navigation.navigate("Partners", {
+                screen: "LocalPartners",
+              });
+            } else {
+              navigation.goBack();
+            }
+          }}
+        >
+          <BackWhite />
+        </TouchableOpacity>
+      </View>
       <ScrollView
         showsVerticalScrollIndicator={false}
         bounces={false}
         contentContainerStyle={{ flexGrow: 1 }}
       >
-       
         {loadingTrack && trackLoading ? (
           <ActivityIndicator
             style={[{ height: "100%" }]}
@@ -257,12 +256,13 @@ const ListEmpty = () => {
           />
         ) : (
           <Morepathdummy
-          allTracksLoading={loadingTrack}
-          actionList={trackListUnique}
-          navigation={navigation}
-          header={HeaderList}
-          empty={ListEmpty}
-        />
+            allTracksLoading={loadingTrack}
+            actionList={trackListUnique}
+            navigation={navigation}
+            header={HeaderList}
+            empty={ListEmpty}
+            screen={undefined}
+          />
         )}
       </ScrollView>
       <Modal isVisible={trackExist}>

@@ -1,16 +1,7 @@
 import React from "react";
-import {
-  ScrollView,
-  View,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-} from "react-native";
+import { ScrollView, View, StyleSheet, TouchableOpacity } from "react-native";
 import RegularText from "components/RegularText";
 import Colors from "constants/Colors";
-import { RouteProp } from "@react-navigation/native";
-import { ParamList } from "navigation/tabs/types";
-import { StackNavigationProp } from "@react-navigation/stack";
 import { default as ProgressImage } from "react-native-image-progress";
 import Markdown from "react-native-markdown-display";
 import BackArrow from "assets/svg/back-dark.svg";
@@ -21,10 +12,10 @@ import { ActivityIndicator } from "react-native-paper";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { FromYouTab, LoggedInUserId, PhotoUploadParams } from "services/state";
 
-interface Props {
-  route: RouteProp<ParamList, "MoreInfoActionDetail">;
-  navigation: StackNavigationProp<ParamList, "MoreInfoActionDetail">;
-}
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<RootStackParamList, "DetailPhotoUpload">;
 
 const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   const paramValues = useRecoilValue(PhotoUploadParams);
@@ -51,12 +42,15 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
 
   const handleGetStarted = async () => {
     analytics.track("action item - photo upload started", { title });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "action item - photo upload started",
-      data: {
-        title,
-      },
-    });
+    if (loggedInUserId) {
+      Segment?.cio?.track(loggedInUserId, {
+        name: "action item - photo upload started",
+        data: {
+          title,
+        },
+      });
+    }
+
     const paramsValues = {
       stepData,
       userActionItemId: id ? id : userActionItemId,
@@ -69,7 +63,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       objectType,
       trackId,
       title,
-      from: route?.params?.from
+      from: route?.params?.from,
     };
     photoUploadParam(paramsValues);
     if (route?.params?.userLocationSetup) {
@@ -80,7 +74,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
         stepDataObject,
         paramValues,
         simplePhotoUplloading,
-        from: route?.params?.from
+        from: route?.params?.from,
       });
     }
   };
@@ -90,7 +84,10 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       if (fromYouTab) {
         navigation.navigate("TreeActionScreen", { id: actionId });
       } else {
-        navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from  });
+        navigation.navigate("ActionScreenNew", {
+          id: actionId,
+          from: route?.params?.from,
+        });
       }
     } else {
       navigation.goBack();
@@ -204,10 +201,10 @@ const styles = StyleSheet.create({
   },
   backButton: {
     marginTop: 2,
-    height:44,
-    width:44,
-    justifyContent:'center',
-    alignItems:'center'
+    height: 44,
+    width: 44,
+    justifyContent: "center",
+    alignItems: "center",
   },
   headerTitle: {
     fontSize: 24,

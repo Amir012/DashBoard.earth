@@ -2,10 +2,7 @@
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
     "jsx": "react-native",
-    "lib": [
-      "dom",
-      "esnext"
-    ],
+    "lib": ["dom", "esnext"],
     "moduleResolution": "node",
     "baseUrl": "./",
     "noEmit": true,
@@ -20,7 +17,7 @@
       "navigation": ["./navigation/*"],
       "screens": ["./screens/*"],
       "services": ["./services/*"],
-      "types": ["./types/*"],
+      "types": ["./types/*"]
     }
   },
   "extends": "expo/tsconfig.base"

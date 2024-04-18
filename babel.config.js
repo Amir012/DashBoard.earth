@@ -15,7 +15,7 @@ module.exports = function (api) {
           extensions: [".js", ".ts", ".tsx", ".jsx", ".json"],
         },
       ],
-      'react-native-reanimated/plugin',
+      "react-native-reanimated/plugin",
     ],
   };
 };

@@ -95,7 +95,6 @@ import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboarding
 import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
 import WebViewEWaste from "screens/EWaste/components/WebView";
 import EWasteMapScreen from "screens/EWaste/EWasteMapScreen";
-import { remoteConfigService } from "services/remoteConfig";
 import OhmOnboarding1Screen from "screens/OhmConnected/Onboarding/OhmOnboarding1Screen";
 import OhmOnboarding2Screen from "screens/OhmConnected/Onboarding/OhmOnboarding2Screen";
 import OhmOnboarding3Screen from "screens/OhmConnected/Onboarding/OhmOnboarding3Screen";
@@ -108,12 +107,11 @@ import NoPlantBasedScreen from "screens/PlantBased/Onboarding/NoPlantBasedScreen
 import TransitOnBoarding from "screens/TransitAction/TransitOnboarding";
 import PartnerWebView from "screens/PartnerWebView/Partner";
 import ExploreWebView from "screens/ExploreWebView/ExploreWebView";
+import { RootStackParamList } from "navigation/types";
 
-const Stack = createStackNavigator();
+const Stack = createStackNavigator<RootStackParamList>();
 
-const RootNavigator = () => {
-  const secondExperiment = remoteConfigService.getString("SPLASHSCREEN");
-
+export const RootNavigator = () => {
   const latestAppState = React.useRef(AppState.currentState);
 
   const throtteledStateHandler = throttle(
@@ -813,14 +811,13 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="TransitOnBoarding"
         component={TransitOnBoarding}
         options={{
           headerShown: false,
         }}
       />
-      
       <Stack.Screen
         name="PlantBasedOnboarding"
         component={PlantBasedOnboarding}
@@ -828,21 +825,21 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-            <Stack.Screen
+      <Stack.Screen
         name="NoPlantBasedScreen"
         component={NoPlantBasedScreen}
         options={{
           headerShown: false,
         }}
       />
-            <Stack.Screen
+      <Stack.Screen
         name="YesPlantBasedScreen"
         component={YesPlantBasedScreen}
         options={{
           headerShown: false,
         }}
       />
-      
+
       <Stack.Screen
         name="OhmOnboarding2Screen"
         component={OhmOnboarding2Screen}
