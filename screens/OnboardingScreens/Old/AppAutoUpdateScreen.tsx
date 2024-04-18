@@ -1,13 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { View } from "react-native";
-import Colors from "constants/Colors";
-import { fetchUpdateAsync, reloadAsync } from "expo-updates";
-import { ProgressBar } from "react-native-paper";
-import SplashImage from "assets/svg/splash_image.svg";
-import * as Updates from "expo-updates";
-import NetInfo from "@react-native-community/netinfo";
 
-const AppAutoUpdateScreen = ({ navigation }) => {
+import NetInfo from "@react-native-community/netinfo";
+import type { StackScreenProps } from "@react-navigation/stack";
+import * as Updates from "expo-updates";
+import { fetchUpdateAsync, reloadAsync } from "expo-updates";
+import { View } from "react-native";
+import { ProgressBar } from "react-native-paper";
+
+import SplashImage from "assets/svg/splash_image.svg";
+import Colors from "constants/Colors";
+import { RootStackParamList } from "navigation/types";
+
+type Props = StackScreenProps<RootStackParamList, "AppAutoUpdateScreen">;
+
+function AppAutoUpdateScreen({ navigation }: Props) {
   NetInfo.addEventListener((state) => {
     if (!state.isConnected) {
       navigation.navigate("NetworkErrorScreen");
@@ -85,6 +91,6 @@ const AppAutoUpdateScreen = ({ navigation }) => {
       </View>
     </View>
   );
-};
+}
 
 export default AppAutoUpdateScreen;

@@ -1,12 +1,9 @@
+/** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = function (api) {
   api.cache(true);
 
-  const moduleResolverConfig = {
-    alias: {},
-  };
-
   return {
-    presets: ["babel-preset-expo"],
+    presets: ["babel-preset-expo", "module:metro-react-native-babel-preset"],
     plugins: [
       [
         "module-resolver",
@@ -15,7 +12,7 @@ module.exports = function (api) {
           extensions: [".js", ".ts", ".tsx", ".jsx", ".json"],
         },
       ],
-      'react-native-reanimated/plugin',
+      "react-native-reanimated/plugin",
     ],
   };
 };
