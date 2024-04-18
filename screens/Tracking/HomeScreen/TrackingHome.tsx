@@ -99,7 +99,7 @@ const TrackingHomeScreen: React.FC = () => {
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
   const [buttomSheetIndex, setButtomSheetIndex] = useState(-1);
-
+  
   useScrollToTop(scrollRef);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createCompostUserAction]  = useMutation(CREATE_COMPOST_USER_ACTION);
@@ -344,7 +344,10 @@ const TrackingHomeScreen: React.FC = () => {
     setSelectedItem(itemId);
     scrollToItem(itemId);
   };
-
+  const handleImpact=(itemId: any)=>{
+    setSelectedItem(itemId);
+    scrollToItem(itemId);
+  }
   const scrollToItem = (itemIndex: number) => {
     const ITEM_WIDTH = Dimensions.get("window").width / 3;
     if (scrollTabsRef.current) {
@@ -510,7 +513,7 @@ const TrackingHomeScreen: React.FC = () => {
       await createAndUpdateCompostAction(UserAction,item);
       setMeTabModal(true);
       getUserNeighborhoodData();
-      handleItemClick(0);
+      handleImpact(0);  
       updateImpact();
       callActions();
     } else {
