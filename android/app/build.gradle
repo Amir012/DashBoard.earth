@@ -117,7 +117,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 5360
-        versionName "5.3.6"
+        versionName "5.3.7"
 
         manifestPlaceholders = [
             // [Custom]: Required for expo-app-auth

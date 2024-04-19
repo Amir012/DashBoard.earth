@@ -17,7 +17,7 @@ export default () => ({
     owner: "dashboard",
     sdkVersion: "50.0.7",
     jsEngine: "hermes",
-    version: "5.3.6",
+    version: "5.3.7",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
@@ -52,7 +52,7 @@ export default () => ({
     extra: {
       production: false,
       expoClient:{
-        version: "5.3.6",
+        version: "5.3.7",
       },
       zipCodeApiKey:
         "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
@@ -119,7 +119,7 @@ export default () => ({
     android: {
       package: "com.dbe.dashboardearth.v2",
       googleServicesFile: "./google-services.json",
-      versionCode: 5360,
+      versionCode: 5370,
       useNextNotificationsApi: true,
       permissions: [
         "ACCESS_FINE_LOCATION",
