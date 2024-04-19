@@ -30,10 +30,8 @@ class AnalyticsService {
     console.log("mixpanleId", mixpanelId);
     Branch.setRequestMetadata('$mixpanel_distinct_id', distinctId);
     appsFlyer.setCustomerUserId(distinctId);
-
-    if (Config.APPSFLYER_ENABLED) {
-      appsFlyer.startSdk();
-    }
+    appsFlyer.startSdk();
+    
   };
 
   track = ({

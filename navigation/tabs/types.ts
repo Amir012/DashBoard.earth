@@ -1,9 +1,10 @@
-import { UserAction } from 'modules/Actions';
+import { UserAction } from "modules/Actions";
 
 export type BottomTabParamList = {
   community: undefined;
   actions: undefined;
   dashboard: undefined;
+  Partners: undefined;
 };
 
 export type ActionsTabParamList = {

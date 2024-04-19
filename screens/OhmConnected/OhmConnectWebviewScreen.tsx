@@ -1,6 +1,3 @@
-import { RouteProp } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { RootStackParamList } from "navigation/types";
 import React from "react";
 import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
 import WebView from "react-native-webview";
@@ -10,13 +7,13 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 
-interface Props {
-  navigation: StackNavigationProp<RootStackParamList, "WebView">;
-  route: RouteProp<RootStackParamList, "WebView">;
-}
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<RootStackParamList, "OhmConnectWebviewScreen">;
 
 const OhmConnectWebviewScreen: React.FC<Props> = ({ route, navigation }) => {
-  const language=useRecoilValue(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const url = route?.params?.url;
 
   const onBackPress = () => {
@@ -38,7 +35,9 @@ const OhmConnectWebviewScreen: React.FC<Props> = ({ route, navigation }) => {
         >
           <ArrowRight />
           <View style={{ paddingLeft: 8 }}>
-            <Text style={{ color: "#FFFF" }}>{LanguageTranslation("WEBVIEW_RETURN_TO_DBE",language)}</Text>
+            <Text style={{ color: "#FFFF" }}>
+              {LanguageTranslation("WEBVIEW_RETURN_TO_DBE", language)}
+            </Text>
           </View>
         </TouchableOpacity>
       </View>

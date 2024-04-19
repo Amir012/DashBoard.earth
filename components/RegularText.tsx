@@ -1,11 +1,12 @@
-import React from 'react';
-import { Text, StyleSheet, StyleProp, TextStyle } from 'react-native';
-import Colors from 'constants/Colors';
+import React from "react";
+import { Text, StyleSheet, StyleProp, TextStyle } from "react-native";
+import Colors from "constants/Colors";
 
 interface Props {
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
   onPress?: () => void;
+  children: React.ReactNode;
 }
 
 const RegularText: React.FC<Props> = ({ children, style, ...props }) => {
@@ -18,7 +19,7 @@ const RegularText: React.FC<Props> = ({ children, style, ...props }) => {
 
 const styles = StyleSheet.create({
   text: {
-    fontFamily: 'Lato_700Bold',
+    fontFamily: "Lato_700Bold",
     fontSize: 15,
     color: Colors.white,
   },

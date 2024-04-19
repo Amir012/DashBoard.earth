@@ -19,9 +19,6 @@ import {
 } from "modules/Objects/queries";
 import Button from "components/Button";
 import Colors from "constants/Colors";
-import { RouteProp } from "@react-navigation/native";
-import { ParamList } from "navigation/tabs/types";
-import { StackNavigationProp } from "@react-navigation/stack";
 import { ActivityIndicator } from "react-native-paper";
 import { useMutation, useQuery } from "@apollo/client";
 import { images } from "assets/images";
@@ -50,12 +47,11 @@ import {
 } from "modules/Program";
 import LoadingButton from "components/LoadinButton";
 import { useSegment } from "hooks/useSegment";
-import { analytics } from "services/analytics";
 import { actionItemAnalytics } from "../components/ActionsRefactorFunctions";
 
 interface Props {
-  route: RouteProp<ParamList, "MoreInfoActionDetail">;
-  navigation: StackNavigationProp<ParamList, "MoreInfoActionDetail">;
+  route: any;
+  navigation: any;
 }
 
 const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -218,7 +214,11 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId: treeIdIs,
             userActionItemId: userActionList[0]?.id,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS,ACTION_DETAILS],
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
+            GET_PROGRAM_TRACKS,
+            ACTION_DETAILS,
+          ],
         }).then((response) => {
           navigation.replace("RegisterSuccessScreen", {
             id: actionId,

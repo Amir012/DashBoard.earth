@@ -213,6 +213,10 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       await storageService.setUserId(
         response?.data?.socialSignon?.result?.apitoken?.userId
       );
+      AppsFlyer("af_signed_in_successfully", {
+        authentication_source: "Facebook",
+        user_id: response?.data?.socialSignon?.result?.apitoken?.userId,
+      });
       syncTimezone();
       setSourceLogin("Facebook");
       setFaceBookLoginSuccess(false);
@@ -256,7 +260,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (!isEmailValid(email)) {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
@@ -265,6 +269,10 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
     login({ variables: { email, password } });
+    AppsFlyer("af_signed_in_successfully", {
+      authentication_source: "Email",
+      user_id: await storageService.getUserId(),
+    });
   };
 
   useEffect(() => {
@@ -332,6 +340,10 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
           syncTimezone();
+          AppsFlyer("af_signed_in_successfully", {
+            authentication_source: "Apple",
+            user_id: response?.data?.socialSignon?.result?.apitoken?.userId
+          });
         })
         .catch((e: any) => {
           if (!credential?.email && credential) {
@@ -378,6 +390,10 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         await storageService.setUserId(
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+        AppsFlyer("af_signed_in_successfully", {
+          authentication_source: "Google",
+          user_id: response?.data?.socialSignon?.result?.apitoken?.userId
+        });
         syncTimezone();
       });
       setSourceLogin("Google");
@@ -539,9 +555,9 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
 
         callBranchWithoutVariable("onboarding_account_created");
-        const eventName = "af_complete_registration";
-        const eventValues = { af_registration_method: sourceLogin };
-        AppsFlyer(eventName, eventValues);
+        const eventName = "af_onboarding_account_created";
+        const eventValues = { authentication_source: sourceLogin };
+        AppsFlyer(`af_${eventName}`, eventValues);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,

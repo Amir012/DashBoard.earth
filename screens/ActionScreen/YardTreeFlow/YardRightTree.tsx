@@ -1,21 +1,20 @@
-import React from 'react';
-import { ScrollView, TouchableOpacity, Image, Text } from 'react-native';
-import Colors from 'constants/Colors';
-import Screen from 'components/Screen';
-import Button from 'components/Button';
-import { images } from 'assets/images';
-import { styles } from '../styles';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { ActivityIndicator } from 'react-native-paper';
+import React from "react";
+import { ScrollView, TouchableOpacity, Image, Text } from "react-native";
+import Colors from "constants/Colors";
+import Screen from "components/Screen";
+import Button from "components/Button";
+import { images } from "assets/images";
+import { styles } from "../styles";
+import { default as ProgressImage } from "react-native-image-progress";
+import { ActivityIndicator } from "react-native-paper";
 
-interface Props {
-  infoData: any;
-  setVisible: any;
-  onPressBack: any;
-  onPress: any
-}
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
 
-const YardRightTree: React.FC<Props> = ({ infoData, setVisible, onPressBack, onPress }) => {
+type Props = StackScreenProps<RootStackParamList, "YardRightTree">;
+
+const YardRightTree: React.FC<Props> = ({ route }) => {
+  const { infoData, setVisible, onPressBack, onPress } = route.params;
 
   const handleSubmit = () => {
     onPress(infoData);
@@ -24,21 +23,37 @@ const YardRightTree: React.FC<Props> = ({ infoData, setVisible, onPressBack, onP
 
   return (
     <Screen style={styles.rightTreeContainer}>
-      <TouchableOpacity onPress={() => {
-        onPressBack(infoData);
-        setVisible(false)
-      }} style={styles.backButton}>
-        <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
+      <TouchableOpacity
+        onPress={() => {
+          onPressBack(infoData);
+          setVisible(false);
+        }}
+        style={styles.backButton}
+      >
+        <Image
+          source={images.backIcon}
+          style={{ tintColor: Colors.mainlyGreen }}
+        />
       </TouchableOpacity>
-      <ScrollView style={styles.screen} contentContainerStyle={styles.rightTreeScroll}>
-        <Text style={styles.rightTreeTitle}>{infoData?.question?.localeStrings?.label}</Text>
-        <Text style={styles.rightTreeDes}>{infoData?.question?.localeStrings?.richDescription}</Text>
-        {infoData?.question?.image?.url ?
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={styles.rightTreeScroll}
+      >
+        <Text style={styles.rightTreeTitle}>
+          {infoData?.question?.localeStrings?.label}
+        </Text>
+        <Text style={styles.rightTreeDes}>
+          {infoData?.question?.localeStrings?.richDescription}
+        </Text>
+        {infoData?.question?.image?.url ? (
           <ProgressImage
-            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.boldGreenGround} />
+            )}
             style={styles.rightTreeImage}
             source={{ uri: infoData?.question?.image?.url }}
-          /> : null}
+          />
+        ) : null}
         <Button
           label={infoData?.question?.template?.label || "BROWSE TREES"}
           style={styles.rightTreeBtn}

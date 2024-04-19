@@ -1,9 +1,8 @@
 import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { Image, View, Text } from "react-native";
-import { RouteProp, useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
-import { StackNavigationProp } from "@react-navigation/stack";
 import {
   actionDetailOpen,
   BranchParamsList,
@@ -79,8 +78,8 @@ import { TRACK_OBJECT_DATA } from "modules/Objects";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
-  route: RouteProp<ParamList, "ActionScreen">;
-  navigation: StackNavigationProp<ParamList, "ActionScreen">;
+  route: any;
+  navigation: any;
 }
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -93,7 +92,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const { Segment } = useSegment();
   if (route?.params?.trackId) {
-  setTrackId(route?.params?.trackId)
+    setTrackId(route?.params?.trackId);
   }
   let id: any;
   let objectId: any;
@@ -193,7 +192,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-    console.log(error)
   const { data: calendarData } = useQuery(CALENDAR_TASK, {
     variables: { actionId: id },
     fetchPolicy: "network-only",
@@ -337,7 +335,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     data: InCompleteuserActionsData,
     loading: InCompleteuserActionsLoading,
   } = useQuery(INCOMPLETE_USER_ACTIONS, {
-    variables: { actionId: id, userId: loggedInUserId },fetchPolicy:"network-only"
+    variables: { actionId: id, userId: loggedInUserId },
+    fetchPolicy: "network-only",
   });
 
   useEffect(() => {
@@ -504,9 +503,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         action_name: data?.action?.name,
       };
       callBranchWithoutVariable("action_opened", dataIs);
-      const eventName = "action_opened";
-      const eventValues = { af_action_name: data?.action?.name };
-      AppsFlyer(eventName, eventValues);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);
@@ -575,55 +571,54 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressComplete = async () => {
     let result: any;
-      setLoader(true);
-      SetuserActionState(false);
-      isCheckUserActionState(false);
-      let userActionIdIs = userActionId[0]?.id || userActionId;
-      trackObject;
-      AnalyticsOnCompletionOfAction(
-        data,
-        userActionIdIs,
-        trackObject,
-        loggedInUserId,
-        ParamsList,
-        setBranchParams
-      );
-      if (objectId) {
-        if (objectArrayList?.length > 0) {
-          objectArrayList?.map(async (value: any, index: any) => {
-            result = await callTreeMutation(value, userActionId[index]?.id);
-            if (index === objectArrayList?.length - 1) {
-              const { userAction } =
-                result?.data?.updateUserAction ||
-                result?.data?.createUserAction;
-              navigation.navigate("ActionCompleted", {
-                from: route?.params?.from,
-                trackId: trackId,
-                ownerId: ownerId,
-              });
-            }
-          });
-        } else {
-          result = await callTreeMutation(objectId, userActionId);
-        }
-      } else {
-        result = await complete({
-          variables: { userId: loggedInUserId, userActionId },
-          refetchQueries: [
-            GET_All_Track_and_Action,
-            FILTERD_TRACKS_ACTION_LIST,
-            GET_ALL_ACTIONS,
-            COMPLETED_USER_ACTION,
-            GET_PROGRAM_TRACK_ACTIONS,
-            ACTION_DETAILS,
-            GET_PROGRAM_IMPACTS_LIST,
-            GET_PROGRAM_TRACKS,
-            GET_PROGRAM_OBJECT_CARE_ACTIONS,
-            INCOMPLETE_USER_ACTIONS,
-          ],
+    setLoader(true);
+    SetuserActionState(false);
+    isCheckUserActionState(false);
+    let userActionIdIs = userActionId[0]?.id || userActionId;
+    trackObject;
+    AnalyticsOnCompletionOfAction(
+      data,
+      userActionIdIs,
+      trackObject,
+      loggedInUserId,
+      ParamsList,
+      setBranchParams
+    );
+    if (objectId) {
+      if (objectArrayList?.length > 0) {
+        objectArrayList?.map(async (value: any, index: any) => {
+          result = await callTreeMutation(value, userActionId[index]?.id);
+          if (index === objectArrayList?.length - 1) {
+            const { userAction } =
+              result?.data?.updateUserAction || result?.data?.createUserAction;
+            navigation.navigate("ActionCompleted", {
+              from: route?.params?.from,
+              trackId: trackId,
+              ownerId: ownerId,
+            });
+          }
         });
+      } else {
+        result = await callTreeMutation(objectId, userActionId);
       }
-    
+    } else {
+      result = await complete({
+        variables: { userId: loggedInUserId, userActionId },
+        refetchQueries: [
+          GET_All_Track_and_Action,
+          FILTERD_TRACKS_ACTION_LIST,
+          GET_ALL_ACTIONS,
+          COMPLETED_USER_ACTION,
+          GET_PROGRAM_TRACK_ACTIONS,
+          ACTION_DETAILS,
+          GET_PROGRAM_IMPACTS_LIST,
+          GET_PROGRAM_TRACKS,
+          GET_PROGRAM_OBJECT_CARE_ACTIONS,
+          INCOMPLETE_USER_ACTIONS,
+        ],
+      });
+    }
+
     const { userAction } =
       result?.data?.updateUserAction || result?.data?.createUserAction;
     setNewUserAction(userAction);
@@ -670,33 +665,32 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-      if (route?.name === "ActionScreen") {
-        navigation.navigate("ActionFirstScreen");
-      } else if (route?.name === "HomeActionScreen") {
-        navigation.replace("Root", {
-          screen: "HomeScreen",
-        });
-      } else if (route?.name === "ExploreActionScreen") {
-        navigation.replace("TrackingRoot", {
-          screen: "Explore",
-        });
-      } 
-      else {
-        navigation.goBack();
+    if (route?.name === "ActionScreen") {
+      navigation.navigate("ActionFirstScreen");
+    } else if (route?.name === "HomeActionScreen") {
+      navigation.replace("Root", {
+        screen: "HomeScreen",
+      });
+    } else if (route?.name === "ExploreActionScreen") {
+      navigation.replace("TrackingRoot", {
+        screen: "Explore",
+      });
+    } else {
+      navigation.goBack();
     }
   };
 
   const handlePressSave = async () => {
     setSavePressed(true);
-      HandlePressSave(
-        userActionSaveId,
-        deleteSave,
-        save,
-        data,
-        loggedInUserId,
-        id,
-        trackId
-      );
+    HandlePressSave(
+      userActionSaveId,
+      deleteSave,
+      save,
+      data,
+      loggedInUserId,
+      id,
+      trackId
+    );
   };
 
   useEffect(() => {
@@ -822,31 +816,31 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressStep = (step: ActionItem) => {
-      HandlePressStep(
-        completeStepData,
-        getLocationForBounds,
-        navigation,
-        step,
-        userActionList,
-        data,
-        id,
-        ownerId,
-        impactData,
-        trackId,
-        photoUploadParam,
-        questionsData,
-        questionsLoading,
-        completors,
-        userActionId,
-        callFunction,
-        completeMutation,
-        data?.track?.name,
-        loggedInUserId,
-        route?.params?.from,
-      );
-      if (!oneStepComplete) {
-        setStepClick(true);
-      }
+    HandlePressStep(
+      completeStepData,
+      getLocationForBounds,
+      navigation,
+      step,
+      userActionList,
+      data,
+      id,
+      ownerId,
+      impactData,
+      trackId,
+      photoUploadParam,
+      questionsData,
+      questionsLoading,
+      completors,
+      userActionId,
+      callFunction,
+      completeMutation,
+      data?.track?.name,
+      loggedInUserId,
+      route?.params?.from
+    );
+    if (!oneStepComplete) {
+      setStepClick(true);
+    }
   };
 
   const NotificationId = () => {
@@ -932,7 +926,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-
     </Screen>
   );
 };

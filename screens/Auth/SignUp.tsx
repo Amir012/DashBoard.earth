@@ -265,6 +265,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
+
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
             if (
@@ -311,8 +312,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               userId,
             });
 
-            const eventName = "af_complete_registration";
-            const eventValues = { af_registration_method: "Email" };
+            const eventValues = { authentication_source: "Email" };
             if (typeId) {
               await createUserLocation({
                 variables: {
@@ -326,7 +326,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 },
               });
             }
-            AppsFlyer(eventName, eventValues);
+            AppsFlyer("af_onboarding_account_created", eventValues);
             callBranchWithoutVariable("onboarding_account_created");
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {
