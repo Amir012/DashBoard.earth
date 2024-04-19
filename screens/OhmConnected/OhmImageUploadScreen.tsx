@@ -23,6 +23,7 @@ import { analyticsService } from "services/analytics";
 import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import * as mime from "react-native-mime-types";
+// @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
 import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
 import CompleteionModal from "screens/Tracking/components/CompletionModal";
@@ -55,20 +56,20 @@ const OhmImageUploadScreen = ({ route }: props) => {
       await completeActionItem({
         variables: {
           userActionItemId:
-          route?.params?.userAction?.userActionItems[0]?.id ||
-          getEnergyBillValue?.userActions[0]?.userActionItems[0]?.id,
-            file: Image,
-          complete:true,
+            route?.params?.userAction?.userActionItems[0]?.id ||
+            getEnergyBillValue?.userActions[0]?.userActionItems[0]?.id,
+          file: Image,
+          complete: true,
         },
-        client:apiClient2
+        client: apiClient2,
       });
 
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       await completeUserAction({
         variables: {
           userActionId:
-          route?.params?.userAction?.userActionItems[0]?.userActionId ||
-          getEnergyBillValue?.userActions[0]?.id,
+            route?.params?.userAction?.userActionItems[0]?.userActionId ||
+            getEnergyBillValue?.userActions[0]?.id,
           actionCompleteDate: dateIs,
         },
         refetchQueries: [GET_USER_ACTION_COUNT, INCREMENT_STREAK],
@@ -80,30 +81,35 @@ const OhmImageUploadScreen = ({ route }: props) => {
     }
 
     setOhmConnectCompletion(true);
-    const rewardAmount = item?.rewardAmount ? parseInt(item.rewardAmount, 10) : 0;
+    const rewardAmount = item?.rewardAmount
+      ? parseInt(item.rewardAmount, 10)
+      : 0;
     analyticsService.track({
       event: "logged_climate_action",
       eventProperties: {
-        action_name:getEnergyBillValue?.name || "E-Waste",
-        recurring:getEnergyBillValue?.isRecurring||"false",
-        action_reward_amount:getEnergyBillValue?.rewardAmount,
-        user_sprout_count:sproutsCount+rewardAmount,
-        yes_or_no:"Yes",
-        weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
+        action_name: getEnergyBillValue?.name || "E-Waste",
+        recurring: getEnergyBillValue?.isRecurring || "false",
+        action_reward_amount: getEnergyBillValue?.rewardAmount,
+        user_sprout_count: sproutsCount + rewardAmount,
+        yes_or_no: "Yes",
+        weekly_prize: LanguageTranslation(
+          "REWARDS_PRIZE_DESCRIPTION",
+          language
+        ),
       },
       userId: loggedInUserId,
     });
     analyticsService.setCioUserProfile(loggedInUserId, {
-      user_sprout_count:sproutsCount+rewardAmount,
+      user_sprout_count: sproutsCount + rewardAmount,
     });
     analyticsService.setMixpanelUserProfile({
-      user_sprout_count:sproutsCount+rewardAmount,
+      user_sprout_count: sproutsCount + rewardAmount,
     });
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
       eventProperties: {
-        action_name:getEnergyBillValue?.name,
+        action_name: getEnergyBillValue?.name,
       },
     });
     navigation.replace("TrackingRoot", {

@@ -6,6 +6,7 @@ import Back from "assets/svg/back.svg";
 import ProfilePicture from "components/ProfilePicture";
 import Screen from "components/Screen";
 import { useActionSheet } from "@expo/react-native-action-sheet";
+// @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
 import { ReactNativeFile } from "apollo-upload-client";
 import * as mime from "react-native-mime-types";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -82,29 +83,27 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               width: 300,
               height: 400,
               cropping: true,
-            });   
-        
+            });
+
             setImage(image.path || image.sourceURL);
             await saveImage(image.path || image.sourceURL);
-        
           } catch (error) {
-            console.error('Error picking image:', error);
+            console.error("Error picking image:", error);
             Alert.alert(JSON.stringify("Invalid Image"));
           }
-        };
+        }
         if (buttonIndex === 1) {
-          try{
-          const image = await ImagePicker.openCamera({
-            width: 300,
-            height: 400,
-            cropping: false,
-            includeExif:true,
-          });
+          try {
+            const image = await ImagePicker.openCamera({
+              width: 300,
+              height: 400,
+              cropping: false,
+              includeExif: true,
+            });
             setImage(image.path || image.sourceURL);
             await saveImage(image.path || image.sourceURL);
-        
           } catch (error) {
-            console.error('Error picking image:', error);
+            console.error("Error picking image:", error);
           }
         }
       }
@@ -114,7 +113,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     <Screen style={styles.container}>
       <View style={styles.header}>
         <View style={styles.back}>
-          <TouchableOpacity onPress={() => navigation.navigate("UserSettingScreen")}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate("UserSettingScreen")}
+          >
             <Back width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
         </View>

@@ -1,10 +1,6 @@
 import React, { useState } from "react";
 import { useRecoilState, useRecoilValue } from "recoil";
-import {
-  LanguageData,
-  LoggedInUserId,
-  setEWaste,
-} from "services/state";
+import { LanguageData, LoggedInUserId, setEWaste } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
@@ -22,6 +18,7 @@ import { analyticsService } from "services/analytics";
 import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import * as mime from "react-native-mime-types";
+// @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
 import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
 import CompleteionModal from "screens/Tracking/components/CompletionModal";
@@ -43,7 +40,7 @@ const ImageUploadScreen = ({ route }: props) => {
   const [Image, setImage] = useState(null);
   const { showActionSheetWithOptions } = useActionSheet();
   const [ImageLoading, setImageLoading] = useState(false);
-  const [modal,setModal]=useState(false);
+  const [modal, setModal] = useState(false);
   const handleEWasteCompleteion = async () => {
     setLoading(true);
     try {
@@ -66,53 +63,57 @@ const ImageUploadScreen = ({ route }: props) => {
             actionCompleteDate: dateIs,
           },
           refetchQueries: [GET_USER_ACTION_COUNT, INCREMENT_STREAK],
-        })
-          .then((res) => {
-            const rewardAmount = item?.rewardAmount ? parseInt(item.rewardAmount, 10) : 0;
-            analyticsService.track({
-              event: "logged_climate_action",
-              eventProperties: {
-                action_name: getEasteValue?.name || "E-Waste",
-                recurring: getEasteValue?.isRecurring || "false",
-                action_reward_amount:getEasteValue?.rewardAmount,
-                user_sprout_count:sproutsCount+rewardAmount,
-                yes_or_no: "Yes",
-                weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
-              },
-              userId: loggedInUserId,
-            });
-            analyticsService.setCioUserProfile(loggedInUserId, {
-              user_sprout_count:sproutsCount+rewardAmount,
-            });
-            analyticsService.setMixpanelUserProfile({
-              user_sprout_count:sproutsCount+rewardAmount,
-            });
-            analyticsService.track({
-              event: "MVP_nice_work_modal_left",
-              userId: loggedInUserId,
-              eventProperties: {
-                action_name: getEasteValue?.name,
-              },
-            });
-            analyticsService.track({
-              event: "photo_submitted_ewaste",
-              eventProperties: {
-                user_action_item_id:
-                  route?.params?.userAction?.userActionItems[0]?.id ||
-                  getEasteValue?.userActions[0]?.userActionItems[0]?.id,
-              },
-              userId: loggedInUserId,
-            });
-            navigation.replace("TrackingRoot", {
-              screen: "Track",
+        }).then((res) => {
+          const rewardAmount = item?.rewardAmount
+            ? parseInt(item.rewardAmount, 10)
+            : 0;
+          analyticsService.track({
+            event: "logged_climate_action",
+            eventProperties: {
+              action_name: getEasteValue?.name || "E-Waste",
+              recurring: getEasteValue?.isRecurring || "false",
+              action_reward_amount: getEasteValue?.rewardAmount,
+              user_sprout_count: sproutsCount + rewardAmount,
+              yes_or_no: "Yes",
+              weekly_prize: LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              ),
+            },
+            userId: loggedInUserId,
+          });
+          analyticsService.setCioUserProfile(loggedInUserId, {
+            user_sprout_count: sproutsCount + rewardAmount,
+          });
+          analyticsService.setMixpanelUserProfile({
+            user_sprout_count: sproutsCount + rewardAmount,
+          });
+          analyticsService.track({
+            event: "MVP_nice_work_modal_left",
+            userId: loggedInUserId,
+            eventProperties: {
+              action_name: getEasteValue?.name,
+            },
+          });
+          analyticsService.track({
+            event: "photo_submitted_ewaste",
+            eventProperties: {
+              user_action_item_id:
+                route?.params?.userAction?.userActionItems[0]?.id ||
+                getEasteValue?.userActions[0]?.userActionItems[0]?.id,
+            },
+            userId: loggedInUserId,
+          });
+          navigation.replace("TrackingRoot", {
+            screen: "Track",
+            params: {
+              screen: "TrackingHome",
               params: {
-                screen: "TrackingHome",
-                params: {
-                  openActionSheet: true,
-                },
+                openActionSheet: true,
               },
-            });
-          })
+            },
+          });
+        });
       });
     } catch (error) {
       console.log("ImageUploadError completeActionItem", error);

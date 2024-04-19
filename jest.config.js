@@ -36,5 +36,8 @@ module.exports = {
     "^components/(.*)$": "<rootDir>/components/$1",
     "^assets/(.*)$": "<rootDir>/assets/$1",
     "^modules/(.*)$": "<rootDir>/modules/$1",
+    "^utils/(.*)$": "<rootDir>/utils/$1",
+    "^context/(.*)$": "<rootDir>/context/$1",
+    "^types/(.*)$": "<rootDir>/types/$1",
   },
 };

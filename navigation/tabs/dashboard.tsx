@@ -1,21 +1,22 @@
-import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
-import { DashboardTabParamList } from './types';
-import UserAvatarScreen from 'screens/UserAvatarScreen';
-import AccountDeletionScreen from 'screens/Profile/AccountDeletion/AccountDeleteScreen';
-import DeleteQueryScreen from 'screens/Profile/AccountDeletion/DeleteQueryScreen';
-import YouScreen from 'screens/youScreen/YouScreen';
-import YourActionScreen from 'screens/youScreen/YourActionScreen';
-import YouSavedScreen from 'screens/youScreen/YouSavedScreen';
-import UserSettingScreen from 'screens/userSettingScreen/UserSettingScreen';
-import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
-import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
-import ActionScreen from 'screens/ActionScreen';
-import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
-import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
+import React from "react";
+import { createStackNavigator } from "@react-navigation/stack";
+import { DashboardTabParamList } from "./types";
+import UserAvatarScreen from "screens/UserAvatarScreen";
+import AccountDeletionScreen from "screens/Profile/AccountDeletion/AccountDeleteScreen";
+import DeleteQueryScreen from "screens/Profile/AccountDeletion/DeleteQueryScreen";
+import YouScreen from "screens/youScreen/YouScreen";
+import YourActionScreen from "screens/youScreen/YourActionScreen";
+import YouSavedScreen from "screens/youScreen/YouSavedScreen";
+import UserSettingScreen from "screens/userSettingScreen/UserSettingScreen";
+import ResetPasswordScreen from "screens/userSettingScreen/ResetPasswordScreen";
+import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
+import ActionScreen from "screens/ActionScreen";
+import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
+import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
+
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
-const DashboardNavigator = ({ navigation }) => {
+const DashboardNavigator = () => {
   return (
     <DashboardStack.Navigator initialRouteName="UserSettingScreen">
       <DashboardStack.Screen
@@ -91,7 +92,7 @@ const DashboardNavigator = ({ navigation }) => {
         }}
       />
       <DashboardStack.Screen
-        name='GreatJobOverlay'
+        name="GreatJobOverlay"
         component={GreatJobOverlay}
         options={{
           gestureEnabled: false,

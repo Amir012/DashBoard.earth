@@ -1,4 +1,9 @@
-import { SafeAreaView, ScrollView, Text } from "react-native";
+import {
+  SafeAreaView,
+  ScrollView,
+  Text,
+  TextInput as NativeTextInput,
+} from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import Header from "components/Header";
 import Colors from "constants/Colors";
@@ -23,7 +28,6 @@ import { storageService } from "services/storage";
 import LogRocket from "@logrocket/react-native";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
-  CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   Create_User_Characteristic,
   GET_USER_ADDRESS,
   LoginResponse,
@@ -32,7 +36,6 @@ import {
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import {
-  ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
   GET_USER_JOINED_AND_COMPOST_TRACK,
   GET_USER_LOCATION,
@@ -59,7 +62,7 @@ interface Props {
 
 const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const emailRef = useRef<HTMLButtonElement>(null);
+  const emailRef = useRef<NativeTextInput>(null);
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -72,10 +75,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastNameError, setLastNameError] = useState<string | undefined>(
     undefined
   );
-  const lastNameRef = useRef<HTMLButtonElement>(null);
-  const firstNameRef = useRef<HTMLButtonElement>(null);
+  const lastNameRef = useRef<NativeTextInput>(null);
+  const firstNameRef = useRef<NativeTextInput>(null);
   const [loading, setLoading] = useState(false);
-  const [userId, setUserId] = useState("");
+  const [, setUserId] = useState("");
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
@@ -103,17 +106,11 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const { syncTimezone } = useUserSettings();
 
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
-
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
 
-  const [createUserSettingsForCompost] = useMutation<unknown>(
-    CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
-  );
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const [disable, setDisable] = useState(true);
@@ -253,10 +250,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         const userId = response?.socialSignon?.result?.apitoken?.userId;
-        const eventName = "onboarding_account_created"
+        const eventName = "onboarding_account_created";
         const eventValues = {
           authentication_source: "Apple",
-        }
+        };
 
         analyticsService.setCioUserProfile(userId, {
           language_code: localStoreLanguage ?? "",
@@ -264,7 +261,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           last_name: lastName,
           email: userEmail,
         });
-        analyticsService.setMixpanelUserId(userId, {});
+        analyticsService.setMixpanelUserId(userId);
         analyticsService.setMixpanelUserProfile({
           first_name: firstName,
           last_name: lastName,
@@ -277,7 +274,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           eventProperties: eventValues,
           userId: userId,
         });
-        AppsFlyer(`af_${eventName}`,eventValues)
+        AppsFlyer(`af_${eventName}`, eventValues);
         callBranchWithoutVariable("onboarding_account_created");
       }
       if (ParamsList?.orgId) {
@@ -397,19 +394,19 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             setPartnerTrackAvaiable(false);
           }
         }
-        getCompostTrackFun(userId)
+        getCompostTrackFun(userId);
       }
     })();
     setLoading(false);
   };
 
   const getCompostTrackFun = (userId: any) => {
-      getCompostAndJoinedTrack({
-        variables: {
-          userId: userId,
-          datatag: ["compost-mvp"],
-        },
-      });
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
     // }
   };
   useEffect(() => {
@@ -424,13 +421,12 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           navigation.replace("TrackingRoot", {
             screen: "Track",
           });
-        } 
-          else {
-            setCompostTrack(true);
-            navigation.replace("TrackingRoot", {
-              screen: "Track",
-            });
-          }
+        } else {
+          setCompostTrack(true);
+          navigation.replace("TrackingRoot", {
+            screen: "Track",
+          });
+        }
       }
     })();
   }, [compostTrack]);
@@ -481,7 +477,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         <Input
           right={
             <TextInput.Icon
-              name={"email"}
+              icon={"email"}
               color={errorMessage !== "" ? Colors.error : Colors.iconGray}
             />
           }
