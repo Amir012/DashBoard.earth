@@ -31,5 +31,10 @@ module.exports = {
   moduleNameMapper: {
     "^services/(.*)$": "<rootDir>/services/$1",
     "^hooks/(.*)$": "<rootDir>/hooks/$1",
+    "^screens/(.*)$": "<rootDir>/screens/$1",
+    "^constants/(.*)$": "<rootDir>/constants/$1",
+    "^components/(.*)$": "<rootDir>/components/$1",
+    "^assets/(.*)$": "<rootDir>/assets/$1",
+    "^modules/(.*)$": "<rootDir>/modules/$1",
   },
 };

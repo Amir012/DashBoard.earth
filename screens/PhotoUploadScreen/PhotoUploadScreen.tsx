@@ -14,6 +14,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import TitleText from "components/TitleText";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+// @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
 import { ReactNativeFile } from "apollo-upload-client";
 import {
   AddAttributes,
@@ -56,8 +57,7 @@ interface Props {
 }
 const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
-  const { simplePhotoUplloading, stepDataObject } = route?.params;
-  const selectMatureTree = route?.params?.selectMatureTree;
+  const { simplePhotoUplloading } = route?.params;
   const { Segment } = useSegment();
   const [completeUserActionWithObject] = useMutation(
     COMPLETE_USER_ACTION_WITH_OBJECT
@@ -67,7 +67,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState<any>();
   const [image, setImage] = useState();
-  const [imageForLoading, setImageForLoading] = useState();
+  const [imageForLoading, setImageForLoading] = useState<string>();
   const [loading, setLoading] = useState(false);
   const [specificLoading, setSpecificLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
@@ -79,7 +79,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
   const paramValues = useRecoilValue<any>(PhotoUploadParams);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserId = useRecoilValue<string | undefined>(LoggedInUserId);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
   const {
@@ -144,7 +144,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     setLoading(true);
     let treeIdIs: any = null;
     if (!trackId) {
-            handlePress(treeIdIs);
+      handlePress(treeIdIs);
     } else {
       await createTree({
         variables: {
@@ -221,39 +221,38 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             width: 300,
             height: 400,
             cropping: false,
-            includeExif:true,
+            includeExif: true,
           });
-            if (result) {
-              setImageForLoading(result?.path|| result.sourceURL);
-              callSegmentForPhoto(
-                "action item - verification photo location started"
-              );
-              if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
-              } else {
-                setLatitude(result?.exif?.GPSLatitude);
-                setLongitude(result?.exif?.GPSLongitude);
-              }
-              setImageLoading(true);
-              setDataForImage(result);
-            } else if (!result) {
-              navigationGoBack();
+          if (result) {
+            setImageForLoading(result?.path || result.sourceURL);
+            callSegmentForPhoto(
+              "action item - verification photo location started"
+            );
+            if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
+            } else {
+              setLatitude(result?.exif?.GPSLatitude);
+              setLongitude(result?.exif?.GPSLongitude);
             }
+            setImageLoading(true);
+            setDataForImage(result);
+          } else if (!result) {
+            navigationGoBack();
+          }
         } else if (buttonIndex === 1) {
-         let result = await ImagePicker.openCamera({
+          let result = await ImagePicker.openCamera({
             width: 300,
             height: 400,
             cropping: false,
-            includeExif:true,
+            includeExif: true,
           });
 
           if (result) {
-            
-              setImageForLoading(result?.path|| result.sourceURL);
-              callSegmentForPhoto(
-                "action item - verification photo location started"
-              );
-              setImageLoading(true);
-              setDataForImage(result);
+            setImageForLoading(result?.path || result.sourceURL);
+            callSegmentForPhoto(
+              "action item - verification photo location started"
+            );
+            setImageLoading(true);
+            setDataForImage(result);
           }
         } else if (buttonIndex === 1 && __DEV__) {
           alert("Not Allowed on simulator");
@@ -303,7 +302,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const callSegmentForPhoto = (actionName: string) => {
-    if (title) {
+    if (title && loggedInUserId != null) {
       analytics.track(actionName, {
         title: title,
       });
@@ -398,7 +397,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               navigation.navigate("ActionScreenNew", {
                 id: actionId,
                 objectId: treeIdIs,
-                from: route?.params?.from
+                from: route?.params?.from,
               });
             }
           }
@@ -450,7 +449,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                   global.navigation_tap === "PathDiscoverScreen" ||
                   global.previous_screen === "path_detail"
                 ) {
-                  navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from });
+                  navigation.navigate("ActionScreenNew", {
+                    id: actionId,
+                    from: route?.params?.from,
+                  });
                   return;
                 }
                 navigation.navigate("ActionScreen", { id: actionId });
@@ -471,10 +473,16 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 global.navigation_tap === "PathDiscoverScreen" ||
                 global.previous_screen === "path_detail"
               ) {
-                navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from });
+                navigation.navigate("ActionScreenNew", {
+                  id: actionId,
+                  from: route?.params?.from,
+                });
                 return;
               }
-              navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from });
+              navigation.navigate("ActionScreenNew", {
+                id: actionId,
+                from: route?.params?.from,
+              });
             }
           }
         })
@@ -510,7 +518,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             {image ? (
               <>
                 <View style={styles.photoUploadImageView}>
-                  <View style={styles.photoUploadStayTune} opacity={0.8}>
+                  <View style={styles.photoUploadStayTune}>
                     <TitleText style={styles.photoUploadTitle}>
                       {route?.params?.paramValues?.stepData?.localeStrings
                         ?.richCompletionConfirmation ||
