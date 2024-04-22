@@ -49,6 +49,10 @@ export default function TrackingBottomTabNavigator() {
   const insets = useSafeAreaInsets();
 
   const HandleNavigationUserProfile = () => {
+    analyticsService.track({
+      event: "you_page_viewed",
+      userId: loggedInUserId,
+    });
     navigation.navigate("UserProfile");
   };
 
