@@ -16,6 +16,7 @@ export default () => ({
     owner: "dashboard",
     sdkVersion: "50.0.7",
     orientation: "portrait",
+    scheme: "dashboard-earth",
     androidStatusBar: {
       backgroundColor: "#666666",
       translucent: false,
