@@ -67,7 +67,7 @@ import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "./components/RenderTabs";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import LargePrimaryButton from "components/LargePrimaryButton";
-import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from "@gorhom/bottom-sheet";
 import useScreenHeight from "components/UserscreenHeight";
 import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 import { TooltipOveraly } from "components/TrackTooltip";
@@ -747,6 +747,16 @@ const TrackingHomeScreen: React.FC = () => {
     }
   }, [isScreenHeightLessThan700]);
 
+  const renderBackdrop = useCallback(
+		(props) => (
+			<BottomSheetBackdrop
+				{...props}
+				disappearsOnIndex={1}
+				appearsOnIndex={2}
+			/>
+		),
+		[]
+	);
   return (
     <View style={styles.main_container_CompostHome}>
       {!showTrackingTooltip && (loading || compostLoading ) ? (
@@ -831,6 +841,8 @@ const TrackingHomeScreen: React.FC = () => {
             ref={bottomSheetRef}
             snapPoints={snapPoints}
             enablePanDownToClose={true}
+            enableOverDrag={false}
+            backdropComponent={renderBackdrop}
           >
             <BottomSheetView
               style={{
