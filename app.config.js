@@ -1,13 +1,3 @@
-// let Config = {
-//   enableHiddenFeatures: true,
-// };
-
-// if (process.env.APP_ENV === "production") {
-//   Config.enableHiddenFeatures = false;
-// } else if (process.env.APP_ENV === "staging") {
-//   Config.enableHiddenFeatures = true;
-// }
-
 export default () => ({
   expo: {
     slug: "Dashboard-Earth",
