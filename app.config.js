@@ -1,49 +1,16 @@
-let Config = {
-  enableHiddenFeatures: true,
-};
-
-if (process.env.APP_ENV === "production") {
-  Config.enableHiddenFeatures = false;
-} else if (process.env.APP_ENV === "staging") {
-  Config.enableHiddenFeatures = true;
-}
-
 export default () => ({
   expo: {
-    name: "Dashboard.Earth",
     slug: "Dashboard-Earth",
     // owner:"usmanzulfi1997",
     // owner: 'saim30',
     owner: "dashboard",
     sdkVersion: "50.0.7",
-    jsEngine: "hermes",
-    version: "5.3.7",
     orientation: "portrait",
-    icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
-    plugins: [
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "targetSdkVersion": 33,
-          }
-        }
-      ],
-      "expo-apple-authentication",
-      [
-        'expo-gradle-ext-vars',
-        {
-          androidXAnnotation: '1.2.0',
-          androidXBrowser: '1.3.0',
-        },
-      ],
-    ],
     androidStatusBar: {
       backgroundColor: "#666666",
       translucent: false,
     },
-    userInterfaceStyle: "automatic",
     splash: {
       image: "./assets/images/splash.png",
       resizeMode: "contain",
@@ -51,7 +18,7 @@ export default () => ({
     },
     extra: {
       production: false,
-      expoClient:{
+      expoClient: {
         version: "5.3.7",
       },
       zipCodeApiKey:
@@ -71,77 +38,15 @@ export default () => ({
       // url: 'https://u.expo.dev/2a9746e9-10a8-4076-9a86-71542b091608',
       url: "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac",
     },
-    assetBundlePatterns: ["**/*"],
     ios: {
       googleServicesFile: "./GoogleService-Info.plist",
       usesAppleSignIn: true,
-      supportsTablet: false,
-      bundleIdentifier: "com.dbe.dashboardearth",
-      buildNumber: "1",
-      infoPlist: {
-        UIBackgroundModes: ["remote-notification"],
-        NSCameraUsageDescription:
-          "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
-        NSPhotoLibraryAddUsageDescription:
-          "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
-        NSPhotoLibraryUsageDescription:
-          "Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
-        NSLocationWhenInUseUsageDescription:
-          "Dashboard.Earth would like to use your location to show you actions available in your area and to validate actions you take in the app.",
-      },
-      config: {
-        usesNonExemptEncryption: false,
-        branch: {
-          apiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
-        },
-      },
-      associatedDomains: ["applinks:dashboardearth.app.link", "applinks:dashboardearth.onelink.me"],
-    },
-    web: {
-      favicon: "./assets/images/favicon.png",
-    },
-    packagerOpts: {
-      config: "metro.config.js",
-      sourceExts: [
-        "expo.ts",
-        "expo.tsx",
-        "expo.js",
-        "expo.jsx",
-        "ts",
-        "tsx",
-        "js",
-        "jsx",
-        "json",
-        "wasm",
-        "svg",
+      associatedDomains: [
+        "applinks:dashboardearth.app.link",
+        "applinks:dashboardearth.onelink.me",
       ],
     },
     android: {
-      package: "com.dbe.dashboardearth.v2",
-      googleServicesFile: "./google-services.json",
-      versionCode: 5370,
-      useNextNotificationsApi: true,
-      permissions: [
-        "ACCESS_FINE_LOCATION",
-        "CAMERA",
-        "CAMERA_ROLL",
-        "WRITE_EXTERNAL_STORAGE",
-        "READ_EXTERNAL_STORAGE",
-        "READ_CALENDAR",
-        "WRITE_CALENDAR",
-      ],
-      intentFilters: [
-        {
-          action: "VIEW",
-          data: {
-            host: "dashboardearth.app.link",
-          },
-          data: {
-            host: "dashboardearth.onelink.me",
-          },
-          category: ["BROWSABLE", "DEFAULT"],
-        },
-      ],
       config: {
         googleMaps: {
           apiKey: "AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc",
