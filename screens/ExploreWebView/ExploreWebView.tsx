@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { View, TouchableOpacity } from "react-native";
+import { View, TouchableOpacity, StyleSheet } from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -15,6 +15,7 @@ import { sharingService } from "services/sharing";
 import { useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import { useAppState } from "hooks/useAppState";
+import ActivityLoader from "components/ActivityLoader";
 
 interface Props {
   navigation: any;
@@ -25,30 +26,30 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const insets = useSafeAreaInsets();
   const [NavigationState, setNavigationState] = useState(false);
-  const [url,setUrl]=useState("");
+  const [url, setUrl] = useState("");
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
 
   const inviteText =
     "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
-  
+
   const onPress = async () => {
-      sharingService.share(
-        url?url:"https://www.dashboard.earth/discover",
-        `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
-        inviteText,
-      );
-  }
+    sharingService.share(
+      url ? url : "https://www.dashboard.earth/discover",
+      `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
+      inviteText
+    );
+  };
 
   const onAppStateChange = useCallback(async (appState: string) => {
     if (appState === "active") {
       WebViewRef?.reload();
-    } 
+    }
   }, []);
 
   useAppState(onAppStateChange);
-  
+
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -88,7 +89,10 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
             ) : (
               <View></View>
             )}
-            <TouchableOpacity style={[styles.button, { marginRight: 22 }]} onPress={onPress}>
+            <TouchableOpacity
+              style={[styles.button, { marginRight: 22 }]}
+              onPress={onPress}
+            >
               <ShareIcon />
             </TouchableOpacity>
           </View>
@@ -96,18 +100,6 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
       </View>
       <SafeAreaView style={styles.containerScreen} edges={["left", "right"]}>
         <View style={styles.container}>
-          {loading && (
-            <ActivityIndicator
-              style={{
-                flex: 1,
-                height: "100%",
-                alignSelf: "center",
-                position: "absolute",
-                zIndex: 1,
-              }}
-              color={Colors.learnBlack}
-            />
-          )}
           <WebView
             onLoad={() => setLoading(false)}
             ref={(WEBVIEW_REF) => {
@@ -122,7 +114,7 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
             domStorageEnabled={true}
             allowFileAccess={false}
             onNavigationStateChange={(navState) => {
-              setUrl(navState?.url)
+              setUrl(navState?.url);
               if (navState?.canGoBack === false) {
                 setNavigationState(false);
               } else if (
@@ -134,6 +126,9 @@ const ExploreWebView: React.FC<Props> = ({ navigation, route }) => {
             }}
           />
         </View>
+        {loading && (
+          <ActivityLoader />
+        )}
       </SafeAreaView>
     </Screen>
   );
