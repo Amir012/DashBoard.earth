@@ -67,7 +67,7 @@ import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "./components/RenderTabs";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import LargePrimaryButton from "components/LargePrimaryButton";
-import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from "@gorhom/bottom-sheet";
+import BottomSheet, { BottomSheetScrollView, BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import useScreenHeight from "components/UserscreenHeight";
 import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 import { TooltipOveraly } from "components/TrackTooltip";
@@ -749,11 +749,7 @@ const TrackingHomeScreen: React.FC = () => {
   }, []);
 
   const snapPoints = useMemo(() => {
-    if (isScreenHeightLessThan700) {
-      return ["50%", "75%", "100%"];
-    } else {
-      return ["35%", "65%", "88%"];
-    }
+      return ["35%", "50%", "70%"];
   }, [isScreenHeightLessThan700]);
 
   const renderBackdrop = useCallback(
@@ -853,12 +849,14 @@ const TrackingHomeScreen: React.FC = () => {
             enableOverDrag={false}
             backdropComponent={renderBackdrop}
           >
-            <BottomSheetView
+            <BottomSheetScrollView
+            bounces={false}
+            showsVerticalScrollIndicator={false}
               style={{
                 flex: 1,
               }}
             >
-              <View style={{ paddingHorizontal: 20 }}>
+              <View style={{ paddingHorizontal: 20 ,paddingBottom:10}}>
                 <TrackingActions
                   DailyActionData={recurringActions}
                   OnetimeData={nonRecurringActions}
@@ -890,7 +888,7 @@ const TrackingHomeScreen: React.FC = () => {
                   NoText={LanguageTranslation("NO_CAP", language)}
                 />
               </View>
-            </BottomSheetView>
+            </BottomSheetScrollView>
           </BottomSheet>
         </View>
       )}
