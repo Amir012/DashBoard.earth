@@ -6,6 +6,7 @@ import {
   Platform,
   View,
   TouchableOpacity,
+  TextInput as NativeTextInput,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -32,7 +33,6 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
   LanguageData,
-  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
   partnerTrackAvaiable,
@@ -53,10 +53,7 @@ import ButtonSocialLogin from "components/ButtonSocialLogin";
 import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
-import {
-  GoogleSignin,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import {
   AccessToken,
   Profile,
@@ -73,15 +70,16 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
-interface Props {
-  navigation: any;
-  route: any;
-}
+
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<RootStackParamList, "SignIn">;
 
 const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [visible, setVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef<HTMLButtonElement>(null);
+  const passwordRef = useRef<NativeTextInput>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -98,7 +96,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const client = useApolloClient();
   const { Segment } = useSegment();
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const locationTypeData = useRecoilValue(LocationTypeData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
@@ -504,14 +501,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        const userId = response?.socialSignon?.result?.apitoken?.userId;
+        userId = response?.socialSignon?.result?.apitoken?.userId;
         analyticsService.setCioUserProfile(userId, {
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: userEmail,
         });
-        analyticsService.setMixpanelUserId(userId, {});
+        analyticsService.setMixpanelUserId(userId);
         analyticsService.setMixpanelUserProfile({
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
@@ -729,15 +726,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
         syncTimezone();
         if (sourceLogin) {
-          analyticsService.setMixpanelUserId(userId, {
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
-            },
-          });
-
+          analyticsService.setMixpanelUserId(userId);
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {
@@ -861,7 +850,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={styles.line} />
           </View>
           <Input
-            right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
+            right={<TextInput.Icon icon={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
@@ -878,7 +867,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             label={LanguageTranslation("PASSWORD", language)}
             right={
               <TextInput.Icon
-                name={visible ? "eye" : "eye-off"}
+                icon={visible ? "eye" : "eye-off"}
                 onPress={() => setVisible(!visible)}
                 color={Colors.iconGray}
               />
@@ -893,7 +882,11 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             secureTextEntry={visible}
             textContentType="password"
           />
-          <CustomForgotButton navigation={navigation} />
+          <CustomForgotButton
+            navigation={navigation}
+            stylesCustom={undefined}
+            text={undefined}
+          />
           {loading ? (
             <LoadingButton containerStyle={styles.button} />
           ) : (

@@ -17,6 +17,17 @@ export type DashboardTabParamList = {
   Settings: undefined;
   EditProfile: undefined;
   RewardScreen: undefined;
+  MyDashboard: undefined;
+  YourActionScreen: undefined;
+  YouSavedScreen: undefined;
+  ResetPasswordScreen: undefined;
+  userAvatarScreen: undefined;
+  PathPreviewScreenTab: undefined;
+  AccountDeletionScreen: undefined;
+  DeleteQueryScreen: undefined;
+  DefaultCongratsScreen: undefined;
+  GreatJobOverlay: undefined;
+  ActionScreenNew: { id: string; goal: string; fromMap?: boolean };
 };
 
 export type CommunityParamList = {

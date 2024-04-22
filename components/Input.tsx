@@ -6,6 +6,7 @@ import {
   ViewStyle,
   TextInputProps,
   TextStyle,
+  TextInput as NativeTextInput,
 } from "react-native";
 import Colors from "constants/Colors";
 import RegularText from "./RegularText";
@@ -18,7 +19,6 @@ interface Props extends TextInputProps {
   error?: string | undefined;
   source?: any;
   right?: any;
-  ref?: React.RefObject<HTMLButtonElement>;
   label?: any;
   colorProp?: any;
   textColorProp?: any;
@@ -26,9 +26,11 @@ interface Props extends TextInputProps {
   errorStyle?: any;
   underline?: any;
   errorContainer?: any;
+  selectionColor?: string;
+  cursorColor?: string;
 }
 
-const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
+const Input = React.forwardRef<NativeTextInput, Props>(
   (
     {
       underline,
@@ -88,7 +90,9 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
             colors: {
               primary: Colors.lightGreen,
               text: textColorProp ? textColorProp : Colors.primaryGround900,
-              placeholder: colorProp ? Colors.primaryGround900 : Colors.boldBlue,
+              placeholder: colorProp
+                ? Colors.primaryGround900
+                : Colors.boldBlue,
             },
           }}
           {...rest}

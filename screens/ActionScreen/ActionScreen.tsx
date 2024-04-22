@@ -75,8 +75,8 @@ import global from "services/global";
 import { useSegment } from "hooks/useSegment";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { TRACK_OBJECT_DATA } from "modules/Objects";
-import { AppsFlyer } from "constants/AppsFlyer";
 import { callBranchWithoutVariable } from "utils/Branch";
+
 interface Props {
   route: any;
   navigation: any;
@@ -464,41 +464,43 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           ? "deep_link"
           : global.previous_screen || "home_tab",
       });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "action_opened",
-        data: {
-          action_name: data?.action?.name,
-          action_title: data?.action?.localeStrings?.title,
-          action_tags: data?.action?.tags,
-          action_owner: data?.action?.owner?.displayName,
-          track_name: data?.track?.name,
-          track_owner: data?.track?.owner?.displayName,
-          object_track_name: trackObject?.object?.track?.name || "",
-          recurring: data?.action?.isRecurring,
-          user_action_id: userActionIdIs,
-          num_times_action_completed: data?.action?.userActions?.totalCount,
-          impact_name: imapcts?.impact?.name || "",
-          impact_type: imapcts?.impact?.impactObjectType?.name || "",
-          impact_unit: imapcts?.impact?.impactUnit?.name || "",
-          impact_unit_value: imapcts?.impact?.unitValue || "",
-          impact_description: imapcts?.impact?.description || "",
-          track_action_data_tags:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.dataTags
-              : [],
-          track_action_order:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.trackOrder
-              : "",
-          track_action_featured_order:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.featuredOrder
-              : "",
-          previous_screen: previousDeepLink
-            ? "deep_link"
-            : global.previous_screen || "home_tab",
-        },
-      });
+      if (loggedInUserId) {
+        Segment?.cio?.track(loggedInUserId, {
+          name: "action_opened",
+          data: {
+            action_name: data?.action?.name,
+            action_title: data?.action?.localeStrings?.title,
+            action_tags: data?.action?.tags,
+            action_owner: data?.action?.owner?.displayName,
+            track_name: data?.track?.name,
+            track_owner: data?.track?.owner?.displayName,
+            object_track_name: trackObject?.object?.track?.name || "",
+            recurring: data?.action?.isRecurring,
+            user_action_id: userActionIdIs,
+            num_times_action_completed: data?.action?.userActions?.totalCount,
+            impact_name: imapcts?.impact?.name || "",
+            impact_type: imapcts?.impact?.impactObjectType?.name || "",
+            impact_unit: imapcts?.impact?.impactUnit?.name || "",
+            impact_unit_value: imapcts?.impact?.unitValue || "",
+            impact_description: imapcts?.impact?.description || "",
+            track_action_data_tags:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.dataTags
+                : [],
+            track_action_order:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.trackOrder
+                : "",
+            track_action_featured_order:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+                : "",
+            previous_screen: previousDeepLink
+              ? "deep_link"
+              : global.previous_screen || "home_tab",
+          },
+        });
+      }
       let dataIs = {
         action_name: data?.action?.name,
       };
@@ -712,24 +714,26 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           ? "deep_link"
           : global.previous_screen || "home_tab",
       });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "action_saved",
-        data: {
-          action_name: data?.action?.name,
-          action_title: data?.action?.localeStrings?.title,
-          action_tags: data?.action?.tags,
-          action_owner: data?.action?.owner?.displayName,
-          track_name: data?.track?.name,
-          track_owner: data?.track?.owner?.displayName,
-          track_action_data_tags:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.dataTags
-              : [],
-          previous_screen: previousDeepLink
-            ? "deep_link"
-            : global.previous_screen || "home_tab",
-        },
-      });
+      if (loggedInUserId) {
+        Segment?.cio?.track(loggedInUserId, {
+          name: "action_saved",
+          data: {
+            action_name: data?.action?.name,
+            action_title: data?.action?.localeStrings?.title,
+            action_tags: data?.action?.tags,
+            action_owner: data?.action?.owner?.displayName,
+            track_name: data?.track?.name,
+            track_owner: data?.track?.owner?.displayName,
+            track_action_data_tags:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.dataTags
+                : [],
+            previous_screen: previousDeepLink
+              ? "deep_link"
+              : global.previous_screen || "home_tab",
+          },
+        });
+      }
     }
   }, [savePressed]);
   const handlePressShare = useCallback(async () => {
@@ -912,6 +916,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           isCompletedAllRequiredSteps={isCompletedAllRequiredSteps}
           handleSubmit={handleSubmit}
           notificationStep={notificationStep}
+          navigation={navigation}
         />
       )}
       <Modal visible={programDetailModal}>

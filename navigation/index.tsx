@@ -20,9 +20,7 @@ import WebViewScreen from "screens/WebViewScreen";
 import ActionScreen from "screens/ActionScreen";
 import AppUpdateScreen from "screens/OnboardingScreens/AppUpdateScreen";
 import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
-import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoActionDetail";
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
-import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import * as Linking from "expo-linking";
 import BottomTabNavigator from "./tabs";
@@ -62,7 +60,6 @@ import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
-import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Tracking/welcome";
@@ -124,7 +121,6 @@ export const RootNavigator = () => {
 
       if (latestAppState.current == "background" && nextAppState === "active") {
         analyticsService.track({ event: "session_started", userId });
-
       } else if (
         latestAppState.current.match(/inactive|active/) &&
         nextAppState === "background"
@@ -247,14 +243,6 @@ export const RootNavigator = () => {
         name="SignIn"
         component={SignInScreen}
         options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="RegisterYourTree"
-        component={RegisterYourTree}
-        options={{
-          gestureEnabled: false,
           headerShown: false,
         }}
       />
@@ -479,13 +467,6 @@ export const RootNavigator = () => {
         component={NetworkErrorScreen}
         options={{
           gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="MoreInfoActionDetail"
-        component={MoreInfoActionDetail}
-        options={{
           headerShown: false,
         }}
       />

@@ -9,8 +9,20 @@ export type RootStackParamList = {
   YardCongratsScreen: undefined;
   NeighborhoodScreen: undefined;
   FormActionScreen: undefined;
-  SignIn: undefined;
-  RegisterYourTree: undefined;
+  SignIn: {
+    backIcon: boolean;
+  };
+  RegisterYourTree: {
+    id: string;
+    goal: string;
+    fromMap?: boolean;
+    stepData: any;
+    data: any;
+    actionId: string;
+    link: string;
+    urlLink: string;
+    trackId: string;
+  };
   RegisterSuccessScreen: undefined;
   PhotoUploadSuccessScreen: undefined;
   GardenRegisterScreen: undefined;
@@ -47,7 +59,16 @@ export type RootStackParamList = {
   Onboarding4: undefined;
   Onboarding5: undefined;
   NetworkErrorScreen: undefined;
-  MoreInfoActionDetail: undefined;
+  MoreInfoActionDetail: {
+    id: string;
+    goal: string;
+    fromMap?: boolean;
+    stepData: any;
+    data: any;
+    actionId: string;
+    link: string;
+    urlLink: string;
+  };
   DetailPhotoUpload: {
     simplePhotoUplloading: boolean;
     stepDataObject: any;
@@ -59,8 +80,22 @@ export type RootStackParamList = {
   TreeActionScreen: { id: string; goal?: string; fromMap?: boolean };
   ImageUploadScreen: undefined;
   CompostLogScreen: undefined;
-  SignUp: { firstName: string; lastName: string; zip: number };
-  GetEmailScreen: undefined;
+  SignUp: {
+    alreadyAccount: boolean;
+    data: {
+      data: {
+        location: { lat: string; lng: string };
+        neighbourhood_name: string;
+      };
+    };
+  };
+  GetEmailScreen: {
+    email?: string;
+    from?: string;
+    locationData: any;
+    Social_SignUp_Data: any;
+    data: any;
+  };
   WelcomeScreen: undefined;
   UserInterests: undefined;
   GetStarted: undefined;
@@ -103,7 +138,7 @@ export type RootStackParamList = {
     setVisible: any;
   };
   AppUpdateScreen: undefined;
-  WebView: { uri: string };
+  WebView: { uri: string; key?: string };
   ExploreActionScreen: undefined;
   ExplorePathScreen: undefined;
   PartnerDetailScreen: { orgId: string; deepLink: any };
