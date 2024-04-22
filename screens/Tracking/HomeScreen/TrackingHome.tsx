@@ -119,7 +119,7 @@ const TrackingHomeScreen: React.FC = () => {
   const [PlantBasedData, setPlantBasedData] = useState<any>(null);
   const [TransitData, setTransitData] = useState<any>(null);
 
-  const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
+  const { updateSprouts, fetchStreak, incrementStreak,sproutsCount } = useSprouts();
   const {
     currentNeighborhood,
     totalActionWeeks,
@@ -357,18 +357,27 @@ const TrackingHomeScreen: React.FC = () => {
     }
   };
   const Logged_climate_action_Analytic = (item: any, value: any) => {
+    const rewardAmount = item?.rewardAmount ? parseInt(item.rewardAmount, 10) : 0;
     const eventName = "logged_climate_action";
     const eventValues = {
       action_name: item?.name || "",
       recurring: item?.isRecurring,
+      action_reward_amount:item?.rewardAmount,
+      user_sprout_count:sproutsCount+rewardAmount,
       yes_or_no: value,
+      weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
     };
     analyticsService.track({
       event: eventName,
       eventProperties: eventValues,
       userId: loggedInUserId,
     });
-
+    analyticsService.setCioUserProfile(loggedInUserId, {
+      user_sprout_count:sproutsCount+rewardAmount,
+    });
+    analyticsService.setMixpanelUserProfile({
+      user_sprout_count:sproutsCount+rewardAmount,
+    });
     AppsFlyer(`af_${eventName}`, {
       ...eventValues,
       ...{

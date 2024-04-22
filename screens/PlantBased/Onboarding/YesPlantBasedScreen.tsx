@@ -9,6 +9,7 @@ import { useMutation } from "@apollo/client";
 import { CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import { useState } from "react";
 import { apiClient2 } from "services/api";
+import { analyticsService } from "services/analytics";
 interface Props{
   route?:any;
 }
@@ -39,7 +40,10 @@ const YesPlantBasedScreen: React.FC<Props> =({route}) => {
         },
         client:apiClient2
       });
-
+      analyticsService.track({
+        event: "clicked_continue_plantbased_onboarding_screen_2a",
+        userId: loggedInUserId,
+      });
       navigation.replace("TrackingRoot", {
         screen: "Track",
         params: {

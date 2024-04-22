@@ -27,12 +27,14 @@ import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
 import CompleteionModal from "screens/Tracking/components/CompletionModal";
 import { apiClient2 } from "services/api";
+import { useSprouts } from "context/SproutsProvider";
 
 interface props {
   route?: any;
 }
 
 const OhmImageUploadScreen = ({ route }: props) => {
+  const { sproutsCount } = useSprouts();
   const getEnergyBillValue = useRecoilValue(setEnergyBill);
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
@@ -78,14 +80,24 @@ const OhmImageUploadScreen = ({ route }: props) => {
     }
 
     setOhmConnectCompletion(true);
+    const rewardAmount = item?.rewardAmount ? parseInt(item.rewardAmount, 10) : 0;
     analyticsService.track({
       event: "logged_climate_action",
       eventProperties: {
         action_name:getEnergyBillValue?.name || "E-Waste",
         recurring:getEnergyBillValue?.isRecurring||"false",
+        action_reward_amount:getEnergyBillValue?.rewardAmount,
+        user_sprout_count:sproutsCount+rewardAmount,
         yes_or_no:"Yes",
+        weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
       },
       userId: loggedInUserId,
+    });
+    analyticsService.setCioUserProfile(loggedInUserId, {
+      user_sprout_count:sproutsCount+rewardAmount,
+    });
+    analyticsService.setMixpanelUserProfile({
+      user_sprout_count:sproutsCount+rewardAmount,
     });
     analyticsService.track({
       event: "MVP_nice_work_modal_left",

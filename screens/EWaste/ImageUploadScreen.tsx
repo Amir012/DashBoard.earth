@@ -26,10 +26,12 @@ import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
 import CompleteionModal from "screens/Tracking/components/CompletionModal";
 import { apiClient2 } from "services/api";
+import { useSprouts } from "context/SproutsProvider";
 interface props {
   route?: any;
 }
 const ImageUploadScreen = ({ route }: props) => {
+  const { sproutsCount } = useSprouts();
   const getEasteValue = useRecoilValue(setEWaste);
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
@@ -66,14 +68,24 @@ const ImageUploadScreen = ({ route }: props) => {
           refetchQueries: [GET_USER_ACTION_COUNT, INCREMENT_STREAK],
         })
           .then((res) => {
+            const rewardAmount = item?.rewardAmount ? parseInt(item.rewardAmount, 10) : 0;
             analyticsService.track({
               event: "logged_climate_action",
               eventProperties: {
                 action_name: getEasteValue?.name || "E-Waste",
                 recurring: getEasteValue?.isRecurring || "false",
+                action_reward_amount:getEasteValue?.rewardAmount,
+                user_sprout_count:sproutsCount+rewardAmount,
                 yes_or_no: "Yes",
+                weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
               },
               userId: loggedInUserId,
+            });
+            analyticsService.setCioUserProfile(loggedInUserId, {
+              user_sprout_count:sproutsCount+rewardAmount,
+            });
+            analyticsService.setMixpanelUserProfile({
+              user_sprout_count:sproutsCount+rewardAmount,
             });
             analyticsService.track({
               event: "MVP_nice_work_modal_left",

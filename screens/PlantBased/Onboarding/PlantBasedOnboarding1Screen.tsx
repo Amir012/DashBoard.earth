@@ -1,25 +1,37 @@
 import { useNavigation } from "@react-navigation/native";
 import Fork from "../../Tracking/components/Fork";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import useScreenHeight from "components/UserscreenHeight";
+import { analyticsService } from "services/analytics";
 interface Props {
   route: any;
 }
 const PlantBasedOnboarding: React.FC<Props> = ({route}) => {
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const onBackPress = () => {
     navigation.goBack();
   };
 
+  const IsVegrationAnalytic=(value:string)=>{
+    analyticsService.setCioUserProfile(loggedInUserId, {
+      is_vegetarian: value,
+    });
+    analyticsService.setMixpanelUserProfile({
+      is_vegetarian: value,
+    });
+  }
   const onYesPress = () => {
+    IsVegrationAnalytic("yes")
     navigation.navigate("YesPlantBasedScreen",route?.params);
   };
   const onNoPress = () => {
+    IsVegrationAnalytic("no")
     navigation.navigate("NoPlantBasedScreen",route?.params)
   };
   const isScreenHeightLessThan700 = useScreenHeight();

@@ -11,6 +11,7 @@ import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules/Actions";
 import useTrackActions from "hooks/useTrackActions";
 import { useState } from "react";
 import { apiClient2 } from "services/api";
+import { analyticsService } from "services/analytics";
 interface Props {
   route?: any;
 }
@@ -28,6 +29,10 @@ const TransitOnBoarding: React.FC<Props> = ({ route }) => {
     setLoading(true);
     let actionId=route?.params?.id;
     let track_Id=route?.params?.trackId;
+    analyticsService.track({
+      event: "clicked_continue_transit_onboarding_screen_1",
+      userId: loggedInUserId,
+    });
     createUserAction(track_Id,actionId)
   };
   const createUserAction = async (trackId: any, actionId: any) => {

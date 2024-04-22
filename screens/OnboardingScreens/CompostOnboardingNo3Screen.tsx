@@ -57,15 +57,20 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     });
     if (loggedInUserId) {
       setFirebaseVersionAndUserProfile(loggedInUserId, secondExperiment);
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        enrolled_in_MVP: true,
-        email: loggedInUserEmail,
-      });
       analyticsService.track({
         event: "enrolled_in_MVP",
         userId: loggedInUserId,
       });
     }
+    analyticsService.setCioUserProfile(loggedInUserId, {
+      enrolled_in_MVP: true,
+      email: loggedInUserEmail,
+    });
+    analyticsService.setMixpanelUserProfile({
+      enrolled_in_MVP: true,
+      $email: loggedInUserEmail,
+    });
+
     getUserImpacts();
     getCompostCount();
     setCompostTrack(true);
