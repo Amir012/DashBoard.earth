@@ -163,6 +163,21 @@ export type RootStackParamList = {
   OhmOnboarding3Screen: undefined;
   OhmConnectStepsScreen: undefined;
   OhmConnectWebviewScreen: { url: string };
-  OhmImageUploadScreen: undefined;
+  OhmImageUploadScreen: {
+    userAction: {
+      id: string;
+      userId: string;
+      trackId: string;
+      actionId: string;
+      complete: boolean;
+      actionCompleteDate: string;
+      userActionItems: {
+        id: string;
+        userActionId: string;
+        actionItemId: string;
+        complete: boolean;
+      }[];
+    };
+  };
   FullScreenMap: undefined;
 };

@@ -30,11 +30,12 @@ import CompleteionModal from "screens/Tracking/components/CompletionModal";
 import { apiClient2 } from "services/api";
 import { useSprouts } from "context/SproutsProvider";
 
-interface props {
-  route?: any;
-}
+import { StackScreenProps } from "@react-navigation/stack";
+import { RootStackParamList } from "navigation/types";
 
-const OhmImageUploadScreen = ({ route }: props) => {
+type Props = StackScreenProps<RootStackParamList, "OhmImageUploadScreen">;
+
+const OhmImageUploadScreen = ({ route }: Props) => {
   const { sproutsCount } = useSprouts();
   const getEnergyBillValue = useRecoilValue(setEnergyBill);
   const language = useRecoilValue(LanguageData);
@@ -81,15 +82,15 @@ const OhmImageUploadScreen = ({ route }: props) => {
     }
 
     setOhmConnectCompletion(true);
-    const rewardAmount = item?.rewardAmount
-      ? parseInt(item.rewardAmount, 10)
+    const rewardAmount = getEnergyBillValue?.rewardAmount
+      ? getEnergyBillValue?.rewardAmount
       : 0;
     analyticsService.track({
       event: "logged_climate_action",
       eventProperties: {
         action_name: getEnergyBillValue?.name || "E-Waste",
         recurring: getEnergyBillValue?.isRecurring || "false",
-        action_reward_amount: getEnergyBillValue?.rewardAmount,
+        action_reward_amount: rewardAmount,
         user_sprout_count: sproutsCount + rewardAmount,
         yes_or_no: "Yes",
         weekly_prize: LanguageTranslation(
@@ -99,9 +100,11 @@ const OhmImageUploadScreen = ({ route }: props) => {
       },
       userId: loggedInUserId,
     });
-    analyticsService.setCioUserProfile(loggedInUserId, {
-      user_sprout_count: sproutsCount + rewardAmount,
-    });
+    if (loggedInUserId != null && loggedInUserId != "") {
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        user_sprout_count: sproutsCount + rewardAmount,
+      });
+    }
     analyticsService.setMixpanelUserProfile({
       user_sprout_count: sproutsCount + rewardAmount,
     });
@@ -124,14 +127,18 @@ const OhmImageUploadScreen = ({ route }: props) => {
   };
 
   const handleImageUpload = async () => {
-    analyticsService.track({
-      event: "screenshot_submitted_ohmconnect",
-      eventProperties: {
-        user_action_item_id:
-          route?.params?.userAction?.userActionItems?.nodes[0]?.id || "",
-      },
-      userId: loggedInUserId,
-    });
+    try {
+      analyticsService.track({
+        event: "screenshot_submitted_ohmconnect",
+        eventProperties: {
+          user_action_item_id:
+            route?.params?.userAction?.userActionItems?.[0]?.id || "",
+        },
+        userId: loggedInUserId,
+      });
+    } catch (error: any) {
+      console.error("Error recording camera usage", error);
+    }
     setImageLoading(true);
     let locationData = {
       type: "Point",
@@ -159,8 +166,8 @@ const OhmImageUploadScreen = ({ route }: props) => {
               exif: true,
               mediaType: "photo",
             });
-            setDataForImage(image, "Library", locationData);
-          } catch (error) {
+            setDataForImage(image, "Library");
+          } catch (error: any) {
             if (error?.code === "E_PICKER_CANCELLED") {
               setImageLoading(false);
               console.log(error?.Error);
@@ -180,8 +187,8 @@ const OhmImageUploadScreen = ({ route }: props) => {
               cropping: false,
               includeExif: true,
             });
-            setDataForImage(image, "Camera", locationData);
-          } catch (error) {
+            setDataForImage(image, "Camera");
+          } catch (error: any) {
             if (error?.code === "E_PICKER_CANCELLED") {
               console.log(error?.Error);
             } else {
@@ -205,16 +212,8 @@ const OhmImageUploadScreen = ({ route }: props) => {
         })
       : null;
   };
-  const setDataForImage = async (
-    result: any,
-    comingFrom: any,
-    locationData: any
-  ) => {
+  const setDataForImage = async (result: any, comingFrom: any) => {
     if (result) {
-      let location = locationData || null;
-      let latitude, longitude;
-      latitude = location?.coordinates[0] || null;
-      longitude = location?.coordinates[1] || null;
       let manip;
       if (result?.height <= result?.width) {
         let uri = result?.path;
@@ -263,7 +262,7 @@ const OhmImageUploadScreen = ({ route }: props) => {
         onBackPress={() => {
           navigation.goBack();
         }}
-        imageSource={{ uri: Image }}
+        imageSource={{ uri: Image ?? undefined }}
         OnCameraCTA={handleImageUpload}
         buttonText={LanguageTranslation(
           "OHMCONNECT_PHOTO_UPLOAD_CTA",
