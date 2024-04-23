@@ -14,6 +14,7 @@ import {
   Keyboard,
   TextInput,
   findNodeHandle,
+  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -58,7 +59,6 @@ import {
   useRoute,
   useScrollToTop,
 } from "@react-navigation/native";
-import { storageService } from "services/storage";
 import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
@@ -67,13 +67,17 @@ import CompleteionModal from "../components/CompletionModal";
 import { RenderTabs } from "./components/RenderTabs";
 import EmptyStateComponent from "../HomeScreen/components/EmptyImpactCard";
 import LargePrimaryButton from "components/LargePrimaryButton";
-import BottomSheet, { BottomSheetScrollView, BottomSheetBackdrop } from "@gorhom/bottom-sheet";
+import BottomSheet, {
+  BottomSheetScrollView,
+  BottomSheetBackdrop,
+} from "@gorhom/bottom-sheet";
 import useScreenHeight from "components/UserscreenHeight";
 import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 import { TooltipOveraly } from "components/TrackTooltip";
 import { TooltipStep } from "types/tooltip";
 import { useNavigation } from "@react-navigation/native";
 import { AppsFlyer } from "constants/AppsFlyer";
+import ActivityLoader from "components/ActivityLoader";
 
 const TrackingHomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -100,12 +104,14 @@ const TrackingHomeScreen: React.FC = () => {
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
   const [buttomSheetIndex, setButtomSheetIndex] = useState(-1);
-  
+
   useScrollToTop(scrollRef);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [createCompostUserAction]  = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [updateCompostUserAction]=useMutation(COMPLETE_COMPOST_USER_ACTION);
-  const [updatePLantAndTransitUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction] = useMutation(COMPLETE_COMPOST_USER_ACTION);
+  const [updatePLantAndTransitUserAction] = useMutation(
+    UPDATE_COMPOST_USER_ACTION
+  );
   const { impacts } = useImpacts();
   const [filteredData, setFilteredData] = useState([]);
   const [PlantBaseModal, setPlantBaseModal] = useState(false);
@@ -119,7 +125,8 @@ const TrackingHomeScreen: React.FC = () => {
   const [PlantBasedData, setPlantBasedData] = useState<any>(null);
   const [TransitData, setTransitData] = useState<any>(null);
 
-  const { updateSprouts, fetchStreak, incrementStreak,sproutsCount } = useSprouts();
+  const { updateSprouts, fetchStreak, incrementStreak, sproutsCount } =
+    useSprouts();
   const {
     currentNeighborhood,
     totalActionWeeks,
@@ -345,10 +352,10 @@ const TrackingHomeScreen: React.FC = () => {
     setSelectedItem(itemId);
     scrollToItem(itemId);
   };
-  const handleImpact=(itemId: any)=>{
+  const handleImpact = (itemId: any) => {
     setSelectedItem(itemId);
     scrollToItem(itemId);
-  }
+  };
   const scrollToItem = (itemIndex: number) => {
     const ITEM_WIDTH = Dimensions.get("window").width / 3;
     if (scrollTabsRef.current) {
@@ -357,13 +364,15 @@ const TrackingHomeScreen: React.FC = () => {
     }
   };
   const Logged_climate_action_Analytic = (item: any, value: any) => {
-    const rewardAmount = item?.rewardAmount ? parseInt(item.rewardAmount, 10) : 0;
+    const rewardAmount = item?.rewardAmount
+      ? parseInt(item.rewardAmount, 10)
+      : 0;
     const eventName = "logged_climate_action";
     const eventValues = {
       action_name: item?.name || "",
       recurring: item?.isRecurring,
-      action_reward_amount:item?.rewardAmount,
-      user_sprout_count:sproutsCount+rewardAmount,
+      action_reward_amount: item?.rewardAmount,
+      user_sprout_count: sproutsCount + rewardAmount,
       yes_or_no: value,
       weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
     };
@@ -373,10 +382,10 @@ const TrackingHomeScreen: React.FC = () => {
       userId: loggedInUserId,
     });
     analyticsService.setCioUserProfile(loggedInUserId, {
-      user_sprout_count:sproutsCount+rewardAmount,
+      user_sprout_count: sproutsCount + rewardAmount,
     });
     analyticsService.setMixpanelUserProfile({
-      user_sprout_count:sproutsCount+rewardAmount,
+      user_sprout_count: sproutsCount + rewardAmount,
     });
     AppsFlyer(`af_${eventName}`, {
       ...eventValues,
@@ -500,7 +509,7 @@ const TrackingHomeScreen: React.FC = () => {
           userId: loggedInUserId,
           actionId: item?.id,
         },
-        client:apiClient2,
+        client: apiClient2,
       }).then((res) => {
         PlantBasedId = res?.data?.upsertUserActionAndActionItem?.id;
       });
@@ -509,9 +518,9 @@ const TrackingHomeScreen: React.FC = () => {
       variables: {
         userActionId: UserAction?.id || PlantBasedId,
         actionCompleteDate: dateIs,
-        complete:true,
+        complete: true,
       },
-      client:apiClient2
+      client: apiClient2,
     });
     callActions();
     updateSprouts();
@@ -524,19 +533,19 @@ const TrackingHomeScreen: React.FC = () => {
   const handleCompostedAction = async (item: any) => {
     setCompostData(item);
     setCompostLoading(true);
-    
-    if (item?.onBoardingCompleted===true) {
-      let UserAction=null;
+
+    if (item?.onBoardingCompleted === true) {
+      let UserAction = null;
       item?.userActions?.map((data: any) => {
         if (data?.complete === false) {
           UserAction = data;
         }
       });
       Logged_climate_action_Analytic(item, "yes");
-      await createAndUpdateCompostAction(UserAction,item);
+      await createAndUpdateCompostAction(UserAction, item);
       setMeTabModal(true);
       getUserNeighborhoodData();
-      handleImpact(0);  
+      handleImpact(0);
       updateImpact();
       callActions();
     } else {
@@ -593,29 +602,29 @@ const TrackingHomeScreen: React.FC = () => {
     }
   }, []);
 
-  const createAndUpdateCompostAction = async (UserAction:any,item:any) => {
-    let UserActionId=null;
+  const createAndUpdateCompostAction = async (UserAction: any, item: any) => {
+    let UserActionId = null;
     if (UserAction === null) {
-       await createCompostUserAction({
+      await createCompostUserAction({
         variables: {
           trackId: item?.trackId,
           userId: loggedInUserId,
           actionId: item?.id,
         },
-        client:apiClient2
+        client: apiClient2,
       }).then((res) => {
         UserActionId = res?.data?.upsertUserActionAndActionItem?.id;
       });
     }
     let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      await updateCompostUserAction({
-        variables: {
-          userActionId: UserAction?.id || UserActionId,
-          actionCompleteDate: dateIs,
-          complete:true,
-        },
-        client:apiClient2
-      });
+    await updateCompostUserAction({
+      variables: {
+        userActionId: UserAction?.id || UserActionId,
+        actionCompleteDate: dateIs,
+        complete: true,
+      },
+      client: apiClient2,
+    });
     updateSprouts();
     incrementStreak();
     getUserImpacts();
@@ -749,149 +758,138 @@ const TrackingHomeScreen: React.FC = () => {
   }, []);
 
   const snapPoints = useMemo(() => {
-      return ["35%", "50%", "70%"];
+    return ["35%", "50%", "70%"];
   }, [isScreenHeightLessThan700]);
 
   const renderBackdrop = useCallback(
-		(props) => (
-			<BottomSheetBackdrop
-				{...props}
-				disappearsOnIndex={1}
-				appearsOnIndex={2}
-			/>
-		),
-		[]
-	);
+    (props) => (
+      <BottomSheetBackdrop
+        {...props}
+        disappearsOnIndex={1}
+        appearsOnIndex={2}
+      />
+    ),
+    []
+  );
   return (
     <View style={styles.main_container_CompostHome}>
-      {!showTrackingTooltip && (loading || compostLoading ) ? (
-        <ActivityIndicator
-          color={Colors.boldGreenGround}
-          size="small"
-          style={{ flex: 1 }}
-        />
-      ) : (
-        <View style={{ flex: 1 }}>
-          <ScrollView
-            style={[styles.mainScrollView]}
-            showsVerticalScrollIndicator={false}
-            ref={scrollRef}
-            bounces={false}
+      <View style={{ flex: 1 }}>
+        <ScrollView
+          style={[styles.mainScrollView]}
+          showsVerticalScrollIndicator={false}
+          ref={scrollRef}
+          bounces={false}
+        >
+          <TrackImageComponent
+            ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
+            onInfoPress={() => {
+              navigation.navigate("Reward");
+            }}
+            ImageBody={LanguageTranslation(
+              "REWARDS_PRIZE_DESCRIPTION",
+              language
+            )}
+            imageURL={require("../../../assets/images/TrackImage.png")}
+            description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+            filterdata={filteredData}
+            compostCount={compostCount?.getCurrentActionWeek?.length}
+            headerTextStyle={[
+              isScreenHeightLessThan700
+                ? styles.featuredforsmallDevice
+                : styles.featured,
+            ]}
+          />
+          <View
+            style={[
+              {
+                paddingHorizontal: 15,
+                paddingTop: 28,
+                paddingBottom: 10,
+                backgroundColor: Colors.white,
+              },
+              {
+                zIndex:
+                  showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
+                    ? 2
+                    : 0,
+              },
+            ]}
           >
-            <TrackImageComponent
-              ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
-              onInfoPress={() => {
-                navigation.navigate("Reward");
-              }}
-              ImageBody={LanguageTranslation(
-                "REWARDS_PRIZE_DESCRIPTION",
-                language
-              )}
-              imageURL={require("../../../assets/images/TrackImage.png")}
-              description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-              filterdata={filteredData}
-              compostCount={compostCount?.getCurrentActionWeek?.length}
-              headerTextStyle={[
-                isScreenHeightLessThan700
-                  ? styles.featuredforsmallDevice
-                  : styles.featured,
-              ]}
+            <LargePrimaryButton
+              titleText={
+                LanguageTranslation("TRACK_ACTIONS_BUTTON", language) ||
+                "Track Actions"
+              }
+              onPress={openButtomSheet}
             />
-            <View
-              style={[
-                {
-                  paddingHorizontal: 15,
-                  paddingTop: 28,
-                  paddingBottom: 10,
-                  backgroundColor: Colors.white,
-                },
-                {
-                  zIndex:
-                    showTrackingTooltip && tooltipStep === TooltipStep.COMPOST
-                      ? 2
-                      : 0,
-                },
-              ]}
-            >
-              <LargePrimaryButton
-                titleText={
-                  LanguageTranslation("TRACK_ACTIONS_BUTTON", language) ||
-                  "Track Actions"
+          </View>
+          <RenderTabs
+            scrollTabsRef={scrollTabsRef}
+            selectedItem={selectedItem}
+            userNeighborhood={currentNeighborhood}
+            handleItemClick={handleItemClick}
+            neighborhoodText={LanguageTranslation(
+              "HOME_NEIGHBORHOOD_IMPACT",
+              language
+            )}
+            ImpactText={LanguageTranslation("HOME_INDIVIDUAL_IMPACT", language)}
+            LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
+          />
+          <View style={{ marginVertical: 10 }}>
+            {renderSelectedTab(selectedItem)}
+          </View>
+          {showTrackingTooltip && <TooltipOveraly style={{ bottom: 0 }} />}
+        </ScrollView>
+        <BottomSheet
+          index={buttomSheetIndex}
+          ref={bottomSheetRef}
+          snapPoints={snapPoints}
+          enablePanDownToClose={true}
+          enableOverDrag={false}
+          backdropComponent={renderBackdrop}
+        >
+          <BottomSheetScrollView
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+            style={{
+              flex: 1,
+            }}
+          >
+            <View style={{ paddingHorizontal: 20, paddingBottom: 10 }}>
+              <TrackingActions
+                DailyActionData={recurringActions}
+                OnetimeData={nonRecurringActions}
+                TransitLoading={TransitLoading}
+                PlantLoading={PlantBaseLoading}
+                CompostLoading={CompostLoading}
+                DailyAction={LanguageTranslation(
+                  "DAILY_ACTIONS_HEADER",
+                  language
+                )}
+                OneTimeActionText={LanguageTranslation(
+                  "ONE_TIME_ACTIONS_HEADER",
+                  language
+                )}
+                onPressEWasteAction={handleEWasteAction}
+                OnPressOHMAction={handleElectricityAction}
+                onPressCompostAction={handleCompostedAction}
+                OnPressPlantBased={handlePlantBased}
+                OnpressTransitAction={handleTransitAction}
+                PlantBaseActionCompleteion={PlantBaseActionCompleteion}
+                TranitNoCompleteion={TranitNoCompleteion}
+                CompostNoCompleteion={CompostNoCompleteion}
+                handleTransitCompleteion={handleTransitCompleteion}
+                handleCompostCompleteion={handleCompostCompleteion}
+                handlePlantBaseActionCompleteion={
+                  handlePlantBaseActionCompleteion
                 }
-                onPress={openButtomSheet}
+                YesText={LanguageTranslation("YES_CAP", language)}
+                NoText={LanguageTranslation("NO_CAP", language)}
               />
             </View>
-            <RenderTabs
-              scrollTabsRef={scrollTabsRef}
-              selectedItem={selectedItem}
-              userNeighborhood={currentNeighborhood}
-              handleItemClick={handleItemClick}
-              neighborhoodText={LanguageTranslation(
-                "HOME_NEIGHBORHOOD_IMPACT",
-                language
-              )}
-              ImpactText={LanguageTranslation(
-                "HOME_INDIVIDUAL_IMPACT",
-                language
-              )}
-              LAText={LanguageTranslation("HOME_LA_IMPACT", language)}
-            />
-            <View style={{ marginVertical: 10 }}>
-              {renderSelectedTab(selectedItem)}
-            </View>
-            {showTrackingTooltip && <TooltipOveraly style={{ bottom: 0 }} />}
-          </ScrollView>
-          <BottomSheet
-            index={buttomSheetIndex}
-            ref={bottomSheetRef}
-            snapPoints={snapPoints}
-            enablePanDownToClose={true}
-            enableOverDrag={false}
-            backdropComponent={renderBackdrop}
-          >
-            <BottomSheetScrollView
-            bounces={false}
-            showsVerticalScrollIndicator={false}
-              style={{
-                flex: 1,
-              }}
-            >
-              <View style={{ paddingHorizontal: 20 ,paddingBottom:10}}>
-                <TrackingActions
-                  DailyActionData={recurringActions}
-                  OnetimeData={nonRecurringActions}
-                  TransitLoading={TransitLoading}
-                  PlantLoading={PlantBaseLoading}
-                  CompostLoading={CompostLoading}
-                  DailyAction={LanguageTranslation(
-                    "DAILY_ACTIONS_HEADER",
-                    language
-                  )}
-                  OneTimeActionText={LanguageTranslation(
-                    "ONE_TIME_ACTIONS_HEADER",
-                    language
-                  )}
-                  onPressEWasteAction={handleEWasteAction}
-                  OnPressOHMAction={handleElectricityAction}
-                  onPressCompostAction={handleCompostedAction}
-                  OnPressPlantBased={handlePlantBased}
-                  OnpressTransitAction={handleTransitAction}
-                  PlantBaseActionCompleteion={PlantBaseActionCompleteion}
-                  TranitNoCompleteion={TranitNoCompleteion}
-                  CompostNoCompleteion={CompostNoCompleteion}
-                  handleTransitCompleteion={handleTransitCompleteion}
-                  handleCompostCompleteion={handleCompostCompleteion}
-                  handlePlantBaseActionCompleteion={
-                    handlePlantBaseActionCompleteion
-                  }
-                  YesText={LanguageTranslation("YES_CAP", language)}
-                  NoText={LanguageTranslation("NO_CAP", language)}
-                />
-              </View>
-            </BottomSheetScrollView>
-          </BottomSheet>
-        </View>
-      )}
+          </BottomSheetScrollView>
+        </BottomSheet>
+      </View>
       <CompleteionModal
         loggedInUserId={loggedInUserId}
         meTabModal={meTabModal}
@@ -915,6 +913,9 @@ const TrackingHomeScreen: React.FC = () => {
         homeScreen={true}
         setNotificationModal={setNotificationModal}
       />
+      {!showTrackingTooltip && (loading || compostLoading) && (
+        <ActivityLoader />
+      )}
     </View>
   );
 };
