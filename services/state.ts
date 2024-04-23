@@ -23,20 +23,23 @@ export const OhmConnectCompletion = atom({
   key: "OhmConnect",
   default: false,
 });
-export const trackingState = atom<{
-  mvpTrackId: string;
-  eWasteActionId?: string;
-  eWasteUserActionid?: string;
-  eWasteUserActionExists?: boolean;
-  eWasteUserAction?: any;
-  OhmConnectActionId?: string;
-  OhmConnectUserActionid?: string;
-  OhmConnectUserActionExists?: boolean;
-  OhmConnectUserAction?: any;
-  compostUserAction?: any;
-  mvpCompostAction?: any;
-  mvpTrackExists?: any;
-} | undefined>({
+export const trackingState = atom<
+  | {
+      mvpTrackId: string;
+      eWasteActionId?: string;
+      eWasteUserActionid?: string;
+      eWasteUserActionExists?: boolean;
+      eWasteUserAction?: any;
+      OhmConnectActionId?: string;
+      OhmConnectUserActionid?: string;
+      OhmConnectUserActionExists?: boolean;
+      OhmConnectUserAction?: any;
+      compostUserAction?: any;
+      mvpCompostAction?: any;
+      mvpTrackExists?: any;
+    }
+  | undefined
+>({
   key: "trackingState",
   default: undefined,
 });
@@ -187,9 +190,25 @@ export const setDefaultTabKey = atom({
   key: "tabKey",
   default: false,
 });
-export const setEnergyBill = atom({
+
+type Action = {
+  userActionItems: (UserAction & { userActionId?: string })[];
+  id?: string;
+};
+
+type EnergyBill = {
+  userActions: Action[];
+  id?: string;
+  name?: string;
+  isRecurring?: boolean;
+  rewardAmount?: number;
+};
+
+export const setEnergyBill = atom<EnergyBill>({
   key: "EnergyBill",
-  default: {},
+  default: {
+    userActions: [],
+  },
 });
 export const setEWaste = atom({
   key: "EWaste",
