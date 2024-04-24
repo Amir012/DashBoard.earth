@@ -3,7 +3,6 @@ export type RootStackParamList = {
   Loading: undefined;
   NiceJob: undefined;
   NiceJobModal: undefined;
-  GreatJobOverlay: undefined;
   OnboardingCityScreen: undefined;
   LAThankYouScreen: undefined;
   YardCongratsScreen: undefined;

@@ -19,7 +19,6 @@ import SendEmailScreen from "screens/Auth/sendEmail";
 import WebViewScreen from "screens/WebViewScreen";
 import ActionScreen from "screens/ActionScreen";
 import AppUpdateScreen from "screens/OnboardingScreens/AppUpdateScreen";
-import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import * as Linking from "expo-linking";
@@ -188,13 +187,6 @@ export const RootNavigator = () => {
           headerShown: false,
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         })}
-      />
-      <Stack.Screen
-        name="GreatJobOverlay"
-        component={GreatJobOverlay}
-        options={{
-          headerShown: false,
-        }}
       />
       <Stack.Screen
         name="OnboardingCityScreen"

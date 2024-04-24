@@ -71,45 +71,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
   },
 
-  // Great Job Overlay
-
-  greatJobOverlay: {
-    paddingHorizontal: 30,
-    marginTop: 30,
-  },
-  greatJobOverlayHeaderTitle: {
-    ...Typography.HeadingMedium,
-    color: Colors.newGroundGreen,
-    textTransform: "none",
-    fontSize: 30,
-    paddingTop: 120,
-    textAlign: "center",
-  },
-  did_You_Know: {
-    ...Typography.HeadingMedium,
-    paddingTop: 60,
-  },
-  ///
-  greatJobOverlayContainer: {
-    flexGrow: 1,
-    marginTop: 90,
-    justifyContent: "center",
-    backgroundColor: Colors.secondrySkyGround,
-  },
-
-  greatJobOverlayContent: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingTop: 15,
-  },
-  greatJobOverlayBottomContent: {
-    width: "100%",
-    alignItems: "center",
-    marginVertical: 30,
-    paddingHorizontal: 25,
-  },
-
   // Nice Job Modal
   niceJobModalContainer: {
     flex: 1,
@@ -269,48 +230,5 @@ export const NiceJobModalMdStyle = StyleSheet.create({
     ...Typography.Bodyregular,
     color: Colors.white,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
-  },
-});
-
-export const GreatJobOverlayMdStyles = StyleSheet.create({
-  heading1: {
-    ...Typography.HeadingSmall,
-    textAlign: "center",
-    color: Colors.primaryGround900,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    // paddingHorizontal: 10,
-    paddingVertical: 10,
-  },
-  heading2: {
-    ...Typography.HeadingSmall,
-    textAlign: "center",
-    color: Colors.primaryGround900,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    // paddingHorizontal: 10,
-    paddingVertical: 10,
-  },
-  heading3: {
-    fontSize: 20,
-    // paddingHorizontal: 30,
-    paddingVertical: 10,
-    fontWeight: "bold",
-    color: Colors.primaryGround900,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-  },
-  list_item: {
-    color: "black",
-    paddingVertical: 10,
-  },
-  bullet_list: {
-    marginVertical: 10,
-  },
-  body: {
-    ...Typography.Bodyregular,
-    // paddingHorizontal: 30,
-    color: Colors.primaryGround900,
-    marginBottom: 0,
   },
 });
