@@ -11,7 +11,6 @@ import {
   TransitionPresets,
 } from "@react-navigation/stack";
 import { analyticsService } from "services/analytics";
-import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
 import SignUpScreen from "screens/Auth/SignUp";
 import SignInScreen from "screens/Auth/SignIn";
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
@@ -209,13 +208,6 @@ export const RootNavigator = () => {
         component={PhotoUploadSuccessScreen}
         options={{
           gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="PhotoUpload"
-        component={PhotoUploadScreen}
-        options={{
           headerShown: false,
         }}
       />

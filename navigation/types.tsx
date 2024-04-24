@@ -20,13 +20,6 @@ export type RootStackParamList = {
     trackId: string;
   };
   PhotoUploadSuccessScreen: undefined;
-  PhotoUpload: {
-    selectMatureTree: any;
-    stepDataObject: any;
-    paramValues: any;
-    simplePhotoUplloading: boolean;
-    from: any;
-  };
   UpdateUserLocation: undefined;
   ResubmitScreen: undefined;
   SendEmail: undefined;
