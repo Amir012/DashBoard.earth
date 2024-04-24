@@ -66,17 +66,14 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       from: route?.params?.from,
     };
     photoUploadParam(paramsValues);
-    if (route?.params?.userLocationSetup) {
-      navigation.navigate("PhotoLocationUpdate", { paramValues });
-    } else {
-      navigation.navigate("PhotoUpload", {
-        selectMatureTree: selectMatureTreeValue,
-        stepDataObject,
-        paramValues,
-        simplePhotoUplloading,
-        from: route?.params?.from,
-      });
-    }
+
+    navigation.navigate("PhotoUpload", {
+      selectMatureTree: selectMatureTreeValue,
+      stepDataObject,
+      paramValues,
+      simplePhotoUplloading,
+      from: route?.params?.from,
+    });
   };
 
   const backNavigation = () => {
