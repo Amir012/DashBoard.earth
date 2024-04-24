@@ -367,13 +367,6 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="TreeActionScreen"
-        component={ActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="ImageUploadScreen"
         component={ImageUploadScreen}
         options={{

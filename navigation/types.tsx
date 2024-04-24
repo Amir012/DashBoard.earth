@@ -57,7 +57,6 @@ export type RootStackParamList = {
     from: string;
     userLocationSetup: any;
   };
-  TreeActionScreen: { id: string; goal?: string; fromMap?: boolean };
   ImageUploadScreen: undefined;
   SignUp: {
     alreadyAccount: boolean;
