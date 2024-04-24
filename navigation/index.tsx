@@ -34,7 +34,6 @@ import FormDownload from "screens/Profile/FormDownload";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
-import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
 import FormActionScreen from "screens/FormActionScreen";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
@@ -197,13 +196,6 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="SignIn"
         component={SignInScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ResubmitScreen"
-        component={ResubmitScreen}
         options={{
           headerShown: false,
         }}

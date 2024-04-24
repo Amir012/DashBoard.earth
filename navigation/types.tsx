@@ -19,7 +19,6 @@ export type RootStackParamList = {
     urlLink: string;
     trackId: string;
   };
-  ResubmitScreen: undefined;
   SendEmail: undefined;
   ForgotPassword: undefined;
   SignUpSocialScreen: undefined;
