@@ -25,7 +25,6 @@ export type RootStackParamList = {
   };
   RegisterSuccessScreen: undefined;
   PhotoUploadSuccessScreen: undefined;
-  GardenRegisterScreen: undefined;
   PhotoUpload: {
     selectMatureTree: any;
     stepDataObject: any;

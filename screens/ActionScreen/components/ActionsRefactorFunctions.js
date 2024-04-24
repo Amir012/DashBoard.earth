@@ -331,31 +331,6 @@ export const HandlePressStep = async (
       urlLink: url,
       from,
     });
-  } else if (
-    ["create-a-tree", "object-creation"].includes(step?.itemType?.slug)
-  ) {
-    if (step?.itemType?.slug === "create-a-tree") {
-      navigation.navigate("GardenRegisterScreen", {
-        stepData: step,
-        id: SelectedUserActionItem?.id,
-        actionId: id,
-        link: tagLink,
-        urlLink: url,
-        trackId,
-        from,
-      });
-    } else {
-      const paramValues = {
-        stepData: step,
-        id: SelectedUserActionItem?.id,
-        actionId: id,
-        trackId,
-        userActionList,
-        from,
-      };
-      photoUploadParam(paramValues);
-      navigation.navigate("GardenRegisterScreen", { stepData: step });
-    }
   } else {
     if (
       step?.itemType?.name === "Verification Photo Upload" ||
