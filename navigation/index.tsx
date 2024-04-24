@@ -47,7 +47,6 @@ import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
-import CompostLogScreen from "screens/ImpactScreens/CompostLogScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
@@ -472,13 +471,6 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="ImageUploadScreen"
         component={ImageUploadScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="CompostLogScreen"
-        component={CompostLogScreen}
         options={{
           headerShown: false,
         }}

@@ -76,7 +76,6 @@ export type RootStackParamList = {
   DefaultCongratsScreen: undefined;
   TreeActionScreen: { id: string; goal?: string; fromMap?: boolean };
   ImageUploadScreen: undefined;
-  CompostLogScreen: undefined;
   SignUp: {
     alreadyAccount: boolean;
     data: {
