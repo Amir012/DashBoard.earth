@@ -7,7 +7,6 @@ import { ActionsTabParamList } from "./types";
 import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
 import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import CompostMoreInfo from "screens/ImpactScreens/CompostMoreInfo";
-import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import ActionFirstScreen from "screens/Action/ActionFirstScreen";
 
@@ -32,14 +31,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
         options={() => ({
           headerShown: false,
         })}
-      />
-      <ActionsStack.Screen
-        name="DefaultCongratsScreen"
-        component={DefaultCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
       />
       <ActionsStack.Screen
         name="GreatJobOverlay"

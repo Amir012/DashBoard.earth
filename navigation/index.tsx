@@ -45,7 +45,6 @@ import FormActionScreen from "screens/FormActionScreen";
 import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
 import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
-import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
@@ -448,14 +447,6 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="DetailPhotoUpload"
         component={DetailPhotoUpload}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="DefaultCongratsScreen"
-        component={DefaultCongratsScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,

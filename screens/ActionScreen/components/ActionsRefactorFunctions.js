@@ -521,50 +521,6 @@ export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
   });
 };
 
-export const NavigationHandler = async (
-  completeStepData,
-  userAction,
-  navigation,
-  data,
-  impactData,
-  trackId,
-  fromYouTab
-) => {
-  const navigateToYou = completeStepData?.find(
-    (step) => step?.itemType?.slug === "action-congratulation-impact"
-  );
-  if (
-    impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
-      0 &&
-    navigateToYou
-  ) {
-    navigation.replace("NiceJob", {
-      impact: impactData,
-      navigateToYou,
-      trackId: trackId,
-    });
-  } else if (data?.action?.localeStrings?.completionRichText !== null) {
-    navigation.replace("GreatJobOverlay", {
-      actionData: data?.action,
-      trackId: trackId,
-    });
-  } else if (
-    data?.action?.actionItems?.nodes[0]?.itemType?.slug ===
-    "impact-input-numeric"
-  ) {
-    navigation.replace("NiceJob", {
-      userAction,
-      impact: impactData,
-      navigateToYou,
-      trackId: trackId,
-    });
-  } else {
-    navigation.replace("DefaultCongratsScreen", {
-      trackId: trackId,
-    });
-  }
-};
-
 export const AnalyticsOnCompletionOfAction = (
   data,
   userActionIdIs,
