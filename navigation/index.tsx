@@ -40,8 +40,6 @@ import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
 import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
 import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
-import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
-import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
@@ -172,21 +170,6 @@ export const RootNavigator = () => {
           headerShown: false,
           cardStyleInterpolator: CardStyleInterpolators.forNoAnimation,
         }}
-      />
-      <Stack.Screen
-        name="NiceJob"
-        component={NiceJobCongrats}
-        options={() => ({
-          headerShown: false,
-        })}
-      />
-      <Stack.Screen
-        name="NiceJobModal"
-        component={NiceJobModal}
-        options={() => ({
-          headerShown: false,
-          cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
-        })}
       />
       <Stack.Screen
         name="OnboardingCityScreen"

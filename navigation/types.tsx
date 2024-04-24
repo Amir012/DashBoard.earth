@@ -1,8 +1,6 @@
 export type RootStackParamList = {
   AppAutoUpdateScreen: undefined;
   Loading: undefined;
-  NiceJob: undefined;
-  NiceJobModal: undefined;
   OnboardingCityScreen: undefined;
   LAThankYouScreen: undefined;
   YardCongratsScreen: undefined;

@@ -4,8 +4,6 @@ import {
   CardStyleInterpolators,
 } from "@react-navigation/stack";
 import { ActionsTabParamList } from "./types";
-import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
-import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import CompostMoreInfo from "screens/ImpactScreens/CompostMoreInfo";
 import ActionFirstScreen from "screens/Action/ActionFirstScreen";
 
@@ -25,27 +23,12 @@ function ActionsNavigator({ navigation, route, ...others }) {
         options={{}}
       />
       <ActionsStack.Screen
-        name="NiceJob"
-        component={NiceJobCongrats}
-        options={() => ({
-          headerShown: false,
-        })}
-      />
-      <ActionsStack.Screen
         name="CompostMoreInfo"
         component={CompostMoreInfo}
         options={{
           headerShown: false,
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         }}
-      />
-      <ActionsStack.Screen
-        name="NiceJobModal"
-        component={NiceJobModal}
-        options={() => ({
-          headerShown: false,
-          cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
-        })}
       />
     </ActionsStack.Navigator>
   );
