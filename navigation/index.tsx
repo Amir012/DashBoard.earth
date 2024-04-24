@@ -36,7 +36,6 @@ import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
 import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
 import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
-import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
@@ -200,14 +199,6 @@ export const RootNavigator = () => {
         name="SignIn"
         component={SignInScreen}
         options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="PhotoUploadSuccessScreen"
-        component={PhotoUploadSuccessScreen}
-        options={{
-          gestureEnabled: false,
           headerShown: false,
         }}
       />
