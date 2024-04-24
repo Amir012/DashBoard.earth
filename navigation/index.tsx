@@ -40,7 +40,6 @@ import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
-import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
@@ -301,15 +300,6 @@ export const RootNavigator = () => {
           animationEnabled: false,
         }}
       />
-      <Stack.Screen
-        name="PledgeShareScreen"
-        component={PledgeShareScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-
       <Stack.Screen
         name="Onboarding1"
         component={OnboardingFirstScreen}

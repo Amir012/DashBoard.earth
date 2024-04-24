@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -8,7 +8,7 @@ import {
   Dimensions,
   Platform,
 } from "react-native";
-import { mdStyles, styles } from "./styles";
+import { styles } from "./styles";
 import BackBold from "assets/svg/BackBold.svg";
 import { default as ProgressImage } from "react-native-image-progress";
 import Colors from "constants/Colors";
@@ -41,8 +41,7 @@ interface Props {
 
 const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   const { Segment } = useSegment();
-  const { stepData, data, userActionId, imageURlIS, url, trackName } =
-    route?.params;
+  const { stepData, data, url } = route?.params;
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
@@ -76,14 +75,6 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
       data?.action,
       stepData
     );
-    navigation.navigate("PledgeShareScreen", {
-      trackName,
-      stepData,
-      data,
-      imageURlIS,
-      userActionId,
-      url,
-    });
     setLoading(false);
   };
 
@@ -100,17 +91,19 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
     });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "action_item_shared",
-      data: {
-        action_name: data?.action?.name,
-        action_title: data?.action?.localeStrings?.title,
-        action_item_type: stepData?.itemType?.name,
-        action_item_title: stepData?.name,
-        track_name: data?.track?.name,
-        track_owner: data?.track?.owner?.displayName,
-      },
-    });
+    if (loggedInUserId) {
+      Segment?.cio?.track(loggedInUserId, {
+        name: "action_item_shared",
+        data: {
+          action_name: data?.action?.name,
+          action_title: data?.action?.localeStrings?.title,
+          action_item_type: stepData?.itemType?.name,
+          action_item_title: stepData?.name,
+          track_name: data?.track?.name,
+          track_owner: data?.track?.owner?.displayName,
+        },
+      });
+    }
   };
   const handlePledgeScreen = async () => {
     handleAnalytics();
@@ -180,6 +173,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
           <View style={[styles.markDownView]}>
             <MarkDown
               description={stepData?.localeStrings?.richDescription ?? ""}
+              CustomStyle={undefined}
             />
           </View>
         </View>
