@@ -71,43 +71,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
   },
 
-  // Nice Job Modal
-  niceJobModalContainer: {
-    flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  niceJobModalContainerRadius: {
-    padding: 26,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
-    flex: 1,
-    backgroundColor: Colors.boldGreenGround,
-  },
-  niceJobModalTitle: {
-    ...Typography.Label,
-    color: Colors.white,
-    textAlign: "center",
-    width: "85%",
-    paddingLeft: 40,
-    textTransform: "uppercase",
-  },
-  niceJobModalImpact: {
-    ...Typography.HeadingMedium,
-    color: Colors.mainlyGreen,
-    paddingLeft: 26,
-    marginTop: 50,
-    marginBottom: 20,
-  },
-  niceJobModalMaybeLater: {
-    alignSelf: "center",
-    paddingHorizontal: 15,
-  },
-  niceJobModalArrowDown: {
-    flexDirection: "row",
-    marginBottom: 10,
-    justifyContent: "space-between",
-  },
-
   // Nice Job Quantitative
   qunatitativeContainer: {
     backgroundColor: Colors.warmNeutralGround,
@@ -170,65 +133,5 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 5,
     color: Colors.primaryGround900,
     textTransform: "none",
-  },
-});
-
-export const NiceJobQuantitativeMdStyles = StyleSheet.create({
-  heading2: {
-    fontSize: 15,
-    fontWeight: "bold",
-    textTransform: "uppercase",
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
-  heading3: {
-    fontSize: 13,
-    fontWeight: "bold",
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
-  list_item: {
-    color: "white",
-  },
-  text: {
-    ...Typography.HeadingMedium,
-    color: Colors.primaryGround900,
-    paddingHorizontal: 35,
-    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
-  },
-});
-
-export const NiceJobModalMdStyle = StyleSheet.create({
-  heading2: {
-    ...Typography.HeadingSmall,
-    textTransform: "uppercase",
-    color: Colors.white,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
-  checkbox: {
-    paddingBottom: 20,
-    paddingHorizontal: 30,
-  },
-  heading3: {
-    fontSize: 13,
-    fontWeight: "bold",
-    color: Colors.waterGreen,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
-  list_item: {
-    color: "white",
-  },
-  text: {
-    ...Typography.Bodyregular,
-    color: Colors.white,
-    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
   },
 });
