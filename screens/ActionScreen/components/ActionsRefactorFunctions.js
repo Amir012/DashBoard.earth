@@ -67,7 +67,6 @@ export const HandlePressSave = async (
   actionId,
   trackId
 ) => {
-  const { Segment } = useSegment();
   if (userActionSaveId !== null) {
     await deleteSave({
       refetchQueries: [
@@ -236,7 +235,7 @@ export const UserActionItemId = (data) => {
   let result;
   data?.action?.actionItems?.nodes.map((notification) => {
     if (notification?.itemType?.name === "notification request") {
-      result = data?.userAction?.userActionItems?.nodes.find((item, i) => {
+      result = data?.userAction?.userActionItems?.nodes.find((item) => {
         if (item.actionItemId == notification.id) {
           return item;
         }
@@ -247,15 +246,11 @@ export const UserActionItemId = (data) => {
 };
 
 export const HandlePressStep = async (
-  completeStepData,
-  getLocationForBounds,
   navigation,
   step,
   userActionList,
   data,
   id,
-  ownerId,
-  impactData,
   trackId,
   photoUploadParam,
   questionsData,
@@ -359,18 +354,11 @@ export const HandlePressStep = async (
         step?.itemType?.slug === "verification-photo-upload-event" ||
         step?.itemType?.slug === "verification-photo-location"
       ) {
-        if (
-          step?.itemType?.slug === "verification-photo-upload-home" &&
-          getLocationForBounds === null
-        ) {
-          navigation.navigate("UpdateUserLocation", { paramValues });
-        } else {
-          navigation.navigate("DetailPhotoUpload", {
-            paramValues,
-            userLocationSetup: true,
-            from,
-          });
-        }
+        navigation.navigate("DetailPhotoUpload", {
+          paramValues,
+          userLocationSetup: true,
+          from,
+        });
       } else {
         navigation.navigate("DetailPhotoUpload", { paramValues, from });
       }

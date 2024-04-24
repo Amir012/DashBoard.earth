@@ -34,7 +34,6 @@ import FormDownload from "screens/Profile/FormDownload";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
-import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
 import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
 import FormActionScreen from "screens/FormActionScreen";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
@@ -203,20 +202,12 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="UpdateUserLocation"
-        component={UpdateUserLocation}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="ResubmitScreen"
         component={ResubmitScreen}
         options={{
           headerShown: false,
         }}
       />
-
       <Stack.Screen
         name="SendEmail"
         component={SendEmailScreen}
