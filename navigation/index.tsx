@@ -33,7 +33,6 @@ import OnboardingScreenFirst from "screens/OnboardingScreens/Old/OnboardingScree
 import OnboardingScreenSecond from "screens/OnboardingScreens/Old/OnboardingScreenSecond";
 import FormDownload from "screens/Profile/FormDownload";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
-import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
 import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
@@ -198,19 +197,10 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-
       <Stack.Screen
         name="SignIn"
         component={SignInScreen}
         options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="RegisterSuccessScreen"
-        component={RegisterSuccessScreen}
-        options={{
-          gestureEnabled: false,
           headerShown: false,
         }}
       />

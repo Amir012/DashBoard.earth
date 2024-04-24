@@ -19,7 +19,6 @@ export type RootStackParamList = {
     urlLink: string;
     trackId: string;
   };
-  RegisterSuccessScreen: undefined;
   PhotoUploadSuccessScreen: undefined;
   PhotoUpload: {
     selectMatureTree: any;

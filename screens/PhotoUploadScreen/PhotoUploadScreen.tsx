@@ -379,12 +379,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                   objectId: treeIdIs,
                 });
               }
-            } else {
-              navigation.replace("RegisterSuccessScreen", {
-                id: actionId,
-                data: response,
-                objectName: treeName,
-              });
             }
           } else {
             if (fromYouTab) {
@@ -457,12 +451,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 }
                 navigation.navigate("ActionScreen", { id: actionId });
               }
-            } else {
-              navigation.replace("RegisterSuccessScreen", {
-                id: actionId,
-                data: response,
-                objectName: treeName,
-              });
             }
           } else {
             if (fromYouTab) {
