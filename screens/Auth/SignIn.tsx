@@ -745,11 +745,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [loginResponseSimple, socialLoginResponse]);
 
   const handleBakc = () => {
-    if (route?.params?.backIcon) {
-      navigation.pop();
-    } else {
-      navigation.replace("AnonymousLogin");
-    }
+    navigation.pop();
   };
 
   return (
