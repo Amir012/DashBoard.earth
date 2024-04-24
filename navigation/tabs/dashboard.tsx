@@ -11,7 +11,6 @@ import UserSettingScreen from "screens/userSettingScreen/UserSettingScreen";
 import ResetPasswordScreen from "screens/userSettingScreen/ResetPasswordScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import ActionScreen from "screens/ActionScreen";
-import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
@@ -81,14 +80,6 @@ const DashboardNavigator = () => {
         options={{
           headerShown: false,
           // gestureEnabled: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="DefaultCongratsScreen"
-        component={DefaultCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
         }}
       />
       <DashboardStack.Screen
