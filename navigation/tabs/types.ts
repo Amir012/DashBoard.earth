@@ -25,7 +25,6 @@ export type DashboardTabParamList = {
   PathPreviewScreenTab: undefined;
   AccountDeletionScreen: undefined;
   DeleteQueryScreen: undefined;
-  GreatJobOverlay: undefined;
   ActionScreenNew: { id: string; goal: string; fromMap?: boolean };
 };
 
