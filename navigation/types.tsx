@@ -3,7 +3,6 @@ export type RootStackParamList = {
   Loading: undefined;
   OnboardingCityScreen: undefined;
   LAThankYouScreen: undefined;
-  YardCongratsScreen: undefined;
   NeighborhoodScreen: undefined;
   FormActionScreen: undefined;
   SignIn: {

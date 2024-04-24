@@ -50,7 +50,6 @@ import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
-import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Tracking/welcome";
@@ -182,14 +181,6 @@ export const RootNavigator = () => {
         name="LAThankYouScreen"
         component={LAThankYouScreen}
         options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="YardCongratsScreen"
-        component={YardCongratsScreen}
-        options={{
-          gestureEnabled: false,
           headerShown: false,
         }}
       />
