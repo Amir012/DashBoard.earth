@@ -33,9 +33,7 @@ export type RootStackParamList = {
     simplePhotoUplloading: boolean;
     from: any;
   };
-  PhotoLocationUpdate: { paramValues: any };
   UpdateUserLocation: undefined;
-  ActionLocationNeededScreen: undefined;
   ResubmitScreen: undefined;
   SendEmail: undefined;
   ForgotPassword: undefined;

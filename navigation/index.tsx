@@ -40,12 +40,10 @@ import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
 import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
 import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
-import ActionLocationNeededScreen from "screens/PhotoUploadScreen/ActionLocationNeededScreen";
 import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
 import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
 import NiceJobModal from "screens/defaultScreen/niceJobModal";
-import PhotoLocationUpdate from "screens/PhotoUploadScreen/PhotoLocationUpdate";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
@@ -277,22 +275,8 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PhotoLocationUpdate"
-        component={PhotoLocationUpdate}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="UpdateUserLocation"
         component={UpdateUserLocation}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ActionLocationNeededScreen"
-        component={ActionLocationNeededScreen}
         options={{
           headerShown: false,
         }}
