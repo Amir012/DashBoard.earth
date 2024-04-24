@@ -38,7 +38,6 @@ export type RootStackParamList = {
   SendEmail: undefined;
   ForgotPassword: undefined;
   SignUpSocialScreen: undefined;
-  AnonymousLogin: undefined;
   OnboardingScreen1: undefined;
   BetaWelcomeScreen: undefined;
   SignUpBeta: undefined;

@@ -57,7 +57,6 @@ import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScre
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
-import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Tracking/welcome";
@@ -306,13 +305,6 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="SignUpSocialScreen"
         component={SignUpSocialScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="AnonymousLogin"
-        component={AnonymousLogin}
         options={{
           headerShown: false,
         }}
