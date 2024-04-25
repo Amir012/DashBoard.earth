@@ -10,8 +10,6 @@ import Colors from "constants/Colors";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { ActivityIndicator } from "react-native-paper";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { storageService } from "services/storage";
 import { GET_COMPOST_TRACK_LIST } from "modules/Actions";
 
 interface Props {
@@ -32,29 +30,32 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
     fetchPolicy: "network-only",
   });
 
-  const [getCompletedUserAction, { data }] = useLazyQuery(COMPLETED_USER_ACTION, {
-    fetchPolicy: "network-only",
-  });
-  useEffect(()=>{
-    if(compostTrack){
-      CompleteAction()
+  const [getCompletedUserAction, { data }] = useLazyQuery(
+    COMPLETED_USER_ACTION,
+    {
+      fetchPolicy: "network-only",
     }
-  },[compostTrack])
+  );
+  useEffect(() => {
+    if (compostTrack) {
+      CompleteAction();
+    }
+  }, [compostTrack]);
 
-  const CompleteAction=async()=>{
-      getCompletedUserAction({
-        variables: {
-          first: 200,
-          userId: loggedInUserId,
-          trackId: {"equalTo": compostTrack?.tracks?.nodes[0]?.id}
-        },
-      });
-  }
-  useEffect(()=>{
-    if(data){
-      setLoading(false)
+  const CompleteAction = async () => {
+    getCompletedUserAction({
+      variables: {
+        first: 200,
+        userId: loggedInUserId,
+        trackId: { equalTo: compostTrack?.tracks?.nodes[0]?.id },
+      },
+    });
+  };
+  useEffect(() => {
+    if (data) {
+      setLoading(false);
     }
-  },[data])
+  }, [data]);
   const items = useMemo(() => {
     if (!data) return null;
     return data?.user?.userActions?.nodes;
@@ -70,7 +71,7 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
     trackId: string
   ) => {
     setFromYouTab(true);
-    navigation.navigate("TreeActionScreen", {
+    navigation.navigate("ActionScreenNew", {
       objectId,
       trackId,
       Saved: true,

@@ -10,7 +10,7 @@ import { useSegment } from "../../../hooks/useSegment";
 import PhotoUpload from "assets/svg/photo-upload.svg";
 import { ActivityIndicator } from "react-native-paper";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { FromYouTab, LoggedInUserId, PhotoUploadParams } from "services/state";
+import { LoggedInUserId, PhotoUploadParams } from "services/state";
 
 import { RootStackParamList } from "navigation/types";
 import { StackScreenProps } from "@react-navigation/stack";
@@ -20,9 +20,6 @@ type Props = StackScreenProps<RootStackParamList, "DetailPhotoUpload">;
 const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   const paramValues = useRecoilValue(PhotoUploadParams);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
-  const { simplePhotoUplloading, stepDataObject } = route?.params;
-  const selectMatureTreeValue = route?.params?.selectMatureTree;
-  const fromYouTab = useRecoilValue(FromYouTab);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const {
     stepData,
@@ -66,26 +63,14 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       from: route?.params?.from,
     };
     photoUploadParam(paramsValues);
-
-    navigation.navigate("PhotoUpload", {
-      selectMatureTree: selectMatureTreeValue,
-      stepDataObject,
-      paramValues,
-      simplePhotoUplloading,
-      from: route?.params?.from,
-    });
   };
 
   const backNavigation = () => {
     if (route?.params?.userLocationSetup) {
-      if (fromYouTab) {
-        navigation.navigate("TreeActionScreen", { id: actionId });
-      } else {
-        navigation.navigate("ActionScreenNew", {
-          id: actionId,
-          from: route?.params?.from,
-        });
-      }
+      navigation.navigate("ActionScreenNew", {
+        id: actionId,
+        from: route?.params?.from,
+      });
     } else {
       navigation.goBack();
     }

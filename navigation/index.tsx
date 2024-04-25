@@ -11,7 +11,6 @@ import {
   TransitionPresets,
 } from "@react-navigation/stack";
 import { analyticsService } from "services/analytics";
-import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
 import SignUpScreen from "screens/Auth/SignUp";
 import SignInScreen from "screens/Auth/SignIn";
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
@@ -33,24 +32,18 @@ import OnboardingScreenFirst from "screens/OnboardingScreens/Old/OnboardingScree
 import OnboardingScreenSecond from "screens/OnboardingScreens/Old/OnboardingScreenSecond";
 import FormDownload from "screens/Profile/FormDownload";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
-import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
-import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
-import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
-import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
-import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
-import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Tracking/welcome";
@@ -186,14 +179,6 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="YardCongratsScreen"
-        component={YardCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="NeighborhoodScreen"
         component={NeighborhoodScreen}
         options={{
@@ -207,7 +192,6 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-
       <Stack.Screen
         name="SignIn"
         component={SignInScreen}
@@ -215,44 +199,6 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="RegisterSuccessScreen"
-        component={RegisterSuccessScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="PhotoUploadSuccessScreen"
-        component={PhotoUploadSuccessScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="PhotoUpload"
-        component={PhotoUploadScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="UpdateUserLocation"
-        component={UpdateUserLocation}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ResubmitScreen"
-        component={ResubmitScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-
       <Stack.Screen
         name="SendEmail"
         component={SendEmailScreen}
@@ -355,15 +301,6 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PledgeShareScreen"
-        component={PledgeShareScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-
-      <Stack.Screen
         name="Onboarding1"
         component={OnboardingFirstScreen}
         options={{
@@ -416,13 +353,6 @@ export const RootNavigator = () => {
         component={DetailPhotoUpload}
         options={{
           gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="TreeActionScreen"
-        component={ActionScreen}
-        options={{
           headerShown: false,
         }}
       />

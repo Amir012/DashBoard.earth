@@ -3,7 +3,6 @@ export type RootStackParamList = {
   Loading: undefined;
   OnboardingCityScreen: undefined;
   LAThankYouScreen: undefined;
-  YardCongratsScreen: undefined;
   NeighborhoodScreen: undefined;
   FormActionScreen: undefined;
   SignIn: {
@@ -20,17 +19,6 @@ export type RootStackParamList = {
     urlLink: string;
     trackId: string;
   };
-  RegisterSuccessScreen: undefined;
-  PhotoUploadSuccessScreen: undefined;
-  PhotoUpload: {
-    selectMatureTree: any;
-    stepDataObject: any;
-    paramValues: any;
-    simplePhotoUplloading: boolean;
-    from: any;
-  };
-  UpdateUserLocation: undefined;
-  ResubmitScreen: undefined;
   SendEmail: undefined;
   ForgotPassword: undefined;
   SignUpSocialScreen: undefined;
@@ -45,7 +33,6 @@ export type RootStackParamList = {
   FormDownload: undefined;
   Root: undefined;
   TrackingRoot: { screen: string };
-  PledgeShareScreen: undefined;
   Onboarding1: undefined;
   Onboarding2: undefined;
   Onboarding3: undefined;
@@ -69,7 +56,6 @@ export type RootStackParamList = {
     from: string;
     userLocationSetup: any;
   };
-  TreeActionScreen: { id: string; goal?: string; fromMap?: boolean };
   ImageUploadScreen: undefined;
   SignUp: {
     alreadyAccount: boolean;
