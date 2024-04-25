@@ -19,7 +19,6 @@ import SendEmailScreen from "screens/Auth/sendEmail";
 import WebViewScreen from "screens/WebViewScreen";
 import ActionScreen from "screens/ActionScreen";
 import AppUpdateScreen from "screens/OnboardingScreens/AppUpdateScreen";
-import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import * as Linking from "expo-linking";
@@ -33,23 +32,16 @@ import OnboardingWelcome from "screens/OnboardingScreens/Old/OnboardingGetStarte
 import OnboardingScreenFirst from "screens/OnboardingScreens/Old/OnboardingScreenFirst";
 import OnboardingScreenSecond from "screens/OnboardingScreens/Old/OnboardingScreenSecond";
 import FormDownload from "screens/Profile/FormDownload";
-import GardenRegisterScreen from "screens/ActionScreen/YardTreeFlow/GardenRegisterScreen";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
 import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
 import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
 import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
-import ActionLocationNeededScreen from "screens/PhotoUploadScreen/ActionLocationNeededScreen";
 import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
-import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
-import NiceJobModal from "screens/defaultScreen/niceJobModal";
-import PhotoLocationUpdate from "screens/PhotoUploadScreen/PhotoLocationUpdate";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
-import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
-import CompostLogScreen from "screens/ImpactScreens/CompostLogScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
@@ -59,7 +51,6 @@ import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScre
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
-import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Tracking/welcome";
@@ -181,28 +172,6 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="NiceJob"
-        component={NiceJobCongrats}
-        options={() => ({
-          headerShown: false,
-        })}
-      />
-      <Stack.Screen
-        name="NiceJobModal"
-        component={NiceJobModal}
-        options={() => ({
-          headerShown: false,
-          cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
-        })}
-      />
-      <Stack.Screen
-        name="GreatJobOverlay"
-        component={GreatJobOverlay}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="OnboardingCityScreen"
         component={OnboardingCityScreen}
         options={{
@@ -263,13 +232,6 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="GardenRegisterScreen"
-        component={GardenRegisterScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="PhotoUpload"
         component={PhotoUploadScreen}
         options={{
@@ -277,22 +239,8 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PhotoLocationUpdate"
-        component={PhotoLocationUpdate}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="UpdateUserLocation"
         component={UpdateUserLocation}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ActionLocationNeededScreen"
-        component={ActionLocationNeededScreen}
         options={{
           headerShown: false,
         }}
@@ -322,13 +270,6 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="SignUpSocialScreen"
         component={SignUpSocialScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="AnonymousLogin"
-        component={AnonymousLogin}
         options={{
           headerShown: false,
         }}
@@ -479,14 +420,6 @@ export const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="DefaultCongratsScreen"
-        component={DefaultCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="TreeActionScreen"
         component={ActionScreen}
         options={{
@@ -496,13 +429,6 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="ImageUploadScreen"
         component={ImageUploadScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="CompostLogScreen"
-        component={CompostLogScreen}
         options={{
           headerShown: false,
         }}

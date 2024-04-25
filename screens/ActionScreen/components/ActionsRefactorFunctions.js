@@ -126,8 +126,8 @@ export const HandlePressShare = async (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
-  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
-  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
+  let stackName = global.previous_screen === "home_tab" ? "home" : "actions";
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`;
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -182,8 +182,8 @@ export const HandlePressShareStatusesModal = async (
   loggedInUserId,
   language
 ) => {
-  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
-  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
+  let stackName = global.previous_screen === "home_tab" ? "home" : "actions";
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`;
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -281,8 +281,8 @@ export const HandlePressStep = async (
     data?.action,
     step
   );
-  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
-  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
+  let stackName = global.previous_screen === "home_tab" ? "home" : "actions";
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`;
   let imageURlIS =
     step?.badgeImage?.url ??
     data?.action?.shareImage?.url ??
@@ -319,7 +319,7 @@ export const HandlePressStep = async (
       trackId: trackId,
       url: url,
       trackName,
-      from
+      from,
     });
   } else if (step?.itemType?.slug === "more-info") {
     navigation.navigate("MoreInfoActionDetail", {
@@ -329,43 +329,7 @@ export const HandlePressStep = async (
       actionId: id,
       link: tagLink,
       urlLink: url,
-      from
-    });
-  } else if (
-    ["create-a-tree", "object-creation"].includes(step?.itemType?.slug)
-  ) {
-    if (step?.itemType?.slug === "create-a-tree") {
-      navigation.navigate("GardenRegisterScreen", {
-        stepData: step,
-        id: SelectedUserActionItem?.id,
-        actionId: id,
-        link: tagLink,
-        urlLink: url,
-        trackId,
-        from
-      });
-    } else {
-      const paramValues = {
-        stepData: step,
-        id: SelectedUserActionItem?.id,
-        actionId: id,
-        trackId,
-        userActionList,
-        from
-      };
-      photoUploadParam(paramValues);
-      navigation.navigate("GardenRegisterScreen", { stepData: step });
-    }
-  } else if (step?.itemType?.slug === "impact-input-numeric") {
-    navigation.navigate("CompostLogScreen", {
-      stepData: step,
-      data,
-      ownerId,
-      userActionId,
-      impact: impactData,
-      navigateToYou: true,
-      trackId: trackId,
-      from
+      from,
     });
   } else {
     if (
@@ -404,7 +368,7 @@ export const HandlePressStep = async (
           navigation.navigate("DetailPhotoUpload", {
             paramValues,
             userLocationSetup: true,
-            from
+            from,
           });
         }
       } else {
@@ -429,7 +393,7 @@ export const HandlePressStep = async (
           ownerId: questionsData?.action?.ownerId,
           questionsList:
             questionsData?.action?.forms?.nodes[0]?.questions?.nodes,
-          from
+          from,
         });
       }
     } else if (step?.itemType?.slug === "calendar-multi-step") {
@@ -502,8 +466,8 @@ export const actionItemAnalyticsOpened = (
     track_name: track?.name,
     track_owner: track?.owner?.displayName,
     action_object_type: action?.objectType?.name || "",
-    action_tags:action?.tags,
-    action_item_url:step?.url||"",
+    action_tags: action?.tags,
+    action_item_url: step?.url || "",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: eventName,
@@ -515,8 +479,8 @@ export const actionItemAnalyticsOpened = (
       track_name: track?.name,
       track_owner: track?.owner?.displayName,
       action_object_type: action?.objectType?.name || "",
-      action_tags:action?.tags,
-      action_item_url:step?.url||"",
+      action_tags: action?.tags,
+      action_item_url: step?.url || "",
     },
   });
 };
@@ -530,50 +494,6 @@ export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
       title: data?.action?.localeStrings?.title,
     },
   });
-};
-
-export const NavigationHandler = async (
-  completeStepData,
-  userAction,
-  navigation,
-  data,
-  impactData,
-  trackId,
-  fromYouTab
-) => {
-  const navigateToYou = completeStepData?.find(
-    (step) => step?.itemType?.slug === "action-congratulation-impact"
-  );
-  if (
-    impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
-      0 &&
-    navigateToYou
-  ) {
-    navigation.replace("NiceJob", {
-      impact: impactData,
-      navigateToYou,
-      trackId: trackId,
-    });
-  } else if (data?.action?.localeStrings?.completionRichText !== null) {
-    navigation.replace("GreatJobOverlay", {
-      actionData: data?.action,
-      trackId: trackId,
-    });
-  } else if (
-    data?.action?.actionItems?.nodes[0]?.itemType?.slug ===
-    "impact-input-numeric"
-  ) {
-    navigation.replace("NiceJob", {
-      userAction,
-      impact: impactData,
-      navigateToYou,
-      trackId: trackId,
-    });
-  } else {
-    navigation.replace("DefaultCongratsScreen", {
-      trackId: trackId,
-    });
-  }
 };
 
 export const AnalyticsOnCompletionOfAction = (

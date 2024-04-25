@@ -1,9 +1,6 @@
 export type RootStackParamList = {
   AppAutoUpdateScreen: undefined;
   Loading: undefined;
-  NiceJob: undefined;
-  NiceJobModal: undefined;
-  GreatJobOverlay: undefined;
   OnboardingCityScreen: undefined;
   LAThankYouScreen: undefined;
   YardCongratsScreen: undefined;
@@ -25,7 +22,6 @@ export type RootStackParamList = {
   };
   RegisterSuccessScreen: undefined;
   PhotoUploadSuccessScreen: undefined;
-  GardenRegisterScreen: undefined;
   PhotoUpload: {
     selectMatureTree: any;
     stepDataObject: any;
@@ -33,14 +29,11 @@ export type RootStackParamList = {
     simplePhotoUplloading: boolean;
     from: any;
   };
-  PhotoLocationUpdate: { paramValues: any };
   UpdateUserLocation: undefined;
-  ActionLocationNeededScreen: undefined;
   ResubmitScreen: undefined;
   SendEmail: undefined;
   ForgotPassword: undefined;
   SignUpSocialScreen: undefined;
-  AnonymousLogin: undefined;
   OnboardingScreen1: undefined;
   BetaWelcomeScreen: undefined;
   SignUpBeta: undefined;
@@ -76,10 +69,8 @@ export type RootStackParamList = {
     from: string;
     userLocationSetup: any;
   };
-  DefaultCongratsScreen: undefined;
   TreeActionScreen: { id: string; goal?: string; fromMap?: boolean };
   ImageUploadScreen: undefined;
-  CompostLogScreen: undefined;
   SignUp: {
     alreadyAccount: boolean;
     data: {
