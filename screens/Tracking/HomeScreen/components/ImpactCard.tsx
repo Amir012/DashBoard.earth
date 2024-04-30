@@ -1,6 +1,11 @@
 import React, { useCallback } from "react";
 
-import { Image, TouchableOpacity, StyleSheet } from "react-native";
+import {
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+} from "react-native";
 import { useRecoilValue } from "recoil";
 
 import { LanguageTranslation } from "utils/LanguageData";
@@ -10,6 +15,7 @@ import { imageUrlToBase64 } from "utils/image";
 import Share from "assets/svg/Share.svg";
 import { analyticsService } from "services/analytics";
 import { UserImpact } from "modules/Objects/types";
+import Colors from "constants/Colors";
 
 type Props = {
   setActionModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -38,9 +44,14 @@ export const ImpactCard: React.FC<Props> = ({
     setSelectedImpact(item);
   };
 
-  const onShare = useCallback(async (impact: UserImpact) => {
+  const bas64Image = React.useMemo(
+    () => imageUrlToBase64(impact.image.url),
+    [impact.image.url]
+  );
+
+  const onShare = useCallback(async () => {
     setDisabled(true);
-    const response = await imageUrlToBase64(impact.image.url);
+    const response = await bas64Image;
     const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
     sharingService.share(response, description, description).finally(() => {
       setDisabled(false);
@@ -59,6 +70,7 @@ export const ImpactCard: React.FC<Props> = ({
         handleModalNavigation(impact);
       }}
       style={styles.container}
+      disabled={disabled}
     >
       <Image
         source={{
@@ -68,12 +80,20 @@ export const ImpactCard: React.FC<Props> = ({
       />
       <TouchableOpacity
         onPress={() => {
-          onShare(impact);
+          onShare();
         }}
         style={styles.share}
         disabled={disabled}
       >
-        <Share />
+        {disabled ? (
+          <ActivityIndicator
+            color={Colors.primaryGround900}
+            size="small"
+            style={{ flex: 1, position: "relative", left: 5, top: 5 }}
+          />
+        ) : (
+          <Share />
+        )}
       </TouchableOpacity>
     </TouchableOpacity>
   );
