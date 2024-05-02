@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import Colors from "constants/Colors";
-import StarIcon from "../../../assets/svg/StarIcon.svg";
+import StarIcon from "../../../../assets/svg/StarIcon.svg";
 import Typography from "constants/Typography";
 import NextButton from "components/NextButton";
 interface Props {

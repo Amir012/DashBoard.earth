@@ -24,6 +24,7 @@ import Colors  from "../../../constants/Colors";
 import OrderListBottomSheet from "../../../screens/Tracking/HomeScreen/components/ActionBottomSheet"
 import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import TrackImageComponent from "../../../screens/Tracking/HomeScreen/components/TrackImageComponent";
+import PrizeCard from '../../../screens/Tracking/HomeScreen/components/PrizeCard'
 export default {
   title: "Tracking/Components",
 };
