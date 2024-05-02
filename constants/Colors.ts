@@ -22,6 +22,8 @@ export default {
   singUpBackgroud1: "#5F7C7B",
   gradient_color_2:"#D0E9FF",
   gradient_color_1:"#399E7F",
+  cream:"#F1F2EF",
+  newGreenColor:"#1A3E14",
   gradient_search_field:"#1977F37D",
   login_gradient:'#6FA995D1',
   explore_tab_linear_action_color:"#5FD9AC90",

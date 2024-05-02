@@ -396,6 +396,21 @@ export default {
     fontFamily: "Lato_700Regular",
     lineHeight: 20,
   },
+  giloryGilroyHeavy_18_line162: {
+    fontSize: 18,
+    fontFamily: "Gilroy-Heavy",
+    lineHeight: 16.2,
+  },
+  giloryExtraBold_15_line1245: {
+    fontSize: 15,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 12.45,
+  },
+  giloryExtraBold_16_line19: {
+    fontSize: 16,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 19.2,
+  },
   ActionExplore: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
