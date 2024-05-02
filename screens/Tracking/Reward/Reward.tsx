@@ -20,28 +20,12 @@ import { analyticsService } from "services/analytics";
 import InviteUsers from "../../../components/InviteUsers";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import RewardBox from "./Commponent/RewardBox";
+import OrderedList from "components/OrderList";
 
 interface Props {
   navigation: any;
   route: any;
 }
-
-const OrderedList = ({ items }: { items?: any }) => {
-  return (
-    <View style={styles.container}>
-      {items.map((item, index) => (
-        <View key={index} style={styles.rowDescription}>
-          <Text style={styles.number}>{index + 1}.</Text>
-          <View style={styles.description}>
-            <Text numberOfLines={3} style={styles.textDescription}>
-              {item}
-            </Text>
-          </View>
-        </View>
-      ))}
-    </View>
-  );
-};
 const Reward: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);

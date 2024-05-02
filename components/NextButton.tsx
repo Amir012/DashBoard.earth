@@ -3,15 +3,22 @@ import { TouchableOpacity, View, StyleSheet } from "react-native";
 import NextIcon from "../assets/svg/NextIcon.svg";
 import Colors from "constants/Colors";
 import { ActivityIndicator } from "react-native-paper";
-
+import AntDesign from "react-native-vector-icons/AntDesign";
 interface Props {
   onPress: () => void;
   loading?: any;
+  ContainerStyle?: any;
+  IconStyle?: any;
 }
 
-const NextButton: FC<Props> = ({ onPress, loading }) => {
+const NextButton: FC<Props> = ({
+  onPress,
+  loading,
+  ContainerStyle,
+  IconStyle,
+}) => {
   return (
-    <View style={styles.container}>
+    <View style={ContainerStyle ? ContainerStyle : styles.container}>
       {loading ? (
         <ActivityIndicator
           style={styles.icon}
@@ -19,8 +26,15 @@ const NextButton: FC<Props> = ({ onPress, loading }) => {
           size="small"
         />
       ) : (
-        <TouchableOpacity style={styles.icon} onPress={onPress}>
-          <NextIcon />
+        <TouchableOpacity
+          style={IconStyle ? IconStyle : styles.icon}
+          onPress={onPress}
+        >
+          {IconStyle ? (
+            <AntDesign name="arrowright" size={15} color={Colors.fff_white} />
+          ) : (
+            <NextIcon />
+          )}
         </TouchableOpacity>
       )}
     </View>
