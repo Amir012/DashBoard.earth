@@ -1,11 +1,8 @@
 import * as SplashScreen from "expo-splash-screen";
 import * as React from "react";
-import { useSegment } from "hooks/useSegment";
 import { loadFonts } from "utils/resources";
 
 export default function useCachedResources() {
-  const { Segment } = useSegment();
-
   const [isLoadingComplete, setLoadingComplete] = React.useState(false);
 
   const loadAssets = async () => {

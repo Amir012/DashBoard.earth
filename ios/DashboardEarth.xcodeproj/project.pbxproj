@@ -13,7 +13,6 @@
 		14D78E76AEA644388671DC46 /* DelaGothicOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */; };
 		206BD542C4D220D4F01BFA2E /* libPods-DashboardEarthBase-DashboardEarth.Stage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9952CAF9B40CDDDEFCA221FD /* libPods-DashboardEarthBase-DashboardEarth.Stage.a */; };
 		3614D6DB63D24EE1874371F6 /* Karla-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 965390AADF0F45CDA25157E9 /* Karla-Bold.ttf */; };
-		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		444B943D121F4A769E644606 /* Gilroy-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = DFBC90CD7CDD446A929FCF90 /* Gilroy-Bold.otf */; };
 		64464D3B96DD4A67A4312B7E /* Glory-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8CEF2C8799CF415FADAF96AF /* Glory-Medium.ttf */; };
 		678AB10D39F94848B293DA66 /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */; };
@@ -47,7 +46,6 @@
 		EF187EDA2BAB622A00C2E8FE /* FBSDKShareKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CC29878D670081637D /* FBSDKShareKit.xcframework */; };
 		EF187EDE2BAB622A00C2E8FE /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		EF187EDF2BAB622A00C2E8FE /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		EF187EE02BAB622A00C2E8FE /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		EF187EE12BAB622A00C2E8FE /* Gilroy-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = DFBC90CD7CDD446A929FCF90 /* Gilroy-Bold.otf */; };
 		EF187EE22BAB622A00C2E8FE /* DelaGothicOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */; };
 		EF187EE32BAB622A00C2E8FE /* Glory-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8CEF2C8799CF415FADAF96AF /* Glory-Medium.ttf */; };
@@ -77,6 +75,8 @@
 		EF4ECB8E2B34F62B00D1A32F /* FBSDKLoginKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CA29878D670081637D /* FBSDKLoginKit.xcframework */; };
 		EF4ECB912B34F62F00D1A32F /* FBSDKShareKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CC29878D670081637D /* FBSDKShareKit.xcframework */; };
 		EF9F9F752B33C5FC00758A20 /* NotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EF9F9F6E2B33C5FC00758A20 /* NotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EFC81D9B2BE6D34D001070EB /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EFC81D9A2BE6D34D001070EB /* SplashScreen.storyboard */; };
+		EFC81D9C2BE6D34D001070EB /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EFC81D9A2BE6D34D001070EB /* SplashScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -149,7 +149,6 @@
 		95190379FD1305DB1DD490A9 /* Pods-NotificationServiceExtension.Stage.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NotificationServiceExtension.Stage.release.xcconfig"; path = "Target Support Files/Pods-NotificationServiceExtension.Stage/Pods-NotificationServiceExtension.Stage.release.xcconfig"; sourceTree = "<group>"; };
 		965390AADF0F45CDA25157E9 /* Karla-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Karla-Bold.ttf"; path = "../assets/fonts/Karla-Bold.ttf"; sourceTree = "<group>"; };
 		9952CAF9B40CDDDEFCA221FD /* libPods-DashboardEarthBase-DashboardEarth.Stage.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DashboardEarthBase-DashboardEarth.Stage.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = DashboardEarth/SplashScreen.storyboard; sourceTree = "<group>"; };
 		B7A60F062AE8BEDB00DD5953 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = DashboardEarth/AppDelegate.mm; sourceTree = "<group>"; };
 		B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MixpanelUtil.swift; path = DashboardEarth/MixpanelUtil.swift; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
@@ -175,6 +174,7 @@
 		EF9F9F6E2B33C5FC00758A20 /* NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF9F9F722B33C5FC00758A20 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EFA1A22E2B3533C0002FA205 /* DashboardEarth-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "DashboardEarth-Bridging-Header.h"; path = "DashboardEarth/DashboardEarth-Bridging-Header.h"; sourceTree = "<group>"; };
+		EFC81D9A2BE6D34D001070EB /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = DashboardEarth/SplashScreen.storyboard; sourceTree = "<group>"; };
 		EFD4A3442B34DDAE007B11DA /* NotificationServiceExtension-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NotificationServiceExtension-Bridging-Header.h"; sourceTree = "<group>"; };
 		F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "DelaGothicOne-Regular.ttf"; path = "../assets/fonts/DelaGothicOne-Regular.ttf"; sourceTree = "<group>"; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-DashboardEarth/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
@@ -243,6 +243,7 @@
 		13B07FAE1A68108700A75B9A /* DashboardEarth */ = {
 			isa = PBXGroup;
 			children = (
+				EFC81D9A2BE6D34D001070EB /* SplashScreen.storyboard */,
 				EF1CC3872BACC07700030BE0 /* Stage */,
 				EF1CC3862BACC06D00030BE0 /* Prod */,
 				EFA1A22E2B3533C0002FA205 /* DashboardEarth-Bridging-Header.h */,
@@ -254,7 +255,6 @@
 				13B07FB61A68108700A75B9A /* Info-stage.plist */,
 				EF187EF32BAB832000C2E8FE /* Info-prod.plist */,
 				13B07FB71A68108700A75B9A /* main.m */,
-				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
 				BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */,
 				B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */,
 				EF31EE652B34A53A0098754F /* DashboardEarthPushNotificationsHandler.swift */,
@@ -545,10 +545,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF1CC38C2BACC0C900030BE0 /* GoogleService-Info.plist in Resources */,
+				EFC81D9B2BE6D34D001070EB /* SplashScreen.storyboard in Resources */,
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				EF16B4002BABCAAD00C9A8E8 /* Info-prod.plist in Resources */,
-				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
 				444B943D121F4A769E644606 /* Gilroy-Bold.otf in Resources */,
 				14D78E76AEA644388671DC46 /* DelaGothicOne-Regular.ttf in Resources */,
 				64464D3B96DD4A67A4312B7E /* Glory-Medium.ttf in Resources */,
@@ -564,10 +564,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF1CC38D2BACC0EF00030BE0 /* GoogleService-Info.plist in Resources */,
+				EFC81D9C2BE6D34D001070EB /* SplashScreen.storyboard in Resources */,
 				EF187EF62BAB842100C2E8FE /* Info-stage.plist in Resources */,
 				EF187EDE2BAB622A00C2E8FE /* Expo.plist in Resources */,
 				EF187EDF2BAB622A00C2E8FE /* Images.xcassets in Resources */,
-				EF187EE02BAB622A00C2E8FE /* SplashScreen.storyboard in Resources */,
 				EF187EE12BAB622A00C2E8FE /* Gilroy-Bold.otf in Resources */,
 				EF187EE22BAB622A00C2E8FE /* DelaGothicOne-Regular.ttf in Resources */,
 				EF187EE32BAB622A00C2E8FE /* Glory-Medium.ttf in Resources */,
