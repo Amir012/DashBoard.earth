@@ -2,7 +2,13 @@ import React, { useState } from "react";
 import { View } from "react-native";
 import PrimaryButton from "../../../screens/HelmRedesign/components/PrimaryButton";
 import PrimaryIconButton from "../../../screens/HelmRedesign/components/PrimaryIconButton";
+import SecondaryButton from "../../../screens/HelmRedesign/components/SecondaryButton";
+import SmallPrimaryButton from "../../../screens/HelmRedesign/components/SmallPrimaryButton";
+import SmallPrimaryIconButton from "../../../screens/HelmRedesign/components/SmallPrimaryIconButton";
+import SmallSecondaryButton from "../../../screens/HelmRedesign/components/SmallSecondaryButton";
+import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/SmallSecondaryIconButton";
 import SubmitArrow from "../../../assets/svg/SubmitArrow.svg";
+import CheckCircle2 from "../../../assets/svg/CheckCircle2.svg";
 
 export default {
   title: "HelmRedesign/Components",
@@ -80,7 +86,7 @@ export const SecondaryButtonStory = {
           paddingHorizontal: 20,
         }}
       >
-        <PrimaryButton
+        <SecondaryButton
           onPress={handleButtonPress}
           titleText={"Button"}
           disable={modalVisible}
@@ -107,7 +113,7 @@ export const SmallPrimaryButtonStory = {
           paddingHorizontal: 20,
         }}
       >
-        <PrimaryButton
+        <SmallPrimaryButton
           onPress={handleButtonPress}
           titleText={"Button"}
           disable={modalVisible}
@@ -134,10 +140,11 @@ export const SmallPrimaryIconButtonStory = {
           paddingHorizontal: 20,
         }}
       >
-        <PrimaryButton
+        <SmallPrimaryIconButton
           onPress={handleButtonPress}
           titleText={"Button"}
           disable={modalVisible}
+          icon={<SubmitArrow />}
         />
       </View>
     );
@@ -161,7 +168,7 @@ export const SmallSecondaryButtonStory = {
           paddingHorizontal: 20,
         }}
       >
-        <PrimaryButton
+        <SmallSecondaryButton
           onPress={handleButtonPress}
           titleText={"Button"}
           disable={modalVisible}
@@ -188,10 +195,11 @@ export const SmallSecondaryIconButtonStory = {
           paddingHorizontal: 20,
         }}
       >
-        <PrimaryButton
+        <SmallSecondaryIconButton
           onPress={handleButtonPress}
           titleText={"Button"}
           disable={modalVisible}
+          icon={<CheckCircle2 />}
         />
       </View>
     );

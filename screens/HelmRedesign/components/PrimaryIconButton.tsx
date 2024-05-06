@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import { TouchableOpacity, Text, View } from "react-native";
+import { TouchableOpacity, Text, View, StyleSheet } from "react-native";
 
 interface Props {
   titleText: string;
@@ -16,30 +16,16 @@ const PrimaryIconButton: FC<Props> = ({
 }) => {
   return (
     <TouchableOpacity
-      style={{
-        width: "100%",
-        height: 68,
-        backgroundColor: "#1A3E14",
-        borderRadius: 14,
-        justifyContent: "flex-start",
-        alignItems: "center",
-        flexDirection: "row",
-      }}
+      style={styles.container}
       disabled={disable}
       onPress={onPress}
     >
-      <View style={{ paddingHorizontal: 20 }}>
+      <View style={styles.icon}>
         {icon}
       </View>
-      <View style={{ justifyContent: 'center' }}>
+      <View style={styles.title}>
         <Text
-          style={{
-            fontFamily: "gilroy-extrabold",
-            color: "#FFFFFF",
-            fontSize: 17,
-            lineHeight: 20.4,
-            fontWeight: "800",
-          }}
+          style={styles.titleText}
         >
           {titleText}
         </Text>
@@ -49,3 +35,28 @@ const PrimaryIconButton: FC<Props> = ({
 };
 
 export default PrimaryIconButton;
+
+const styles = StyleSheet.create({
+  titleText: {
+    fontFamily: "gilroy-extrabold",
+    color: "#FFFFFF",
+    fontSize: 17,
+    lineHeight: 20.4,
+    fontWeight: "800",
+  },
+  title: {
+    justifyContent: 'center',
+  },
+  icon: {
+    paddingHorizontal: 20,
+  },
+  container: {
+    width: "100%",
+    height: 68,
+    backgroundColor: "#1A3E14",
+    borderRadius: 14,
+    justifyContent: "flex-start",
+    alignItems: "center",
+    flexDirection: "row",
+  },
+})
