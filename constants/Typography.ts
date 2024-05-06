@@ -175,6 +175,16 @@ export default {
     fontFamily: "gilroy-extrabold",
     lineHeight: 20,
   },
+  giloryExtraBold_18_line25: {
+    fontSize: 18,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 25.2,
+  },
+  giloryExtraBold_17_line20: {
+    fontSize: 17,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 20.4,
+  },
   giloryExtraBold_32_line32: {
     fontSize: 32,
     fontFamily: "gilroy-extrabold",
@@ -194,6 +204,11 @@ export default {
     fontSize: 20,
     fontFamily: "gilroy-extrabold",
     lineHeight: 22,
+  },
+  gilroy_semibold_20_24: {
+    fontSize: 20,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 24,
   },
   Card_HeadingText: {
     fontSize: 16,
