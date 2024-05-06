@@ -8,14 +8,11 @@ import {
 } from "@react-navigation/native";
 import * as Linking from "expo-linking";
 import { ColorSchemeName, View } from "react-native";
-import { useRecoilValue } from "recoil";
 
 import { DiscoverScreenTab } from "screens/HelmRedesign/DiscoverScreenTab";
 import { HomeScreenTab } from "screens/HelmRedesign/HomeScreenTab";
 import { PartnersScreenTab } from "screens/HelmRedesign/PartnersScreenTab";
 import { ProfileScreenTab } from "screens/HelmRedesign/ProfileScreenTab";
-import { LanguageData } from "services/state";
-import { LanguageTranslation } from "utils/LanguageData";
 import TrackPlus from "../../assets/svg/TrackPlus.svg";
 import LinkingConfiguration from "../LinkingConfiguration";
 import { DiscoverVector } from "./images/DiscoverVector";
@@ -58,9 +55,19 @@ function ProfileScreen() {
   );
 }
 
-function BottomNavigation() {
-  const language = useRecoilValue(LanguageData);
-
+function BottomNavigation({
+  homeLabel = "Home",
+  partnersLabel = "Partners",
+  trackLabel = "Track",
+  discoverLabel = "Discover",
+  profileLabel = "Profile",
+}: {
+  homeLabel?: string;
+  partnersLabel?: string;
+  trackLabel?: string;
+  discoverLabel?: string;
+  profileLabel?: string;
+}) {
   return (
     <Tab.Navigator
       initialRouteName="Home"
@@ -72,7 +79,7 @@ function BottomNavigation() {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarLabel: LanguageTranslation("NAVBAR_HOME", language) || "Home",
+          tabBarLabel: homeLabel,
           title: "",
           tabBarIcon: ({ focused }) => <HomeVector focused={focused} />,
         }}
@@ -81,8 +88,7 @@ function BottomNavigation() {
         name="Partners"
         component={PartnersScreen}
         options={{
-          tabBarLabel:
-            LanguageTranslation("NAVBAR_PARTNERS", language) || "Partners",
+          tabBarLabel: partnersLabel,
           title: "",
           tabBarIcon: ({ focused }) => <PartnersVector focused={focused} />,
         }}
@@ -92,8 +98,7 @@ function BottomNavigation() {
         component={HomeScreen}
         options={{
           tabBarLabel: "",
-          tabBarAccessibilityLabel:
-            LanguageTranslation("NAVBAR_TRACK", language) || "Track",
+          tabBarAccessibilityLabel: trackLabel,
           tabBarIcon: () => <TrackPlus />,
         }}
       />
@@ -101,8 +106,7 @@ function BottomNavigation() {
         name="Discover"
         component={DiscoverScreen}
         options={{
-          tabBarLabel:
-            LanguageTranslation("NAVBAR_DISCOVER", language) || "Discover",
+          tabBarLabel: discoverLabel,
           title: "",
           tabBarIcon: ({ focused }) => <DiscoverVector focused={focused} />,
         }}
@@ -111,8 +115,7 @@ function BottomNavigation() {
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarLabel:
-            LanguageTranslation("NAVBAR_PROFILE", language) || "Profile",
+          tabBarLabel: profileLabel,
           title: "",
           tabBarIcon: ({ focused }) => <ProfileVector focused={focused} />,
         }}
