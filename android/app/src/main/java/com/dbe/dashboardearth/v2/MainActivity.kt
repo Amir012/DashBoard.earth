@@ -11,17 +11,18 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 import expo.modules.ReactActivityDelegateWrapper
 import io.branch.rnbranch.RNBranchModule
 
-
 class MainActivity : ReactActivity() {
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         setIntent(intent)
     }
-        override fun onStart() {
+
+    override fun onStart() {
         super.onStart()
         RNBranchModule.initSession(intent.data, this)
     }
+
     /**
      * Returns the name of the main component registered from JavaScript. This is used to schedule
      * rendering of the component.
@@ -35,9 +36,9 @@ class MainActivity : ReactActivity() {
     }
 
     /**
-    * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
-    * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
-    */
+     * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
+     * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
+     */
     override fun createReactActivityDelegate(): ReactActivityDelegate {
         return ReactActivityDelegateWrapper(
             this,
@@ -46,14 +47,14 @@ class MainActivity : ReactActivity() {
                 this,
                 mainComponentName,
                 fabricEnabled
-            ){})
+            ) {})
     }
 
     /**
-        * Align the back button behavior with Android S
-        * where moving root activities to background instead of finishing activities.
-        * @see <a href="https://developer.android.com/reference/android/app/Activity#onBackPressed()">onBackPressed</a>
-        */
+     * Align the back button behavior with Android S
+     * where moving root activities to background instead of finishing activities.
+     * @see <a href="https://developer.android.com/reference/android/app/Activity#onBackPressed()">onBackPressed</a>
+     */
     override fun invokeDefaultOnBackPressed() {
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) {
             if (!moveTaskToBack(false)) {
