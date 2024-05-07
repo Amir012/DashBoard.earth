@@ -86,7 +86,8 @@ const styles = StyleSheet.create({
   },
   bodyText: {
     color: Colors.black,
-    ...Typography.gilroysemi_28_line33
+    ...Typography.gilroysemi_28_line33,
+    letterSpacing:-0.28,
   },
   body: {
     paddingTop: 4,
@@ -109,7 +110,7 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     paddingTop: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     backgroundColor: Colors.white,
   },
   container: {

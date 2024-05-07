@@ -55,13 +55,13 @@ const CustomHeader: React.FC<Props> = ({
           {CloseIcon ? <CloseIcon /> : <BackIcon />}
         </TouchableOpacity>
       </View>
-      <View style={styles.Image_Container}>
+      {getProgressImage()!=undefined?<View style={styles.Image_Container}>
         <ProgressBar
           progress={getProgressImage()}
           style={styles.progressBar}
           color={Colors.grey}
         />
-      </View>
+      </View>:null}
     </View>
   );
 };
