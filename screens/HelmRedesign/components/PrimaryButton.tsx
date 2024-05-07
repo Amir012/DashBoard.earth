@@ -1,24 +1,27 @@
+import Colors from "constants/Colors";
 import { FC } from "react";
-import { TouchableOpacity, Text, StyleSheet} from "react-native";
+import { TouchableOpacity, Text, StyleSheet } from "react-native";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
   titleText: string;
   onPress: () => void;
   disable?: any;
+  loading?: boolean;
 }
 
-const PrimaryButton: FC<Props> = ({ titleText, onPress, disable }) => {
+const PrimaryButton: FC<Props> = ({ titleText, onPress, disable, loading }) => {
   return (
     <TouchableOpacity
       style={styles.container}
       disabled={disable}
       onPress={onPress}
     >
-      <Text
-        style={styles.text}
-      >
-        {titleText}
-      </Text>
+      {loading ? (
+        <ActivityIndicator color={Colors.white} />
+      ) : (
+        <Text style={styles.text}>{titleText}</Text>
+      )}
     </TouchableOpacity>
   );
 };
@@ -41,4 +44,4 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-})
+});

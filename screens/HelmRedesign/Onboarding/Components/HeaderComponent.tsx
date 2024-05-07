@@ -2,6 +2,8 @@ import React, { useCallback } from "react";
 import { View, TouchableOpacity, Image } from "react-native";
 import BackIcon from "../../../../assets/svg/BackIconBeta.svg";
 import { styles } from "./styles";
+import { ProgressBar } from "react-native-paper";
+import Colors from "constants/Colors";
 export enum Progress {
   firstStep,
   secondStep,
@@ -13,7 +15,7 @@ interface Props {
   onBackPress: any;
   headerProgress?: Progress;
   headerStyle?: any;
-  CloseIcon?:any
+  CloseIcon?: any;
 }
 
 const CustomHeader: React.FC<Props> = ({
@@ -25,25 +27,24 @@ const CustomHeader: React.FC<Props> = ({
   const getProgressImage = useCallback(() => {
     if (headerProgress === undefined) {
       return undefined;
-
     }
     switch (+headerProgress) {
       case Progress.firstStep:
-        return require("../../../../assets/images/HelmRedesignImages/ProgressBar_1.png");
+        return 0.3;
       case Progress.secondStep:
-        return require("../../../../assets/images/HelmRedesignImages/ProgressBar_2.png");
+        return 0.4;
       case Progress.thirdStep:
-        return require("../../../../assets/images/HelmRedesignImages/ProgressBar_3.png");
+        return 0.5;
       case Progress.fourthStep:
-        return require("../../../../assets/images/HelmRedesignImages/ProgressBar_4.png");
+        return 0.7;
       case Progress.fifthStep:
-        return require("../../../../assets/images/HelmRedesignImages/ProgressBar_5.png");
-        
+        return 0.9;
+
       default:
         return undefined;
     }
   }, [headerProgress]);
-  
+
   return (
     <View style={[headerStyle ? headerStyle : styles.welcome_compost_header]}>
       <View style={{ backgroundColor: "transparent" }}>
@@ -51,16 +52,14 @@ const CustomHeader: React.FC<Props> = ({
           style={styles.back_button_touch}
           onPress={onBackPress}
         >
-         {CloseIcon? <CloseIcon />: <BackIcon />} 
+          {CloseIcon ? <CloseIcon /> : <BackIcon />}
         </TouchableOpacity>
       </View>
-      <View
-        style={styles.Image_Container}
-      >
-        <Image
-          source={getProgressImage()}
-          style={{ width: "96%" }}
-          resizeMode="contain"
+      <View style={styles.Image_Container}>
+        <ProgressBar
+          progress={getProgressImage()}
+          style={styles.progressBar}
+          color={Colors.grey}
         />
       </View>
     </View>
