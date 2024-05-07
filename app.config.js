@@ -19,7 +19,7 @@ export default () => ({
     extra: {
       production: false,
       expoClient: {
-        version: "5.3.7",
+        version: "5.3.8",
       },
       zipCodeApiKey:
         "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
