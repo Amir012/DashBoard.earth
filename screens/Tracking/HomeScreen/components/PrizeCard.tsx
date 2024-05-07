@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     ...Typography.giloryExtraBold_16_line19,
   },
   ArrowIcon:{
-    backgroundColor:Colors.newGreenColor,
+    backgroundColor:Colors.DeepGreen,
     height:28,
     width:28,
     borderRadius:63,
