@@ -12,6 +12,7 @@ import {
 import CustomHeader, { Progress } from "../Components/HeaderComponent";
 import CloseIcon from '../../../../assets/svg/X.svg'
 import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
+import SecondaryButton from "../../components/SecondaryButton";
 interface Props {
   onBackPress: () => void;
   titleText: string;
@@ -26,6 +27,7 @@ interface Props {
   onYesPress: () => void;
   onNoButtonPress: () => void;
   onNoSurePress: () => void;
+  PlantBasedOnboarding?:Boolean;
 }
 
 const Fork: React.FC<Props> = ({
@@ -39,6 +41,7 @@ const Fork: React.FC<Props> = ({
   headerProgress,
   PlantStyle,
   ImageStyle,
+  PlantBasedOnboarding,
   onYesPress,
   onNoButtonPress,
   onNoSurePress,
@@ -49,7 +52,9 @@ const Fork: React.FC<Props> = ({
       <PrimaryButton onPress={onNoButtonPress} titleText={noButtonText} />
       </View>
       <View style={{ paddingBottom: 8 }}>
-      <PrimaryButton onPress={onYesPress} titleText={yesButtonText} />
+      {PlantBasedOnboarding?
+      <SecondaryButton onPress={onYesPress} titleText={yesButtonText}/>:<PrimaryButton onPress={onYesPress} titleText={yesButtonText} />}
+
       </View>
     </View>
   );

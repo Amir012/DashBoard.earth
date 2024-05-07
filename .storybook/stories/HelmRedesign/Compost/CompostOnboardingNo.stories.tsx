@@ -16,6 +16,7 @@ export const CompostNo1 = {
     titleText={"No problem!"}
     bodyText1={"Composting is easier than you think, and it makes a huge impact towards LA’s climate goals."}
     headerImageSource={require("../../../../assets/images/Fork_Image5.png")}
+    ButtonText={"Continue"}
     headerProgress={Progress.secondStep}
   />
   ),
@@ -29,6 +30,7 @@ export const CompostNo2 = {
     bodyText1="LA County is trying to divert 95% of trash away from landfills by 2028. 
     Food waste is a huge contributor to the landfill, and your composting can help!"
     headerImageSource={require("../../../../assets/images/Fork_Image3.png")}
+    ButtonText={"Continue"}
     headerProgress={Progress.fourthStep}
   />
   ),
