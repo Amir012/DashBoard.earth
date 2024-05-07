@@ -9,6 +9,11 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "transparent",
   },
+  progressBar: {
+    height: 8,
+    borderRadius: 24,
+    width:"98%",
+  },
   back_button_touch: {
     height: 30,
     width: 30,
@@ -17,9 +22,48 @@ export const styles = StyleSheet.create({
   },
   Image_Container:{
     justifyContent: "center",
-    paddingLeft: "7%",
+    paddingLeft: "3%",
     flex: 1,
     backgroundColor: "transparent",
+  },
+  fork_body_3: {
+    width: "100%",
+    ...Typography.gilroysemi_28_line33,
+    color: Colors.black,
+    letterSpacing:-1,
+  },
+  fork3_text1: {
+    width: "85%",
+    ...Typography.gilroy_semibold_20_24,
+    color: Colors.black,
+  },
+  textDisplay_1: {
+    marginTop: 5,
+    ...Typography.gilorybold_14_line20,
+    color: Colors.black,
+  },
+  textDisplay_2: {
+    paddingVertical: 5,
+    ...Typography.gilroy_semibold_displayText,
+    color: Colors.black,
+  },
+  main_text_fork2: {
+    marginBottom: 10,
+    paddingRight: 15,
+  },
+  margin: {
+    marginTop: 20,
+  },
+  main_view: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  IconMargin: { marginRight: 10 },
+  Button_conatiner: { height: 80, backgroundColor: "transparent" },
+  bottomLine: {
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E8E4D9",
   },
 });
 

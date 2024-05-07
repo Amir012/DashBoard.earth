@@ -14,6 +14,7 @@ export default {
   box_color: "#D9D9D9",
   hint: "#CCE5E4",
   secondary: "#1E2D2C",
+  grey:"#B1B1B1",
   partner_tab_color_white: "#F6F7F7",
   black: "#000000",
   learnBlack: "#2E2E2E",
