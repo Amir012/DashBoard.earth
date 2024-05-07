@@ -116,8 +116,8 @@ android {
     defaultConfig {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5370
-        versionName "5.3.7"
+        versionCode 5380
+        versionName "5.3.8"
 
         manifestPlaceholders = [
             // [Custom]: Required for expo-app-auth
