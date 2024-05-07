@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
   change: {
     marginTop: 30,
     alignSelf: 'center',
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
     width: 200,
   },
   divider: {

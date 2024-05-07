@@ -6,17 +6,19 @@ import {
   TouchableOpacity,
   ScrollView,
   Platform,
+  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useQuery } from "@apollo/client";
 import { DATA_TAGS } from "modules/Program";
+import ColumnedView from "components/ColumnedView";
+
 interface Props {
-  navigation: any;
   dataTagsList: any;
   onPress: any;
 }
+
 const TagsComponent: React.FC<Props> = ({
-  navigation,
   dataTagsList,
   onPress,
 }) => {
@@ -40,69 +42,28 @@ const TagsComponent: React.FC<Props> = ({
     const exist = dataTagsList?.find((val: any) => val === item?.name);
     return exist ? true : false;
   };
+
   return (
     <View style={{ flexDirection: "row" }}>
       <ScrollView
         horizontal
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingLeft: 20, marginTop: 10 }}
+        contentContainerStyle={{ paddingLeft: 20, marginTop: 5 }}
       >
-        {numColumns >= 2 ? (
-          <FlatList
-            key={"_"}
-            scrollEnabled={false}
-            contentContainerStyle={{
-              alignSelf: "flex-start",
-              height: 110,
-            }}
-            numColumns={numColumns}
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-            data={data?.dataTags?.nodes}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity onPress={() => handleCategory(item)}>
-                <View style={styles.platormStyle}>
-                  <Text
-                    style={
-                      getSelectedTags(item) ? styles.selectedtags : styles.tags
-                    }
-                  >
-                    {item?.localeStrings?.name?.split("-")[1]}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            )}
-          />
-        ) : (
-          <FlatList
-            key={"#"}
-            scrollEnabled={false}
-            horizontal={true}
-            contentContainerStyle={{
-              alignSelf: "flex-start",
-            }}
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-            data={data?.dataTags?.nodes}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                style={styles.platormStyle}
-                onPress={() => {
-                  handleCategory(item);
-                }}
+        <ColumnedView data={data?.dataTags?.nodes} numColumns={numColumns} renderItem={(item) => {
+          return <TouchableOpacity key={item?.name} onPress={() => handleCategory(item)}>
+            <View style={styles.platormStyle}>
+              <Text
+                style={
+                  getSelectedTags(item) ? styles.selectedtags : styles.tags
+                }
               >
-                <View
-                  style={[
-                    getSelectedTags(item) ? styles.selectedtags : styles.tags,
-                  ]}
-                >
-                  <Text style={{}}>{item?.dataTags?.split("-")[1]}</Text>
-                </View>
-              </TouchableOpacity>
-            )}
-          />
-        )}
+                {item?.localeStrings?.name?.split("-")[1]}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        }} />
       </ScrollView>
     </View>
   );

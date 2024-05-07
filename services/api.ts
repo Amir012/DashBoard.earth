@@ -4,35 +4,20 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { onError } from "@apollo/client/link/error";
 import { GraphQLError } from "graphql";
 import { ACCESS_TOKEN, storageService } from "./storage";
+// @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
 import { createUploadLink } from "apollo-upload-client";
-import Constants from "expo-constants";
+import Config from "react-native-config";
 
 const httpLink = createUploadLink({
-
-  uri:
-  Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-  "https://api.stage.dbe.la/graphql" ||
-  Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
-  ? "https://api.stage.dbe.la/graphql"
-  : "https://api.dbe.la/graphql",
-
-
+  uri: Config.BACKEND_URL,
   // uri: "https://api.stage.dbe.la/graphql", // Stage Build
   // uri: "https://api.dbe.la/graphql", // Prod Build
   // uri:"https://stage-dbe.dbe.la/graphql"
 });
 const httpLink_1 = createUploadLink({
-  uri: 
-  Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-      "https://api.stage.dbe.la/graphql" ||
-    Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
-      ? "https://stage-dbe.dbe.la/graphql"
-      : "https://prod-dbe.dbe.la/graphql",
-
-      // uri: "https://stage-dbe.dbe.la/graphql", // Stage Build
-      // uri: "https://prod-dbe.dbe.la/graphql", // Prod Build
-
-
+  uri: Config.BACKEND_URL_1,
+  // uri: "https://stage-dbe.dbe.la/graphql", // Stage Build
+  // uri: "https://prod-dbe.dbe.la/graphql", // Prod Build
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {
@@ -65,16 +50,17 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
       ...headers,
       "Accept-Language": localStoreLanguage,
       authorization: accessToken ? `Bearer ${accessToken}` : "",
+      "Apollo-Require-Preflight": "true",
     },
   };
 });
 
 const directionalLink = ApolloLink.split(
   (operation) => {
-    return operation.getContext().clientName === "customBE"
+    return operation.getContext().clientName === "customBE";
   },
   from([authLink, errorLink, httpLink_1]),
-  from([authLink, errorLink, httpLink]),
+  from([authLink, errorLink, httpLink])
 );
 
 export const apiClient2 = new ApolloClient({

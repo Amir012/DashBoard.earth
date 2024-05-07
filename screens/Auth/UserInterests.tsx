@@ -74,8 +74,9 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
+
       await storageService.setClimateInterest(JSON.stringify(climate_interest));
-      navigation.navigate("NeighborhoodScreen");
+      navigation.navigate("BetaSocialSignUp");
       setSelectedItems([]);
     } catch {}
   };
@@ -157,52 +158,14 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
   const listHeader = () => {
     return (
       <>
-        <View style={userIntrestStyle.header_view}>
-          <View style={userIntrestStyle.back_button_view}>
-            <TouchableOpacity
-              style={userIntrestStyle.back_button_touch}
-              onPress={() => navigation.goBack()}
-            >
-              <Ionicons
-                name="chevron-back-sharp"
-                size={20}
-                color={Colors.black}
-              />
-            </TouchableOpacity>
-          </View>
-          {Dictionary === false ? (
-            <View>
-              <Image
-                style={userIntrestStyle.progressbar}
-                resizeMode="contain"
-                source={require("../../assets/images/Progress_bar_1.png")}
-              />
-            </View>
-          ) : null}
-          {/* {route?.params?.data === "meTab" ? null : (
-            <View style={userIntrestStyle.progress_view}>
-              <Progress />
-            </View>
-          )} */}
-        </View>
         <View style={userIntrestStyle.headingContainer}>
-          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 20 }]}>
-            {Dictionary
-              ? LanguageTranslation(
-                  "CLIMATE_SELECTORS_SETTINGS_HEADER",
-                  language
-                )
-              : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
+          <Text style={[userIntrestStyle.titleText, { paddingHorizontal:"4%" }]}>
+            {LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
           <Text
-            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20, }]}
+            style={[userIntrestStyle.subHeading, { paddingHorizontal: "4%" }]}
           >
-            {Dictionary
-              ? LanguageTranslation(
-                  "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
-                  language
-                )
-              : LanguageTranslation("CLIMATE_SELECTORS_SUBHEADER", language)}
+         {LanguageTranslation("CLIMATE_SELECTORS_SUBHEADER", language)}
           </Text>
         </View>
       </>
@@ -211,36 +174,26 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={userIntrestStyle.container}>
+      <View style={userIntrestStyle.header_view}>
+          <TouchableOpacity
+            style={userIntrestStyle.back_button_touch}
+            onPress={() => navigation.goBack()}
+          >
+            <Ionicons name="chevron-back-outline" size={24} color="black" />
+          </TouchableOpacity>
+      </View>
       <FlatList
         data={getClimateInterest(language) || []}
         ListHeaderComponent={listHeader}
         ListFooterComponent={
-          Dictionary && selectedItems?.length === 0 ? (
-            <Button
-              style={userIntrestStyle.buttondisable}
-              label={
-                Dictionary
-                  ? LanguageTranslation(
-                      "CLIMATE_SELECTORS_SETTINGS_SAVE",
-                      language
-                    )
-                  : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
-              }
-            />
-          ) : (
-            <Button
-              onPress={handleSaveChnages}
-              style={userIntrestStyle.buttonContainer}
-              label={
-                Dictionary
-                  ? LanguageTranslation(
-                      "CLIMATE_SELECTORS_SETTINGS_SAVE",
-                      language
-                    )
-                  : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
-              }
-            />
-          )
+          <Button
+          onPress={handleSaveChnages}
+          style={userIntrestStyle.buttonContainer}
+          labelStyle={userIntrestStyle.buttontext}
+          label={
+           LanguageTranslation("CLIMATE_SELECTORS_CTA", language)
+          }
+        />
         }
         style={userIntrestStyle.main_view}
         keyExtractor={(item: { id: string }) => item.id}
@@ -261,7 +214,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
             >
               <LinearGradient
                 style={userIntrestStyle.gradient_view}
-                locations={[0, 0.7, 1]}
+                locations={[0, 0.3, 1]}
                 colors={
                   getSelected(item?.id)
                     ? [
@@ -282,10 +235,10 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
                   }
                 >
                   <Image
-                    source={item?.image}
+                                      source={item?.image}
                     style={userIntrestStyle.userIntrestImage}
                   />
-                  <Text style={userIntrestStyle.userIntrestText}>
+                  <Text style={userIntrestStyle.userIntrestText} numberOfLines={2}>
                     {item?.name}
                   </Text>
                 </View>

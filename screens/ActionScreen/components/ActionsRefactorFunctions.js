@@ -8,6 +8,7 @@ import { Platform, Share } from "react-native";
 import global from "services/global";
 import { LanguageTranslation } from "utils/LanguageData";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { callBranchWithoutVariable } from "utils/Branch";
 
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
@@ -66,7 +67,6 @@ export const HandlePressSave = async (
   actionId,
   trackId
 ) => {
-  const { Segment } = useSegment();
   if (userActionSaveId !== null) {
     await deleteSave({
       refetchQueries: [
@@ -125,8 +125,8 @@ export const HandlePressShare = async (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
-  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
-  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
+  let stackName = global.previous_screen === "home_tab" ? "home" : "actions";
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`;
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -136,7 +136,7 @@ export const HandlePressShare = async (
     body: JSON.stringify({
       branch_key:
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-        Constants?.manifest?.extra?.branchApiKey,
+        Constants?.expoConfig?.extra?.branchApiKey,
       data: {
         admin_title: data?.action?.name + "-" + loggedInUserId,
         feature: "action_detail",
@@ -181,8 +181,8 @@ export const HandlePressShareStatusesModal = async (
   loggedInUserId,
   language
 ) => {
-  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
-  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
+  let stackName = global.previous_screen === "home_tab" ? "home" : "actions";
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`;
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -192,7 +192,7 @@ export const HandlePressShareStatusesModal = async (
     body: JSON.stringify({
       branch_key:
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-        Constants?.manifest?.extra?.branchApiKey,
+        Constants?.expoConfig?.extra?.branchApiKey,
       data: {
         admin_title: data?.action?.name + "-" + loggedInUserId,
         feature: "completed_action",
@@ -235,7 +235,7 @@ export const UserActionItemId = (data) => {
   let result;
   data?.action?.actionItems?.nodes.map((notification) => {
     if (notification?.itemType?.name === "notification request") {
-      result = data?.userAction?.userActionItems?.nodes.find((item, i) => {
+      result = data?.userAction?.userActionItems?.nodes.find((item) => {
         if (item.actionItemId == notification.id) {
           return item;
         }
@@ -246,15 +246,11 @@ export const UserActionItemId = (data) => {
 };
 
 export const HandlePressStep = async (
-  completeStepData,
-  getLocationForBounds,
   navigation,
   step,
   userActionList,
   data,
   id,
-  ownerId,
-  impactData,
   trackId,
   photoUploadParam,
   questionsData,
@@ -264,7 +260,8 @@ export const HandlePressStep = async (
   callFunction,
   completeMutation,
   trackName,
-  loggedInUserId
+  loggedInUserId,
+  from
 ) => {
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
@@ -279,8 +276,8 @@ export const HandlePressStep = async (
     data?.action,
     step
   );
-  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
-  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
+  let stackName = global.previous_screen === "home_tab" ? "home" : "actions";
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`;
   let imageURlIS =
     step?.badgeImage?.url ??
     data?.action?.shareImage?.url ??
@@ -295,7 +292,7 @@ export const HandlePressStep = async (
       body: JSON.stringify({
         branch_key:
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-          Constants?.manifest?.extra?.branchApiKey,
+          Constants?.expoConfig?.extra?.branchApiKey,
         data: {
           $og_title: data?.action?.localeStrings?.title,
           $og_description: data?.action?.localeStrings?.description,
@@ -317,6 +314,7 @@ export const HandlePressStep = async (
       trackId: trackId,
       url: url,
       trackName,
+      from,
     });
   } else if (step?.itemType?.slug === "more-info") {
     navigation.navigate("MoreInfoActionDetail", {
@@ -326,39 +324,7 @@ export const HandlePressStep = async (
       actionId: id,
       link: tagLink,
       urlLink: url,
-    });
-  } else if (
-    ["create-a-tree", "object-creation"].includes(step?.itemType?.slug)
-  ) {
-    if (step?.itemType?.slug === "create-a-tree") {
-      navigation.navigate("GardenRegisterScreen", {
-        stepData: step,
-        id: SelectedUserActionItem?.id,
-        actionId: id,
-        link: tagLink,
-        urlLink: url,
-        trackId,
-      });
-    } else {
-      const paramValues = {
-        stepData: step,
-        id: SelectedUserActionItem?.id,
-        actionId: id,
-        trackId,
-        userActionList,
-      };
-      photoUploadParam(paramValues);
-      navigation.navigate("GardenRegisterScreen", { stepData: step });
-    }
-  } else if (step?.itemType?.slug === "impact-input-numeric") {
-    navigation.navigate("CompostLogScreen", {
-      stepData: step,
-      data,
-      ownerId,
-      userActionId,
-      impact: impactData,
-      navigateToYou: true,
-      trackId: trackId,
+      from,
     });
   } else {
     if (
@@ -388,19 +354,13 @@ export const HandlePressStep = async (
         step?.itemType?.slug === "verification-photo-upload-event" ||
         step?.itemType?.slug === "verification-photo-location"
       ) {
-        if (
-          step?.itemType?.slug === "verification-photo-upload-home" &&
-          getLocationForBounds === null
-        ) {
-          navigation.navigate("UpdateUserLocation", { paramValues });
-        } else {
-          navigation.navigate("DetailPhotoUpload", {
-            paramValues,
-            userLocationSetup: true,
-          });
-        }
+        navigation.navigate("DetailPhotoUpload", {
+          paramValues,
+          userLocationSetup: true,
+          from,
+        });
       } else {
-        navigation.navigate("DetailPhotoUpload", { paramValues });
+        navigation.navigate("DetailPhotoUpload", { paramValues, from });
       }
     } else if (step?.itemType?.name === "Form") {
       if (
@@ -421,6 +381,7 @@ export const HandlePressStep = async (
           ownerId: questionsData?.action?.ownerId,
           questionsList:
             questionsData?.action?.forms?.nodes[0]?.questions?.nodes,
+          from,
         });
       }
     } else if (step?.itemType?.slug === "calendar-multi-step") {
@@ -493,8 +454,8 @@ export const actionItemAnalyticsOpened = (
     track_name: track?.name,
     track_owner: track?.owner?.displayName,
     action_object_type: action?.objectType?.name || "",
-    action_tags:action?.tags,
-    action_item_url:step?.url||"",
+    action_tags: action?.tags,
+    action_item_url: step?.url || "",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: eventName,
@@ -506,8 +467,8 @@ export const actionItemAnalyticsOpened = (
       track_name: track?.name,
       track_owner: track?.owner?.displayName,
       action_object_type: action?.objectType?.name || "",
-      action_tags:action?.tags,
-      action_item_url:step?.url||"",
+      action_tags: action?.tags,
+      action_item_url: step?.url || "",
     },
   });
 };
@@ -521,50 +482,6 @@ export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
       title: data?.action?.localeStrings?.title,
     },
   });
-};
-
-export const NavigationHandler = async (
-  completeStepData,
-  userAction,
-  navigation,
-  data,
-  impactData,
-  trackId,
-  fromYouTab
-) => {
-  const navigateToYou = completeStepData?.find(
-    (step) => step?.itemType?.slug === "action-congratulation-impact"
-  );
-  if (
-    impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
-      0 &&
-    navigateToYou
-  ) {
-    navigation.replace("NiceJob", {
-      impact: impactData,
-      navigateToYou,
-      trackId: trackId,
-    });
-  } else if (data?.action?.localeStrings?.completionRichText !== null) {
-    navigation.replace("GreatJobOverlay", {
-      actionData: data?.action,
-      trackId: trackId,
-    });
-  } else if (
-    data?.action?.actionItems?.nodes[0]?.itemType?.slug ===
-    "impact-input-numeric"
-  ) {
-    navigation.replace("NiceJob", {
-      userAction,
-      impact: impactData,
-      navigateToYou,
-      trackId: trackId,
-    });
-  } else {
-    navigation.replace("DefaultCongratsScreen", {
-      trackId: trackId,
-    });
-  }
 };
 
 export const AnalyticsOnCompletionOfAction = (
@@ -785,22 +702,4 @@ export const AnalyticsForPopUpModal = (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
-};
-
-export const callBranchWithoutVariable = async (stringName, dataIs) => {
-  let platform = Platform.OS === "ios" ? "Android" : "Android";
-  let data = {
-    method: "POST",
-    body: JSON.stringify({
-      branch_key: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
-      name: stringName,
-      user_data: {
-        os: platform,
-        environment: "FULL_APP",
-        android_id: "a12300000000",
-      },
-      custom_data: dataIs,
-    }),
-  };
-  await fetch("https://api2.branch.io/v2/event/custom", data);
 };

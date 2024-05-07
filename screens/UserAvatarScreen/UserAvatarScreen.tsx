@@ -5,8 +5,8 @@ import Button from "components/Button";
 import Back from "assets/svg/back.svg";
 import ProfilePicture from "components/ProfilePicture";
 import Screen from "components/Screen";
-import * as ImagePicker from "expo-image-picker";
 import { useActionSheet } from "@expo/react-native-action-sheet";
+// @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
 import { ReactNativeFile } from "apollo-upload-client";
 import * as mime from "react-native-mime-types";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -17,7 +17,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import { styles } from "./styles";
-
+import ImagePicker from "react-native-image-crop-picker";
 interface Props {
   route: any;
   navigation: any;
@@ -26,7 +26,7 @@ interface Props {
 const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { loggedInUserId } = route.params;
-  const data = route?.params?.data?.getCurrentUser;
+  const data = route?.params?.userImpactData?.getCurrentUser;
   const [image, setImage] = useState(data?.profilePicture?.url);
   const [uploadingImage, setUploadingImage] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
@@ -35,6 +35,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     onCompleted: () => {
       setUploadingImage(false);
     },
+    refetchQueries: [{ query: CURRENT_USER_DATA }],
   });
 
   const saveImage = async (img: any) => {
@@ -68,55 +69,41 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       `${LanguageTranslation("CAMERA", language[0])}`,
       `${LanguageTranslation("cancel", language[0])}`,
     ];
-    const destructiveButtonIndex = 0;
     const cancelButtonIndex = 2;
 
     showActionSheetWithOptions(
       {
         options,
         cancelButtonIndex,
-        destructiveButtonIndex,
       },
       async (buttonIndex) => {
         if (buttonIndex === 0) {
-          const { status } =
-            await ImagePicker.requestMediaLibraryPermissionsAsync();
-          if (status === "granted") {
-            let result: any = await ImagePicker.launchImageLibraryAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
+          try {
+            const image = await ImagePicker.openPicker({
+              width: 300,
+              height: 400,
+              cropping: true,
             });
-            if (result.type === "image" && !result.cancelled) {
-              setImage(result.uri);
-            } else {
-              setImage(result.uri);
-              Alert.alert(JSON.stringify("Invalid Image"));
-            }
-            await saveImage(result.uri);
+
+            setImage(image.path || image.sourceURL);
+            await saveImage(image.path || image.sourceURL);
+          } catch (error) {
+            console.error("Error picking image:", error);
+            Alert.alert(JSON.stringify("Invalid Image"));
           }
         }
         if (buttonIndex === 1) {
-          const { status } = await ImagePicker.requestCameraPermissionsAsync();
-          if (status !== "granted") {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
+          try {
+            const image = await ImagePicker.openCamera({
+              width: 300,
+              height: 400,
+              cropping: false,
+              includeExif: true,
             });
-            setImage(result.uri);
-            await saveImage(result.uri);
-          } else {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
+            setImage(image.path || image.sourceURL);
+            await saveImage(image.path || image.sourceURL);
+          } catch (error) {
+            console.error("Error picking image:", error);
           }
         }
       }
@@ -126,7 +113,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     <Screen style={styles.container}>
       <View style={styles.header}>
         <View style={styles.back}>
-          <TouchableOpacity onPress={() => navigation.navigate("MyDashboard")}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate("UserSettingScreen")}
+          >
             <Back width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
         </View>
@@ -159,6 +148,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       <Text style={styles.displayName}>{data?.displayName}</Text>
       <View style={styles.divider} />
       <Button
+        labelStyle={{ color: "#FFFF" }}
         onPress={OpenActionSheet}
         style={styles.change}
         label={LanguageTranslation("CHANGE_IMAGE", language[0])}

@@ -15,7 +15,34 @@ export const ProgramJoin = atom({
   key: "ProgramJoin",
   default: false,
 });
-
+export const EWasteCompletion = atom({
+  key: "EWasteCompletion",
+  default: false,
+});
+export const OhmConnectCompletion = atom({
+  key: "OhmConnect",
+  default: false,
+});
+export const trackingState = atom<
+  | {
+      mvpTrackId: string;
+      eWasteActionId?: string;
+      eWasteUserActionid?: string;
+      eWasteUserActionExists?: boolean;
+      eWasteUserAction?: any;
+      OhmConnectActionId?: string;
+      OhmConnectUserActionid?: string;
+      OhmConnectUserActionExists?: boolean;
+      OhmConnectUserAction?: any;
+      compostUserAction?: any;
+      mvpCompostAction?: any;
+      mvpTrackExists?: any;
+    }
+  | undefined
+>({
+  key: "trackingState",
+  default: undefined,
+});
 export const newStateSavedTab = atom({
   key: "SavedTab",
   default: false,
@@ -51,13 +78,17 @@ export const SelectedLanguageString = atom({
   default: "",
 });
 
-export const LoggedInUserId = atom({
+export const LoggedInUserId = atom<string | undefined>({
   key: "userId",
-  default: "",
+  default: undefined,
 });
-export const composttrack = atom({
+export const compostTrackData = atom({
   key: "compostTrack",
   default: {},
+});
+export const compostTrackExist = atom({
+  key: "compostTrackExist",
+  default: false,
 });
 export const LoggedInUserEmail = atom({
   key: "userEmail",
@@ -83,6 +114,10 @@ export const UserSavedLocationWithBound = atom({
   key: "locationWithBound",
   default: {},
 });
+export const NonCompostFlow = atom({
+  key: "compostFlow",
+  default: false,
+});
 export const locationTypeID = atom({
   key: "locationTypeID",
   default: {},
@@ -90,11 +125,6 @@ export const locationTypeID = atom({
 export const partnerTrackAvaiable = atom({
   key: "partnerTrackAvaiable",
   default: {},
-});
-
-export const localLeaderNotesArray = atom({
-  key: "localLeaderNotesArray",
-  default: [],
 });
 
 export const UserSavedBounds = atom({
@@ -142,7 +172,7 @@ export const BranchParamsList = atom({
 });
 
 export const userActionState = atom({
-  key: true,
+  key: "actionState",
   default: {},
 });
 
@@ -156,6 +186,38 @@ export const LanguageData = atom({
   default: {},
 });
 
+export const setDefaultTabKey = atom({
+  key: "tabKey",
+  default: false,
+});
+
+type Action = {
+  userActionItems: (UserAction & { userActionId?: string })[];
+  id?: string;
+};
+
+type EnergyBill = {
+  userActions: Action[];
+  id?: string;
+  name?: string;
+  isRecurring?: boolean;
+  rewardAmount?: number;
+};
+
+export const setEnergyBill = atom<EnergyBill>({
+  key: "EnergyBill",
+  default: {
+    userActions: [],
+  },
+});
+export const setEWaste = atom({
+  key: "EWaste",
+  default: {},
+});
+export const CompostRecoilData = atom({
+  key: "Compost",
+  default: {},
+});
 export const UserInfo = atom({
   key: "UserInfo",
   default: {},
@@ -219,13 +281,4 @@ export const PhotoUploadParams = atom({
 export const deepLinkModal = atom({
   key: "deepLinkModal",
   default: false,
-});
-export const afterAuthDataState = atom({
-  key: "afterAuthDataState",
-  default: {
-    orgId: "",
-    actionId: "",
-    trackId: "",
-    screenName: "",
-  },
 });

@@ -27,7 +27,7 @@ export const GET_GROUPS = gql`
 
 export const GET_COMPST_MVP_TRACK = gql`
   query getCompostMVPTrack($datatag: [String]) {
-    tracks(first : 1, filter: {dataTags: {contains: $datatag}}) {
+    tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
       totalCount
       nodes {
         id
@@ -68,100 +68,6 @@ export const GET_USER_MEMBERSHIP = gql`
           id
           entity {
             displayName
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const IS_CURRENT_USER_GROUP_LEADER = gql`
-  query IsCurrentUserLocalLeader($trackId: UUID!, $userId: UUID!) {
-    tracks(condition: { id: $trackId }) {
-      nodes {
-        name
-        groupsByTrackGroupTrackIdAndGroupId {
-          totalCount
-          nodes {
-            groupMembershipsByEntityId(
-              condition: { isOwner: true, actorId: $userId }
-            ) {
-              nodes {
-                id
-                entity {
-                  name
-                }
-                actor {
-                  profilePicture
-                  userProfile {
-                    localLeaderInfo
-                  }
-                  displayName
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const IS_CURRENT_USER_MEMBER_OF_ANY_GROUP = gql`
-  query isCurrentUserGroupMemberOfAnyGroup($userId: UUID!) {
-    groupMemberships(condition: { actorId: $userId, isOwner: true }) {
-      nodes {
-        actor {
-          profilePicture
-          userProfile {
-            localLeaderInfo
-          }
-          displayName
-          profilePicture
-        }
-        entity {
-          name
-          description
-          id
-          tracksByTrackGroupGroupIdAndTrackId {
-            nodes {
-              name
-              id
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const GET_PROGRAM_LOCALE_LEADER = gql`
-  query getLocalLeaders($trackId: UUID!, $location: GeoJSON) {
-    tracks(condition: { id: $trackId }) {
-      nodes {
-        id
-        name
-        groupsByTrackGroupTrackIdAndGroupId(
-          filter: { bounds: { contains: $location } }
-        ) {
-          nodes {
-            id
-            name
-            groupMembershipsByEntityId(condition: { isOwner: true }) {
-              nodes {
-                id
-                entityId
-                isOwner
-                actor {
-                  id
-                  profilePicture
-                  displayName
-                  userProfile {
-                    localLeaderInfo
-                  }
-                }
-              }
-            }
           }
         }
       }
@@ -1343,6 +1249,15 @@ export const GET_USER_JOINED_AND_COMPOST_TRACK = gql`
       totalCount
       nodes {
         id
+        trackActions {
+          nodes {
+            dataTags
+            actionId
+            action {
+              id
+            }
+          }
+        }
       }
     }
   }
@@ -2367,11 +2282,35 @@ export const GET_All_Track_and_Action = gql`
     }
   }
 `;
+
 export const GET_SpacificTrackOrder = gql`
   query getSpacificTrackOrder($trackId: UUID!) {
     track(id: $trackId) {
       dataTags
       feedOrder
+    }
+  }
+`;
+
+export const CURRENT_USER_NEIGHBORHOOD = gql`
+  query getUserNeighborhood {
+    getCurrentUser {
+      id
+      userSetting {
+        id
+        user {
+          userLocations {
+            nodes {
+              id
+            }
+          }
+        }
+        neighbourhood
+        location {
+          x
+          y
+        }
+      }
     }
   }
 `;

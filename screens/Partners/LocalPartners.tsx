@@ -1,9 +1,10 @@
 import {
-  FlatList,
   Text,
   View,
   TouchableOpacity,
   ScrollView,
+  SafeAreaView,
+  BackHandler,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { styles } from "./styles";
@@ -17,7 +18,6 @@ import { ActivityIndicator } from "react-native-paper";
 import Modal from "react-native-modal";
 
 import {
-  afterAuthDataState,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
@@ -51,7 +51,6 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
-  const authData = useRecoilValue(afterAuthDataState);
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
       userId: loggedInUserId,
@@ -63,20 +62,8 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "no-cache",
   });
-  useFocusEffect(
-    React.useCallback(() => {
-      if (authData && authData?.orgId && partnerList) {
-        partnerList?.map((item: any) => {
-          if (
-            item?.id === authData?.orgId ||
-            item?.organization?.id === authData?.orgId
-          ) {
-            HandleNext(item);
-          }
-        });
-      }
-    }, [partnerList, authData])
-  );
+
+
   const HandleNext = (item: any) => {
     global.navigation_tap = "LocalPartners";
     setMemberShipSource("partner_path");
@@ -90,7 +77,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.header_title}>
           {LanguageTranslation("LOCAL_PARTNER_PAGE_TITLE", language)}
         </Text>
-        <Text style={styles.header_detail}>
+        <Text style={styles.header_detail} numberOfLines={3}>
           {LanguageTranslation("LOCAL_PARTNER_PAGE_SUB_TITLE", language)}
         </Text>
       </View>
@@ -156,7 +143,17 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
 
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
-
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
   useFocusEffect(
     React.useCallback(() => {
       scrollRef.current?.scrollTo({
@@ -167,7 +164,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   );
 
   return (
-    <View style={styles.conntainer}>
+    <SafeAreaView style={styles.conntainer}>
       {partnerListLoading ? (
         <ActivityIndicator
           style={[{ height: "100%", alignSelf: "center" }]}
@@ -176,47 +173,45 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         />
       ) : (
         <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-          <FlatList
-            data={partnerList}
-            ListHeaderComponent={HeaderList}
-            ListFooterComponent={<View style={{ height: 70 }} />}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item: any) => item?.id}
-            style={{ paddingVertical: 61 }}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                style={styles.flatInercontainer}
-                onPress={() => HandleNext(item)}
-              >
-                {item?.organization?.profilePicture?.url ? (
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.black} size="small" />
-                    )}
-                    borderRadius={100}
-                    style={styles.animatedImage}
-                    source={{ uri: item?.organization?.profilePicture?.url }}
-                  />
-                ) : (
-                  <View style={styles.titleView}>
-                    <TitleText style={styles.nameTitle}>
-                      {getOrgName(item?.name)}
-                    </TitleText>
-                  </View>
-                )}
 
-                <View style={styles.descriptionText}>
-                  <Text style={styles.flatitemTitle}>
-                    {item?.localeStrings?.name}
-                  </Text>
-                  <Text numberOfLines={4} style={styles.flat_detail_text}>
-                    {item?.localeStrings?.description}
-                  </Text>
+          {HeaderList()}
+        {
+            partnerList.map((item: any, i) => {
+              return <TouchableOpacity
+              key={`item-${i}`}
+              style={styles.flatInercontainer}
+              onPress={() => HandleNext(item)}
+            >
+              {item?.organization?.profilePicture?.url ? (
+                <ProgressImage
+                  renderIndicator={() => (
+                    <ActivityIndicator color={Colors.black} size="small" />
+                  )}
+                  borderRadius={100}
+                  style={styles.animatedImage}
+                  source={{ uri: item?.organization?.profilePicture?.url }}
+                />
+              ) : (
+                <View style={styles.titleView}>
+                  <TitleText style={styles.nameTitle}>
+                    {getOrgName(item?.name)}
+                  </TitleText>
                 </View>
-              </TouchableOpacity>
-            )}
-          />
-        </ScrollView>
+              )}
+
+              <View style={styles.descriptionText}>
+                <Text style={styles.flatitemTitle}>
+                  {item?.localeStrings?.name}
+                </Text>
+                <Text numberOfLines={4} style={styles.flat_detail_text}>
+                  {item?.localeStrings?.description}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          })
+          }
+          <View style={{ height: 70 }} />
+      </ScrollView>
       )}
       <Modal isVisible={partnerExist}>
         <View style={styles.modalContainer}>
@@ -230,7 +225,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 };
 

@@ -1,71 +1,167 @@
 import React, { FC } from "react";
+import { StyleSheet, View, Text } from "react-native";
+import useScreenHeight from "./UserscreenHeight";
+import TrackTooltip, {
+  TooltipArrowPosition,
+  TooltipOveraly,
+} from "./TrackTooltip";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
+import Typography from "constants/Typography";
+import { analyticsService } from "services/analytics";
+import { getDefaultHeaderHeight } from "@react-navigation/elements";
 import {
-  StyleSheet,
-  Touchable,
-  View,
-  TouchableWithoutFeedback,
-} from "react-native";
-import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
-import { getCurrentDimensions } from "utils/layout";
-import CompostTooltip from "./CompostTooltip";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useUserSettings } from "context/UserSettingsProvider";
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
+import Colors from "constants/Colors";
+import { useUserSettings } from "context/UserProvider";
+import { hasDynamicIsland } from "react-native-device-info";
+import { TooltipStep } from "types/tooltip";
+import TrackImageComponent from "screens/Tracking/HomeScreen/components/TrackImageComponent";
 
 interface Props {
   onTooltipClose: () => void;
+  step: TooltipStep;
 }
 
 const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
-  const { isSmallScreen } = getCurrentDimensions();
-  const { compostTooltipPosition } = useUserSettings();
+  const insets = useSafeAreaInsets();
+  const isScreenHeightLessThan700 = useScreenHeight();
+  const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const frame = useSafeAreaFrame();
+  const defaultHeaderHeight = getDefaultHeaderHeight(frame, false, insets.top);
+  const { setTooltipStep, tooltipStep, setFirstLaunchCompleted } =
+    useUserSettings();
 
-  return compostTooltipPosition ? (
-    <SafeAreaView style={[StyleSheet.absoluteFill, styles.tooltipContainer]}>
-      <View
-        style={[
-          styles.fakeCompostAction,
-          {
-            top: compostTooltipPosition,
-          },
-        ]}
-      >
-        <CompostAction isActive={false} />
-      </View>
-      <TouchableOpacity style={styles.touchable} onPress={onTooltipClose}>
+  const onCloseSprotsTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_1",
+      userId: loggedInUserId,
+    });
+    setTooltipStep(TooltipStep.COMPOST);
+  };
+
+  const onCloseCompostTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_2",
+      userId: loggedInUserId,
+    });
+    setFirstLaunchCompleted();
+  };
+
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      {tooltipStep === TooltipStep.COMPOST && (
         <View
-          style={[
-            styles.tooltip,
-            {
-              top: isSmallScreen
-                ? compostTooltipPosition + 160
-                : compostTooltipPosition + 210,
-            },
-          ]}
+          style={{
+            paddingTop: hasDynamicIsland()
+              ? defaultHeaderHeight - 5
+              : defaultHeaderHeight,
+            zIndex: tooltipStep === TooltipStep.COMPOST ? 2 : 0,
+          }}
         >
-          <CompostTooltip onClose={onTooltipClose} />
+          <View style={{ opacity: 0 }}>
+            <TrackImageComponent
+              ImageTitle={LanguageTranslation("REWARDS_PRIZE_HEADER", language)}
+              onInfoPress={() => {
+              }}
+              ImageBody={LanguageTranslation(
+                "REWARDS_PRIZE_DESCRIPTION",
+                language
+              )}
+              imageURL={require("../assets/images/TrackImage.png")}
+              description={LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+              filterdata={[]}
+              compostCount={1}
+              headerTextStyle={[
+                isScreenHeightLessThan700
+                  ? styles.featuredforsmallDevice
+                  : styles.featured,
+              ]}
+            />
+          </View>
+          <View
+            style={{
+              position: "absolute",
+              bottom: isScreenHeightLessThan700 ? 10 : 25,
+              zIndex: 3,
+              justifyContent: "flex-end",
+              right: 30,
+            }}
+          >
+            <TrackTooltip
+              title={
+                LanguageTranslation("TOOLTIP_ACTIONS_HEADER", language) ||
+                "Log your actions"
+              }
+              body={
+                LanguageTranslation("TOOLTIP_ACTIONS_BODY", language) ||
+                "Each day, you’ll tap these buttons to log your actions to earn sprouts."
+              }
+              buttonText={
+                LanguageTranslation("TOOLTIP_ACTIONS_CTA", language) || "Done"
+              }
+              onClose={onCloseCompostTooltip}
+              arrowPosition={TooltipArrowPosition.RIGHT_BOTTOM}
+              OneTimeAction={true}
+            />
+          </View>
         </View>
-      </TouchableOpacity>
-    </SafeAreaView>
-  ) : null;
+      )}
+      {tooltipStep === TooltipStep.SPROUTS && (
+        <View
+          style={{
+            position: "absolute",
+            right: 10,
+            top: hasDynamicIsland()
+              ? defaultHeaderHeight + 11
+              : defaultHeaderHeight + 16,
+            zIndex: 1,
+          }}
+        >
+          <TrackTooltip
+            title={
+              LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language) ||
+              "Earn sprouts, get rewarded"
+            }
+            body={
+              LanguageTranslation("TOOLTIP_SPROUTS_BODY", language) ||
+              "For every positive climate action you track in the app you'll earn sprouts. One sprout is one entry in our weekly giveaway!"
+            }
+            buttonText={
+              LanguageTranslation("TOOLTIP_SPROUTS_CTA", language) || "Next"
+            }
+            onClose={onCloseSprotsTooltip}
+            arrowPosition={TooltipArrowPosition.RIGHT_TOP}
+          />
+        </View>
+      )}
+    </View>
+  );
 };
-
 const styles = StyleSheet.create({
-  tooltipContainer: {
-    backgroundColor: "rgba(128, 128, 128, 0.5)",
-  },
-  fakeCompostAction: {
-    position: "absolute",
+  featuredforsmallDevice: {
     width: "100%",
-    alignItems: "center",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    color: Colors.primaryGround900,
+    textAlign: "center",
+    opacity: 0,
+    ...Typography.gilroysemi_24_line28,
   },
-  touchable: {
+  featured: {
     width: "100%",
-    height: "100%",
-  },
-  tooltip: {
-    position: "absolute",
-    width: "100%",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    color: Colors.primaryGround900,
+    textAlign: "center",
+    opacity: 0,
+    ...Typography.gilroy_semibold28,
   },
 });
 

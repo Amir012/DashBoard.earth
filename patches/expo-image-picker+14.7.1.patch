@@ -1,0 +1,15 @@
+diff --git a/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt b/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt
+index 3f50f8c..f12d769 100644
+--- a/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt
++++ b/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ImagePickerModule.kt
+@@ -57,8 +57,8 @@ class ImagePickerModule : Module() {
+     }
+ 
+     AsyncFunction("launchCameraAsync") Coroutine { options: ImagePickerOptions ->
+-      ensureTargetActivityIsAvailable(options)
+-      ensureCameraPermissionsAreGranted()
++      //ensureTargetActivityIsAvailable(options)
++      //ensureCameraPermissionsAreGranted()
+ 
+       val mediaFile = createOutputFile(cacheDirectory, options.mediaTypes.toFileExtension())
+       val uri = mediaFile.toContentUri(context)

@@ -1,0 +1,12 @@
+diff --git a/node_modules/react-native-markdown-display/src/index.d.ts b/node_modules/react-native-markdown-display/src/index.d.ts
+index e03f08e..951d683 100644
+--- a/node_modules/react-native-markdown-display/src/index.d.ts
++++ b/node_modules/react-native-markdown-display/src/index.d.ts
+@@ -83,6 +83,7 @@ export function tokensToAST(tokens: ReadonlyArray<Token>): ASTNode[];
+ 
+ export interface MarkdownProps {
+   rules?: RenderRules;
++  children?: ReactNode;
+   style?: StyleSheet.NamedStyles<any>;
+   renderer?: AstRenderer;
+   markdownit?: MarkdownIt;

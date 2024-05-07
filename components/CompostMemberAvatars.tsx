@@ -22,7 +22,7 @@ interface Props {
   descriptionStyle?: any;
 }
 
-const AVATARS_DISPLAYED = 2;
+const AVATARS_DISPLAYED = 3;
 
 const CompostMemberAvatars: React.FC<Props> = ({
   members,
@@ -34,31 +34,30 @@ const CompostMemberAvatars: React.FC<Props> = ({
 }) => {
   const moreMembersCount = totalMembers - AVATARS_DISPLAYED;
   const hasMoreMembers = moreMembersCount > 0;
-
+  
   return (
     <View style={styles.container}>
       {members?.length > 0 ? (
         <View
           style={[
             styles.avatarsContainer,
-            { width: (members.length - 1) * (imageSize * 0.6) + imageSize },
+            { width: (members.length - 0.4) * (imageSize * 0.6) + imageSize },
           ]}
         >
           {members?.slice(0, AVATARS_DISPLAYED).map((member, i) => {
             if (!member) {
               return null;
             }
-
             return member.profilePicture?.url ? (
               <View
-                key={member.id}
+                key={i.toString()}
                 style={[
                   styles.imageBackground,
                   {
                     height: imageSize + 4,
                     width: imageSize + 4,
                     borderRadius: (imageSize + 4) / 2,
-                    left: i * (imageSize * 0.6),
+                    left: i * (imageSize * 0.8),
                   },
                 ]}
               >
@@ -72,13 +71,12 @@ const CompostMemberAvatars: React.FC<Props> = ({
                       borderRadius: imageSize / 2,
                     },
                   ]}
-                  key={member.id}
                   source={{ uri: member.profilePicture?.url }}
                 />
               </View>
             ) : (
               <View
-                key={member.id}
+                key={i.toString()}
                 style={[
                   styles.image,
                   {
@@ -88,7 +86,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
                   },
                   styles.noAvatar,
                   {
-                    right: i * 15,
+                    right: i * 7,
                     backgroundColor: stringToColor(member?.displayName),
                   },
                 ]}
@@ -136,29 +134,29 @@ const styles = StyleSheet.create({
   imageBackground: {
     justifyContent: "center",
     alignItems: "center",
-    borderColor: Colors.greyBorderColor,
+    borderColor: "#D4E2E1",
     position: "absolute",
     borderWidth: 4,
   },
   image: {
-    width: 30,
-    height: 30,
+    width: 32,
+    height: 32,
     resizeMode: "cover",
   },
   noAvatarText: {
     textAlign: "center",
     fontSize: 14,
-    lineHeight: 28,
+    paddingLeft:2
   },
   noAvatar: {
     alignItems: "center",
     justifyContent: "center",
   },
   descriptionText: {
-    color: Colors.lightGround400,
+    color: Colors.primaryGround900,
     justifyContent: "center",
-    opacity: 0.7,
-    paddingLeft: 8,
+    ...Typography.gilorymed_14_line16,
+    paddingLeft: 10,
   },
 });
 

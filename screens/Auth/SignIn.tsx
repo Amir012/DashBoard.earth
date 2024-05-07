@@ -6,6 +6,7 @@ import {
   Platform,
   View,
   TouchableOpacity,
+  TextInput as NativeTextInput,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -32,7 +33,6 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
   LanguageData,
-  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
   partnerTrackAvaiable,
@@ -53,10 +53,7 @@ import ButtonSocialLogin from "components/ButtonSocialLogin";
 import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
-import {
-  GoogleSignin,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import {
   AccessToken,
   Profile,
@@ -68,20 +65,21 @@ import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
-import { useUserSettings } from "context/UserSettingsProvider";
-interface Props {
-  navigation: any;
-  route: any;
-}
+import { useUserSettings } from "context/UserProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
+
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<RootStackParamList, "SignIn">;
 
 const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
-  const [visible, setvisible] = useState(true);
+  const [visible, setVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef<HTMLButtonElement>(null);
+  const passwordRef = useRef<NativeTextInput>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -89,6 +87,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastName, setLastName] = useState("");
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
   const [disable, setDisable] = useState(false);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
@@ -97,7 +96,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const client = useApolloClient();
   const { Segment } = useSegment();
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const locationTypeData = useRecoilValue(LocationTypeData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
@@ -222,17 +220,21 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only");
       }
-      await LoginManager.logInWithPermissions(["public_profile", "email"])
-        .then(async (result: any) => {
-          if (result.isCancelled) {
-            setFaceBookLoading(false);
-          } else {
-            setFaceBookLoginSuccess(true);
-          }
-        })
-        .catch((e) => {
+      try {
+        const result = await LoginManager.logInWithPermissions([
+          "public_profile",
+          "email",
+        ]);
+
+        if (result.isCancelled) {
           setFaceBookLoading(false);
-        });
+        } else {
+          setFaceBookLoginSuccess(true);
+        }
+      } catch (e) {
+        setFaceBookLoading(false);
+        console.log("Facebook Error", e);
+      }
     } catch (e) {
       setFaceBookLoading(false);
     }
@@ -284,12 +286,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const reloadingFalse = () => {
     setGoogleLoading(false);
     setFaceBookLoading(false);
+    setAppleLoading(false);
     setLoading(false);
   };
 
   const appleLogin = async () => {
     let credential: any;
     try {
+      setAppleLoading(true);
       signUpEvent("sign_in_with_clicked", "Apple");
       credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
@@ -317,7 +321,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           syncTimezone();
         })
         .catch((e: any) => {
-          if (!credential?.email) {
+          if (!credential?.email && credential) {
+            setAppleLoading(false);
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
@@ -327,13 +332,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       setSourceLogin("Apple");
     } catch (e: any) {
-      if (!credential?.email) {
+      if (!credential?.email && credential) {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
           data: {},
         });
       }
+      setAppleLoading(false);
     }
   };
 
@@ -495,31 +501,27 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analyticsService.setCioProfile(
-          response?.socialSignon?.result?.apitoken?.userId,
-          {
-            language_code: localStoreLanguage ?? "",
-            first_name: firstName,
-            last_name: lastName,
-            email: userEmail,
-          }
-        );
-        analyticsService.setAnalyticsProfile(
-          response?.socialSignon?.result?.apitoken?.userId,
-          {
-            language_code: localStoreLanguage ?? "",
-            first_name: firstName,
-            last_name: lastName,
-            $email: userEmail,
-          }
-        );
+        userId = response?.socialSignon?.result?.apitoken?.userId;
+        analyticsService.setCioUserProfile(userId, {
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          email: userEmail,
+        });
+        analyticsService.setMixpanelUserId(userId);
+        analyticsService.setMixpanelUserProfile({
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          $email: userEmail,
+        });
 
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {
             authentication_source: sourceLogin,
           },
-          userId: response?.socialSignon?.result?.apitoken?.userId,
+          userId: userId,
         });
 
         callBranchWithoutVariable("onboarding_account_created");
@@ -652,6 +654,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(false);
     setGoogleLoading(false);
     setFaceBookLoading(false);
+    setAppleLoading(false);
   };
 
   useEffect(() => {
@@ -713,26 +716,17 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
+        analyticsService.track({
+          event: "login",
+          eventProperties: {
             "logged in": true,
           },
+          userId,
         });
 
         syncTimezone();
         if (sourceLogin) {
-          analyticsService.setUserProfile({
-            userId,
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
-            },
-          });
-
+          analyticsService.setMixpanelUserId(userId);
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {
@@ -746,15 +740,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);
+      setAppleLoading(false);
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
   const handleBakc = () => {
-    if (route?.params?.backIcon) {
-      navigation.pop();
-    } else {
-      navigation.replace("AnonymousLogin");
-    }
+    navigation.pop();
   };
 
   return (
@@ -825,18 +816,27 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           )}
           {Platform.OS === "ios" ? (
-            <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyle}
-              type="primary"
-              SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocialApple}
-              label={
-                LanguageTranslation("LOG_IN_CONTINUE_APPLE", language) ||
-                "LOG IN WITH APPLE"
-              }
-              onPress={appleLogin}
-              disabled={false}
-            />
+            <>
+              {appleLoading ? (
+                <CustomeLoadingButton
+                  indicatorColor={Colors.primaryGround900}
+                  containerStyle={styles.buttonSocialLoginStyle}
+                />
+              ) : (
+                <ButtonSocialLogin
+                  style={styles.buttonSocialLoginStyle}
+                  type="primary"
+                  SocialSvg={AppleSvg}
+                  labelStyle={styles.buttonTextSocialApple}
+                  label={
+                    LanguageTranslation("LOG_IN_CONTINUE_APPLE", language) ||
+                    "LOG IN WITH APPLE"
+                  }
+                  onPress={appleLogin}
+                  disabled={false}
+                />
+              )}
+            </>
           ) : null}
           <View style={styles.container}>
             <View style={styles.line} />
@@ -846,7 +846,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={styles.line} />
           </View>
           <Input
-            right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
+            right={<TextInput.Icon icon={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
@@ -863,8 +863,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             label={LanguageTranslation("PASSWORD", language)}
             right={
               <TextInput.Icon
-                name={visible ? "eye" : "eye-off"}
-                onPress={() => setvisible(!visible)}
+                icon={visible ? "eye" : "eye-off"}
+                onPress={() => setVisible(!visible)}
                 color={Colors.iconGray}
               />
             }
@@ -878,7 +878,11 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             secureTextEntry={visible}
             textContentType="password"
           />
-          <CustomForgotButton navigation={navigation} />
+          <CustomForgotButton
+            navigation={navigation}
+            stylesCustom={undefined}
+            text={undefined}
+          />
           {loading ? (
             <LoadingButton containerStyle={styles.button} />
           ) : (

@@ -11,11 +11,9 @@ import React from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
-import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import MarkDown from "components/MarkDown";
-import Plant from "../assets/svg/PottedPlant.svg";
 interface Props {
   isVisible: any;
   hide: any;
@@ -38,9 +36,10 @@ const CompostActionModal: React.FC<Props> = ({
     >
       <View style={styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Pressable style={styles.sub_container} onPress={onButtonPress}></Pressable>
+          <View style={{marginTop:15}}>
           {data?.richDescription  ?
           <MarkDown description={data?.richDescription}/>:null}
+          </View>
         </ScrollView>
       </View>
     </Modal>
@@ -61,7 +60,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 38,
     paddingHorizontal: 24,
     paddingTop: 10,
-    paddingBottom: 30,
+    paddingBottom: 10,
     height: "50%",
   },
   sub_container: {
@@ -71,7 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border_color_1,
     marginBottom: 50,
     alignSelf: "center",
-    marginTop:10,
+    marginTop: 10,
   },
   textHeading: {
     ...Typography.giloryMed_16_line22,

@@ -7,7 +7,6 @@ import {
   FlatList,
   Image,
 } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import Icon from "react-native-vector-icons/EvilIcons";
 import { useRecoilValue } from "recoil";
@@ -25,20 +24,19 @@ import Button from "components/Button";
 import Colors from "constants/Colors";
 import Location from "../../assets/svg/location.svg";
 import { LA } from "../../components/Neighborhood";
-import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN, storageService } from "services/storage";
 
 import { useMutation, useQuery } from "@apollo/client";
 import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
 import {
   CREATE_USER_LOCATION,
-  UPDATE_USER_SETTINGS,
   UPDATE_USER_SETTINGS_NEIGHBORHOOD,
 } from "modules/Actions";
 import { useSegment } from "hooks/useSegment";
-import { analytics } from "services/analytics";
 import { Ionicons } from "@expo/vector-icons";
-import storage from "utils/keyValueStorage";
+import { analyticsService } from "services/analytics";
+import { useUserSettings } from "context/UserProvider";
+
 interface Props {
   navigation: any;
   route: any;
@@ -47,26 +45,27 @@ interface Props {
 const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
   const [searchText, setSearchText] = useState("");
   const languages = useRecoilValue(LanguageData);
-  const [language, setLanguage] = useState("");
   const [saveCahnges, setSaveCahnges] = useState(true);
   const [selectedNeighborhood, setSelectedNeighborhood] = useState(null);
   const [dataRrender, setDataRender] = useState(null);
   const [emptyText, setEmptyText] = useState(false);
   const [accessToken, setAccessToken] = useState("");
+  const { updateCurrentNeighborhood } = useUserSettings();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [UpdateUserLocation] = useMutation<unknown>(UPDATE_USER_LOCATION);
   const [UpdateUserSetting] = useMutation<unknown>(
     UPDATE_USER_SETTINGS_NEIGHBORHOOD
   );
-  const { Segment } = useSegment();
+
   let Dictionary = route?.params?.data === "meTab" ? true : false;
   const { data, loading } = useQuery(GET_USER_LOCATION, {
     fetchPolicy: "no-cache",
   });
+
   useEffect(() => {}, [data, !loading]);
+
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -85,6 +84,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, []);
+
   const handleBackNavigation = () => {
     navigation.goBack();
   };
@@ -106,12 +106,14 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
       setEmptyText(false);
     }
   };
+
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       setAccessToken(token);
     })();
   }, [ACCESS_TOKEN]);
+
   useEffect(() => {
     if (
       searchText?.toLocaleLowerCase() ===
@@ -131,6 +133,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
     setSelectedNeighborhood(neighborhood);
     setSaveCahnges(false);
     handleSearch(neighborhood?.neighborhood);
+
     // You can perform additional actions here if needed
     if (accessToken === null) {
       let neighbourhood_name = neighborhood?.neighborhood;
@@ -143,37 +146,6 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         JSON.stringify(location)
       );
       handleSearch("");
-      if (loggedInUserId) {
-        Segment?.cio?.track(loggedInUserId, {
-          name: "user_neighborhood",
-          data: {
-            neighborhood: neighborhood?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
-          neighborhood: neighborhood?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: neighborhood?.neighborhood,
-        });
-        Segment?.cio?.identify(loggedInUserId, {
-          neighborhood: neighborhood?.neighborhood,
-          email: loggedInUserEmail,
-        });
-      } else {
-        Segment?.cio?.trackAnonymous({
-          name: "user_neighborhood",
-          data: {
-            neighborhood: neighborhood?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
-          neighborhood: neighborhood?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: neighborhood?.neighborhood,
-        });
-      }
 
       navigation.navigate("SignUpSocialScreen", {
         data: {
@@ -251,7 +223,22 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       }
+        analyticsService.track({
+          event: "user_neighborhood",
+          eventProperties: {
+            neighborhood: item?.neighborhood,
+          },
+          userId: loggedInUserId,
+        });
+        analyticsService.setMixpanelUserProfile({
+          neighborhood: item?.neighborhood,
+        });
+        analyticsService.setCioUserProfile(loggedInUserId, {
+          neighborhood: item?.neighborhood,
+        });
+
       setAccessToken(token);
+      updateCurrentNeighborhood(item)
       navigation.reset({
         index: 0,
         routes: [{ name: "Loading" }],
@@ -283,65 +270,46 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
         ) : null}
       </View>
-      <View>
+      <View style={{ alignItems: "center", width: "100%" }}>
         <Text style={styles.userNeightborhood}>
-          {LanguageTranslation("ONBOARDING_NEIGBORHOOD_HEADER", languages) ||
+          {LanguageTranslation("SETTINGS_EDIT_NEIGHBORHOOD", languages) ||
             "Join your neighborhood!"}
-        </Text>
-        <Text style={styles.userNeightborhood_text}>
-          {LanguageTranslation(
-            "ONBOARDING_NEIGHBORHOOD_SUBHEADER",
-            languages
-          ) ||
-            "Climate adaptation starts locally. We’ll guide you toward actions happening in your community."}
         </Text>
       </View>
 
       <View style={styles.container}>
         <View style={styles.input_field}>
-          <LinearGradient
-            style={styles.gradient}
-            locations={[0, 0.7, 1]}
-            colors={[
-              Colors.boldGreenGround,
-              Colors.gradient_search_field,
-              Colors.gradient_search_field,
-            ]}
-            start={{ x: 0, y: 0.5 }}
-            end={{ x: 0, y: 0 }}
-          >
-            <View style={styles.gradient_view}>
-              <View style={{ paddingHorizontal: 10 }}>
-                <Icon name="search" size={24} color={Colors.black} />
-              </View>
-              <TextInput
-                style={styles.searchInput}
-                placeholder={
-                  LanguageTranslation(
-                    "ONBOARDING_SEARCH_NEIGHBORHOOD",
-                    languages
-                  ) || "Search"
-                }
-                placeholderTextColor={"#253837"}
-                value={searchText}
-                onChangeText={handleSearch}
-              />
+          <View style={styles.gradient_view}>
+            <View style={{ paddingHorizontal: 10 }}>
+              <Icon name="search" size={24} color={Colors.black} />
             </View>
-          </LinearGradient>
+            <TextInput
+              style={styles.searchInput}
+              placeholder={
+                LanguageTranslation(
+                  "SETTINGS_CHANGE_YOUR_NEIGHBORHOOD",
+                  languages
+                ) || "Search"
+              }
+              placeholderTextColor={"#253837"}
+              value={searchText}
+              onChangeText={handleSearch}
+            />
+          </View>
         </View>
-        <View style={{ marginTop: 10, flex: 1 }}>
+        <View style={{ marginTop: 18, flex: 1, borderTopWidth: 0.5 }}>
           {emptyText === false ? (
             <>
               <FlatList
                 data={dataRrender}
                 renderItem={({ item }) => (
-                  <ScrollView
-                    style={styles.neighborhood_scroll}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                  >
+                  <View style={styles.neighborhood_scroll}>
                     <TouchableOpacity
-                      style={{ flexDirection: "row", paddingVertical: 15 }}
+                      style={{
+                        flexDirection: "row",
+                        paddingVertical: 15,
+                        paddingHorizontal: 16,
+                      }}
                       onPress={() => handleNeighborhoodPress(item)}
                     >
                       <View style={{ paddingLeft: 20, paddingRight: 15 }}>
@@ -349,8 +317,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
                       </View>
                       <Text style={styles.listItem}>{item?.neighborhood}</Text>
                     </TouchableOpacity>
-                    <View style={styles.scroll_view}></View>
-                  </ScrollView>
+                  </View>
                 )}
               />
             </>
@@ -364,14 +331,18 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
       </View>
       {emptyText === false && accessToken ? (
-        <View style={styles.buttonView}>
-          <Button
-            disabled={saveCahnges}
-            style={styles.Selector_button}
-            label={"save changes"}
-            labelStyle={{ color: "#000000" }}
-            onPress={() => handleNeighborhood(selectedNeighborhood)}
-          />
+        <View
+          style={{ paddingHorizontal: 28, width: "100%", alignItems: "center" }}
+        >
+          <View style={styles.buttonView}>
+            <Button
+              disabled={saveCahnges}
+              style={styles.Selector_button}
+              label={"save changes"}
+              labelStyle={{ color: "#FFF" }}
+              onPress={() => handleNeighborhood(selectedNeighborhood)}
+            />
+          </View>
         </View>
       ) : null}
     </View>

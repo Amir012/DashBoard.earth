@@ -262,15 +262,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       completeUserFormMutation({
         variables: { userFormId: userFormId },
       });
-      if (
-        stepData?.localeStrings?.richDescription ||
-        stepData?.image?.url ||
-        stepData?.localeStrings?.richCompletionConfirmation
-      ) {
-        navigation.replace("YardCongratsScreen", { stepData });
-      } else {
-        setSuccess(true);
-      }
+      setSuccess(true);
     }
   };
 
@@ -282,7 +274,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         GET_All_Track_and_Action,
         FILTERD_TRACKS_ACTION_LIST,
         GET_ALL_ACTIONS,
-        ACTION_DETAILS
+        ACTION_DETAILS,
       ],
     })
       .then((res) => {
@@ -295,15 +287,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     await completeUserFormMutation({
       variables: { userFormId },
     });
-    if (
-      stepData?.localeStrings?.richDescription ||
-      stepData?.image?.url ||
-      stepData?.localeStrings?.richCompletionConfirmation
-    ) {
-      navigation.replace("YardCongratsScreen", { stepData });
-    } else {
-      setSuccess(true);
-    }
+
+    setSuccess(true);
   };
 
   const submitButton = () => {

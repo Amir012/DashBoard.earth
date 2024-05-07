@@ -1,27 +1,16 @@
-import {
-  Text,
-  View,
-  ImageBackground,
-  TouchableOpacity,
-  FlatList,
-  ScrollView,
-} from "react-native";
+import { Text, View, TouchableOpacity, ScrollView } from "react-native";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import React, { useEffect, useState } from "react";
 import Colors from "constants/Colors";
-import BackWhite from "../../assets/svg/BackWhite.svg";
-import Typography from "constants/Typography";
+import BackWhite from "../../assets/svg/New_Back_button.svg";
 import Modal from "react-native-modal";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
-import TrackPatners from "../../components/TrackPatners";
-import WhoCompleted from "components/WhoCompleted";
-import { LanguageTranslation } from "utils/LanguageData";
+
 import {
-  afterAuthDataState,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
@@ -36,13 +25,15 @@ import {
   GET_USER_JOINED_TRACKS,
 } from "modules/Program";
 import TitleText from "components/TitleText";
-import global from "services/global";
-import { useFocusEffect } from "@react-navigation/native";
-interface Props {
-  navigation: any;
-  route: any;
-  programList: any;
-}
+import Morepathdummy from "screens/Action/Morepathdummy";
+
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<
+  RootStackParamList,
+  "IndividualPartner" | "PartnerDetailScreen"
+>;
 
 const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -50,14 +41,12 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     UserSavedLocationWithBound
   );
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const authData = useRecoilValue(afterAuthDataState);
   const { Segment } = useSegment();
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
   const [trackExist, setTrackExist] = useState(false);
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
-  const [trackListUnique, setTrackListUnique] = useState(null);
+  const [trackListUnique, setTrackListUnique] = useState<any[]>([]);
   const setPartnerData = useSetRecoilState(PartnerData);
   useEffect(() => {
     if (route?.params?.orgId) {
@@ -91,13 +80,13 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackListUnique?.length >= 0 && deepLink) {
-      let exist = trackListUnique?.find(
+      const exist = trackListUnique?.find(
         (item: any) => item?.id === deepLink?.trackId
       );
-      if (exist) {
+      if (exist != null) {
         navigation.navigate("PathPreview", {
           previousScreen: true,
-          trackId: exist?.id,
+          trackId: exist.id,
           GroupsData,
         });
       } else {
@@ -108,36 +97,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   }, [trackListUnique, deepLink]);
-
-  const navigateDetailPage = (item: any) => {
-    const trackIds = [
-      ...new Set(
-        userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
-      ),
-    ];
-    let data = trackIds?.find((trackID) => trackID === item?.id);
-    if (data) {
-      global.partnerTabclicked = true;
-      navigation.replace("Root", {
-        screen: "Me",
-        params: {
-          screen: "ProgramsDetail",
-          params: {
-            trackId: item?.id,
-            ownerId: item?.ownerId,
-            trackItem: item,
-          },
-        },
-      });
-    } else {
-      navigation.navigate("PathPreview", {
-        org_Id: route?.params?.orgId,
-        trackId: item?.id,
-        previousScreen: true,
-        GroupsData,
-      });
-    }
-  };
 
   useEffect(() => {
     let array: any = [];
@@ -162,30 +121,9 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [trackData, userJoinedData]);
 
-  const getPartnerUser = (item: any, String: string) => {
-    let array: any = [];
-    if (String === "TrackPatners") {
-      if (item?.owner?.profilePicture) {
-        array.push({ ...item?.owner, id: item?.ownerId });
-        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
-          if (index < 3) array.push({ ...a.user, id: a.id });
-        });
-      } else {
-        item?.partnerTrue?.nodes?.map((a: any) =>
-          array.push({ ...a.user, id: a.id })
-        );
-      }
-    } else {
-      item?.userTracks?.nodes?.map((a: any) =>
-        array.push({ ...a.user, id: a.id })
-      );
-    }
-    return array;
-  };
-
   useEffect(() => {
     if (trackData) {
-      if(loggedInUserId){
+      if (loggedInUserId) {
         analytics.track("partner_page_viewed", {
           organization: trackData?.organizationProfile?.name,
         });
@@ -212,7 +150,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   const getOrgName = (orgName: any) => {
     let combinedText = "";
-    if(orgName){
+    if (orgName) {
       const array = orgName?.split(" ");
       combinedText = array[0]?.charAt(0)?.toUpperCase();
       if (array[1]) {
@@ -222,63 +160,27 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     return combinedText;
   };
 
-  useFocusEffect(
-    React.useCallback(() => {
-      if (authData && authData?.orgId && trackListUnique) {
-        trackListUnique?.map((item: any) => {
-          if (item?.id === authData?.trackId) {
-            navigateDetailPage(item);
-            setAuthData(null);
-          }
-        });
-      }
-    }, [trackListUnique, authData])
-  );
-
   const HeaderList = () => {
     return (
-      <View style={styles.headercontainer}>
-        <ImageBackground
-          resizeMode={"stretch"}
-          style={styles.BackgroundImage}
-          imageStyle={{ tintColor: Colors.newGroundGreen }}
-          source={require("../../assets/images/Backgroudn_holding_shape.png")}
-        >
-          <View style={{ marginTop: 30 }}>
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => {
-                if (!route?.params?.hasOwnProperty("path")) {
-                  navigation.navigate("Partners", {
-                    screen: "LocalPartners",
-                  });
-                } else {
-                  navigation.goBack();
-                }
-              }}
-            >
-              <BackWhite color={Colors.touchResponsiveItems} />
-            </TouchableOpacity>
-            <Text numberOfLines={2} style={styles.headerTitle}>
-              {trackData?.organizationProfile?.localeStrings?.name}
-            </Text>
-          </View>
-        </ImageBackground>
-        <View style={styles.avtarImage}>
+      <View>
+        <View>
           {trackData?.organizationProfile?.organization?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
-                <ActivityIndicator color={Colors.black} size="small" />
+                <ActivityIndicator
+                  color={Colors.primaryGround900}
+                  size="small"
+                />
               )}
-              borderRadius={100}
-              style={styles.animatedImage}
+              borderRadius={64}
+              style={styles.animatedImage_IndividualPartner}
               source={{
                 uri: trackData?.organizationProfile?.organization
                   ?.profilePicture?.url,
               }}
             />
           ) : (
-            <View style={styles.titleView}>
+            <View style={styles.Individual_partner_Icon}>
               <TitleText style={styles.nameTitle}>
                 {getOrgName(
                   trackData?.organizationProfile?.localeStrings?.name
@@ -286,12 +188,18 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
               </TitleText>
             </View>
           )}
-        </View>
-        <View style={styles.individualDescription}>
-          <Text style={styles.individualTextTitle}>
-            {trackData?.organizationProfile?.localeStrings?.description}
+          <Text numberOfLines={2} style={styles.headerTitle_Individual}>
+            {trackData?.organizationProfile?.localeStrings?.name}
           </Text>
         </View>
+        <View style={styles.avtarImage}></View>
+        {trackData?.organizationProfile?.localeStrings?.description ? (
+          <View style={styles.individualDescription}>
+            <Text style={styles.individualTextTitle} numberOfLines={3}>
+              {trackData?.organizationProfile?.localeStrings?.description}
+            </Text>
+          </View>
+        ) : null}
       </View>
     );
   };
@@ -314,11 +222,27 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.conntainer}>
-      <View
-        style={{ paddingTop: 35, backgroundColor: Colors.newGroundGreen }}
-      />
-
+    <View style={styles.individualPartnerContainer}>
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => {
+            if (route?.name === "PartnerDetailScreen") {
+              navigation.replace("TrackingRoot", {
+                screen: "Partners",
+              });
+            } else if (!route?.params?.hasOwnProperty("path")) {
+              navigation.navigate("Partners", {
+                screen: "LocalPartners",
+              });
+            } else {
+              navigation.goBack();
+            }
+          }}
+        >
+          <BackWhite />
+        </TouchableOpacity>
+      </View>
       <ScrollView
         showsVerticalScrollIndicator={false}
         bounces={false}
@@ -327,78 +251,17 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         {loadingTrack && trackLoading ? (
           <ActivityIndicator
             style={[{ height: "100%" }]}
-            color={Colors.newGroundGreen}
+            color={Colors.primaryGround900}
             size="small"
           />
         ) : (
-          <FlatList
-            data={trackListUnique || []}
-            bounces={false}
-            ListHeaderComponent={HeaderList}
-            ListEmptyComponent={ListEmpty}
-            contentContainerStyle={{ paddingBottom: 24 }}
-            keyExtractor={(item: { id: string }) => item?.id}
-            showsVerticalScrollIndicator={false}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                onPress={() => navigateDetailPage(item)}
-                style={styles.morePathMainContainer}
-              >
-                <View style={styles.morePathSubContainer}>
-                  <View>
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} />
-                      )}
-                      style={styles.morePathImage}
-                      source={{ uri: item?.photo?.url }}
-                      borderTopLeftRadius={10}
-                      borderTopRightRadius={10}
-                    />
-                  </View>
-                  <View style={{ flexDirection: "row" }}>
-                    <View style={{ width: "70%" }}>
-                      <TrackPatners
-                        labelStyle={[
-                          {
-                            color: Colors.boldBlue,
-                            textTransform: "capitalize",
-                          },
-                          Typography.memberText,
-                        ]}
-                        completors={getPartnerUser(item, "TrackPatners")}
-                        members
-                        totalCount={item?.userTracks?.totalCount ?? 0}
-                      />
-                    </View>
-                    <WhoCompleted
-                      labelStyle={[
-                        {
-                          color: Colors.accentCoral,
-                          textTransform: "capitalize",
-                        },
-                        Typography.memberText,
-                      ]}
-                      completors={getPartnerUser(item, "WhoCompleted")}
-                      members
-                      totalCount={item?.userTracks?.totalCount ?? 0}
-                    />
-                  </View>
-
-                  <Text numberOfLines={2} style={styles.morePathTitle}>
-                    {item?.name}
-                  </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={3}>
-                    {item?.localeStrings?.description}
-                  </Text>
-                </View>
-                <Button
-                  onPress={() => navigateDetailPage(item)}
-                  style={styles.morePathBtn}
-                  label={LanguageTranslation("Learn_more", language)}
-                />
-              </TouchableOpacity>
-            )}
+          <Morepathdummy
+            allTracksLoading={loadingTrack}
+            actionList={trackListUnique}
+            navigation={navigation}
+            header={HeaderList}
+            empty={ListEmpty}
+            screen={undefined}
           />
         )}
       </ScrollView>

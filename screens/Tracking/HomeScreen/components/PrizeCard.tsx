@@ -1,0 +1,107 @@
+import React from "react";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import Colors from "constants/Colors";
+import StarIcon from "../../../../assets/svg/StarIcon.svg";
+import Typography from "constants/Typography";
+import NextButton from "components/NextButton";
+interface Props {
+  title?: string;
+  desc?: string;
+  TicketText?: String;
+  count?: string;
+}
+const PrizeCard: React.FC<Props> = ({ title, desc, TicketText, count }) => {
+  return (
+    <View style={styles.Main_Container}>
+    <View style={{flexDirection:'row'}}>
+    <View style={{flexDirection:'column'}}>
+     <Text style={styles.heading} numberOfLines={1}>{title}</Text>
+     <Text style={styles.desc} numberOfLines={3}>{desc}</Text>
+     </View>
+    <View style={styles.arrowContainer}>
+    <NextButton ContainerStyle={styles.ArrowIcon} IconStyle={styles.NextArrow}/>
+    </View>
+    </View>
+      <View style={styles.sub_Container}>
+        <Text style={styles.ticketsText}>{TicketText}</Text>
+        <View style={styles.reward}>
+          <Text style={styles.count}>{count}</Text>
+          <StarIcon />
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default PrizeCard;
+const styles = StyleSheet.create({
+  Main_Container: {
+    width: 351,
+    borderRadius: 20,
+    backgroundColor: Colors.fff_white,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 12,
+    alignSelf: "center",
+  },
+  NextArrow:{
+    flex:1,
+    color:Colors.fff_white,
+    justifyContent:'center',
+    alignSelf:'center',
+  },
+  arrowContainer:{
+    flex:1,
+    justifyContent:'center',
+    alignItems:'flex-end'
+  },
+  heading: {
+    color: Colors.black,
+    opacity: 0.4,
+    paddingBottom: 12,
+    ...Typography.gilorymedium_12_line14,
+    textTransform: "uppercase",
+  },
+  desc: {
+    color: Colors.black,
+    paddingBottom: 16,
+    alignSelf:'stretch',
+    width:'100%',
+    ...Typography.giloryExtraBold_16_line19,
+  },
+  ArrowIcon:{
+    backgroundColor:Colors.DeepGreen,
+    height:28,
+    width:28,
+    borderRadius:63,
+    marginTop:10,
+    marginLeft:8,
+  },
+  sub_Container: {
+    borderTopWidth: 1,
+    borderColor: "#F2F1EF",
+    flexDirection: "row",
+    paddingTop: 12,
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  reward: {
+    paddingHorizontal: 10,
+    backgroundColor: "#F2F1EF",
+    paddingVertical: 5,
+    borderRadius: 55,
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "center",
+  },
+  ticketsText: {
+    color: Colors.black,
+    ...Typography.gilorysemi_15_line20,
+  },
+  count: {
+    paddingTop: 4,
+    paddingRight: 4,
+    color: Colors.black,
+    ...Typography.giloryExtraBold_15_line1245,
+  },
+});

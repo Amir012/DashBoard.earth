@@ -1,42 +1,97 @@
-# Dashboard.Earth React Native with Expo
+# Dashboard.Earth mobile app
+
+Dashboard.Earth is a mobile app that allows users to perform climate actions and recieve rewards. On Dashboard.Earth, you can be an agent of change in solving the climate crisis. From composting your food scraps, to safely disposing your old electronics, to eating plant-based meals and using car-free transportation, use Dashboard.Earth log your climate actions and keep track of your progress.
 
 ## Overview
 
-Dashboard.Earth creates mobile apps for iOS and Android using React Native with Expo.  Expo is a React Native build system that handles platform specific configuration, App building and signing, and generally makes it much easier to create apps for both platforms with a single JS or Typescript codebase.
+Dashboard.Earth is a mobile for iOS and Android built with React Native with Expo and uses GraphQL for communicating with the backend.
 
-Expo docs can be found here: https://docs.expo.dev/ 
+React native: https://reactnative.dev/docs/environment-setup
+Expo docs: https://docs.expo.dev/ 
 
 ## Running the Android and iOS Apps Locally
 
 Requirements:
-- NodeJS 16.17.1
-- Expo CLI
+- MacOS
+- XCode
+- NodeJS 18
 
-*You can use Node Version Manager, or ASDF version manager.  a `.tool-versions` file is included for ASDF that sets the NodeJS version.*
+React Native apps may target iOS 13.4 and Android 5.0 (API 21) or newer.
 
-Install the Expo cli:
+#Getting started
+
+Setting up macOS environment - https://www.notion.so/Mobile-Engineer-onboarding-72b8ab1142144f439d71afb05c5bd4f5
+
+## Install NVM
+
+NVM is recommended for 
+Run following command in the terminal `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash`
+
+## Install Node & Yarn
+
 ```
-npm install --global expo-cli
+nvm install 18
+nvm use node
+npm install --location=global yarn
 ```
 
-We use Yarn to manage project dependencies.  Once you've cloned this repo to your local machine, run `yarn` to install all required packages and dependencies, then `expo start` to start the expo development tools.  To learn more about Expo, visit: https://expo.dev/tools
+## Install Homebrew
+
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+
+- Run **brew doctor** to validate the installation.
+- Fix any errors until output reads: **Your system is ready to brew.**
+    - If you get an error about XCode Command Line Tools not being updated, download the package installer from the Developer Portal to silence this error.
+
+## Install rbenv
+
+Install Ruby version manager
+
+```
+brew install rbenv ruby-build
+rbenv init
+```
+
+Verify the installation with:
+
+`curl -fsSL https://github.com/rbenv/rbenv-installer/raw/main/bin/rbenv-doctor | bash`
+
+Add the following to your zsh or bash profile:
+
+`eval "$(rbenv init - zsh)`
+
+## Install the Ruby version:
+
+```
+rbenv install 3.1.4
+rbenv global 3.1.4
+```
+
+## Install Bundler
+
+Install ruby gems manager, to syncronize ruby dependnecies between different environments
+
+`gem install bundler`
+
+
+## Install Watchman**
+
+`brew install watchman`
+
+## Setup up Dashboard.Earth project
+
+- Clone this repo
+- Run `yarn` in the root folder
+- Run the following command in the terminal
+
+`cd ios && bundle exec pod install --repo-update`
+- Navigate to the root folder and run yarn ios-stage and yarn android-stage to test the app
+- Additionaly you can run expo start to start packager separaterly
 
 *NOTE: It is not recommended to use multiple package management systems locally in the same project.  We use Yarn for this, so using NPM to install local packages is a bad idea and can cause conflicts.  In other words, you will still need NPM to install global tools like Yarn, Expo CLI, EAS CLI, etc.  Installing with NPM when using the --global flag does not affect the local packages, but without it there can be issues.  Use Yarn for local stuff.*
 
-First run `yarn` to install dependencies, then run `expo start` to start expo:
-
-```
-yarn
-```
-```
-expo start
-```
 
 Once expo is running, pressing `i` will launch the current app in iOS simulator on the local machine, pressing `a` will launch the app in Android emulator.
-
-If the user has the Expo Go application running on a device that is connected to the same local network, the user can also choose the "scan QR code" or enter the local URL address provided in the terminal to run the app on an actual device.
-
-To get the Expo Go app, visit: https://expo.dev/client
 
 iOS simulator requires xcode developer tools. More info: https://docs.expo.dev/workflow/ios-simulator/
 
@@ -49,11 +104,6 @@ Expo Go tools, once opened there is a button to restart the application.*
 We use Expo EAS (Expo Application Services) to create builds for testing and for deployment to production.  We generate 2 types of binary build files, `.ipa` files for iOS, and `.apk` files for Android.  
 
 *NOTE: `.apk` is an older format, Android is now also using `.aab` (android app bundle) format.  We have not switched to this format yet, but Expo EAS can generate these .aab files, and we should test that format and start using it eventually.
-
-Expo EAS has it's own CLI, which you need to install in order to create builds:
-```
-npm install --global expo-cli
-```
 
 ## Making Builds for iOS and Android
 Before making builds, you will need the proper credentials.  You will need developer access to the DBE Expo account.  You will first need to make your own Expo account here: https://expo.dev/ 
@@ -110,7 +160,6 @@ eas update --branch staging-403
 this would update any build that was generated with the channel set to `staging-403`. 
 
 To learn more about EAS update: https://docs.expo.dev/build/updates/
-
 
 
 ### Production Builds

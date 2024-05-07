@@ -1,109 +1,197 @@
-import React, { useCallback, useState } from "react";
-import {
-  ScrollView,
-  View,
-  ImageBackground,
-  Dimensions,
-  Platform,
-} from "react-native";
-import Header from "components/Header";
-import HeaderLanguage from "components/HeaderLanguage";
-import TitleText from "components/TitleText";
-import Button from "components/Button";
-import { analytics } from "services/analytics";
+import { AppsFlyer } from "constants/AppsFlyer";
 import { useSegment } from "hooks/useSegment";
-import { sharedStyles } from "./shared";
-import SelectLanguageModal from "components/SelectLanguageModal";
-import { LanguageTranslation } from "utils/LanguageData";
+import React, { useEffect } from "react";
 import { useRecoilValue } from "recoil";
+import { analytics, analyticsService } from "services/analytics";
+import { remoteConfigService } from "services/remoteConfig";
 import { LanguageData } from "services/state";
-import { styles } from "./styles";
+import { storageService } from "services/storage";
+import { LanguageTranslation } from "utils/LanguageData";
+import { OnboardingFirstVarient_A } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_A";
+import { OnboardingFirstVarient_B } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_B";
+import { OnboardingFirstVarient_C } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_C";
+import { OnboardingFirstDefault } from "./components/OnBoardingFirstVarients/OnboardingFirst_Default";
 
 interface Props {
   navigation: any;
 }
 
-const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
-  const { Segment } = useSegment();
-  const [languageSelection, setLanguageSelection] = useState(false);
+const OnboardingFirstScreen = ({ navigation }: Props) => {
+  const secondExperiment = remoteConfigService.getString("SPLASHSCREEN");
   const language = useRecoilValue(LanguageData);
 
-  const handleGetStarted = useCallback(() => {
-    analytics.track("onboarding_sign_up_clicked");
-    Segment?.cio?.trackAnonymous({
-      name: "onboarding_sign_up_clicked",
-    });
-    analytics.track("onboarding_started");
-    Segment?.cio?.trackAnonymous({
-      name: "onboarding_started",
-    });
-    navigation.navigate("Loading");
-  }, []);
+  const { Segment } = useSegment();
 
-  const handleSignIn = useCallback(() => {
-    analytics.track("onboarding_sign_in_clicked");
-    Segment?.cio?.trackAnonymous({
-      name: "onboarding_sign_in_clicked"
+  const handleNavigation = () => {
+    const eventName = "get_started_clicked";
+    AppsFlyer(`af_${eventName}`, {});
+    analyticsService.track({
+      event: eventName,
     });
-    navigation.navigate("SignIn");
-  }, []);
 
-  const handleLanguage = () => {
-    setLanguageSelection(true);
+    navigation.navigate("Onboarding2");
+  };
+  useEffect(() => {
+    if (secondExperiment?.length > 0) {
+      handleVarient();
+    }
+  }, [secondExperiment]);
+
+  const handleVarient = async () => {
+    const userId = await storageService.getUserId();
+    analyticsService.track({
+      event: "firebase_varient",
+      eventProperties: { varient: secondExperiment },
+      userId,
+    });
   };
 
-  return (
-    <ImageBackground
-      style={styles.LaFirstScreenBackImg}
-      resizeMode={"cover"}
-      source={require("../../assets/images/getStartedBackground.png")}
-    >
-      <ScrollView bounces={false} style={{ marginTop: 32 }}>
-        <View style={{ marginHorizontal: 26, marginTop: 20 }}>
-          <HeaderLanguage
-            right
-            title={"DASHBOARD.EARTH"}
-            onPressLangugae={handleLanguage}
-          />
-          <SelectLanguageModal
-            Visibility={languageSelection}
-            Navigation={navigation}
-            onPressBack={() => {
-              setLanguageSelection(false);
-            }}
-          />
-        </View>
-        <Header
-          title="DASHBOARD.EARTH"
-          titleStyle={styles.LaFirstScreenHeader}
-        />
-        <View
-          style={{
-            justifyContent: "flex-end",
-            height: Dimensions.get("screen").height - 130,
-          }}
-        >
-          <TitleText style={styles.LaFirstScreenTitle}>
-            {LanguageTranslation("ONBOARDING_SCREEN_TWO", language)}
-          </TitleText>
-          <View style={styles.LaFirstScreenButtonView}>
-            <Button
-              type="primary"
-              label={LanguageTranslation("SIGN_UP", language)}
-              style={sharedStyles.btn}
-              labelStyle={sharedStyles.btnLabel}
-              onPress={handleGetStarted}
-            />
-            <Button
-              label={LanguageTranslation("SIGN_IN", language)}
-              style={sharedStyles.onboardingFirstSignInBtn}
-              labelStyle={sharedStyles.btnLabel}
-              onPress={handleSignIn}
-            />
-          </View>
-        </View>
-      </ScrollView>
-    </ImageBackground>
-  );
+  const handleNonResident = () => {
+    analytics.track("onboarding_not_an_LA_resident_clicked");
+    Segment?.cio?.trackAnonymous({
+      name: "onboarding_not_an_LA_resident_clicked",
+    });
+    navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
+  };
+
+  const handleSignIn = () => {
+    analyticsService.track({ event: "onboarding_sign_in_clicked", userId: "" });
+    navigation.navigate("CompostSignInScreen");
+  };
+  let renderedComponent;
+
+  if (secondExperiment === "D") {
+    renderedComponent = (
+      <OnboardingFirstDefault
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_DD",
+          language
+        )}
+      />
+    );
+  } else if (secondExperiment === "A") {
+    renderedComponent = (
+      <OnboardingFirstVarient_A
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_AA", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_AA",
+          language
+        )}
+      />
+    );
+  } else if (secondExperiment === "B") {
+    renderedComponent = (
+      <OnboardingFirstVarient_B
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_BB",
+          language
+        )}
+      />
+    );
+  } else if (secondExperiment === "C") {
+    renderedComponent = (
+      <OnboardingFirstVarient_C
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_CC", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_CC",
+          language
+        )}
+      />
+    );
+  } else {
+    renderedComponent = (
+      <OnboardingFirstVarient_B
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_BB",
+          language
+        )}
+      />
+    );
+  }
+  return <>{renderedComponent}</>;
 };
-export default OnboardingFirstScreen;
+
+export { OnboardingFirstScreen };

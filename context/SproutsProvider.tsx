@@ -1,15 +1,22 @@
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import { GET_USER_ACTION_COUNT } from "modules/Objects";
+import { FETCH_STREAK, INCREMENT_STREAK } from 'modules/Actions';
 
 interface SproutsValue {
   updateSprouts: () => void;
+  fetchStreak: () => void;
+  incrementStreak: () => void;
   sproutsCount: number;
+  currentStreak?: number;
 }
 
 const SproutsContext = React.createContext<SproutsValue>({
-  updateSprouts: () => {},
+  updateSprouts: () => { },
+  fetchStreak: () => { },
+  incrementStreak: () => { },
   sproutsCount: 0,
+  currentStreak: 0,
 });
 
 const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -17,7 +24,27 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
+  const [incrementStreak, { data: incrementResult, loading: incrementLoading }] = useMutation(INCREMENT_STREAK, {
+      context: { clientName: 'customBE' },
+      fetchPolicy: "no-cache",
+    });
+  const [fetchStreak, { data: fetchResult, loading: fetchLoading }] = useMutation(FETCH_STREAK, {
+    context: { clientName: 'customBE' },
+    fetchPolicy: "no-cache",
+  });
+  const [currentStreak, setCurrentStreak] = useState<number | undefined>(undefined);
 
+  useEffect(() => {
+    if (!fetchLoading && fetchResult?.fetchStreak) {
+      setCurrentStreak(fetchResult.fetchStreak.streak);
+    }
+  }, [fetchResult?.fetchStreak?.streak]);
+
+  useEffect(() => {
+    if (!incrementLoading && incrementResult?.incrementStreak) {
+      setCurrentStreak(incrementResult.incrementStreak.streak);
+    }
+  }, [incrementResult?.incrementStreak?.streak]);
 
   const updateSprouts = useCallback(async () => {
     getUserActionCount();
@@ -32,6 +59,9 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
       value={{
         updateSprouts,
         sproutsCount: sproutsData?.getUserActionCount || 0,
+        fetchStreak,
+        incrementStreak,
+        currentStreak,
       }}
     >
       {children}

@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   Image,
   Platform,
+  TextInput as NativeTextInput,
 } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -20,7 +21,7 @@ import {
 } from "../../modules/Actions";
 import { TextInput } from "react-native-paper";
 import { GET_ORGANIZATION } from "../../modules/Actions";
-import { ACCESS_TOKEN, storageService } from "services/storage";
+import { storageService } from "services/storage";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -53,27 +54,30 @@ import {
 import { BranchEvent } from "react-native-branch";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { Ionicons } from "@expo/vector-icons";
-import { useUserSettings } from "context/UserSettingsProvider";
-interface Props {
-  navigation: any;
-  route: any;
-}
+import { useUserSettings } from "context/UserProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
+
+import { RootStackParamList } from "navigation/types";
+import { StackScreenProps } from "@react-navigation/stack";
+
+type Props = StackScreenProps<RootStackParamList, "SignUp">;
 
 const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [PVisible, setPVisible] = useState(true);
   const [CPVisible, setCPVisible] = useState(true);
-  const passwordRef = useRef<HTMLButtonElement>(null);
-  const passwordConfirmRef = useRef<HTMLButtonElement>(null);
+  const passwordRef = useRef<NativeTextInput>(null);
+  const passwordConfirmRef = useRef<NativeTextInput>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const locationTypeData = useRecoilValue(LocationTypeData);
+  const locationTypeData = useRecoilValue<Record<string, any> | null>(
+    LocationTypeData
+  );
   const { Segment } = useSegment();
   const client = useApolloClient();
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
@@ -83,9 +87,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [passwordConfirmError, setPasswordConfirmError] = useState<
     string | undefined
   >(undefined);
-  const lastNameRef = useRef<HTMLButtonElement>(null);
-  const firstNameRef = useRef<HTMLButtonElement>(null);
-  const emailNameRef = useRef<HTMLButtonElement>(null);
+  const lastNameRef = useRef<NativeTextInput>(null);
+  const firstNameRef = useRef<NativeTextInput>(null);
+  const emailNameRef = useRef<NativeTextInput>(null);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -265,6 +269,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
+
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
             if (
@@ -289,24 +294,19 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               );
               event.logEvent();
             }
-            analytics?.getPeople()?.set({
+            analyticsService.setMixpanelUserId(userId);
+            analyticsService.setMixpanelUserProfile({
               first_name: firstName,
               last_name: lastName,
               language_code: localStoreLanguage,
               $email: email,
               date: new Date().toDateString(),
             });
-            analyticsService.setCioProfile(userId, {
+            analyticsService.setCioUserProfile(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
-            });
-            analyticsService.setAnalyticsProfile(userId, {
-              language_code: localStoreLanguage ?? "",
-              first_name: firstName,
-              last_name: lastName,
-              $email: email,
             });
             analyticsService.track({
               event: "onboarding_account_created",
@@ -316,8 +316,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               userId,
             });
 
-            const eventName = "af_complete_registration";
-            const eventValues = { af_registration_method: "Email" };
+            const eventValues = { authentication_source: "Email" };
             if (typeId) {
               await createUserLocation({
                 variables: {
@@ -331,7 +330,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 },
               });
             }
-            AppsFlyer(eventName, eventValues);
+            AppsFlyer("af_onboarding_account_created", eventValues);
             callBranchWithoutVariable("onboarding_account_created");
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {
@@ -373,10 +372,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         setPartnerTrackAvaiable(false);
       }
       setLoading(false);
-      LogRocket.identify(registerResponse?.register?.apiToken?.userId, {
-        name: firstName,
-        email: email,
-      });
+      if (registerResponse?.register?.apiToken?.userId) {
+        LogRocket.identify(registerResponse.register.apiToken.userId, {
+          name: firstName,
+          email: email,
+        });
+      }
       navigation.reset({
         index: 0,
         routes: [{ name: "Root" }],
@@ -448,7 +449,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           <Input
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("EMAIL_ADDRESS", language)}
-            right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
+            right={<TextInput.Icon icon={"email"} color={Colors.iconGray} />}
             error={emailError}
             inputStyle={styles.LaSignupInput}
             outlineProp={Colors.boldGreenGround}
@@ -500,7 +501,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.boldGreenGround}
             right={
               <TextInput.Icon
-                name={PVisible ? "eye" : "eye-off"}
+                icon={PVisible ? "eye" : "eye-off"}
                 onPress={() => setPVisible(!PVisible)}
                 color={Colors.iconGray}
               />
@@ -521,7 +522,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             outlineProp={Colors.boldGreenGround}
             right={
               <TextInput.Icon
-                name={CPVisible ? "eye" : "eye-off"}
+                icon={CPVisible ? "eye" : "eye-off"}
                 color={Colors.iconGray}
                 onPress={() => setCPVisible(!CPVisible)}
               />

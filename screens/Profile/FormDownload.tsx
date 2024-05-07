@@ -198,82 +198,60 @@ const FormDownload: React.FC = () => {
         onPress={handlePressBack}
         onPressSetting={handlePressSetting}
       />
-      <Text style={styles.formUserName}>
-        {userdata?.getCurrentUser?.displayName
-          ? `${LanguageTranslation("HEY", language)} ${
-              userdata?.getCurrentUser?.displayName
-            }`
-          : null}
-      </Text>
-      <ImageBackground
-        style={styles.formBackImg}
-        source={require("../../assets/images/YouBackground.png")}
+      <ScrollView
+        style={{flexGrow: 1 }}
+        showsVerticalScrollIndicator={false}
       >
-        <Image
-          style={styles.formUserProfile}
-          resizeMode="cover"
-          source={
-            userdata?.getCurrentUser?.profilePicture
-              ? { uri: userdata?.getCurrentUser?.profilePicture?.url }
-              : require("../../assets/images/confirmation.png")
-          }
-        />
-        <ScrollView
-          style={{ marginTop: 100, flexGrow: 1 }}
-          showsVerticalScrollIndicator={false}
-        >
-          <Text style={[styles.formHeader, { marginVertical: 15 }]}>
-            {LanguageTranslation("ACTION_EXPORT", language)}
-          </Text>
-          <View style={styles.formInner}>
-            <View
-              style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}
-            >
-              {formDataList?.length > 0 ? (
-                formDataList?.map((item: any) => {
-                  return (
-                    <View
-                      key={item?.id}
-                      style={{ marginHorizontal: 26, marginTop: 20 }}
-                    >
-                      <Text style={styles.formTitle}>
-                        {item?.localeStrings?.name}
-                      </Text>
-                      <Button
-                        style={styles.formButtonHeight}
-                        label={LanguageTranslation("EXPORT", language)}
-                        onPress={() => Share(item)}
-                      />
-                      <View style={styles.formBorder} />
-                    </View>
-                  );
-                })
-              ) : (
-                <>
-                  {formDataList && formDataList?.length <= 0 ? (
-                    <View style={{ marginHorizontal: 26, marginTop: 20 }}>
-                      <Text
-                        style={styles.formTitle}
-                      >{`You don't have access to any form data`}</Text>
-                    </View>
-                  ) : (
-                    <ActivityIndicator
-                      style={{ flex: 1 }}
-                      size={"small"}
-                      color={Colors.lightGreen}
+        <Text style={[styles.formHeader, { marginVertical: 15 }]}>
+          {LanguageTranslation("ACTION_EXPORT", language)}
+        </Text>
+        <View style={styles.formInner}>
+          <View style={{ flex: 1, backgroundColor: Colors.partner_tab_color_white }}>
+            {formDataList?.length > 0 ? (
+              formDataList?.map((item: any) => {
+                return (
+                  <View
+                    key={item?.id}
+                    style={{ marginHorizontal: 26, marginTop: 20 }}
+                  >
+                    <Text style={styles.formTitle}>
+                      {item?.localeStrings?.name}
+                    </Text>
+                    <Button
+                      style={styles.formButtonHeight}
+                      label={LanguageTranslation("EXPORT", language)}
+                      onPress={() => Share(item)}
                     />
-                  )}
-                </>
-              )}
-            </View>
+                    <View style={styles.formBorder} />
+                  </View>
+                );
+              })
+            ) : (
+              <>
+                {formDataList && formDataList?.length <= 0 ? (
+                  <View style={{ marginHorizontal: 26, marginTop: 20 }}>
+                    <Text
+                      style={styles.formTitle}
+                    >{`You don't have access to any form data`}</Text>
+                  </View>
+                ) : (
+                  <ActivityIndicator
+                    style={{ flex: 1 }}
+                    size={"small"}
+                    color={Colors.primaryGround900}
+                  />
+                )}
+              </>
+            )}
           </View>
           <Button
             style={styles.formButton}
+            labelStyle={{ color: "#FFFF" }}
             label={LanguageTranslation("DONE", language)}
-            onPress={() => navigation.navigate("MyDashboard")}
+            onPress={() => navigation.navigate("UserSettingScreen")}
           />
-        </ScrollView>
-      </ImageBackground>
+        </View>
+      </ScrollView>
     </View>
   );
 };

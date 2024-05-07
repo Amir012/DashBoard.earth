@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   View,
+  Alert,
 } from 'react-native';
 import { useMutation } from '@apollo/client';
 import Header from 'components/Header';
@@ -20,6 +21,7 @@ import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
+import { apiClient2 } from 'services/api';
 
 interface Props {
   navigation: any
@@ -32,7 +34,9 @@ const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
 
   const [forgotPassword, { loading }] =
-    useMutation<LoginResponse>(FORGOT_PASWORD);
+    useMutation<LoginResponse>(FORGOT_PASWORD,{
+      client:apiClient2
+    });
   const notFilled = email.length === 0;
   const handleNext = useCallback(() => {
     if (!isEmailValid(email)) {
@@ -42,8 +46,14 @@ const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
       return;
     }
     (async () => {
-      await forgotPassword({ variables: { email } });
-      navigation.navigate('SendEmail');
+      await forgotPassword({ variables: { email } }).then((res)=>{
+        if(res?.data?.forgotPassword==="EMAIL_NOT_FOUND"){
+          Alert.alert("Email Not Found")
+        }
+        else{
+           navigation.navigate('SendEmail');
+        }
+      });
     })();
   }, [email]);
 

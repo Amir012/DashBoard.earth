@@ -1,6 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { Dimensions, Platform, StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 
 export const styles = StyleSheet.create({
@@ -9,6 +9,11 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
+  },
+  ActionShadowBoxLoading:{
+    marginBottom: 30,
+    paddingHorizontal: 20,
+    flexDirection: "row",
   },
   impactDate: {
     color: Colors.boldBlue,
@@ -43,28 +48,25 @@ export const styles = StyleSheet.create({
     paddingTop: 2,
   },
   programActionButtonText: {
-    color: Colors.warmNaturalType,
     textAlign: "center",
     textTransform: "uppercase",
+    marginRight:10,
+    letterSpacing:2,
   },
   updateStatusUI: {
     justifyContent: "center",
-    padding: 8,
+    paddingVertical:6,
+    paddingHorizontal:12,
+    borderRadius:10,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 15,
   },
   actionList: {
-    paddingHorizontal: 15,
+    paddingHorizontal: 12,
     justifyContent:'center',
-    marginBottom: 10 
   },
   Card_container: {
     marginHorizontal: 10,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 4,
   },
   UpdateUIMobileAction: {
     flexDirection: "row",
@@ -109,29 +111,31 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
-    width: 260,
-    height: 260,
-    backgroundColor: Colors.boldBlue,
+    width: 273,
+    height: 261,
+    backgroundColor: Colors.partner_tab_color_white,
     borderRadius: 10,
-    shadowColor: "#000",
-    elevation: 8,
     marginBottom: 7,
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
   },
-
   morePathImage: {
-    width: 260,
+    width: "100%",
     height: 123,
-    marginBottom: 2,
+    marginBottom: 12,
   },
   morePathTitle: {
-    width: 260,
-    paddingLeft: 17,
-    marginTop: 15,
-    color: Colors.warmNaturalType,
-    ...Typography.OnboardingBranding,
+    ...Typography.HeadingSmall,
+    paddingLeft:18,
+    paddingRight:25,
+    color: Colors.primaryGround900,
+    marginBottom: 5,
+    textTransform: "none",
+  },
+  cardSubtitle:{
+    ...Typography.gilroy_semibold,
+    marginTop: 6,
+    paddingLeft: 18,
+    paddingRight: 25,
+    color: Colors.primaryGround900,
   },
   morePathDescription: {
     width: 230,
@@ -162,7 +166,6 @@ export const styles = StyleSheet.create({
   },
   explore: {
     paddingLeft: 20,
-    // fontWeight: "700",
     letterSpacing: 0.02,
     textAlign: "left",
     color: Colors.BottomGreen,
@@ -178,23 +181,30 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   platormStyle: {
-    paddingRight: Platform.OS === "ios" ? 6 : 10,
-    marginBottom: 11,
-  },
+    paddingRight: 6,
+    marginBottom: 8,
+  },  
   tags: {
-    ...Typography.TagsText,
+    ...Typography.Gilorymed_16_line17,
     borderWidth: 1.5,
-    borderColor: Colors.BottomGreen,
+    borderColor: Colors.boldGreenGround,
     alignSelf: "center",
     color: Colors.black,
-    borderRadius: 20,
-    padding: 12,
+    borderRadius: 15,
+    paddingTop: 6,
+    paddingBottom: 6,
+    paddingHorizontal: 6,
   },
   selectedtags: {
-    ...Typography.TagsText,
-    backgroundColor: Colors.waterGreen,
-    padding: 14,
-    borderRadius: 20,
+    ...Typography.Gilorymed_16_line17,
+    backgroundColor: Colors.boldGreenGround,
+    borderWidth: 1.5,
+    color:Colors.white,
+    borderColor:'transparent',
+    borderRadius: 15,
+    paddingTop: 6,
+    paddingBottom: 6,
+    paddingHorizontal: 6,
     overflow: "hidden",
   },
   socialImg: {

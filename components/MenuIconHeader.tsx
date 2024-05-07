@@ -1,10 +1,14 @@
 import { TouchableOpacity } from "react-native";
-import List from "../assets/svg/List.svg";
-
-const MenuIconHeader = ({ onPress }: { onPress: () => void }) => {
+import PersonMenu from "../assets/svg/PersonMenu.svg";
+import React from "react";
+interface Props{
+  onPress?:()=>void;
+}
+const MenuIconHeader:React.FC<Props> = ({onPress}) => {
+  
   return (
     <TouchableOpacity onPress={onPress}>
-      <List />
+      <PersonMenu />
     </TouchableOpacity>
   );
 };

@@ -1,4 +1,3 @@
-import Duration from "components/Duration";
 import Colors from "constants/Colors";
 import * as React from "react";
 import {
@@ -8,13 +7,12 @@ import {
   ScrollView,
   Linking,
 } from "react-native";
+import { toSentenceCase } from "../../../components/SentenseCase";
 import { default as ProgressImage } from "react-native-image-progress";
-import Time from "assets/svg/clockTransparent.svg";
 import Typography from "constants/Typography";
 import { Checkbox } from "react-native-paper";
 import TitleText from "components/TitleText";
 import { mdStyles, styles } from "../styles";
-import WhoCompleted from "./WhoCompleted";
 import WebView from "react-native-webview";
 import AudioAction from "./Audio";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -27,14 +25,12 @@ import LoadingButton from "components/LoadinButton";
 import OpenSettingModal from "components/OpenSettingModal";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
-import { useNavigation } from "@react-navigation/native";
 import { ActivityIndicator } from "react-native-paper";
 import MarkDown from "components/MarkDown";
 
 const ActionScreenUI = ({
   buttonDisabled,
   data,
-  completors,
   steps,
   calendarData,
   enableActionItems,
@@ -51,9 +47,9 @@ const ActionScreenUI = ({
   isCompletedAllRequiredSteps,
   handleSubmit,
   notificationStep,
+  navigation,
 }: any) => {
   const language = useRecoilState(LanguageData);
-  const navigation = useNavigation();
   const buttonEnabled = (isMultiSteps: any) => {
     if (enableActionItems) {
       return true;
@@ -73,16 +69,18 @@ const ActionScreenUI = ({
     }
   }, [data]);
 
-  const handleCheckBoxStatus = (resultvalue: any, notification: any) => {
-    let statusIs = "unchecked";
+  const handleCheckBoxStatus = (
+    resultvalue: any,
+    notification: any
+  ): "unchecked" | "checked" | "indeterminate" => {
     if (resultvalue === false) {
       if (completedSteps.indexOf(notification.id) > -1) {
-        statusIs = "checked";
+        return "checked";
       }
     } else if (resultvalue.complete) {
-      statusIs = "checked";
+      return "checked";
     }
-    return statusIs;
+    return "unchecked";
   };
 
   const getIsActive = (result: any, step: any) => {
@@ -98,14 +96,15 @@ const ActionScreenUI = ({
     <ScrollView
       style={styles.screen}
       contentContainerStyle={styles.screenWrapper}
+      showsVerticalScrollIndicator={false}
     >
       <View style={styles.titleWrapper}>
-        <TitleText style={[styles.title, Typography.HeadingMedium]}>
+        <TitleText style={[styles.title, Typography.gilorySB_32_line_38]}>
           {data?.action?.localeStrings?.title}
         </TitleText>
       </View>
-      <View style={styles.top}>
-        {data?.action?.timeRequired === null ||
+      {/* <View style={styles.top}>
+        {data?.action?.timeRequired !== null ||
         (data?.action?.timeRequired?.hours === 0 &&
           data?.action?.timeRequired?.minutes === 0) ? null : (
           <Duration
@@ -119,48 +118,55 @@ const ActionScreenUI = ({
             duration={data?.action?.timeRequired ?? "undefined"}
           />
         )}
-      </View>
+      </View> */}
       <ProgressImage
-        renderIndicator={() => (
-          <ActivityIndicator color={Colors.boldGreenGround} />
-        )}
+        renderIndicator={() => <ActivityIndicator color={Colors.Tagsblack} />}
         style={styles.image}
         borderRadius={15}
         source={{ uri: data?.action?.photo?.url }}
       />
-      {steps?.map((step) => {
-        return (
-          <View key={step?.id}>
-            {step?.itemType?.name === "Video" && step?.url ? (
-              <WebView
-                style={styles.webView}
-                mediaPlaybackRequiresUserAction={true}
-                javaScriptEnabled
-                domStorageEnabled
-                source={{ uri: step?.url }}
-              />
-            ) : null}
-            {step?.itemType?.name === "Audio" ? (
-              <AudioAction
-                image={data?.action?.photo?.url}
-                audio={{
-                  link: step?.url,
-                  type: "audio/mpeg",
-                }}
-              />
-            ) : null}
-          </View>
-        );
-      })}
-      <RegularText style={styles.source}>
-        {LanguageTranslation("Source", language[0])}
+      {steps?.map(
+        (step: {
+          id: React.Key | null | undefined;
+          itemType: { name: string };
+          url: any;
+        }) => {
+          return (
+            <View key={step?.id}>
+              {step?.itemType?.name === "Video" && step?.url ? (
+                <WebView
+                  style={styles.webView}
+                  mediaPlaybackRequiresUserAction={true}
+                  javaScriptEnabled
+                  domStorageEnabled
+                  source={{ uri: step?.url }}
+                />
+              ) : null}
+              {step?.itemType?.name === "Audio" ? (
+                <AudioAction
+                  image={data?.action?.photo?.url}
+                  audio={{
+                    link: step?.url,
+                    type: "audio/mpeg",
+                  }}
+                />
+              ) : null}
+            </View>
+          );
+        }
+      )}
+      <View style={styles.Source_View}>
+        <RegularText style={styles.source}>
+          {LanguageTranslation("SOURCE", language[0])}
+        </RegularText>
         <TouchableOpacity onPress={handleOwnerLink}>
-          <RegularText style={[styles.link, Typography.hyperLink]}>
+          <RegularText style={[styles.link, Typography.gilorysemi_12_line14]}>
             {data?.action?.owner?.organizationProfileByOrganizationId
               ?.localeStrings?.name ?? undefined}
           </RegularText>
         </TouchableOpacity>
-      </RegularText>
+      </View>
+
       {EnableCalender() === true ? (
         <TouchableOpacity onPress={handlePressAddToCalender}>
           <View style={styles.buttons}>
@@ -172,10 +178,13 @@ const ActionScreenUI = ({
       ) : null}
       <View
         style={{
-          padding: 12,
+          padding: 8,
         }}
       />
-      <MarkDown description={data?.action?.localeStrings?.description} />
+      <MarkDown
+        description={data?.action?.localeStrings?.description}
+        CustomStyle={true}
+      />
 
       <View
         style={{
@@ -188,7 +197,11 @@ const ActionScreenUI = ({
             <TitleText
               style={[
                 mdStyles.heading2,
-                { fontSize: 16, color: Colors.boldGreenGround },
+                {
+                  fontSize: 16,
+                  color: Colors.newGreen,
+                  textTransform: "uppercase",
+                },
                 styles.multiStepCountText,
               ]}
             >
@@ -254,7 +267,6 @@ const ActionScreenUI = ({
                 disabled={result.complete}
                 onPress={() => handleCheckBoxPress(settingModal)}
                 status={handleCheckBoxStatus(result, notification)}
-                checkBoxColor={Colors.boldBlue}
               />
               <Text
                 style={{
@@ -288,8 +300,12 @@ const ActionScreenUI = ({
           style={styles.button}
           labelStyle={styles.buttonLabel}
           type="primary"
-          label={data?.action?.localeStrings?.completedActionText || "OK"}
+          label={
+            toSentenceCase(data?.action?.localeStrings?.completedActionText) ||
+            "OK"
+          }
           onPress={handlePressComplete}
+          button_compost={true}
           disabled={buttonEnabled(isCompletedAllRequiredSteps)}
         />
       )}

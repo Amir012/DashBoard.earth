@@ -24,7 +24,7 @@ interface Props {
 const SendEmailScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const handleNavigation = () => {
-    navigation.navigate('SignIn');
+    navigation.navigate('CompostSignInScreen');
   };
   return (
     <Screen style={styles.sendEmailContainer}>

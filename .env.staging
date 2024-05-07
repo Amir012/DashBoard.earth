@@ -1,0 +1,14 @@
+MIXPANEL_API_KEY="0e580d73c59e60a34506725ffb87c93c"
+BACKEND_URL=https://api-stage.dbe.la/pg/graphql
+BACKEND_URL_1=https://stage-dbe.dbe.la/graphql
+ENVIRONMENT=staging
+CUSTOMER_SITEID="e8cfabc7aa17cee5d32e"
+CUSTOMER_APIKEY="5d40d47bcddf573c336d"
+FIREBASE_KEY="AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C"
+FIREBASE_AUTH_DOMAIN="dashboard-earth-c28ea.firebaseapp.com"
+FIREBASE_DATABASE_URL="https://dashboard-earth-c28ea.firebaseio.com"
+FIREBASE_PROJECT_ID="dashboard-earth-c28ea"
+FIREBASE_STORAGE_BUCKET="dashboard-earth-c28ea.appspot.com"
+FIREBASE_MESSAGING_SENDER_ID="57421375169"
+APPSFLYER_DEV_KEY="bpxnejQNSSoSFkTYZjCTiW"
+APPSFLYER_APP_ID="id6479709827"

@@ -34,6 +34,7 @@ import {
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
   USER_ID,
+  Update_User_characteristic,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics, analyticsService } from "services/analytics";
@@ -63,10 +64,11 @@ import {
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { Ionicons } from "@expo/vector-icons";
 import { AppsFlyer } from "constants/AppsFlyer";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
+import Config from "react-native-config";
 interface Props {
   navigation: any;
   route: any;
@@ -103,7 +105,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-
+  const [Updatecharactertistic] = useMutation(Update_User_characteristic);
   const [
     getUserLocation,
     { data: locationData, loading: locationLoading, error: locationError },
@@ -304,23 +306,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
+        analyticsService.track({
+          event: "login",
+          eventProperties: {
             "logged in": true,
           },
+          userId,
         });
+
         if (socialLoginPlatform) {
-          analyticsService.setUserProfile({
-            userId,
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
-            },
+          analyticsService.setCioUserProfile(userId, {
+            language_code: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
+            email: email,
           });
+          analyticsService.setMixpanelUserId(userId, {});
 
           analyticsService.track({
             event: "signed_in_successfully",
@@ -466,9 +467,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         await storageService.setAccessToken(accessToken);
         await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
-
+        let climate_interset: any = await storageService.getClimateInterest();
+        climate_interset = JSON.parse(climate_interset);
         syncTimezone();
-
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -477,17 +478,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
 
-            analyticsService.setCioProfile(userId, {
+            analyticsService.setCioUserProfile(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
-            analyticsService.setAnalyticsProfile(userId, {
-              language_code: localStoreLanguage ?? "",
+            analyticsService.setMixpanelUserId(userId, {});
+            analyticsService.setMixpanelUserProfile({
               first_name: firstName,
               last_name: lastName,
+              language_code: localStoreLanguage,
               $email: email,
+              date: new Date().toDateString(),
             });
             analyticsService.track({
               event: "onboarding_account_created",
@@ -498,8 +501,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             });
 
             callBranchWithoutVariable("onboarding_account_created");
-            const eventName = "af_complete_registration";
-            const eventValues = { af_registration_method: socialLoginPlatform };
+            const eventName = "af_onboarding_account_created";
+            const eventValues = { authentication_source: socialLoginPlatform };
             AppsFlyer(eventName, eventValues);
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
@@ -530,10 +533,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
-              let climate_interset: any =
-                await storageService.getClimateInterest();
-              climate_interset = JSON.parse(climate_interset);
-
               await charactertistic({
                 variables: {
                   userId: userId,
@@ -575,6 +574,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           LogRocket.identify(userData?.getCurrentUser?.id, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
             email: email,
+          });
+          await Updatecharactertistic({
+            variables: {
+              id: userData?.getCurrentUser?.userSetting?.user
+                ?.userCharacteristic?.id,
+              climateInterest: climate_interset,
+            },
           });
           await AsyncStorage.setItem("ADDRESS", "false");
           navigation.reset({
@@ -772,18 +778,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only");
       }
-      await LoginManager.logInWithPermissions(["public_profile", "email"])
-        .then(async (result: any) => {
-          if (result.isCancelled) {
-            setFaceBookLoading(false);
-          } else {
-            setFaceBookLoginSuccess(true);
-          }
-        })
-        .catch((e) => {
+      try {
+        const result = await LoginManager.logInWithPermissions([
+          "public_profile",
+          "email",
+        ]);
+
+        if (result.isCancelled) {
           setFaceBookLoading(false);
-          console.log("Facebook Error", e);
-        });
+        } else {
+          setFaceBookLoginSuccess(true);
+        }
+      } catch (e) {
+        setFaceBookLoading(false);
+        console.log("Facebook Error", e);
+      }
     } catch (e) {
       setFaceBookLoading(false);
       console.log("Error", e);
@@ -906,10 +915,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         onPress={handleNext}
       />
       <View style={{ marginTop: 10 }}>
-        {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-          "https://api.stage.dbe.la/graphql" ||
-        Constants?.manifest?.extra?.API_URL ===
-          "https://api.stage.dbe.la/graphql" ? (
+        {Config.ENVIRONMENT === "staging" ? (
           <Text style={styles.titleText}>
             Stage-DB Sprint39 {new Date().toDateString()}
           </Text>

@@ -1,9 +1,10 @@
-import { UserAction } from 'modules/Actions';
+import { UserAction } from "modules/Actions";
 
 export type BottomTabParamList = {
   community: undefined;
   actions: undefined;
   dashboard: undefined;
+  Partners: undefined;
 };
 
 export type ActionsTabParamList = {
@@ -12,9 +13,19 @@ export type ActionsTabParamList = {
 };
 
 export type DashboardTabParamList = {
-  MyDashboard: undefined;
+  UserSettingScreen: undefined;
   Settings: undefined;
   EditProfile: undefined;
+  RewardScreen: undefined;
+  MyDashboard: undefined;
+  YourActionScreen: undefined;
+  YouSavedScreen: undefined;
+  ResetPasswordScreen: undefined;
+  userAvatarScreen: undefined;
+  PathPreviewScreenTab: undefined;
+  AccountDeletionScreen: undefined;
+  DeleteQueryScreen: undefined;
+  ActionScreenNew: { id: string; goal: string; fromMap?: boolean };
 };
 
 export type CommunityParamList = {

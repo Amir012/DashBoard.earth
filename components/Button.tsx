@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   TouchableOpacity,
   StyleSheet,
@@ -6,21 +6,21 @@ import {
   StyleProp,
   TextStyle,
   Text,
-} from 'react-native';
-import Arrow from 'assets/svg/arrow-right.svg';
-import Colors from 'constants/Colors';
-import TitleText from './TitleText';
+} from "react-native";
+import Arrow from "assets/svg/arrow-right.svg";
+import Colors from "constants/Colors";
+import TitleText from "./TitleText";
 
 interface Props extends TouchableOpacityProps {
   label?: string;
-  type?: 'primary' | 'secondary' | 'side' | 'inactive';
+  type?: "primary" | "secondary" | "side" | "inactive" | "freeform";
   labelStyle?: StyleProp<TextStyle>;
-  button_compost?:any;
+  button_compost?: any;
 }
 
 const Button: React.FC<Props> = ({
   label,
-  type = 'primary',
+  type = "primary",
   style,
   labelStyle,
   disabled,
@@ -32,17 +32,24 @@ const Button: React.FC<Props> = ({
     disabled={disabled}
     {...props}
   >
-    {!button_compost? (!!label && <TitleText style={[styles.label, labelStyle]}>{label ?? 'undefined'}</TitleText>):
-    <Text style={[styles.label, labelStyle]}>{label ?? 'undefined'}</Text>}
-    
-    {type === 'side' && <Arrow width={6} />}
+    {!button_compost ? (
+      label && (
+        <TitleText style={[styles.label, labelStyle]}>
+          {label ?? "undefined"}
+        </TitleText>
+      )
+    ) : (
+      <Text style={[styles.label, labelStyle]}>{label ?? "undefined"}</Text>
+    )}
+
+    {type === "side" && <Arrow width={6} />}
   </TouchableOpacity>
 );
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: Colors.touchResponsiveItems,
     height: 44,
     paddingHorizontal: 20,
@@ -73,13 +80,13 @@ const styles = StyleSheet.create({
   label: {
     color: Colors.secondary,
     fontSize: 15,
-    textAlign: 'center',
+    textAlign: "center",
     flex: 1,
   },
   disabled: {
-    backgroundColor: Colors.disableGreyButton,
-    opacity: 0.5,
+    backgroundColor: Colors.disablePrimaryGround900,
   },
+  freeform: {},
 });
 
 export default Button;

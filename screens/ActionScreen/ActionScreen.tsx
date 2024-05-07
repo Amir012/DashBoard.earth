@@ -1,12 +1,10 @@
 import React, { useCallback, useMemo, useState, useEffect } from "react";
-import { Image, View, Text, Animated, Platform } from "react-native";
-import { RouteProp, useIsFocused } from "@react-navigation/native";
+import { Image, View, Text } from "react-native";
+import { useIsFocused } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
-import { StackNavigationProp } from "@react-navigation/stack";
 import {
   actionDetailOpen,
-  afterAuthDataState,
   BranchParamsList,
   deepLinkModal,
   hasBranchDeepLink,
@@ -30,8 +28,6 @@ import {
   COMPLETE_USER_ACTION,
   TREES_COMPLETE_ACTION,
   DELETE_SAVE_ACTION,
-  GET_COMPLETED_ACTION_TOTAL,
-  GET_LOCAL_LEADER_INFO,
 } from "modules/Actions";
 import Colors from "constants/Colors";
 import Screen from "components/Screen";
@@ -43,21 +39,17 @@ import {
 } from "services/state";
 import {
   actionItemAnalytics,
-  AnalyticsForPopUpModal,
   AnalyticsOnCompletionOfAction,
   AnalyticsOnstartedOfAction,
-  callBranchWithoutVariable,
   getMultiStepAction,
   HandlePressSave,
   HandlePressShare,
-  HandlePressShareStatusesModal,
   HandlePressStep,
   IsCompletedAllRequiredSteps,
-  NavigationHandler,
   UserActionItemId,
 } from "./components/ActionsRefactorFunctions";
 import AudioAction from "./components/Audio";
-import Header, { HeaderShadow } from "./components/Header";
+import Header from "./components/Header";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ACCESS_TOKEN } from "../../services/storage";
 import { useSetRecoilState, useRecoilValue } from "recoil";
@@ -81,19 +73,13 @@ import Button from "components/Button";
 import { analytics } from "services/analytics";
 import global from "services/global";
 import { useSegment } from "hooks/useSegment";
-import ActionVerifiedModal from "./components/ActionVerifiedModal";
-import ActionPendingModal from "./components/ActionPendingModal";
-import DoItModal from "./components/DoItModal";
-import ActionRejectedModal from "./components/ActionRejectedModal";
-import ActionCompletedModal from "./components/ActionCompletedModal";
-import moment from "moment";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { TRACK_OBJECT_DATA } from "modules/Objects";
-import DefaultUserModal from "components/DefaultUserModal";
-import { AppsFlyer } from "constants/AppsFlyer";
+import { callBranchWithoutVariable } from "utils/Branch";
+
 interface Props {
-  route: RouteProp<ParamList, "ActionScreen">;
-  navigation: StackNavigationProp<ParamList, "ActionScreen">;
+  route: any;
+  navigation: any;
 }
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -102,10 +88,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const language = useRecoilValue(LanguageData);
-  let trackId: any = useRecoilValue(TrackId);
+  let trackId = useRecoilValue(TrackId);
+  const setTrackId = useSetRecoilState(TrackId);
   const { Segment } = useSegment();
   if (route?.params?.trackId) {
-    trackId = route?.params?.trackId;
+    setTrackId(route?.params?.trackId);
   }
   let id: any;
   let objectId: any;
@@ -151,30 +138,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [stepsCount, setStepsCount] = React.useState(0);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
-  const [DoItModalView, setDoItModalView] = useState(false);
   const [loadingModal, setLoadingModal] = useState(true);
-  const [modalClicked, setModalClicked] = useState("");
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [enableActionItems, setEnableActionItems] = useState(false);
-  const [actionPendingModalView, setActionPendingModalView] = useState(false);
-  const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
-  const [actionCompletedModalView, setActionCompletedModalView] =
-    useState(false);
-  const authData = useRecoilValue(afterAuthDataState);
-  const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
-  const [localeLeaderInfo, setLocaleLeaderInfo] = useState("");
-  const [notesForRejection, setNotesForRejection] = useState("");
-  const [updatingActionDate, setUpdatingActionDate] = useState("");
-  const [statrtingActionDate, setStatrtingActionDate] = useState("");
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
-  const [heightValue, setHeightValue] = useState(new Animated.Value(0));
-  const [actionSelected, setactionSelected] = useState(false);
-  const [smallheightValue, setSmallheightValue] = useState(
-    new Animated.Value(0)
-  );
-  const [doItAgianModal, setDoItAgianModal] = useState(new Animated.Value(0));
-  const [backDisable, setbackDisable] = useState<any>(false);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
+
   useEffect(() => {
     photoUploadParam({});
     (async () => {
@@ -193,14 +161,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { trackId, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
-
-  useEffect(() => {
-    if (anonymousUser) {
-      global.afterAuth = false;
-    } else {
-      global.afterAuth = true;
-    }
-  }, []);
 
   React.useEffect(() => {
     if (trackData) {
@@ -232,12 +192,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-
-  const [localLeaderInfo, { data: LeaderInfo, loading: LeaderLoading }] =
-    useLazyQuery(GET_LOCAL_LEADER_INFO, {
-      fetchPolicy: "network-only",
-    });
-
   const { data: calendarData } = useQuery(CALENDAR_TASK, {
     variables: { actionId: id },
     fetchPolicy: "network-only",
@@ -382,14 +336,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     loading: InCompleteuserActionsLoading,
   } = useQuery(INCOMPLETE_USER_ACTIONS, {
     variables: { actionId: id, userId: loggedInUserId },
-  });
-
-  const { data: completedUserActions } = useQuery(GET_COMPLETED_ACTION_TOTAL, {
-    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
   });
 
   useEffect(() => {
-    if(InCompleteuserActionsLoading){
+    if (InCompleteuserActionsLoading) {
       setLoadingModal(true);
     }
     if (!InCompleteuserActionsLoading && InCompleteuserActionsData) {
@@ -513,48 +464,47 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           ? "deep_link"
           : global.previous_screen || "home_tab",
       });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "action_opened",
-        data: {
-          action_name: data?.action?.name,
-          action_title: data?.action?.localeStrings?.title,
-          action_tags: data?.action?.tags,
-          action_owner: data?.action?.owner?.displayName,
-          track_name: data?.track?.name,
-          track_owner: data?.track?.owner?.displayName,
-          object_track_name: trackObject?.object?.track?.name || "",
-          recurring: data?.action?.isRecurring,
-          user_action_id: userActionIdIs,
-          num_times_action_completed: data?.action?.userActions?.totalCount,
-          impact_name: imapcts?.impact?.name || "",
-          impact_type: imapcts?.impact?.impactObjectType?.name || "",
-          impact_unit: imapcts?.impact?.impactUnit?.name || "",
-          impact_unit_value: imapcts?.impact?.unitValue || "",
-          impact_description: imapcts?.impact?.description || "",
-          track_action_data_tags:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.dataTags
-              : [],
-          track_action_order:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.trackOrder
-              : "",
-          track_action_featured_order:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.featuredOrder
-              : "",
-          previous_screen: previousDeepLink
-            ? "deep_link"
-            : global.previous_screen || "home_tab",
-        },
-      });
+      if (loggedInUserId) {
+        Segment?.cio?.track(loggedInUserId, {
+          name: "action_opened",
+          data: {
+            action_name: data?.action?.name,
+            action_title: data?.action?.localeStrings?.title,
+            action_tags: data?.action?.tags,
+            action_owner: data?.action?.owner?.displayName,
+            track_name: data?.track?.name,
+            track_owner: data?.track?.owner?.displayName,
+            object_track_name: trackObject?.object?.track?.name || "",
+            recurring: data?.action?.isRecurring,
+            user_action_id: userActionIdIs,
+            num_times_action_completed: data?.action?.userActions?.totalCount,
+            impact_name: imapcts?.impact?.name || "",
+            impact_type: imapcts?.impact?.impactObjectType?.name || "",
+            impact_unit: imapcts?.impact?.impactUnit?.name || "",
+            impact_unit_value: imapcts?.impact?.unitValue || "",
+            impact_description: imapcts?.impact?.description || "",
+            track_action_data_tags:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.dataTags
+                : [],
+            track_action_order:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.trackOrder
+                : "",
+            track_action_featured_order:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+                : "",
+            previous_screen: previousDeepLink
+              ? "deep_link"
+              : global.previous_screen || "home_tab",
+          },
+        });
+      }
       let dataIs = {
         action_name: data?.action?.name,
       };
       callBranchWithoutVariable("action_opened", dataIs);
-      const eventName = "action_opened";
-      const eventValues = { af_action_name: data?.action?.name };
-      AppsFlyer(eventName, eventValues);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);
@@ -623,81 +573,65 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressComplete = async () => {
     let result: any;
-    if (anonymousUser) {
-      setactionSelected(false);
-      setAnonymousModal(true);
-      global.afterAuth = false;
-    } else {
-      global.afterAuth = true;
-      setAuthData(null);
-      setLoader(true);
-      SetuserActionState(false);
-      isCheckUserActionState(false);
-      let userActionIdIs = userActionId[0]?.id || userActionId;
-      trackObject;
-      AnalyticsOnCompletionOfAction(
-        data,
-        userActionIdIs,
-        trackObject,
-        loggedInUserId,
-        ParamsList,
-        setBranchParams
-      );
-      if (objectId) {
-        if (objectArrayList?.length > 0) {
-          objectArrayList?.map(async (value: any, index: any) => {
-            result = await callTreeMutation(value, userActionId[index]?.id);
-            if (index === objectArrayList?.length - 1) {
-              const { userAction } =
-                result?.data?.updateUserAction ||
-                result?.data?.createUserAction;
-              NavigationHandler(
-                completeStepData,
-                userAction,
-                navigation,
-                data,
-                impactData,
-                trackId,
-                fromYouTab
-              );
-            }
-          });
-        } else {
-          result = await callTreeMutation(objectId, userActionId);
-        }
-      } else {
-        result = await complete({
-          variables: { userId: loggedInUserId, userActionId },
-          refetchQueries: [
-            GET_All_Track_and_Action,
-            FILTERD_TRACKS_ACTION_LIST,
-            GET_ALL_ACTIONS,
-            COMPLETED_USER_ACTION,
-            GET_PROGRAM_TRACK_ACTIONS,
-            ACTION_DETAILS,
-            GET_PROGRAM_IMPACTS_LIST,
-            GET_PROGRAM_TRACKS,
-            GET_PROGRAM_OBJECT_CARE_ACTIONS,
-            INCOMPLETE_USER_ACTIONS,
-          ],
+    setLoader(true);
+    SetuserActionState(false);
+    isCheckUserActionState(false);
+    let userActionIdIs = userActionId[0]?.id || userActionId;
+    trackObject;
+    AnalyticsOnCompletionOfAction(
+      data,
+      userActionIdIs,
+      trackObject,
+      loggedInUserId,
+      ParamsList,
+      setBranchParams
+    );
+    if (objectId) {
+      if (objectArrayList?.length > 0) {
+        objectArrayList?.map(async (value: any, index: any) => {
+          result = await callTreeMutation(value, userActionId[index]?.id);
+          if (index === objectArrayList?.length - 1) {
+            const { userAction } =
+              result?.data?.updateUserAction || result?.data?.createUserAction;
+            navigation.navigate("ActionCompleted", {
+              from: route?.params?.from,
+              trackId: trackId,
+              ownerId: ownerId,
+            });
+          }
         });
+      } else {
+        result = await callTreeMutation(objectId, userActionId);
       }
+    } else {
+      result = await complete({
+        variables: { userId: loggedInUserId, userActionId },
+        refetchQueries: [
+          GET_All_Track_and_Action,
+          FILTERD_TRACKS_ACTION_LIST,
+          GET_ALL_ACTIONS,
+          COMPLETED_USER_ACTION,
+          GET_PROGRAM_TRACK_ACTIONS,
+          ACTION_DETAILS,
+          GET_PROGRAM_IMPACTS_LIST,
+          GET_PROGRAM_TRACKS,
+          GET_PROGRAM_OBJECT_CARE_ACTIONS,
+          INCOMPLETE_USER_ACTIONS,
+        ],
+      });
     }
+
     const { userAction } =
       result?.data?.updateUserAction || result?.data?.createUserAction;
     setNewUserAction(userAction);
     if (alreadyEnrolled !== true) {
       createTrackMembership();
     }
-    NavigationHandler(
-      completeStepData,
-      userAction,
-      navigation,
-      data,
-      impactData,
-      trackId,
-      fromYouTab
-    );
+    navigation.navigate("ActionCompleted", {
+      from: route?.params?.from,
+      trackId: trackId,
+      ownerId: ownerId,
+    });
     setLoader(false);
   };
 
@@ -714,6 +648,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressBack = () => {
     // setbackDisable(true);
+    setActionDetailOpen(false);
     if (latest === true) {
       setSavedActionsTab(false);
       setActionsTab(true);
@@ -726,55 +661,38 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       SethasBranchDeepLink(true);
     }
     if (deepLinkData) {
-      navigation.replace("ProgramsDetail", {
+      navigation.navigate("ProgramsDetail", {
         ownerId: deepLinkData?.ownerId,
         trackId: deepLinkData?.id,
         trackItem: deepLinkData,
       });
     }
-    if (authData?.actionId && global.afterAuth === false) {
-      if (authData?.screenName === "HomeScreen") {
-        global.afterAuth = true;
-        setAuthData(null);
-        navigation.navigate("Home");
-      } else if (authData?.screenName === "ActionFirstScreen") {
-        global.afterAuth = true;
-        setAuthData(null);
-        navigation.goBack();
-      }
-    }
-    if (route?.params?.screen) {
-      setAuthData(null);
-      navigation.navigate("Home");
+    if (route?.name === "ActionScreen") {
+      navigation.navigate("ActionFirstScreen");
+    } else if (route?.name === "HomeActionScreen") {
+      navigation.replace("Root", {
+        screen: "HomeScreen",
+      });
+    } else if (route?.name === "ExploreActionScreen") {
+      navigation.replace("TrackingRoot", {
+        screen: "Explore",
+      });
     } else {
-      setAuthData(null);
-      if (route?.name === "ActionScreen") {
-        navigation.navigate("ActionFirstScreen");
-      } else if (route?.name === "HomeActionScreen") {
-        navigation.replace("Root", {
-          screen: "HomeScreen",
-        });
-      } else {
-        navigation.goBack();
-      }
+      navigation.goBack();
     }
   };
 
   const handlePressSave = async () => {
     setSavePressed(true);
-    if (anonymousUser) {
-      setAnonymousModal(true);
-    } else {
-      HandlePressSave(
-        userActionSaveId,
-        deleteSave,
-        save,
-        data,
-        loggedInUserId,
-        id,
-        trackId
-      );
-    }
+    HandlePressSave(
+      userActionSaveId,
+      deleteSave,
+      save,
+      data,
+      loggedInUserId,
+      id,
+      trackId
+    );
   };
 
   useEffect(() => {
@@ -796,24 +714,26 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           ? "deep_link"
           : global.previous_screen || "home_tab",
       });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "action_saved",
-        data: {
-          action_name: data?.action?.name,
-          action_title: data?.action?.localeStrings?.title,
-          action_tags: data?.action?.tags,
-          action_owner: data?.action?.owner?.displayName,
-          track_name: data?.track?.name,
-          track_owner: data?.track?.owner?.displayName,
-          track_action_data_tags:
-            data?.action?.trackActions?.nodes?.length > 0
-              ? data?.action?.trackActions?.nodes[0]?.dataTags
-              : [],
-          previous_screen: previousDeepLink
-            ? "deep_link"
-            : global.previous_screen || "home_tab",
-        },
-      });
+      if (loggedInUserId) {
+        Segment?.cio?.track(loggedInUserId, {
+          name: "action_saved",
+          data: {
+            action_name: data?.action?.name,
+            action_title: data?.action?.localeStrings?.title,
+            action_tags: data?.action?.tags,
+            action_owner: data?.action?.owner?.displayName,
+            track_name: data?.track?.name,
+            track_owner: data?.track?.owner?.displayName,
+            track_action_data_tags:
+              data?.action?.trackActions?.nodes?.length > 0
+                ? data?.action?.trackActions?.nodes[0]?.dataTags
+                : [],
+            previous_screen: previousDeepLink
+              ? "deep_link"
+              : global.previous_screen || "home_tab",
+          },
+        });
+      }
     }
   }, [savePressed]);
   const handlePressShare = useCallback(async () => {
@@ -821,7 +741,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data]);
 
   const completeMutation = async (step: any) => {
-    console.log("completed");
     const SelectedUserActionItem =
       data?.userAction?.userActionItems?.nodes.find(
         (item: any) => item?.actionItem?.id === step.id
@@ -899,67 +818,38 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       ],
     });
   };
-  const [anonymousUser, setanonymousUser] = useState<any>();
-  const [anonymousModal, setAnonymousModal] = useState(false);
-  useEffect(() => {
-    (async () => {
-      const userInfo = await AsyncStorage.getItem("USER_INFO");
-      setanonymousUser(userInfo);
-    })();
-  }, [anonymousUser]);
 
-  const Close = () => {
-    setSavePressed(false);
-    setAnonymousModal(false);
-  };
   const handlePressStep = (step: ActionItem) => {
-    if (anonymousUser) {
-      setactionSelected(true);
-      setAnonymousModal(true);
-      return;
-    } else {
-      HandlePressStep(
-        completeStepData,
-        getLocationForBounds,
-        navigation,
-        step,
-        userActionList,
-        data,
-        id,
-        ownerId,
-        impactData,
-        trackId,
-        photoUploadParam,
-        questionsData,
-        questionsLoading,
-        completors,
-        userActionId,
-        callFunction,
-        completeMutation,
-        data?.track?.name,
-        loggedInUserId
-      );
-      if (!oneStepComplete) {
-        setStepClick(true);
-      }
+    HandlePressStep(
+      completeStepData,
+      getLocationForBounds,
+      navigation,
+      step,
+      userActionList,
+      data,
+      id,
+      ownerId,
+      impactData,
+      trackId,
+      photoUploadParam,
+      questionsData,
+      questionsLoading,
+      completors,
+      userActionId,
+      callFunction,
+      completeMutation,
+      data?.track?.name,
+      loggedInUserId,
+      route?.params?.from
+    );
+    if (!oneStepComplete) {
+      setStepClick(true);
     }
   };
 
   const NotificationId = () => {
     return UserActionItemId(data);
   };
-
-  useEffect(() => {
-    if (!LeaderLoading && LeaderInfo) {
-      setLocaleLeaderInfo(LeaderInfo?.user?.userProfile?.localLeaderInfo);
-      setActionRejectedModalView(true);
-      Animated.timing(heightValue, {
-        toValue: 500,
-        duration: 500,
-        useNativeDriver: false,
-      }).start();
-    }
-  }, [LeaderInfo, LeaderLoading]);
 
   useEffect(() => {
     if (data && !savePressed) {
@@ -973,142 +863,18 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       let actionData = data?.action?.actionStatusUserActions?.nodes[index];
       if (actionData) {
-        if (actionData?.action?.selfVerifiable === false) {
-          if (actionData?.complete === false) {
-            // if(actionData?.actionStarted !== null){
-            //   // RETURN_AND_FINISH
-            // }
-          } else {
-            if (actionData?.verified === false) {
-              if (actionData?.rejected === false) {
-                setActionPendingModalView(true);
-                setEnableActionItems(true);
-                setStatrtingActionDate(actionData?.updatedAt);
-                Animated.timing(smallheightValue, {
-                  toValue: 220,
-                  duration: 500,
-                  useNativeDriver: false,
-                }).start();
-                // Pending Verification
-              } else {
-                let notesAre = actionData?.userActionVerifications?.nodes?.find(
-                  (item: any) => item?.notes !== null
-                );
-                let arrayIs;
-                try {
-                  arrayIs = JSON.parse(notesAre?.notes);
-                } catch (e) {}
-                setNotesForRejection(arrayIs);
-                localLeaderInfo({
-                  variables: {
-                    userId: notesAre?.verifierId,
-                  },
-                });
-                setEnableActionItems(true);
-                // Needs Follow up
-              }
-            } else {
-              setStatrtingActionDate(
-                moment(actionData?.updatedAt)?.format("MM-DD-YYYY")
-              );
-              setUpdatingActionDate(
-                moment(actionData?.verifiedDate)?.format("MM-DD-YYYY")
-              );
-              setActionVerifiedModalView(true);
-              setEnableActionItems(true);
-              Animated.timing(smallheightValue, {
-                toValue: 220,
-                duration: 500,
-                useNativeDriver: false,
-              }).start();
-              // Verified
-            }
-          }
+        if (actionData?.complete === false) {
+          // if(actionData?.actionStarted !== null){
+          //   // RETURN_AND_FINISH
+          // }
         } else {
-          if (actionData?.complete === false) {
-            // if(actionData?.actionStarted !== null){
-            //   // RETURN_AND_FINISH
-            // }
-          } else {
-            setStatrtingActionDate(
-              moment(actionData?.updatedAt)?.format("MM-DD-YYYY")
-            );
-            setActionCompletedModalView(true);
-            setEnableActionItems(true);
-            Animated.timing(smallheightValue, {
-              toValue: 220,
-              duration: 500,
-              useNativeDriver: false,
-            }).start();
-            // COMPLETED
-          }
+          setEnableActionItems(false);
+          // COMPLETED
         }
       }
       setLoadingModal(false);
     }
   }, [data]);
-
-  const HandleShareCompletedModal = () => {
-    AnalyticsForPopUpModal(
-      data,
-      trackObject,
-      "share_completed_action_clicked",
-      loggedInUserId
-    );
-    HandlePressShareStatusesModal(data, id, trackId, loggedInUserId, language);
-  };
-
-  const handlePressDoIt = (modalName: string) => {
-    setActionPendingModalView(false);
-    setActionVerifiedModalView(false);
-    setActionCompletedModalView(false);
-    setModalClicked(modalName);
-    setDoItModalView(true);
-    Animated.timing(doItAgianModal, {
-      toValue: Platform.OS === "ios" ? 220 : 240,
-      duration: 400,
-      useNativeDriver: false,
-    }).start();
-  };
-
-  const setParentModalBack = () => {
-    if (modalClicked === "ActionCompletedModal") {
-      setActionCompletedModalView(true);
-      setDoItModalView(false);
-    } else if (modalClicked === "ActionPendingModal") {
-      setActionPendingModalView(true);
-      setDoItModalView(false);
-    } else if (modalClicked === "ActionVerifiedModal") {
-      setActionVerifiedModalView(true);
-      setDoItModalView(false);
-    }
-  };
-
-  const setDoItModalViewFun = () => {
-    setEnableActionItems(false);
-    setDoItModalView(false);
-  };
-
-  const setActionVerifiedModalViewFun = () => {
-    setEnableActionItems(false);
-    setActionVerifiedModalView(false);
-  };
-
-  const setActionRejectedModalViewFun = () => {
-    setEnableActionItems(false);
-    setActionRejectedModalView(false);
-  };
-
-  const handlePressDoItCompletedModal = () => {
-    setEnableActionItems(false);
-    setActionCompletedModalView(false);
-    AnalyticsForPopUpModal(
-      data,
-      trackObject,
-      "repeat_action_clicked",
-      loggedInUserId
-    );
-  };
 
   return (
     <Screen style={styles.container}>
@@ -1126,7 +892,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       {loading || loadingModal ? (
         <ActivityIndicator
           style={{ flex: 1 }}
-          color={Colors.boldGreenGround}
+          color={Colors.Tagsblack}
           size="small"
         />
       ) : (
@@ -1150,9 +916,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           isCompletedAllRequiredSteps={isCompletedAllRequiredSteps}
           handleSubmit={handleSubmit}
           notificationStep={notificationStep}
+          navigation={navigation}
         />
       )}
-      <HeaderShadow />
       <Modal visible={programDetailModal}>
         <View style={styles.modalContainer}>
           <Text
@@ -1165,109 +931,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-      {DoItModalView && (
-        <Animated.View
-          style={{
-            height: doItAgianModal,
-            bottom: 0,
-            marginBottom: -5,
-            position: "absolute",
-            backgroundColor: Colors.warmNeutralGround,
-            width: "100%",
-          }}
-        >
-          <DoItModal
-            setParentModalBack={setParentModalBack}
-            modalClicked={modalClicked}
-            setDoItModalViewFun={setDoItModalViewFun}
-          />
-        </Animated.View>
-      )}
-      {actionVerifiedModalView && (
-        <Animated.View
-          style={{
-            height: smallheightValue,
-            bottom: 0,
-            marginBottom: -5,
-            position: "absolute",
-            width: "100%",
-          }}
-        >
-          <ActionVerifiedModal
-            setActionVerifiedModalViewFun={setActionVerifiedModalViewFun}
-            date={statrtingActionDate}
-            verified={updatingActionDate}
-            pressShare={HandleShareCompletedModal}
-            pressDoIt={() => handlePressDoIt("ActionVerifiedModal")}
-          />
-        </Animated.View>
-      )}
-      {actionCompletedModalView && (
-        <Animated.View
-          style={{
-            height: smallheightValue,
-            bottom: 0,
-            position: "absolute",
-            width: "100%",
-          }}
-        >
-          <ActionCompletedModal
-            pressDoItWithAnalytics={handlePressDoItCompletedModal}
-            date={statrtingActionDate}
-            pressShare={HandleShareCompletedModal}
-            pressDoIt={() => handlePressDoIt("ActionCompletedModal")}
-          />
-        </Animated.View>
-      )}
-      {actionPendingModalView && (
-        <Animated.View
-          style={{
-            height: smallheightValue,
-            bottom: 0,
-            marginBottom: -5,
-            position: "absolute",
-            width: "100%",
-          }}
-        >
-          <ActionPendingModal
-            setActionPendingModalView={setActionPendingModalView}
-            pressShare={HandleShareCompletedModal}
-            pressDoIt={() => handlePressDoIt("ActionPendingModal")}
-            updateAt={statrtingActionDate}
-          />
-        </Animated.View>
-      )}
-      {actionRejectedModalView && (
-        <Animated.View
-          style={{
-            height: heightValue,
-            bottom: 0,
-            marginBottom: -5,
-            position: "absolute",
-            width: "100%",
-          }}
-        >
-          <ActionRejectedModal
-            localeLeaderInfo={localeLeaderInfo}
-            notesForRejection={notesForRejection}
-            setActionRejectedModalViewFun={setActionRejectedModalViewFun}
-          />
-        </Animated.View>
-      )}
-      <DefaultUserModal
-        customstyle={
-          savePressed
-            ? styles.anonymous_saved
-            : actionSelected === false
-            ? styles.anonymous_modal
-            : null
-        }
-        actionSelected={actionSelected}
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={anonymousModal}
-        route={route}
-      />
     </Screen>
   );
 };

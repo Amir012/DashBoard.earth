@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "856569151065",
+    "project_id": "dashboardearth-staging",
+    "storage_bucket": "dashboardearth-staging.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856569151065:android:946deb6a061788780b3b48",
+        "android_client_info": {
+          "package_name": "com.dbe.dashboardearth.v2.stage"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBel2yourHeEviBOdoj3EdIUQih5QYKbzw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856569151065:android:fe64b55a449e8ef70b3b48",
+        "android_client_info": {
+          "package_name": "com.dbe.dashboardearth.v2.stage.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBel2yourHeEviBOdoj3EdIUQih5QYKbzw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

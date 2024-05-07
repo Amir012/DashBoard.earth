@@ -3,23 +3,22 @@ import {
   View,
   Text,
   ScrollView,
-  StatusBar,
   TouchableOpacity,
-  Image,
-  Dimensions,
+  ImageBackground,
+  Platform,
+  StatusBar,
 } from "react-native";
 import { default as ProgressImage } from "react-native-image-progress";
 import { styles } from "./styles";
 import * as React from "react";
 import { useQuery, useMutation, useLazyQuery } from "@apollo/client";
 import Colors from "../../constants/Colors";
-import BackWhite from "assets/svg/BackWhite.svg";
 import { ActivityIndicator } from "react-native-paper";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
+import Backbutton from "../../assets/svg/BackButtonWhiteCircle.svg";
 import {
-  actionDetailOpen,
   BranchParamsList,
   hasBranchDeepLink,
   JoinNewPath,
@@ -34,18 +33,15 @@ import {
   userActionState,
   UserSavedLocation,
 } from "services/state";
-import { useRecoilState, useSetRecoilState } from "recoil";
+import { useSetRecoilState } from "recoil";
 import {
   ADD_USER_TO_PROGRAM,
-  IS_CURRENT_USER_GROUP_LEADER,
   GET_PROGRAM_IMPACTS_LIST,
   GET_PROGRAM_TRACK_ACTIONS,
   GET_USER_MEMBERSHIP,
-  GET_PROGRAM_LOCALE_LEADER,
   GET_USER_PROGRAM_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_MEMBERS,
-  GET_SOCIAL_ACTION_AND_IMPACT,
 } from "modules/Program";
 import { LoggedInUserId } from "../../services/state";
 import { useRecoilValue } from "recoil";
@@ -56,20 +52,15 @@ import { MatureTreeRecuringCA } from "./components/subComponents/RecurringCareAc
 import { getRecurringDay } from "./components/subComponents/DateDisplay";
 import {
   CallDeepLinkAnalytic,
-  getIsLeader,
-  getLocaleLeaderData,
-  getResidentLocaleLeaderData,
   getTrackList,
 } from "./components/subComponents/DetailRefactoring";
-import LocaleLeaderCard from "./components/LocaleLeaderCard";
 import ProgramDetailActionCard from "./components/ProgramDetailActionCard";
-import ObjectCard from "./components/ObjectCard";
-import { USER_INPUT_OBJECT_IMPACTS } from "modules/Objects";
-import SocialCard from "./components/SocialCard";
 import TrackPatners from "components/TrackPatners";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { GET_TRACK_NAME } from "modules/Actions";
+import useSetLocation from "hooks/useSetLocation";
+
 interface Props {
   route: any;
   navigation: any;
@@ -79,8 +70,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const { trackId, ownerId, deepLink } = route?.params;
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const partnerData = useRecoilValue(PartnerData);
-  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   const SetuserActionState = useSetRecoilState(userActionState);
@@ -92,8 +81,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [completeActionsData, setCompleteActionsData] = React.useState<any>([]);
   const [getspecificindex, setGetspecificindex] = React.useState(-1);
-  const [localeLeaderArray, setLocaleLeaderArray] = React.useState([]);
-  const [isLeader, setIsLeader] = React.useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const trackTypeData = useRecoilValue<any>(TrackTypeData);
   const objectTypeData = useRecoilValue<any>(ObjectTypeData);
@@ -104,13 +91,9 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const [indexState, setIndexState] = React.useState(0);
   const ref = React.useRef<FlatList>(null);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
-  const [ObjectsData, setObjectsData] = React.useState<any>();
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
-  const impactTitle = LanguageTranslation("IMPACTS", language);
-  const impactDescription = LanguageTranslation(
-    "PATH_IMPACT_DESCRIPTION",
-    language
-  );
+
+  useSetLocation();
 
   React.useEffect(() => {
     if (route?.params?.previousScreen === "ProgramCongrats") {
@@ -118,7 +101,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [route]);
 
-  const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
+  const { data, loading } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },
     fetchPolicy: "network-only",
   });
@@ -133,50 +116,16 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: "network-only",
   });
 
-  const [objectImpact, { data: ObjectImpactData }] = useLazyQuery(
-    USER_INPUT_OBJECT_IMPACTS,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const [
-    socialAction,
-    { data: socialActionData, loading: socialActionLoading },
-  ] = useLazyQuery(GET_SOCIAL_ACTION_AND_IMPACT, {
-    fetchPolicy: "network-only",
-  });
-
-  useFocusEffect(
-    React.useCallback(() => {
-      global.meTabClicked = true;
-      setActionDetailOpen(false);
-      objectImpact({
-        variables: { userId: loggedInUserId },
-      });
-    }, [])
-  );
-
   const [getObjectCareAction, { data: TreesData, loading: TreesLoading }] =
     useLazyQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
       fetchPolicy: "network-only",
     });
-  const [trackName, { data: trackNameData }] = useLazyQuery(GET_TRACK_NAME, {
-    fetchPolicy: "network-only",
-  });
 
   React.useEffect(() => {
-    global.previous_screen = "path_detail";
-    socialAction({
-      variables: { trackId },
-    });
-  }, []);
-
-  React.useEffect(()=>{
-    if(loading){
+    if (loading) {
       setLoadingData(true);
     }
-  },[loading])
+  }, [loading]);
 
   React.useEffect(() => {
     if (!loading && data) {
@@ -197,11 +146,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           (item: any) => item?.actionId == ParamsList?.actionId
         );
         if (TrackactionIdData) {
-          navigation.navigate("ActionScreen", {
+          navigation.navigate("ActionScreenNew", {
             trackTitle: TrackactionIdData?.track?.name,
             id: ParamsList?.actionId,
             trackId: TrackactionIdData?.trackId,
-            dataTags: trackNameData?.track?.dataTags,
+            dataTags: "",
             deepLinkData: "",
           });
         }
@@ -223,23 +172,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
-
-  const { data: localeLeaderData, loading: localeLeaderLoading } = useQuery(
-    GET_PROGRAM_LOCALE_LEADER,
-    {
-      variables: { userId: loggedInUserId, location: userLocation, trackId },
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const {
-    data: currentuserlocalLeaderData,
-    loading: currentuserlocalLeaderLoading,
-    error: currentuserlocalLeaderError,
-  } = useQuery(IS_CURRENT_USER_GROUP_LEADER, {
-    variables: { trackId, userId: loggedInUserId },
-    fetchPolicy: "network-only",
-  });
 
   React.useEffect(() => {
     setOwnerId(ownerId);
@@ -307,16 +239,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [impactData]);
 
-  React.useEffect(() => {
-    if (!currentuserlocalLeaderLoading && currentuserlocalLeaderData) {
-      setIsLeader(getIsLeader(currentuserlocalLeaderData));
-    }
-  }, [
-    currentuserlocalLeaderData,
-    currentuserlocalLeaderLoading,
-    currentuserlocalLeaderError,
-  ]);
-
   useFocusEffect(
     React.useCallback(() => {
       setObjectList(null);
@@ -325,46 +247,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       }, 600);
     }, [setGoodToKnowList])
   );
-
-  React.useEffect(() => {
-    if (
-      TreesData?.track?.objects?.nodes?.length > 0 &&
-      objectTypeData?.length > 0
-    ) {
-      const ObjectData: any = [];
-      objectTypeData?.map((item: any) => {
-        const result = TreesData?.track?.objects?.nodes.filter(
-          (val: any) => val?.type?.name === item?.name
-        );
-        if (result.length > 0) {
-          ObjectData.push({
-            nodes: [...result],
-            id: item?.id,
-            objectType: item?.name,
-          });
-        }
-      });
-      setObjectsData(ObjectData);
-    }
-  }, [TreesData]);
-
-  React.useEffect(() => {
-    if (!localeLeaderLoading && localeLeaderData) {
-      let data: any = getLocaleLeaderData(
-        localeLeaderData,
-        "data",
-        loggedInUserId
-      );
-      if (data?.localeLeaderArray?.length <= 0) {
-        data = getResidentLocaleLeaderData(
-          localeLeaderData,
-          "data",
-          loggedInUserId
-        );
-      }
-      setLocaleLeaderArray(data?.localeLeaderArray);
-    }
-  }, [localeLeaderData, localeLeaderLoading, data]);
 
   React.useEffect(() => {
     if (trackData?.userTracks?.nodes?.length === 0) {
@@ -429,7 +311,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     global.meTabClicked = false;
     if (navigation.getState()?.index === 1 || global.moreTabClicked) {
       if (global.moreTabClicked) {
-        navigation.replace("Root", {
+                navigation.replace("Root", {
           screen: "Me",
           params: {
             screen: "PathDiscoverScreen",
@@ -438,8 +320,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         global.meTabClicked = true;
       } else {
         if (global.navigation_tap === "ActionFirstScreen") {
-          global.meTabClicked = true;
-          global.afterAuth = true;
+                    global.meTabClicked = true;
           navigation.navigate(global.navigation_tap);
         } else {
           navigation.goBack();
@@ -450,19 +331,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
-        global.meTabClicked = true;
+                global.meTabClicked = true;
         global.afterAuth = true;
         navigation.navigate(global.navigation_tap);
       } else if (global.navigation_tap === "LocalPartners") {
-        global.meTabClicked = true;
-        navigation.navigate("Partners", {
-          screen: "IndividualPartner",
-          params: {
-            orgId: partnerData || partnerData?.id,
-          },
-        });
+                navigation.goBack();
       } else if (global.navigation_tap === "HomeScreen") {
-        navigation.replace("Root", {
+                navigation.replace("Root", {
           screen: global.navigation_tap,
           params: {
             screen: "HomeScreen",
@@ -471,12 +346,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       } else {
         global.meTabClicked = true;
         global.afterAuth = true;
-        navigation.navigate(global.navigation_tap);
+        navigation.replace("TrackingRoot", {
+          screen: "Explore",
+        });
       }
     }
   };
-
-  const windowWidth = Dimensions.get("window").width;
 
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
@@ -501,107 +376,40 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.containerView}>
+      <StatusBar barStyle="light-content" />
       {!loadingData ? (
-        <>
-          <View
-            style={[
-              styles.StatusBar,
-              { backgroundColor: colorProps ? colorProps : Colors.boldBlue },
-            ]}
-          >
-            <StatusBar />
+        <View style={{ flex: 1 }}>
+          <View style={styles.back_button}>
+            <TouchableOpacity
+              style={styles.BackButton_Container}
+              onPress={handleBack}
+            >
+              <Backbutton width={25} color={Colors.black} />
+            </TouchableOpacity>
           </View>
           <ScrollView
             showsVerticalScrollIndicator={false}
             alwaysBounceVertical={false}
             bounces={false}
+            style={styles.scrollView}
           >
-            {windowWidth <= 390 ? (
-              <>
-                {trackDetail?.localeStrings?.name?.length >= 21 ? (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.imgOne,
-                    ]}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.img,
-                    ]}
-                  />
-                )}
-              </>
-            ) : (
-              <>
-                {trackDetail?.localeStrings?.name?.length >= 21 ? (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.imgOne,
-                    ]}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.img,
-                    ]}
-                  />
-                )}
-              </>
-            )}
-            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-              <BackWhite width={18} color={Colors.touchResponsiveItems} />
-            </TouchableOpacity>
-            {getPartnerUser(data?.track, "TrackPatners")?.length > 1 ? (
-              <View style={styles.positionView}>
-                <Text
-                  style={[styles.titleText, Typography.OnboardingType]}
-                  numberOfLines={2}
-                >
-                  {trackDetail?.localeStrings?.name}
-                </Text>
-                <Text style={[styles.descriptionText, Typography.Label]}>
-                  {LanguageTranslation("PATH_IN_PARTNERSHIP", language)}
-                </Text>
-              </View>
-            ) : (
-              <View style={styles.positionView}>
-                <Text
-                  style={[styles.titleText, Typography.OnboardingType]}
-                  numberOfLines={2}
-                >
-                  {trackDetail?.localeStrings?.name}
-                </Text>
-                <Text style={[styles.descriptionText, Typography.Label]}>
-                  {`${LanguageTranslation("WITH", language)} ${displayOwner}`}
-                </Text>
-              </View>
-            )}
             <View>
+               <ProgressImage
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.primaryGround900} />
+            )}
+            style={styles.image_style}
+            source={{ uri: trackDetail?.photo?.url }}
+          />
               {data?.track?.partnerTrue?.nodes?.length > 0 ? (
-                <View
-                  style={{
-                    marginTop:
-                      trackDetail?.localeStrings?.name?.length >= 21
-                        ? -20
-                        : -10,
-                  }}
-                >
+                <View>
                   <TrackPatners
                     labelStyle={[
                       { color: Colors.boldBlue, textTransform: "capitalize" },
                       Typography.memberText,
                     ]}
-                    containerStyle={{ marginRight: 23, backgroundColor: "red" }}
-                    imageStyle={{ marginRight: 23 }}
+                    imageStyle={{ height: 40, width: 40 }}
+                    Viewstyle={styles.Image_view_Container}
                     completors={getPartnerUser(data?.track, "TrackPatners")}
                     members
                     totalCount={
@@ -627,13 +435,29 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   ) : null}
                 </>
               )}
+              <View style={{ marginTop: 12, paddingHorizontal: 20 }}>
+                <Text style={[styles.descriptionText, Typography.Label]}>
+                  {getPartnerUser(data?.track, "TrackPatners")?.length > 1
+                    ? LanguageTranslation("PATH_IN_PARTNERSHIP", language)
+                    : `${LanguageTranslation(
+                        "WITH",
+                        language
+                      )} ${displayOwner}`}
+                </Text>
+                <Text
+                  style={[styles.titleText, Typography.gilroy_semibold_32_38]}
+                  numberOfLines={3}
+                >
+                  {trackDetail?.localeStrings?.name}
+                </Text>
+              </View>
             </View>
             <View
               style={{
-                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32,
+                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 8,
               }}
             >
-              {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
+              {TrackMemberData?.track?.userTracks?.totalCount > 0 && (
                 <View
                   style={{
                     marginHorizontal: 26,
@@ -641,52 +465,72 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   }}
                 >
                   <WhoCompleted
-                    labelStyle={[
-                      { color: Colors.boldBlue, textTransform: "capitalize" },
-                      Typography.memberText,
+                     labelStyle={[
+                      {
+                        color: Colors.primaryGround900,
+                        textTransform: "capitalize",
+                      },
+                      Typography.forget_passoword,
                     ]}
                     completors={getPartnerUser(TrackMemberData, "WhoCompleted")}
                     members
+                    trackstyle={true}
                     totalCount={
                       TrackMemberData?.track?.userTracks?.totalCount ??
                       "undefined"
                     }
                   />
                 </View>
-              ) : null}
+              )}
+              <View style={{ paddingHorizontal: 20 }}>
+                <WhoCompleted
+                  labelStyle={[
+                    {
+                      color: Colors.primaryGround900,
+                      textTransform: "capitalize",
+                    },
+                    Typography.forget_passoword,
+                  ]}
+                  completors={getPartnerUser(
+                    TrackMemberData?.track,
+                    "WhoCompleted"
+                  )}
+                  members
+                  trackstyle={true}
+                  totalCount={
+                    TrackMemberData?.track?.userTracks?.totalCount ??
+                    "undefined"
+                  }
+                />
+              </View>
             </View>
-            <View style={{ marginTop: 20 }}>
+            
               {impactDataArray?.length > 0 ? (
                 <>
-                  <Text style={[styles.heading, Typography.HeadingSmall]}>
-                    {impactTitle ? impactTitle : "Estimated impacts"}
-                  </Text>
-                  <Text style={[styles.subHeading, Typography.Label]}>
-                    {impactDescription
-                      ? impactDescription
-                      : LanguageTranslation("IMPACT_FROM_ACTIONS", language)}
-                  </Text>
-                  <View style={{ marginRight: 26, marginLeft: 13 }}>
+                  <View style={styles.infoView}>
+                    <Text style={styles.box_track_title} numberOfLines={1}>
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={styles.ImpactAction} numberOfLines={1}>
+                      {LanguageTranslation("IMPACT_FROM_ACTIONS", language)}
+                    </Text>
                     <FlatList
                       horizontal={true}
                       bounces={false}
                       scrollEnabled={false}
+                      contentContainerStyle={{
+                        paddingHorizontal: 14,
+                        flex: 1,
+                        justifyContent: "space-evenly",
+                      }}
                       showsHorizontalScrollIndicator={false}
                       data={impactDataArray}
                       renderItem={({ item }: any) => (
-                        <View style={styles.infoView}>
-                          <Text
-                            style={[
-                              styles.infoNumbers,
-                              Typography.ImpactNumeric,
-                            ]}
-                          >
+                        <View style={{ marginTop: 18, marginLeft: 6 }}>
+                          <Text style={styles.infoNumbers}>
                             {countValue(item)}
                           </Text>
-                          <Text
-                            style={[styles.infoDetail, Typography.Label]}
-                            numberOfLines={3}
-                          >
+                          <Text style={[styles.infoDetail]} numberOfLines={3}>
                             {item?.localeStrings?.description}
                           </Text>
                         </View>
@@ -696,23 +540,31 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   </View>
                 </>
               ) : (
-                <Text style={[styles.subHeadingOne, Typography.Label]}>
-                  {trackDetail?.localeStrings?.discoveryDescription}
-                </Text>
+                <></>
               )}
-            </View>
-
+            
             {completeActionsData?.length > 0 && (
               <View
                 style={{
-                  backgroundColor: Colors.waterGreen,
-                  marginTop: impactDataArray?.length > 0 ? 21 : 42,
+                  backgroundColor: Colors.fff_white,
+                  marginTop: impactDataArray?.length > 0 ? 21 : 2,
+                  marginBottom: 18,
                 }}
               >
-                <Text style={[styles.projectTitle, Typography.HeadingSmall]}>
+                <Text
+                  style={[
+                    styles.projectTitle,
+                    Typography.giloryExtraBold_24_line17,
+                  ]}
+                >
                   {LanguageTranslation("TAKE_ACTION", language)}
                 </Text>
-                <Text style={[styles.projectDes, Typography.Bodyregular]}>
+                <Text
+                  style={[
+                    styles.projectDes,
+                    Typography.gilorymedium_16_line_20,
+                  ]}
+                >
                   {trackDetail?.localeStrings?.description}
                 </Text>
                 <ProgramDetailActionCard
@@ -732,34 +584,8 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 />
               </View>
             )}
-            {socialActionData?.userActions?.nodes?.length > 0 && (
-              <SocialCard
-                data={socialActionData}
-                trackName={trackDetail?.localeStrings?.name}
-                navigation={navigation}
-              />
-            )}
-            {ObjectsData?.length > 0 && (
-              <View style={{ marginHorizontal: 26 }}>
-                <ObjectCard
-                  data={ObjectsData}
-                  ObjectImpact={ObjectImpactData}
-                />
-              </View>
-            )}
-            <LocaleLeaderCard
-              trackName={trackDetail?.localeStrings?.name}
-              navigation={navigation}
-              localeLeaderArray={localeLeaderArray}
-              trackDetail={trackDetail}
-              isLeader={isLeader}
-              data={data}
-              groupName={
-                data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name
-              }
-            />
           </ScrollView>
-        </>
+        </View>
       ) : (
         <ActivityIndicator
           style={{ flex: 1 }}

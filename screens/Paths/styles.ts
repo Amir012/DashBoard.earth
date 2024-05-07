@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
@@ -33,13 +33,13 @@ export const styles = StyleSheet.create({
 // },
   // Path Preview Screen 
   previewMain: {
+    paddingTop: Platform.OS === "android" ? "13%" : "10%",
     flex: 1,
-    paddingTop: 35,
-    backgroundColor: Colors.boldBlue
+    backgroundColor:Colors.white,
   },
   previewScroll: {
     flexGrow: 1,
-    backgroundColor: Colors.warmNeutralGround
+    backgroundColor: Colors.fff_white
   },
   previewHeaderImage: {
     height: 220,
@@ -54,26 +54,21 @@ export const styles = StyleSheet.create({
     marginTop: -10
   },
   previewBackButton: {
-    alignSelf: 'flex-start',
-    marginHorizontal: 10,
     height:44,width:44,
     justifyContent:'center',
     alignItems:'center'
   },
   trackTitleText: {
-    ...Typography.Headinglarge,
-    color: Colors.warmNaturalType,
-    marginHorizontal: 26,
-    marginTop: 24
-  },
-  positionView: {
-    // position: 'absolute',
-    // marginHorizontal: 26,
-    // marginTop: 74,
+    ...Typography.gilroy_semibold_32_38,
+    color: Colors.primaryGround900,
+    paddingHorizontal:21,
+    textAlign:"center",
+    marginTop: 28,
+    marginBottom:10,
   },
   indicatorView: {
     marginHorizontal: 26,
-    marginTop: 25,
+    marginTop: 8,
     justifyContent: 'center',
   },
   animatedImage: {
@@ -82,21 +77,34 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
     alignSelf: 'flex-start',
     resizeMode: 'cover',
+    borderWidth:0.5,
   },
   partnerTitleText: {
     ...Typography.SubHeader2,
-    marginHorizontal: 26,
+    marginHorizontal: 21,
     textTransform: 'uppercase',
-    color: Colors.motivateToStart,
-    marginTop: 10
+    color: Colors.primaryGround900,
+    opacity:0.7,
+    marginTop: 10,
   },
   trackImage: {
-    height: 280,
-    width: '100%',
+    height: 180,
+    alignSelf:'center',
+    borderRadius:18,
+    width: '91%',
+  },
+  parnterImage:{
+    height:180,
+    width:"91%",
+    borderRadius:20,
+    borderWidth:0.3,
+    alignSelf:'center'
   },
   trackImageOne: {
-    height: 310,
-    width: '100%',
+    height: 180,
+    alignSelf:'center',
+    borderRadius:18,
+    width: '91%',
   },
   previewDescription: {
     ...Typography.HeadingMedium,
@@ -104,15 +112,15 @@ export const styles = StyleSheet.create({
     marginTop: 41
   },
   previewBtn: {
-    marginHorizontal: 26,
-    backgroundColor: Colors.activeButtonColor,
+    marginHorizontal: 21,
+    backgroundColor: Colors.primaryGround900,
     marginVertical: 33,
     borderRadius: 44,
-    height: 44
+    height: 56
   },
   buttonLabel: {
-    color: Colors.primaryGround900,
-    textTransform: "none",
+    color: Colors.white,
+    // textTransform: "none",
   },
 
   // Program Congrats

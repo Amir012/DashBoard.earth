@@ -18,6 +18,7 @@ interface Props {
   totalCount?: number;
   labelStyle?: any;
   members?: any;
+  trackstyle:any,
 }
 
 function stringToColor(string: string) {
@@ -37,7 +38,7 @@ function stringToColor(string: string) {
   return color;
 }
 
-const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, members }) => {
+const WhoCompleted: React.FC<Props> = ({ completors,trackstyle, totalCount, labelStyle, members }) => {
   const language = useRecoilState(LanguageData);
   const moreCompletorsCount = totalCount - 3;
   return (
@@ -48,7 +49,7 @@ const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
             if (!c) return null;
             return c.profilePicture?.url ? (
               <Image
-                style={[styles.image, { right: i * 15 }]}
+                style={[trackstyle?styles.image2:styles.image, trackstyle?{ right: i * 10 }:{ right: i * 15 }]}
                 key={c?.id}
                 source={{ uri: c.profilePicture?.url }}
               />
@@ -56,29 +57,31 @@ const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
               <View
                 key={c.id}
                 style={[
+                  trackstyle?styles.image2: 
                   styles.image,
                   styles.noAvatar,
-                  {
-                    right: i * 15,
+                  trackstyle? {
+                    right: i * 10,
                     backgroundColor: stringToColor(c?.displayName),
-                  },
+                  }:{ right: i * 15,
+                    backgroundColor: stringToColor(c?.displayName),}
                 ]}
               >
-                <TitleText style={styles.noAvatarText}>
+                <TitleText style={trackstyle?styles.noAvatarText2:styles.noAvatarText}>
                   {c?.displayName?.[0]?.toUpperCase()}
                 </TitleText>
               </View>
             );
           })}
           {moreCompletorsCount ? (
-            <TitleText style={[styles.text, { marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -15 }, Typography.Timestamp, labelStyle]}>
+            <TitleText style={[trackstyle?styles.text_2:styles.text, { marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -12 }, Typography.Timestamp, labelStyle]}>
               {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
               {members
                 ? LanguageTranslation('MEMBERS_CA', language[0])
                 : LanguageTranslation('COMPLETED_THIS', language[0])}
             </TitleText>
           ) : (
-            <TitleText style={[styles.text, Typography.Timestamp]}>
+            <TitleText style={[trackstyle?styles.text_2:styles.text, Typography.Timestamp]}>
               {members
                 ? LanguageTranslation('MEMBERS_CA', language[0])
                 : LanguageTranslation('COMPLETED_THIS', language[0])}
@@ -103,6 +106,17 @@ const styles = StyleSheet.create({
     height: 30,
     resizeMode: 'cover',
   },
+  image2: {
+    borderWidth: 0.5,
+    borderColor: Colors.lightGround400,
+    borderRadius: 15,
+    width: 19.042,
+    height: 19.8,
+    resizeMode: 'cover',
+  },
+  text_2:{
+    color:Colors.primaryGround900,
+  },
   text: {
     color: Colors.lightGround400,
   },
@@ -110,6 +124,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 14,
     lineHeight: 28,
+  },
+  noAvatarText2: {
+    textAlign: 'center',
+    fontSize: 14,
+    lineHeight: 20,
   },
   noAvatar: {
     alignItems: 'center',

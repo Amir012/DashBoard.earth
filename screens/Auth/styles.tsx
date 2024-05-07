@@ -13,17 +13,15 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-  beta_button_1:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',alignItems:'center',justifyContent:'center'},
-  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
-  // Climate_button: {
-  //   width: "98.7%",
-  //   borderRadius: 30,
-  //   height: 42,
-  //   alignSelf: "center",
-  //   justifyContent: "center",
-  //   alignItems: "center",
-  //   flexDirection: "row",
-  // },
+  beta_button_1: {
+    width: "98.7%",
+    borderRadius: 30,
+    backgroundColor: "#FFFFFFE5",
+    height: 45,
+    alignSelf: "center",
+    alignItems: "center",
+    justifyContent: "center",
+  },
   viewStyle: {
     marginTop: 40,
     width: "100%",
@@ -126,7 +124,7 @@ export const styles = StyleSheet.create({
   },
   getStarted_text_button: {
     color: Colors.primaryGround900,
-    paddingVertical:10,
+    paddingVertical: 10,
     ...Typography.Coompost_welcome_button,
     paddingLeft: 5,
   },
@@ -525,6 +523,7 @@ export const styles = StyleSheet.create({
   },
   WelcomeText: {
     ...Typography.Headinglarge,
+    alignSelf: "center",
     width: 343,
     textAlign: "center",
     letterSpacing: 0.42,
@@ -540,8 +539,8 @@ export const styles = StyleSheet.create({
   },
   findText: {
     textAlign: "center",
-    alignSelf:'center',
-    width: 298,
+    alignSelf: "center",
+    paddingHorizontal: 10,
     color: Colors.primaryGround900,
     ...Typography.gilroy_medium20,
     marginTop: 25,
@@ -738,12 +737,17 @@ export const locationStyle = StyleSheet.create({
 
 export const userIntrestStyle = StyleSheet.create({
   container: {
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.fff_white,
     flex: 1,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
-    // paddingTop: 20,
+
   },
-  back_button_view: { position: "absolute", start: 0 },
+  buttontext: {
+    ...Typography.giloryBold_18_line18,
+    color: Colors.fff_white,
+    textTransform:"capitalize",
+  },
+  back_button_view: { position: "absolute", start: 10 },
   back_button_touch: {
     height: 30,
     width: 30,
@@ -758,10 +762,9 @@ export const userIntrestStyle = StyleSheet.create({
     marginLeft: 10,
   },
   header_view: {
-    marginHorizontal: "3%",
-    marginTop: "6%",
+    paddingLeft:"4%" ,
+    marginTop: "7%",
     flexDirection: "row",
-    justifyContent: "center",
     alignItems: "center",
   },
   climate_selected: {
@@ -782,7 +785,7 @@ export const userIntrestStyle = StyleSheet.create({
     height: "100%",
     alignItems: "center",
     borderRadius: 14,
-    backgroundColor: "#f9f6ea",
+    backgroundColor: Colors.fff_white,
   },
   gradient_view: {
     borderRadius: 14,
@@ -797,15 +800,15 @@ export const userIntrestStyle = StyleSheet.create({
     alignItems: "center",
   },
   IntesetClick: {
-    backgroundColor: "#f9f6ea",
+    backgroundColor: Colors.fff_white,
     borderWidth: 2,
     borderColor: "transparent",
     borderRadius: 14,
   },
   IntersetView: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.fff_white,
     borderWidth: 1,
-    borderColor: "#D6D3C8",
+    borderColor: Colors.border_color,
     borderRadius: 14,
   },
   backButtonContainer: {
@@ -832,9 +835,9 @@ export const userIntrestStyle = StyleSheet.create({
   buttonContainer: {
     marginVertical: 20,
     marginTop: 40,
-    ...Typography.ButtonCopy,
-    backgroundColor: Colors.lightGreen,
-    width: "83%",
+    height:56,
+    backgroundColor: Colors.primaryGround900,
+    width: "90%",
     alignSelf: "center",
   },
   headerContainer: {
@@ -848,7 +851,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   headingContainer: {
     width: "99%",
-    marginTop: 30,
+    marginTop: 10,
   },
   titleText: {
     paddingHorizontal: 16,
@@ -857,7 +860,7 @@ export const userIntrestStyle = StyleSheet.create({
     color: Colors.mainlyGreen,
   },
   subHeading: {
-    ...Typography.gilroy_medium2,
+    ...Typography.Gilorymed_16_line17,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },
@@ -870,16 +873,16 @@ export const userIntrestStyle = StyleSheet.create({
     justifyContent: "center",
   },
   userIntrestImage: {
-    height: 60,
-    width: 70,
+    height:50,
+    width: 65,
     resizeMode: "contain",
     marginBottom: 10,
   },
   userIntrestText: {
     textAlign: "center",
-    paddingHorizontal: 10,
-    ...Typography.gilroy_semibold,
-    color: Colors.mainlyGreen,
+    paddingHorizontal: 15,
+    ...Typography.gilroysemibold_18_line17,
+    color: Colors.primaryGround900,
   },
 });
 

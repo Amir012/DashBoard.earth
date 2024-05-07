@@ -1,16 +1,16 @@
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { StyleSheet,Dimensions } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 
 const width = Dimensions.get('window').width;
 export const styles = StyleSheet.create({
   backButtonRowView: {
     flexDirection: 'row',
     marginHorizontal: 26,
-    paddingVertical:10,
+    paddingVertical: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
-    
+
   },
   noProgramImage: {
     height: 209,
@@ -21,12 +21,12 @@ export const styles = StyleSheet.create({
   congratsBtn: {
     backgroundColor: Colors.activeButtonColor,
     marginTop: 30,
-    height:45,
-    width:"88%",
+    height: 45,
+    width: "88%",
     alignSelf: "center",
-    marginLeft:29,
-    marginRight:33,
-    borderRadius:20,
+    marginLeft: 29,
+    marginRight: 33,
+    borderRadius: 20,
   },
   congratsBtnText: {
     ...Typography.ButtonCopy,
@@ -46,9 +46,9 @@ export const styles = StyleSheet.create({
   },
   backButton: {
     width: 44,
-    justifyContent:'center',
-    alignItems:'center',
-    height:44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 44,
   },
   versionTwoTitle: {
     ...Typography.HeadingMedium,
@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
   youButtonContainer: {
     flex: 1,
     marginRight: 26,
-    
+
   },
   youButtonRow: {
     flexDirection: 'row',
@@ -105,19 +105,27 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  yourActionContent: {
+    flex: 1, marginRight: 38
+  },
   yourActionCardTitle: {
-    ...Typography.HeadingSmall,
-    color: Colors.primaryGround900,
+    fontFamily: 'gilroy-extrabold',
+    fontSize: 20,
+    fontWeight: '900',
+    lineHeight: 22,
+    color: "#22302F",
   },
   yourActionCardDes: {
     ...Typography.Bodyregular,
     color: Colors.primaryGround900,
-    marginTop: 12,
+    marginTop: 4,
   },
   yourActionCardDate: {
-    marginTop: 9,
-    ...Typography.Timestamp,
-    color: Colors.primaryGround900,
+    marginTop: 4,
+    fontFamily: 'gilroy-bold',
+    fontWeight: '900',
+    fontSize: 12,
+    color: "#253837",
   },
   yourActionCardBorder: {
     borderBottomWidth: 1,
@@ -127,7 +135,6 @@ export const styles = StyleSheet.create({
   // Version Three
   versionThreeGifView: {
     height: 180,
-    marginHorizontal: 26,
     backgroundColor: Colors.warmNaturalType,
     borderRadius: 15,
   },
@@ -144,27 +151,24 @@ export const styles = StyleSheet.create({
     color: Colors.black,
   },
   versionThreeTitle: {
-    ...Typography.HeadingSmall,
-    color: Colors.mainlyGreen,
-    marginHorizontal: 26,
-    marginTop: 20,
+    fontFamily: 'gilroy-bold',
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#22302F',
   },
-  listHeaderComponent:{
-   width:width
+  listHeaderComponent: {
+    paddingHorizontal: 26,
   },
   versionThreeDes: {
-    ...Typography.Bodyregular,
-    color: Colors.mainlyGreen,
-    marginTop: 20,
-    marginHorizontal: 26,
+    color: "#22302F",
+    fontFamily: 'gilroy-medium',
+    fontSize: 16,
+    fontWeight: '500',
   },
   impactView: {
-    width: 340,
-    marginLeft: 26,
+    width: 290,
     paddingHorizontal: 10,
-    marginTop: 30,
     paddingTop: 5,
-    paddingBottom: 30,
     borderRadius: 16,
   },
   moreInfo: {
@@ -201,25 +205,25 @@ export const styles = StyleSheet.create({
   },
   impactHorizontalBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: Colors.primaryGround900,
+    borderBottomColor: "#253837",
     marginHorizontal: 13,
     marginTop: 10,
   },
   impactHorizontalBorderOne: {
     borderBottomWidth: 1,
-    borderBottomColor: Colors.primaryGround900,
+    borderBottomColor: "#253837",
     marginHorizontal: 13,
     marginTop: 12,
   },
   impactVerticalBorderOne: {
     borderBottomWidth: 1,
-    borderBottomColor: Colors.primaryGround900,
-    backgroundColor: Colors.primaryGround900,
+    borderBottomColor: "#253837",
+    backgroundColor: "#253837",
     width: 1,
   },
   impactHorizontalBorderTwo: {
     borderBottomWidth: 1,
-    borderBottomColor: Colors.primaryGround900,
+    borderBottomColor: "#253837",
     marginHorizontal: 13,
     marginBottom: 20,
   },
@@ -257,20 +261,26 @@ export const styles = StyleSheet.create({
     margin: 5,
   },
   impact1_2: {
-    ...Typography.LargeImpactNumber,
+    fontSize: 34,
+    fontFamily: "DelaGothicOne-Regular",
+    lineHeight: 40,
     marginHorizontal: 13,
     alignSelf: 'center',
     color: Colors.newGroundGreen,
   },
   youImpact1_2: {
-    ...Typography.LargeImpactNumber,
+    fontSize: 34,
+    fontFamily: "DelaGothicOne-Regular",
+    lineHeight: 40,
     marginHorizontal: 13,
     width: '40%',
     textAlign: 'center',
     color: Colors.newGroundGreen,
   },
   impact1_3: {
-    ...Typography.LargeImpactNumber,
+    fontSize: 34,
+    fontFamily: "DelaGothicOne-Regular",
+    lineHeight: 40,
     marginHorizontal: 13,
     alignSelf: 'center',
     color: Colors.newGroundGreen,

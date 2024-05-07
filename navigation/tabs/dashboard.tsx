@@ -1,32 +1,22 @@
-import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
-import { DashboardTabParamList } from './types';
-import { LanguageTranslation } from 'utils/LanguageData';
-import UserAvatarScreen from 'screens/UserAvatarScreen';
-import AccountDeletionScreen from 'screens/Profile/AccountDeletion/AccountDeleteScreen';
-import DeleteQueryScreen from 'screens/Profile/AccountDeletion/DeleteQueryScreen';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
-import Colors from 'constants/Colors';
-import YouScreen from 'screens/youScreen/YouScreen';
-import YourActionScreen from 'screens/youScreen/YourActionScreen';
-import YouSavedScreen from 'screens/youScreen/YouSavedScreen';
-import UserSettingScreen from 'screens/userSettingScreen/UserSettingScreen';
-import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
-import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
-import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
-import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
-import { ProgramsDetail } from 'screens/ProgramsDetailView';
-import ActionScreen from 'screens/ActionScreen';
-import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
-import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
-import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
+import React from "react";
+import { createStackNavigator } from "@react-navigation/stack";
+import { DashboardTabParamList } from "./types";
+import UserAvatarScreen from "screens/UserAvatarScreen";
+import AccountDeletionScreen from "screens/Profile/AccountDeletion/AccountDeleteScreen";
+import DeleteQueryScreen from "screens/Profile/AccountDeletion/DeleteQueryScreen";
+import YouScreen from "screens/youScreen/YouScreen";
+import YourActionScreen from "screens/youScreen/YourActionScreen";
+import YouSavedScreen from "screens/youScreen/YouSavedScreen";
+import UserSettingScreen from "screens/userSettingScreen/UserSettingScreen";
+import ResetPasswordScreen from "screens/userSettingScreen/ResetPasswordScreen";
+import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
+import ActionScreen from "screens/ActionScreen";
+
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
-const DashboardNavigator = ({ navigation }) => {
-  const language = useRecoilState(LanguageData);
+const DashboardNavigator = () => {
   return (
-    <DashboardStack.Navigator initialRouteName="MyDashboard">
+    <DashboardStack.Navigator initialRouteName="UserSettingScreen">
       <DashboardStack.Screen
         name="MyDashboard"
         component={YouScreen}
@@ -63,13 +53,6 @@ const DashboardNavigator = ({ navigation }) => {
         }}
       />
       <DashboardStack.Screen
-        name="UserAccountDetails"
-        component={UserAccountDetails}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
         name="userAvatarScreen"
         component={UserAvatarScreen}
         options={{
@@ -91,14 +74,6 @@ const DashboardNavigator = ({ navigation }) => {
         }}
       />
       <DashboardStack.Screen
-        name="PathDiscoverScreen"
-        component={PathDiscoverScreen}
-        options={{
-          headerShown: false,
-          // gestureEnabled: false,
-        }}
-      />
-      <DashboardStack.Screen
         name="PathPreviewScreenTab"
         component={PathPreviewScreen}
         options={{
@@ -106,40 +81,9 @@ const DashboardNavigator = ({ navigation }) => {
           // gestureEnabled: false,
         }}
       />
-            <DashboardStack.Screen
-        name="DefaultCongratsScreen"
-        component={DefaultCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name='GreatJobOverlay'
-        component={GreatJobOverlay}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name='ProgramsDetail'
-        component={ProgramsDetail}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
       <DashboardStack.Screen
         name="ActionScreenNew"
         component={ActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name='ProgramsLeaderDashBoard'
-        component={ProgramLeaderDashboard}
         options={{
           headerShown: false,
         }}

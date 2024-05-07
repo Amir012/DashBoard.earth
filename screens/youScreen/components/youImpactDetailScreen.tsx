@@ -2,13 +2,13 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
   Text,
   View,
-  Image,
   FlatList,
   TouchableOpacity,
   NativeSyntheticEvent,
   NativeScrollEvent,
   Platform,
   Share,
+  ScrollView,
 } from "react-native";
 import Constants from "expo-constants";
 import { mdStyles, styles } from "./styles";
@@ -28,7 +28,6 @@ import VersionThreeCard from "./versionThreeCard";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import {
-  getColorForThirdIndex,
   getImpactDiscription,
   getImpactDiscription1_,
   getIMpactTag1_1List,
@@ -39,6 +38,7 @@ import {
   setMoreInfofunc,
 } from "../hooks/youScreenFun";
 import Button from "components/Button";
+import { useNavigation } from "@react-navigation/native";
 
 interface Props {
   currentUserData: any;
@@ -69,6 +69,9 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   const [impactDataList, setImpactDataList] = useState([]);
   const [flatlistIndex, setFlatlistIndex] = useState(0);
   const ref = React.useRef<FlatList>(null);
+
+  const navigation = useNavigation();
+
   useEffect(() => {
     setImpactDataList(impactData);
   }, [impactData]);
@@ -99,7 +102,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       body: JSON.stringify({
         branch_key:
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
-          Constants?.manifest?.extra?.branchApiKey,
+          Constants?.expoConfig?.extra?.branchApiKey,
         data: {
           admin_title: "refferal-" + loggedInUserId,
           feature: "referral",
@@ -135,17 +138,6 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     }
   };
 
-  const shareContentHandler = async () => {
-    try {
-      analytics.track("reffer_friend_clicked");
-      Segment?.cio?.track(loggedInUserId, {
-        name: "reffer_friend_clicked",
-      });
-      createDeepLLink();
-    } catch (error) {
-      console.log(error.message);
-    }
-  };
   const onScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const slideSize = event.nativeEvent.layoutMeasurement.width;
@@ -155,55 +147,86 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     },
     []
   );
+
   const handleSwipeAnalytics = () => {
     analytics.track("you_impact_card_swipte");
     Segment?.cio?.track(loggedInUserId, { name: "you_impact_card_swipte" });
   };
+
+  const handleSettingNavigation = () => {
+    navigation.navigate("UserSettingScreen");
+  };
+
   return (
-    <View>
-      {totalSavedAction > 0 && impactDataList?.length < 0 && (
-        <View style={styles.listHeaderComponent}>
-          <Text style={styles.versionThreeTitle}>
-            {LanguageTranslation("YOUR_IMPACTS", language)}
-          </Text>
-          <Text style={styles.versionThreeDes}>
-            {LanguageTranslation("YOU_PAGE_YOUR_IMPACTS_DESCRIPTION", language)}
-          </Text>
-        </View>
-      )}
-      {impactDataList?.length > 0 ? (
-        <>
-          <View style={styles.versionThreeGifView}>
-            <Image
-              style={{ height: "100%", width: "100%", borderRadius: 15 }}
-              resizeMode="contain"
-              source={require("../../../assets/images/Gif.gif")}
-            />
-          </View>
+    <View style={{ backgroundColor: "#FFF" }}>
+      <View>
+        {totalSavedAction > 0 && impactDataList?.length < 0 && (
           <View style={styles.listHeaderComponent}>
-            <Text style={styles.versionThreeTitle}>
-              {LanguageTranslation("YOUR_IMPACTS", language)}
-            </Text>
-            <Text style={styles.versionThreeDes}>
-              {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
-            </Text>
+            <View>
+              <Text style={styles.versionThreeTitle}>
+                {LanguageTranslation("YOUR_IMPACTS", language)}
+              </Text>
+            </View>
+            <View style={{ paddingTop: 8 }}>
+              <Text style={styles.versionThreeDes}>
+                {LanguageTranslation(
+                  "YOU_PAGE_YOUR_IMPACTS_DESCRIPTION",
+                  language
+                )}
+              </Text>
+            </View>
           </View>
-          <View style={{ flexDirection: "row" }}>
-            <FlatList
-              ref={ref}
-              onScrollBeginDrag={handleSwipeAnalytics}
-              onScroll={onScroll}
-              data={impactDataList || []}
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-              renderItem={({ item, index }) => (
-                <>
+        )}
+        {impactDataList?.length > 0 ? (
+          <>
+            <View style={styles.listHeaderComponent}>
+              <Text style={styles.versionThreeTitle}>
+                {LanguageTranslation("YOUR_IMPACTS", language)}
+              </Text>
+              <View style={{ paddingTop: 8 }}>
+                <Text style={styles.versionThreeDes}>
+                  {LanguageTranslation(
+                    "YOU_PAGE_YOUR_IMPACTS_DESCRIPTION",
+                    language
+                  )}
+                </Text>
+              </View>
+            </View>
+            <ScrollView style={{ paddingTop: 21 }} horizontal showsHorizontalScrollIndicator={false}>
+              <FlatList
+                ref={ref}
+                alwaysBounceHorizontal
+                onScrollBeginDrag={handleSwipeAnalytics}
+                onScroll={onScroll}
+                data={impactDataList}
+                horizontal={true}
+                ItemSeparatorComponent={() => (
+                  <View style={{ width: 20, backgroundColor: "#FFF" }} />
+                )}
+                ListHeaderComponent={() => (
+                  <View
+                    style={{
+                      width: 26,
+                    }}
+                  />
+                )}
+                ListFooterComponent={() => (
+                  <View style={styles.arrow_impact}>
+                    <TouchableOpacity onPress={moveTonextIndex}>
+                      {flatlistIndex !== impactDataList?.length - 1 && (
+                        <ArrowRight />
+                      )}
+                    </TouchableOpacity>
+                  </View>
+                )}
+                showsHorizontalScrollIndicator={false}
+                renderItem={({ item, index }) => (
                   <View
                     style={[
                       styles.impactView,
                       {
                         height: !item?.show ? 390 : undefined,
-                        backgroundColor: getColorForThirdIndex(index + 1),
+                        backgroundColor: "#F6F7F7",
                       },
                     ]}
                   >
@@ -269,7 +292,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       <VersionThreeCard
                         impactData={item}
                         styleProp={{
-                          backgroundColor: getColorForThirdIndex(index + 1),
+                          backgroundColor: Colors.partner_tab_color_white,
                         }}
                       />
                     )}
@@ -287,7 +310,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                           )
                         );
                       }}
-                      style={{ flexDirection: "row", justifyContent: "center" }}
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "center",
+                      }}
                     >
                       <Text style={styles.moreInfo}>
                         {LanguageTranslation("MORE_INFO", language)}
@@ -363,47 +389,29 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       </>
                     ) : null}
                   </View>
-                </>
-              )}
-            />
-            <View style={styles.arrow_impact}>
-              <TouchableOpacity onPress={moveTonextIndex}>
-                {flatlistIndex !== impactDataList?.length - 1 && <ArrowRight />}
-              </TouchableOpacity>
+                )}
+              />
+            </ScrollView>
+          </>
+        ) : (
+          <View style={styles.listHeaderComponent}>
+            <Text style={styles.versionThreeTitle}>
+              {LanguageTranslation("YOUR_IMPACTS", language)}
+            </Text>
+            <View style={{ paddingTop: 8 }}>
+              <Text style={styles.versionThreeDes}>
+                {LanguageTranslation(
+                  "YOU_PAGE_YOUR_IMPACTS_DESCRIPTION",
+                  language
+                )}
+              </Text>
             </View>
           </View>
-        </>
-      ) : (
-        <View style={styles.listHeaderComponent}>
-          <Text style={styles.versionThreeTitle}>
-            {LanguageTranslation("YOUR_IMPACTS", language)}
-          </Text>
-          <Text style={styles.versionThreeDes}>
-            {LanguageTranslation("YOU_PAGE_YOUR_IMPACTS_DESCRIPTION", language)}
-          </Text>
-        </View>
-      )}
-      <Button
-        style={styles.congratsBtn}
-        label={"Refer a Friend!"}
-        labelStyle={styles.congratsBtnText}
-        onPress={shareContentHandler}
-      />
-      <View
-        style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
-      >
+        )}
+      </View>
+      <View style={{ marginVertical: 40 }}>
         <CustomYouButton
-          containerStyle={{
-            marginTop: 20,
-            backgroundColor: Colors.secondrySkyGround,
-          }}
-          source={require("../../../assets/images/Bookmark.png")}
-          title={"My Paths"} //its a hard code data
-          description={"See all the the paths you’ve joined "}
-          onPress={handlePressMyPath}
-        />
-        <CustomYouButton
-          containerStyle={{ marginTop: 20 }}
+          containerStyle={{ marginTop: 20, backgroundColor: "#F6F7F7" }}
           source={require("../../../assets/images/savedAction.png")}
           title={LanguageTranslation("saved_actions", language)}
           description={LanguageTranslation("SAVED_ACTIONS_SUBTITLE", language)}
@@ -412,7 +420,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         <CustomYouButton
           containerStyle={{
             marginTop: 20,
-            backgroundColor: Colors.secondrySkyGround,
+            backgroundColor: "#F6F7F7",
           }}
           source={require("../../../assets/images/Bookmark.png")}
           title={LanguageTranslation("ACTIONS_YOU_HAVE_TAKEN", language)}
@@ -421,6 +429,22 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             language
           )}
           onPress={onPressAction}
+        />
+        <CustomYouButton
+          containerStyle={{
+            marginTop: 20,
+            backgroundColor: "#F6F7F7",
+          }}
+          source={require("../../../assets/images/SettingGear.png")}
+          title={
+            LanguageTranslation("PROFILE_SETTINGS_TITLE", language) ||
+            "My Settings"
+          } //its a hard code data
+          description={
+            LanguageTranslation("PROFILE_SETTINGS_SUBTITLE", language) ||
+            "See notifications, languages, or log out"
+          }
+          onPress={handleSettingNavigation}
         />
       </View>
     </View>

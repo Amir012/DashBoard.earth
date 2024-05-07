@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import { LogBox } from "react-native";
+import { LogBox, Platform } from "react-native";
 import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import { Host } from "react-native-portalize";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -11,9 +11,8 @@ import useCachedResources from "./hooks/useCachedResources";
 import useColorScheme from "./hooks/useColorScheme";
 import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
-import { initializeApp } from "firebase/app";
-import LogRocket from "@logrocket/react-native";
-import appsFlyer from "react-native-appsflyer";
+import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import {
   useFonts,
@@ -21,8 +20,27 @@ import {
   Lato_400Regular,
   DelaGothicOne,
 } from "@expo-google-fonts/lato";
-import { UserSettingsProvider } from "context/UserSettingsProvider";
+import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
+import { Settings } from "react-native-fbsdk-next";
+import { NotificationsProvider } from "context/NotificationsProvider";
+import { ActionsProvider } from "context/ActionsProvider";
+import { ImpactProvider } from "context/ImpactProvider";
+import { remoteConfigService } from "services/remoteConfig";
+
+const tracking = () => {
+  if (Platform.OS === "ios") {
+    requestTrackingPermissionsAsync().then(({ status }: { status: string }) => {
+      if (status === "granted") {
+        Settings.setAdvertiserTrackingEnabled(true);
+      }
+    });
+  }
+};
+
+tracking();
+
+remoteConfigService.init();
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -42,11 +60,9 @@ export default function App() {
     return null;
   }
 
-  LogRocket.init("vkwvfj/production-mobile-app", {
-    console: {
-      isEnabled: false,
-    },
-  });
+  LogBox.ignoreLogs([
+    'In React 18, SSRProvider is not necessary and is a noop. You can remove it from your app.',
+  ]);
 
   LogBox.ignoreAllLogs();
 
@@ -61,56 +77,35 @@ export default function App() {
   ]);
   LogBox.ignoreLogs(["VirtualizedLists should never be nested"]);
 
-  const firebaseConfig: any = {
-    apiKey:
-      "AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C",
-    authDomain: "dashboard-earth-c28ea.firebaseapp.com",
-    databaseURL: "https://dashboard-earth-c28ea.firebaseio.com",
-    projectId: "dashboard-earth-c28ea",
-    storageBucket: "dashboard-earth-c28ea.appspot.com",
-    messagingSenderId: 57421375169,
-  };
-
-  appsFlyer.initSdk(
-    {
-      devKey: "bpxnejQNSSoSFkTYZjCTiW",
-      isDebug: false,
-      appId: "id1444355623",
-      onInstallConversionDataListener: true, //Optional
-      onDeepLinkListener: true, //Optional
-      timeToWaitForATTUserAuthorization: 10, //for iOS 14.5
-    },
-    (result) => {
-      console.log(result);
-    },
-    (error) => {
-      console.error(error);
-    }
-  );
-
-  initializeApp(firebaseConfig);
-
   return (
-    <SafeAreaProvider>
-      <NativeBaseProvider>
-        <ActionSheetProvider>
-          <Host>
-            <ApolloProvider client={apiClient}>
-              <RecoilRoot>
-                <UserSettingsProvider>
-                  <SproutsProvider>
-                    <StatusBar style={"dark"} />
-                    <Navigation colorScheme={colorScheme} />
-                  </SproutsProvider>
-                </UserSettingsProvider>
-              </RecoilRoot>
-            </ApolloProvider>
-            <ApolloProvider client={apiClient2}>
-              {/* Any components that need to use apiClient2 */}
-            </ApolloProvider>
-          </Host>
-        </ActionSheetProvider>
-      </NativeBaseProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <NativeBaseProvider>
+          <ActionSheetProvider>
+            <Host>
+              <ApolloProvider client={apiClient}>
+                <RecoilRoot>
+                  <NotificationsProvider>
+                    <UserProvider>
+                      <ImpactProvider>
+                        <ActionsProvider>
+                          <SproutsProvider>
+                            <StatusBar style={"dark"} />
+                            <Navigation colorScheme={colorScheme} />
+                          </SproutsProvider>
+                        </ActionsProvider>
+                      </ImpactProvider>
+                    </UserProvider>
+                  </NotificationsProvider>
+                </RecoilRoot>
+              </ApolloProvider>
+              <ApolloProvider client={apiClient2}>
+                {/* Any components that need to use apiClient2 */}
+              </ApolloProvider>
+            </Host>
+          </ActionSheetProvider>
+        </NativeBaseProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

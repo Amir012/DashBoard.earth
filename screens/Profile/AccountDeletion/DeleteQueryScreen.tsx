@@ -4,11 +4,11 @@ import BackBold from "assets/svg/BackBold.svg";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
-import { composttrack, LanguageData, LoggedInUserId } from "services/state";
+import { compostTrackData, compostTrackExist, LanguageData, LoggedInUserId } from "services/state";
 import Button from "components/Button";
 import { useApolloClient, useMutation } from "@apollo/client";
 import { DELETE_USER } from "modules/Auth";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { analytics } from "services/analytics";
@@ -26,13 +26,19 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
   const client = useApolloClient();
   const [deleteUser] = useMutation(DELETE_USER);
   const { Segment } = useSegment();
-  const setCompostTrackData = useSetRecoilState(composttrack);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
+  const setCompostTrackData: any = useSetRecoilState(compostTrackData);
   const [loading, setLoading] = useState(false);
 
   const handleLogout = useCallback(async () => {
     setCompostTrackData(null);
+    setCompostTrack(false);
+
     await AsyncStorage.removeItem("pagination");
     await AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem('currentDateForTransit');
+    AsyncStorage.removeItem('currentDateForCompost');
+    AsyncStorage.removeItem('currentDate');
     await AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
@@ -62,6 +68,7 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
       .then(async(res) => {
         setLoading(false);
         await handleLogout();
+        storageService.removeUserId();
         navigation.navigate("DeleteConfirmationScreen");
       })
       .catch((err) => {
@@ -84,13 +91,14 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
         <LoadingButton containerStyle={styles.loadingBtn} />
       ) : (
         <Button
-          style={styles.btn}
-          onPress={handleSubmit}
-          label={LanguageTranslation(
-            "DELETE_ACCOUNT_CONFIRMATION_BUTTON",
-            language
-          )}
-        />
+        style={styles.btn}
+        onPress={handleSubmit}
+        label={LanguageTranslation(
+          "DELETE_ACCOUNT_CONFIRMATION_BUTTON",
+          language
+        )}
+        labelStyle={styles.button_text}
+      />
       )}
     </View>
   );

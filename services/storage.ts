@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Neighborhood } from "types/userTypes";
 
 export const ACCESS_TOKEN = "access-token";
 export const USER_ID = "USER_ID";
@@ -6,7 +7,9 @@ export const USER_SETTING_TIMEZONE = "user-setting-timezone";
 export const Comptost_MVP = "COMPOST_MVP_LOGIN";
 export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
 export const CLIMATE_INTEREST = "climiate-interest";
-
+const USER_NEIGHBORHOOD = "user-neighborhood";
+const NOTIFICATION_PERMISSION = "notification_permission";
+export const FIREBASE_VERSION = "firebase_version";
 class StorageService {
   async setAccessToken(token: string) {
     await AsyncStorage.setItem(ACCESS_TOKEN, token);
@@ -68,6 +71,33 @@ class StorageService {
     return JSON.parse(result ?? "true");
   }
 
+  async setUserNeighborhood(neighborhood: Neighborhood) {
+    await AsyncStorage.setItem(USER_NEIGHBORHOOD,  JSON.stringify(neighborhood));
+  }
+
+  async getUserNeighborhood(): Promise<Neighborhood> {
+    const result = await AsyncStorage.getItem(USER_NEIGHBORHOOD);
+    return JSON.parse(result ?? "{}");
+  }
+
+  async removeUserNeighborhood() {
+    await AsyncStorage.removeItem(USER_NEIGHBORHOOD);
+  }
+
+  async getNotificationPermission() {
+    return await AsyncStorage.getItem(NOTIFICATION_PERMISSION);
+  } 
+
+  async setNotificationPermission(permission: string) {
+    await AsyncStorage.setItem(NOTIFICATION_PERMISSION, permission);
+  }
+  async setFirebaseVersion(version: string) {
+    await AsyncStorage.setItem(FIREBASE_VERSION, version);
+  }
+
+  async getFirebaseVersion() {
+    return await AsyncStorage.getItem(FIREBASE_VERSION);
+  }
   async clear() {
     await AsyncStorage.clear();
   }

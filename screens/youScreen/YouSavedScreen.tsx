@@ -5,7 +5,6 @@ import CustomBackButton from "./components/CustomBackButton";
 import { useRecoilState, useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
-import Button from "components/Button";
 import YourActionCard from "./components/YourActionCard";
 import Colors from "constants/Colors";
 import { useQuery } from "@apollo/client";
@@ -43,13 +42,15 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track("saved_action_tapped", {
       track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
     });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "saved_action_tapped",
-      data: {
-        track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
-      },
-    });
-    navigation.navigate("TreeActionScreen", {
+    if (loggedInUserId) {
+      Segment?.cio?.track(loggedInUserId, {
+        name: "saved_action_tapped",
+        data: {
+          track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
+        },
+      });
+    }
+    navigation.navigate("ActionScreenNew", {
       Saved: true,
       trackId: item?.trackId,
       learnMore: true,
@@ -88,9 +89,7 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
             ItemSeparatorComponent={() => (
               <View
                 style={{
-                  borderBottomWidth: 1,
                   marginHorizontal: 26,
-                  borderBottomColor: Colors.primaryGround900,
                   marginTop: 20,
                 }}
               />

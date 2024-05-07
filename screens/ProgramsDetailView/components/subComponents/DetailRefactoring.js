@@ -10,9 +10,9 @@ export const getTrackList = (OrgListValue) => {
     if (item?.action?.dataTags?.length > 0) {
       const itemValue = item?.action?.dataTags?.find((dataTag) => dataTag === 'event-action');
       if (itemValue) {
-        const currentDate = moment().format('YYYY/MM/DD');
-        const endDateEvent = moment(item?.action?.endDate).format('YYYY/MM/DD');
-        if (currentDate <= endDateEvent) {
+        const currentDate =  moment(new Date()).startOf("day");
+        const endDateEvent = moment(item?.action?.endDate, "MM/DD/YYYY");
+        if (currentDate.isSameOrBefore(endDateEvent)) {
           array.push({ ...item, tag: 'Event' });
         }
       }
@@ -69,62 +69,3 @@ export const CallDeepLinkAnalytic = (memberData, loggedInUserId) => {
   }
 };
 
-export const getResidentLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
-    let array = [];
-    if (localeLeaderData) {
-      const isLeaderData =
-        localeLeaderData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.find(
-          (item) => item?.groupMembershipsByEntityId?.nodes?.length > 0
-        );
-      if (isLeaderData) {
-        array.push(isLeaderData?.groupMembershipsByEntityId);
-      } else if (
-        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.length > 0 &&
-        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId?.nodes
-          ?.length > 0
-      ) {
-        array.push(
-          data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId
-        );
-      }
-    }
-    let localeData = {
-      localeLeaderArray: array,
-    };
-    return localeData;
-  };
-  
-
-export const getLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
-  let array = [];
-  if (localeLeaderData) {
-      localeLeaderData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.find(
-        (item) => item?.groupMembershipsByEntityId?.nodes?.find((value)=> 
-        {
-          if(value?.actor?.id === loggedInUserId){
-            array.push({...value,groupName: item?.name});
-          }
-        })
-      );
-  }
-  let localeData = {
-    localeLeaderArray: array,
-  };
-  return localeData;
-};
-
-export const getIsLeader = (currentuserlocalLeaderData) => {
-  let isLeader = false;
-  if (currentuserlocalLeaderData) {
-    currentuserlocalLeaderData.tracks.nodes.map(({ groupsByTrackGroupTrackIdAndGroupId }) => {
-      if (groupsByTrackGroupTrackIdAndGroupId.nodes.length > 0) {
-        groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((item) => {
-          if (item?.groupMembershipsByEntityId?.nodes?.length > 0) {
-            isLeader = true;
-          }
-        });
-      }
-    });
-  }
-  return isLeader;
-};

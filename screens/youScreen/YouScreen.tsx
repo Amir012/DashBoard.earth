@@ -3,18 +3,18 @@ import {
   View,
   Text,
   Image,
-  Platform,
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
-  ScrollViewBase,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, LoggedInUserId, UserInfo, afterAuthDataState } from "services/state";
+import {
+  LanguageData,
+  LoggedInUserId,
+  UserInfo,
+} from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
-import NoProgramCard from "./components/NoProgramCard";
-import VersionTwoCard from "./components/versionTwoCard";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import { default as ProgressImage } from "react-native-image-progress";
@@ -24,20 +24,19 @@ import {
 } from "modules/Objects";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
-import Setting from "assets/svg/setting.svg";
 import TitleText from "components/TitleText";
 import YouImpactDetailScreen from "./components/youImpactDetailScreen";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
-import CustomYouButton from "./components/CustomYouButton";
 import BackArrow from "assets/svg/back-dark.svg";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
   navigation: any;
+  route: any;
 }
 
-const YouScreen: React.FC<Props> = ({ navigation }) => {
+const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserInfo = useSetRecoilState(UserInfo);
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -48,32 +47,25 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredImpactdata1_1, setFilteredImpactdata1_1] = useState();
   const [filteredImpactdata1_2, setFilteredImpactdata1_2] = useState();
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
-  const [UserImpacts, setUserImpacts] = useState();
-  const setAuthData = useSetRecoilState(afterAuthDataState);
-  const authData=useRecoilValue(afterAuthDataState)
-  const handleSettingNavigation = () => {
-    navigation.navigate("UserSettingScreen");
-  };
 
-  const { data, refetch: refetchCurrentUser } = useQuery(CURRENT_USER_DATA, {
+  const { data: userImpactData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
 
-  useEffect(()=>{
-  },[refetchCurrentUser])
-  
-  const [GetUserImpact] = useLazyQuery(GET_ALL_USER_IMPACTS, {
-    fetchPolicy: "network-only",
-    onCompleted(data) {
-      setUserImpacts(data);
+  const { data: userImpactDataIs, loading: userImpactLoading } = useQuery(GET_ALL_USER_IMPACTS, {
+    variables: {
+      userId: loggedInUserId,
     },
+    fetchPolicy: "network-only",
   });
+
   const [
     ActionTotalCount,
     { data: TotalCountData, loading: TotalCountLoading },
   ] = useLazyQuery(GET_USER_ACTIONS_TOTAL_COUNT, {
     fetchPolicy: "network-only",
   });
+
   useEffect(() => {
     saveData();
   }, [TotalCountData]);
@@ -82,19 +74,15 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     if (!TotalCountLoading && TotalCountData?.user?.userCharacteristic?.id) {
       try {
         await AsyncStorage.setItem(
-          'climateId',
+          "climateId",
           JSON.stringify(TotalCountData?.user?.userCharacteristic?.id)
         );
       } catch (error) {
-        console.error('Error saving data to AsyncStorage:', error);
+        console.error("Error saving data to AsyncStorage:", error);
       }
     }
   };
-  useFocusEffect(
-    React.useCallback(() => {
-      setAuthData(null);
-    },[authData])
-  );
+ 
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
     let impactValue1_1: any = [];
     let lastDashIndex = 1;
@@ -106,7 +94,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
         }
       }
       const tagValue = value.substring(11, lastDashIndex);
-      UserImpacts?.userTracks?.nodes?.map((item: any) => {
+      userImpactDataIs?.userTracks?.nodes?.map((item: any) => {
         item?.track?.trackActions?.nodes?.map((trackActions: any) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
@@ -129,11 +117,11 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   useEffect(() => {
-    if (UserImpacts?.userTracks?.nodes?.length > 0) {
+    if (userImpactDataIs?.userTracks?.nodes?.length > 0 && !userImpactLoading) {
       let displayData: any = [];
       let actionAdded = false;
       let lastDashIndex = 1;
-      UserImpacts?.userTracks?.nodes?.map((item: any) => {
+      userImpactDataIs?.userTracks?.nodes?.map((item: any) => {
         item?.track?.trackActions?.nodes?.map((trackActions: any) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             actionAdded = false;
@@ -233,15 +221,13 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
       setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, "3"));
       setFilteredImpactdata(finalImpactArray);
     }
-  }, [UserImpacts]);
+    else if(!userImpactLoading){
+      setFilteredImpactdata([])
+    }
+  }, [userImpactDataIs, userImpactLoading]);
 
   useFocusEffect(
     React.useCallback(() => {
-      GetUserImpact({
-        variables: {
-          userId: loggedInUserId,
-        },
-      });
       ActionTotalCount({
         variables: {
           first: 100,
@@ -249,28 +235,31 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           userId: loggedInUserId,
         },
       });
-      if (data) {
-        setUserInfo(data);
-      }
-    }, [data])
+    }, [userImpactData])
   );
 
   useEffect(() => {
-    if (data?.getCurrentUser?.displayName) {
-      const array = data?.getCurrentUser?.displayName?.split(" ");
+    if (userImpactData) {
+      setUserInfo(userImpactData);
+    }
+  }, [userImpactData]);
+
+  useEffect(() => {
+    if (userImpactData?.getCurrentUser?.displayName) {
+      const array = userImpactData?.getCurrentUser?.displayName?.split(" ");
       setFirstLetter(array[0]?.charAt(0)?.toUpperCase());
       setSecondLetter(array[1]?.charAt(0)?.toUpperCase());
     }
-  }, [data]);
+  }, [userImpactData]);
 
   const handleProfilePicture = () => {
     navigation.navigate("userAvatarScreen", {
-      data,
+      userImpactData,
       loggedInUserId,
     });
   };
   useEffect(() => {
-    if (filteredImpactdata) {
+    if (filteredImpactdata && loggedInUserId) {
       analytics.track("you_page_viewed", {
         num_impact_cards: filteredImpactdata?.length,
       });
@@ -302,7 +291,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  const scrollRef = useRef();
+  const scrollRef = useRef<ScrollView>();
   useScrollToTop(scrollRef);
 
   return (
@@ -323,39 +312,27 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
         >
           <TouchableOpacity
             onPress={() => {
-              setAuthData(null);
-              navigation.navigate("Home");
+              navigation.goBack();
             }}
             style={styles.backButton}
           >
             <BackArrow />
           </TouchableOpacity>
-
-          <TouchableOpacity
-            style={{ marginTop: Platform.OS === "ios" ? 10 : 30 }}
-            onPress={handleSettingNavigation}
-          >
-            <Setting />
-          </TouchableOpacity>
         </View>
 
         <Text style={styles.youScreenUserName}>
-          {data?.getCurrentUser?.displayName
+          {userImpactData?.getCurrentUser?.displayName
             ? `${LanguageTranslation("HEY", language[0])} ${
-                data?.getCurrentUser?.displayName
+                userImpactData?.getCurrentUser?.displayName
               }`
             : null}
         </Text>
 
-        <Image
-          style={styles.youScreenBackImg}
-          source={require("../../assets/images/YouBackground.png")}
-        />
         <TouchableOpacity
           style={{ alignSelf: "center", width: 90, height: 90 }}
           onPress={handleProfilePicture}
         >
-          {data?.getCurrentUser?.profilePicture?.url ? (
+          {userImpactData?.getCurrentUser?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
                 <ActivityIndicator color={Colors.boldGreenGround} />
@@ -363,7 +340,9 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
               resizeMode="cover"
               style={styles.youScreenUserProfile}
               borderRadius={100}
-              source={{ uri: data?.getCurrentUser?.profilePicture?.url }}
+              source={{
+                uri: userImpactData?.getCurrentUser?.profilePicture?.url,
+              }}
             />
           ) : (
             <View style={styles.youScreenNameView}>
@@ -379,51 +358,25 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
             source={require("../../assets/images/plusButton.png")}
           />
         </TouchableOpacity>
-        <View style={{ marginTop: 26 }}>
+
+        <View>
           {TotalCountLoading ? (
             <ActivityIndicator color={Colors.boldGreenGround} />
           ) : (
-            <>
-              {TotalCountData?.userTracks?.totalCount === 0 &&
-              TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
-                <NoProgramCard />
-              ) : TotalCountData?.userTracks?.totalCount > 0 ||
-                TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
-                <YouImpactDetailScreen
-                  currentUserData={data}
-                  impactData={filteredImpactdata}
-                  impactData1_1={filteredImpactdata1_1}
-                  impactData1_2={filteredImpactdata1_2}
-                  impactData1_3={filteredImpactdata1_3}
-                  navigation={navigation}
-                  totalSavedAction={
-                    TotalCountData?.user?.userSavedActions?.totalCount
-                  }
-                  handlePressMyPath={() => handlePressMyPath()}
-                  onPressSavedAction={() => handlePressSavedAction()}
-                  onPressAction={() => handlePressCompleteAction()}
-                />
-              ) : (
-                <>
-                  <CustomYouButton
-                    containerStyle={{
-                      marginTop: 39,
-                      backgroundColor: Colors.secondrySkyGround,
-                    }}
-                    source={require("../../assets/images/Bookmark.png")}
-                    title={"My Paths"}
-                    description={"See all the the paths you’ve joined "}
-                    onPress={() => {
-                      handlePressMyPath();
-                    }}
-                  />
-                  <VersionTwoCard
-                    onPressSavedAction={() => handlePressSavedAction()}
-                    onPressAction={() => handlePressCompleteAction()}
-                  />
-                </>
-              )}
-            </>
+            <YouImpactDetailScreen
+              currentUserData={userImpactData}
+              impactData={filteredImpactdata}
+              impactData1_1={filteredImpactdata1_1}
+              impactData1_2={filteredImpactdata1_2}
+              impactData1_3={filteredImpactdata1_3}
+              navigation={navigation}
+              totalSavedAction={
+                TotalCountData?.user?.userSavedActions?.totalCount
+              }
+              handlePressMyPath={() => handlePressMyPath()}
+              onPressSavedAction={() => handlePressSavedAction()}
+              onPressAction={() => handlePressCompleteAction()}
+            />
           )}
         </View>
       </ScrollView>

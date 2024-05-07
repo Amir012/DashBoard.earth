@@ -59,22 +59,14 @@ export const COMPLETE_ACTION = gql`
   }
 `;
 
-export const CREATE_COMPOST_UPDATE_USER_ACTION_WEEK = gql`
-  mutation updateUserActionsWeek(
-    $userActionWeekId: UUID!
-    $actionWeek: Int
-    $lastActionCompletionWeek: String
-  ) {
-    updateUserActionWeek(
-      input: {
-        id: $userActionWeekId
-        patch: {actionWeeks: $actionWeek, lastActionCompletionWeek: $lastActionCompletionWeek }
-      }
-    ) {
+export const COMPLETE_ACTION_WITH_DATE = gql`
+  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
+    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate } }) {
       clientMutationId
     }
   }
 `;
+
 
 export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
   mutation createUserActionWeek(
@@ -103,33 +95,90 @@ export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
 `;
 
 export const CREATE_COMPOST_USER_ACTION = gql`
-  mutation createUserAction(
-    $trackId: UUID
-    $userId: UUID!
-    $actionId: UUID!
+mutation createUserAction(
+  $trackId: String
+  $userId: String
+  $actionId: String
+) {
+  upsertUserActionAndActionItem(
+    userActionInput: {
+      trackId: $trackId
+      userId: $userId
+      actionId: $actionId
+      complete: false
+    }
   ) {
-    createUserAction(
-      input: {
-        userAction: {
-          trackId: $trackId
-          userId: $userId
-          actionId: $actionId
-          complete: false
-        }
-      }
-    ) {
-      userAction {
-        id
-      }
+    id
+    userId
+    trackId
+    actionId
+    complete
+    actionCompleteDate
+    userActionItems {
+      id
+      userActionId
+      actionItemId
+      complete
     }
   }
+}
 `;
 export const UPDATE_COMPOST_USER_ACTION = gql`
-  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
-    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate} }) {
-      clientMutationId
+mutation completeUserAction(
+  $userActionId: String
+  $actionCompleteDate: String
+  $complete: Boolean
+) {
+  upsertUserActionAndActionItem(
+    userActionInput: {
+      id: $userActionId
+      actionCompleteDate: $actionCompleteDate
+      complete: $complete
+    }
+  ) {
+    id
+    userId
+    trackId
+    actionId
+    complete
+    actionCompleteDate
+    userActionItems {
+      id
+      userActionId
+      actionItemId
+      complete
     }
   }
+}
+`;
+export const COMPLETE_COMPOST_USER_ACTION = gql`
+mutation completeUserAction(
+  $userActionId: String
+  $actionCompleteDate: String
+  $complete: Boolean
+) {
+  upsertUserActionAndActionItem(
+    userActionInput: {
+      id: $userActionId
+      actionCompleteDate: $actionCompleteDate
+      complete: $complete
+    }
+    isCompostMVP: true
+  ) {
+    id
+    userId
+    trackId
+    actionId
+    complete
+    actionCompleteDate
+    userActionItems {
+      id
+      userActionId
+      actionItemId
+      complete
+    }
+  }
+}
 `;
 
 export const DELETE_SAVE_ACTION = gql`
@@ -254,37 +303,39 @@ export const COMPLETE_USER_ACTION_WITH_OBJECT = gql`
 `;
 
 export const COMPLETE_USER_ACTION = gql`
-  mutation completeUserActionItem(
-    $userActionItemId: UUID!
-    $image: Upload
-    $DateTime: Datetime
-    $location: GeoJSON
+mutation completeUserActionItem(
+  $userActionItemId: String
+  $complete: Boolean
+  $file: Upload
+) {
+  upsertUserActionAndActionItem(
+    userActionItemInput: {
+      id: $userActionItemId
+      complete: $complete
+      imageUpload: $file
+    }
   ) {
-    updateUserActionItem(
-      input: {
-        id: $userActionItemId
-        patch: {
-          imageUpload: $image
-          datetime: $DateTime
-          location: $location
-          complete: true
-        }
-      }
-    ) {
-      userActionItem {
-        actionItem {
-          richCompletionConfirmation
-        }
-        id
-        complete
-        datetime
-        image
-        location {
-          geojson
-        }
-      }
+    id
+    actionId
+    userId
+    trackId
+    ownerId
+    complete
+    rejected
+    verified
+    createdBy
+    createdAt
+    userActionItems {
+      id
+      actionItemId
+      userActionId
+      image
+      data
+      location
+      complete
     }
   }
+}
 `;
 
 export const COMPLETE_USER_ACTION_FOR_FORM = gql`
@@ -728,3 +779,21 @@ mutation createUserSettingMutation($timezone: String, $userId: UUID!, $id: UUID!
   }
 }
 `;
+
+export const INCREMENT_STREAK = gql`
+  mutation incrementStreak {
+    incrementStreak {
+      streak
+      streakUpdatedAt
+    }
+  }
+`;
+
+export const FETCH_STREAK = gql`
+  mutation fetchStreak {
+    fetchStreak {
+      streak
+      streakUpdatedAt
+    }
+  }`;
+

@@ -10,7 +10,11 @@
 	</array>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
+		<string>applinks:dashboardearth.onelink.me</string>
 		<string>applinks:dashboardearth.app.link</string>
+		<string>applinks:dashboardearth-alternate.app.link</string>
+		<string>applinks:dashboardearth.test-app.link</string>
+		<string>applinks:dashboardearth-alternate.test-app.link</string>
 	</array>
 </dict>
 </plist>

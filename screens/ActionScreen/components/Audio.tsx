@@ -1,17 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, Image } from 'react-native';
-import { Audio, AVPlaybackStatus } from 'expo-av';
-import TitleText from 'components/TitleText';
-import RegularText from 'components/RegularText';
-import AudioPlayer from 'components/Audio';
-import { AudioStatus } from 'components/Audio/types';
-import AudioIcon from 'assets/svg/audio.svg';
-import Colors from 'constants/Colors';
-import { ActionItem } from 'modules/Actions';
-import { analytics } from 'services/analytics';
-import { useSegment } from '../../../hooks/useSegment';
-import { LoggedInUserId } from 'services/state';
-import { useRecoilValue } from 'recoil';
+import React, { useEffect, useState } from "react";
+import { StyleSheet, View, Image } from "react-native";
+import { Audio, AVPlaybackStatus } from "expo-av";
+import TitleText from "components/TitleText";
+import RegularText from "components/RegularText";
+import AudioPlayer from "components/Audio";
+import { AudioStatus } from "components/Audio/types";
+import AudioIcon from "assets/svg/audio.svg";
+import Colors from "constants/Colors";
+import { analytics } from "services/analytics";
+import { useSegment } from "../../../hooks/useSegment";
+import { LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
 
 interface Props {
   image: string;
@@ -33,8 +32,12 @@ const AudioAction: React.FC<Props> = ({ audio, image }) => {
         const sound = new Audio.Sound();
         sound.setOnPlaybackStatusUpdate(setAudioStatus);
         await sound.loadAsync({ uri: audio.link });
-        analytics.track('discovery - start listen to why');
-        Segment?.cio?.track(loggedInUserId,{name:'discovery - start listen to why'});
+        analytics.track("discovery - start listen to why");
+        if (loggedInUserId) {
+          Segment?.cio?.track(loggedInUserId, {
+            name: "discovery - start listen to why",
+          });
+        }
         setAudioTrack(sound);
       } catch (error) {
         // console.log('audio', error);
@@ -59,7 +62,10 @@ const AudioAction: React.FC<Props> = ({ audio, image }) => {
         </View>
       </View>
       {!!audioTrack && !!audioStatus && (
-        <AudioPlayer track={audioTrack} audioStatus={audioStatus as AudioStatus} />
+        <AudioPlayer
+          track={audioTrack}
+          audioStatus={audioStatus as AudioStatus}
+        />
       )}
     </View>
   );
@@ -73,18 +79,18 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   description: {
-    flexDirection: 'row',
+    flexDirection: "row",
     flex: 1,
     paddingRight: 30,
   },
   audioImage: {
     width: 74,
     height: 74,
-    resizeMode: 'cover',
+    resizeMode: "cover",
     borderRadius: 10,
     marginRight: 15,
   },
@@ -96,7 +102,7 @@ const styles = StyleSheet.create({
   },
   audioDescription: {
     color: Colors.touchResponsiveItems,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     fontSize: 15,
     lineHeight: 17,
   },
@@ -105,8 +111,8 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     backgroundColor: Colors.lightGround400,
   },
 });

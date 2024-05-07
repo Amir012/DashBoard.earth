@@ -2,14 +2,14 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
 
 import Colors from "constants/Colors";
-import CompostMemberAvatars from "./CompostMemberAvatars";
 import { branchService } from "services/branch";
 import { useRecoilValue } from "recoil";
 import { LoggedInUserId } from "services/state";
 import { sharingService } from "services/sharing";
 import { useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
-
+import Typography from "constants/Typography";
+import { appsFlyerService } from "services/appsFlyer";
 interface Props {
   headerText: string;
   subHeaderText: string;
@@ -33,32 +33,33 @@ const InviteUsers: React.FC<Props> = ({
 
   const onPress = async () => {
     onInvitePress?.();
-    const url = await branchService.getInviteUrl(loggedInUserId);
+    if (loggedInUserId) {
+      const url = await appsFlyerService.getInviteUrl(loggedInUserId);
 
-    sharingService.share(
-      url,
-      `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
-      inviteText
-    );
+      console.log(url);
+      sharingService.share(
+        url,
+        `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
+        inviteText
+      );
+    }
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <View
-          style={styles.avatars}
-        >
+        <View style={styles.avatars}>
           <Image
             source={require("../assets/images/TestAvatar3.png")}
-            style={[styles.avatar, {left: 0}]}
+            style={[styles.avatar, { left: 0 }]}
           />
           <Image
             source={require("../assets/images/TestAvatar2.png")}
-            style={[styles.avatar, {left: 22}]}
+            style={[styles.avatar, { left: 22 }]}
           />
           <Image
             source={require("../assets/images/TestAvatar1.png")}
-            style={[styles.avatar, {left: 44}]}
+            style={[styles.avatar, { left: 44 }]}
           />
         </View>
         <View style={styles.header}>
@@ -86,6 +87,7 @@ const styles = StyleSheet.create({
   },
   avatars: {
     flexDirection: "row",
+    marginTop: 20,
     width: 85,
     alignItems: "center",
     justifyContent: "center",
@@ -100,26 +102,21 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   content: { flex: 1, justifyContent: "center", alignItems: "center" },
-  header: { marginTop: 27 },
+  header: { marginTop: 35 },
   headerText: {
     textAlign: "center",
     paddingHorizontal: 25,
-    fontSize: 18,
+    ...Typography.Invite_heading,
     color: Colors.primaryGround900,
-    fontWeight: "600",
-    lineHeight: 21,
   },
-  subHeader: { paddingTop: 4 },
+  subHeader: { paddingTop: 4, paddingHorizontal: 25 },
   subHeaderText: {
     textAlign: "center",
     alignSelf: "center",
-    fontSize: 14,
-    fontWeight: "500",
-    lineHeight: 16,
+    ...Typography.Invite_text,
     color: Colors.primaryGround900,
-    paddingTop: 7,
   },
-  buttonContainer: { paddingTop: 20 },
+  buttonContainer: { paddingTop: 18 },
   button: {
     paddingVertical: 12,
     paddingHorizontal: 25,

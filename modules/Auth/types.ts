@@ -4,6 +4,9 @@ export interface RegisterResponse {
 
 export interface LoginResponse {
   login: AuthResponse;
+  socialSignon: any;
+  registerSocial: any;
+  forgotPassword: any;
 }
 
 export interface UserId {

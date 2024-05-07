@@ -5,17 +5,16 @@ import Colors from "constants/Colors";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
-import { LanguageData, afterAuthDataState, LoggedInUserId, LoggedInUserEmail, BranchParamsList, composttrack } from "services/state";
-import { ACCESS_TOKEN, storageService } from "services/storage";
+import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
+import { LanguageData, LoggedInUserId, BranchParamsList, compostTrackData, compostTrackExist } from "services/state";
+import { storageService } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from "../services/global";
-import { Center } from "native-base";
 import { useApolloClient } from "@apollo/client";
 import { CustomerIO } from "customerio-reactnative";
-import * as Notifications from "expo-notifications";
 import { IS_LOGGED_IN } from "modules/Auth";
+import { useUserSettings } from "context/UserProvider";
+import { useNotifications } from "context/NotificationsProvider";
 interface Props {
   isVisible: any;
   hide: any;
@@ -35,12 +34,15 @@ const LogoutModal: React.FC<Props> = ({
   const [anonymousUser, setanonymousUser] = useState<any>();
   const client = useApolloClient();
   const language = useRecoilValue(LanguageData);
-  const resetList = useResetRecoilState(LoggedInUserId);
+  const resetList: any = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
   const BranchParams = useResetRecoilState(BranchParamsList);
-  const setCompostTrackData = useSetRecoilState(composttrack);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
+  const setCompostTrackData: any = useSetRecoilState(compostTrackData);
+  const { reset } = useUserSettings();
   const { Segment } = useSegment();
+  const { deviceToken } = useNotifications();
+
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -70,21 +72,25 @@ const LogoutModal: React.FC<Props> = ({
         data: { "logged in": false },
       });
     }
-    setAuthData(null);
     CustomerIO?.clearIdentify();
     try{
       if(!__DEV__){
-        let token = (await Notifications?.getDevicePushTokenAsync()).data;
-        if (token !== "") {
-          Segment?.cio?.deleteDevice(loggedInUserId, token);
+        if (deviceToken && deviceToken !== "" && loggedInUserId) {
+          Segment?.cio?.deleteDevice(loggedInUserId, deviceToken);
         }
       }
     }
     catch(error){}
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem('currentDateForTransit');
+    AsyncStorage.removeItem('currentDateForCompost');
+    AsyncStorage.removeItem('currentDate');
+    setCompostTrack(false);
     setCompostTrackData(null)
+    reset();
     storageService.removeUserId();
+    storageService.removeUserNeighborhood();
     storageService.removeAccessToken().then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
@@ -97,7 +103,7 @@ const LogoutModal: React.FC<Props> = ({
       BranchParams();
       // Bounds();
       analytics.reset();
-
+      
       navigation.reset({
         index: 0,
         routes: [{ name: "Loading" }],

@@ -2,7 +2,7 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { color } from "native-base/lib/typescript/theme/styled-system";
 // import typography from "native-base/lib/typescript/theme/base/typography";
-import { Dimensions, StyleSheet } from "react-native";
+import { Dimensions, Platform, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 export const styles = StyleSheet.create({
   emptyListView: {
@@ -13,18 +13,58 @@ export const styles = StyleSheet.create({
     padding: 35,
     alignSelf: "center",
   },
+  gradient: {
+    position: 'absolute',
+    width: '100%',
+    bottom: 0,
+    alignContent:'center',
+    alignItems: "center",
+    paddingVertical:15,
+    borderBottomRightRadius:10,
+    borderBottomLeftRadius:10
+  },
+  gradientforpathcard: {
+    position: 'absolute',
+    width: '100%',
+    // bottom: 0,
+    height:106,
+    alignContent:'center',
+    alignItems: "center",
+    paddingVertical:15,
+    borderTopLeftRadius:11,
+    borderTopRightRadius:11
+  },
+  explore_image_text:{
+    paddingHorizontal:20,
+    color:Colors.fff_white,
+    textDecorationLine:'underline',
+    ...Typography.giloryBold_18_line17,
+  },
+  track_container_2:{
+     paddingBottom: 14,
+     paddingHorizontal:0
+  },
+  explore_image:{ width: "100%", height: 205, borderRadius: 10 },
+  heading_text:{
+    paddingVertical:7,
+    paddingHorizontal:20,
+    ...Typography.giloryExtraBold_24_line17,
+    color:Colors.primaryGround900
+  },
+  Track_Container:{
+    paddingBottom: 24,
+    paddingLeft:20,
+  },
+  Learn_more:{position:"absolute",width:'100%',top:'84%'},
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
-    paddingVertical: 13,
     paddingLeft: 24,
   },
   Sction: {
     display: "flex",
-    flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 30,
-    paddingLeft: 24,
+    paddingLeft: 20,
   },
   emptylisttext: {
     ...Typography.BodyregularEmptyState,
@@ -53,8 +93,17 @@ export const styles = StyleSheet.create({
   actions: {
     paddingBottom: 8,
     ...Typography.HomeScreen_heading,
-    // fontFamily:'Lato',
     color: Colors.BottomGreen,
+  },
+  actions_title: {
+    paddingTop:10,
+    paddingBottom: 8,
+    ...Typography.giloryExtraBold_24_line17,
+    color: Colors.primaryGround900,
+  },
+  action_description:{
+    ...Typography.gilorymedium_16_line_20,
+    paddingRight:8,
   },
   seeall: {
     color: Colors.BottomGreen,
@@ -72,7 +121,7 @@ export const styles = StyleSheet.create({
 
   morePathMain: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.white,
   },
   morePathScroll: {
     flex: 1,
@@ -93,29 +142,37 @@ export const styles = StyleSheet.create({
   },
   //changed
   morePathMainContainer: {
-    width: 320,
-    marginHorizontal: 10,
-    marginTop: 16,
-    backgroundColor: Colors.accentCoral,
-    borderRadius: 15,
+    alignSelf:'center',
+    width: '85%',
+    borderRadius:11,
+    backgroundColor:Colors.partner_tab_color_white,
+    marginTop: 21,
+  },
+  morePathMainContainer_2: {
+    alignSelf:'center',
+    width: 311,
+    borderRadius:11,
+    height:340,
+    backgroundColor:Colors.partner_tab_color_white,
+    marginTop: 12,
+    marginRight:16,
   },
   morePathSubContainer: {
-    backgroundColor: Colors.warmNaturalType,
-    height: 320,
+    backgroundColor: Colors.partner_tab_color_white,
     borderRadius: 15,
-    width: "99%",
+    width: "100%",
     alignSelf: "center",
     marginTop: 1,
   },
   morePathImage: {
-    width: "101%",
-    height: 140,
-    marginLeft: -1.8,
-    marginTop: -1,
+    width: "100%",
+    height: 106,
+    borderTopLeftRadius:11,
+    borderTopRightRadius: 11,
   },
   morePathTitle: {
-    marginHorizontal: 26,
-    marginTop: 15,
+    marginHorizontal: 24,
+    marginTop: 13,
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },
@@ -127,17 +184,20 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 26,
   },
   morePathDescription: {
-    ...Typography.BodyregularFontWeight,
-    marginHorizontal: 26,
+    ...Typography.Gilorymed_16_line17,
+    marginHorizontal: 24,
     color: Colors.primaryGround900,
     marginTop: 10,
-    marginBottom: 24,
+    marginBottom: 15,
   },
   morePathBtn: {
-    backgroundColor: Colors.activeButtonColor,
-    marginVertical: 16,
-    height: 29,
-    width: "60%",
+    backgroundColor: Colors.partner_tab_color_white,
+    marginBottom:16,
+    borderWidth:1,
+    borderColor:Colors.primaryGround900,
+    justifyContent:'center',
+    height: 40,
+    marginHorizontal:24,
     alignSelf: "center",
   },
   morePathNewView: {
