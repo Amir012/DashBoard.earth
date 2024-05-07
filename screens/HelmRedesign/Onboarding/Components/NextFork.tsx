@@ -21,6 +21,7 @@ interface Props {
   bodyText2?: string;
   headerImageSource: ImageSourcePropType;
   headerProgress?: Progress;
+  ButtonText?:String;
 }
 
 const ForkNext: React.FC<Props> = ({
@@ -32,6 +33,7 @@ const ForkNext: React.FC<Props> = ({
   loading,
   headerImageSource,
   headerProgress,
+  ButtonText
 }) => {
   return (
     <View style={styles.container}>
@@ -62,7 +64,7 @@ const ForkNext: React.FC<Props> = ({
         <PrimaryButton
           onPress={onNextPress}
           loading={loading}
-          titleText={"Continue"}
+          titleText={ButtonText}
         />
       </View>
     </View>

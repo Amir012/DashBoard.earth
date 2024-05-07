@@ -23,6 +23,7 @@ const CompostOnboardingYes1Screen: React.FC<Props> = ({ navigation }) => {
         titleText={LanguageTranslation("ONBOARDING_YES_1_HEADER", language)}
         bodyText1={LanguageTranslation("ONBOARDING_YES_1_BODY", language)}
         headerImageSource={require("../../assets/images/Fork_Image5.png")}
+        ButtonText={LanguageTranslation("", language)||"Continue"}
         headerProgress={Progress.secondStep}
       />
     </SafeAreaView>
