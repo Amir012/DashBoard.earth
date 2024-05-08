@@ -1,4 +1,5 @@
-import { View } from "react-native";
+import { View, StyleSheet } from "react-native";
+import Colors from "../../../../constants/Colors";
 
 interface Props {
     numItems: number;
@@ -7,12 +8,12 @@ interface Props {
 
 const ProgressDotSlider = ({ numItems, selectedItem }: Props) => {
     return (
-        <View style={{ flexDirection: "row", paddingBottom: 20 }}>
+        <View style={styles.container}>
             {Array.from({ length: numItems }, (_, i) => (
-                <View key={i} style={{ paddingRight: i > 0 ? 6 : 0 }}>
+                <View key={i} style={styles.item}>
                     <View
                         style={{
-                            backgroundColor: "#70BB67",
+                            backgroundColor: Colors.impactGreen,
                             width: i === selectedItem? 24 : 6,
                             height: 6,
                             borderRadius: 54,
@@ -25,3 +26,13 @@ const ProgressDotSlider = ({ numItems, selectedItem }: Props) => {
 }
 
 export default ProgressDotSlider;
+
+const styles = StyleSheet.create({
+  item: {
+    paddingRight: 6,
+  },
+  container: {
+    flexDirection: "row",
+    paddingBottom: 20,
+  },
+})
