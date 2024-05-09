@@ -46,6 +46,7 @@ const styles = StyleSheet.create({
   },
   title: {
     justifyContent: 'center',
+    flex: 1,
   },
   icon: {
     paddingHorizontal: 20,

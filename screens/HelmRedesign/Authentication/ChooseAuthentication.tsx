@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView } from "react-native";
 import GlobeLogo from "../components/GlobeLogo";
 import PrimaryIconButton from "../components/PrimaryIconButton";
 import Apple2 from "../../../assets/svg/Apple2.svg";
@@ -38,8 +38,8 @@ const ChooseAuthentication = ({
   termsLinkText,
 }: Props) => {
   return (
-    <View
-      style={{
+    <ScrollView
+      contentContainerStyle={{
         flex: 1,
         justifyContent: "space-between",
         alignItems: "center",
@@ -48,27 +48,33 @@ const ChooseAuthentication = ({
     >
       <View
         style={{
-          height: 330,
+          height: 250,
           justifyContent: "center",
           alignItems: "center",
         }}
       >
         <GlobeLogo />
       </View>
-      <View>
-        <Text>{titleText}</Text>
+      <View style={{paddingBottom: 30, width: 220}}>
+        <Text style={{
+            fontSize: 24,
+            fontWeight: '800',
+            lineHeight: 26,
+            fontFamily: 'gilroy-extrabold',
+            textAlign: 'center',
+        }}>{titleText}</Text>
       </View>
       <View style={{ width: "100%", paddingHorizontal: 20 }}>
         <View>
           <PrimaryIconButton titleText={appleLoginText} onPress={onSelectAppleLogin} icon={<Apple2 />} />
         </View>
-        <View style={{ paddingTop: 20 }}>
+        <View style={{ paddingTop: 8 }}>
           <PrimaryIconButton titleText={googleLoginText} onPress={onSelectGoogleLogin} icon={<Google2 />} />
         </View>
-        <View style={{ paddingTop: 20 }}>
+        <View style={{ paddingTop: 8 }}>
           <PrimaryIconButton titleText={facebookLoginText} onPress={onSelectFacebookLogin} icon={<Facebook2 />} />
         </View>
-        <View style={{ paddingTop: 20 }}>
+        <View style={{ paddingTop: 8 }}>
           <PrimaryIconButton titleText={emailLoginText} onPress={onSelectEmailLogin} icon={<PaperPlane />} />
         </View>
       </View>
@@ -84,7 +90,7 @@ const ChooseAuthentication = ({
           <Text>{termsLinkText}</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 
