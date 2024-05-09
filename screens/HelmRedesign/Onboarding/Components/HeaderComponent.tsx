@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { View, TouchableOpacity, Image } from "react-native";
+import { View, TouchableOpacity, Image, Text } from "react-native";
 import BackIcon from "../../../../assets/svg/BackIconBeta.svg";
 import { styles } from "./styles";
 import { ProgressBar } from "react-native-paper";
@@ -16,6 +16,7 @@ interface Props {
   headerProgress?: Progress;
   headerStyle?: any;
   CloseIcon?: any;
+  HeadingText?:string;
 }
 
 const CustomHeader: React.FC<Props> = ({
@@ -23,6 +24,7 @@ const CustomHeader: React.FC<Props> = ({
   headerProgress,
   headerStyle,
   CloseIcon,
+  HeadingText,
 }) => {
   const getProgressImage = useCallback(() => {
     if (headerProgress === undefined) {
@@ -62,6 +64,8 @@ const CustomHeader: React.FC<Props> = ({
           color={Colors.grey}
         />
       </View>:null}
+      {HeadingText&&
+        <Text style={styles.HeadingText}>{HeadingText}</Text>}
     </View>
   );
 };

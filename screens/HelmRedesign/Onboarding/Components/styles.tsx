@@ -14,6 +14,13 @@ export const styles = StyleSheet.create({
     borderRadius: 24,
     width:"98%",
   },
+  HeadingText:{
+    alignSelf:'center',
+    paddingLeft:'7%',
+    color:Colors.black,
+    ...Typography.giloryExtraBold_16_line16,
+    letterSpacing:-0.16,
+  },
   back_button_touch: {
     height: 30,
     width: 30,

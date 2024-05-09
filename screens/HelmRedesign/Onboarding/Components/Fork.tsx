@@ -14,19 +14,19 @@ import CloseIcon from '../../../../assets/svg/X.svg'
 import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
 import SecondaryButton from "../../components/SecondaryButton";
 interface Props {
-  onBackPress: () => void;
-  titleText: string;
-  headerImageSource: ImageSourcePropType;
-  bodyText: string;
-  noButtonText: string;
-  yesButtonText: string;
-  notSureButtonText: string;
+  onBackPress?: () => void;
+  titleText?: string;
+  headerImageSource?: ImageSourcePropType;
+  bodyText?: string;
+  noButtonText?: string;
+  yesButtonText?: string;
+  notSureButtonText?: string;
   headerProgress?: Progress;
-  PlantStyle: any;
+  PlantStyle?: any;
   ImageStyle?: any;
-  onYesPress: () => void;
-  onNoButtonPress: () => void;
-  onNoSurePress: () => void;
+  onYesPress?: () => void;
+  onNoButtonPress?: () => void;
+  onNoSurePress?: () => void;
   PlantBasedOnboarding?:Boolean;
 }
 
