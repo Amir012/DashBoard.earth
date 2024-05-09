@@ -22,12 +22,12 @@ interface Props {
   yesButtonText: string;
   notSureButtonText: string;
   headerProgress?: Progress;
-  PlantStyle: any;
   ImageStyle?: any;
   onYesPress: () => void;
   onNoButtonPress: () => void;
   onNoSurePress: () => void;
   PlantBasedOnboarding?:Boolean;
+  bodystyle?:any;
 }
 
 const Fork: React.FC<Props> = ({
@@ -39,9 +39,9 @@ const Fork: React.FC<Props> = ({
   yesButtonText,
   notSureButtonText,
   headerProgress,
-  PlantStyle,
   ImageStyle,
   PlantBasedOnboarding,
+  bodystyle,
   onYesPress,
   onNoButtonPress,
   onNoSurePress,
@@ -64,7 +64,7 @@ const Fork: React.FC<Props> = ({
       <ScrollView style={styles.content} bounces={false}>
         <View>
           <Image
-            style={[ImageStyle ? styles.smallScreenImage : styles.headerImage, { marginTop: PlantStyle ? 19 : 0 }]}
+            style={[ImageStyle ? styles.smallScreenImage : styles.headerImage]}
             source={headerImageSource}
             resizeMode={"stretch"}
           />
@@ -72,7 +72,7 @@ const Fork: React.FC<Props> = ({
         <View style={styles.title}>
           <Text style={styles.titleText}>{titleText}</Text>
           <View style={styles.body}>
-            <Text style={styles.bodyText}>{bodyText}</Text>
+            <Text style={[bodystyle,styles.bodyText]}>{bodyText}</Text>
           </View>
         </View>
       </ScrollView>
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     backgroundColor: Colors.white,
   },
   container: {

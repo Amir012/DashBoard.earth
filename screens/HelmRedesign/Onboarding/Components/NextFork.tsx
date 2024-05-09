@@ -22,6 +22,7 @@ interface Props {
   headerImageSource: ImageSourcePropType;
   headerProgress?: Progress;
   ButtonText?:String;
+  bodystyle?:any;
 }
 
 const ForkNext: React.FC<Props> = ({
@@ -33,7 +34,8 @@ const ForkNext: React.FC<Props> = ({
   loading,
   headerImageSource,
   headerProgress,
-  ButtonText
+  ButtonText,
+  bodystyle
 }) => {
   return (
     <View style={styles.container}>
@@ -75,7 +77,7 @@ export default ForkNext;
 
 const styles = StyleSheet.create({
   additionalContent: {
-    paddingTop: 5,
+    paddingTop: 25,
     paddingBottom: 90,
   },
   nextAction: {
@@ -87,7 +89,7 @@ const styles = StyleSheet.create({
   bodyText: {
     color: Colors.black,
     ...Typography.gilroysemi_28_line33,
-    letterSpacing:-0.28,
+    letterSpacing:-1,
   },
   body: {
     paddingTop: 4,
