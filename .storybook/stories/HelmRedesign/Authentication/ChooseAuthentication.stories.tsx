@@ -21,5 +21,7 @@ export const ChooseAuthenticationStory = {
     termsText="By signing up, you agree to our"
     termsLinkText="Terms of Service"
     titleText="Create an account to get started."
+    onSignInLinkPress={() => {}}
+    onTermsLinkPress={() => {}}
    />,
 };
