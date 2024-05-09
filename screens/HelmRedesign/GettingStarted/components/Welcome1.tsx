@@ -1,6 +1,6 @@
 import { View, StyleSheet } from "react-native";
 import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
-import GlobeLogo from "./GlobeLogo";
+import GlobeLogo from "../../components/GlobeLogo";
 import ProgressDotSlider from "./ProgressDotSlider";
 import CheckItem from "./CheckItem";
 

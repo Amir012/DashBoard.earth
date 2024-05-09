@@ -14,6 +14,7 @@ export const Welcome1Story = {
       secondDescriptionText={"See your impact."}
       thridDescriptionText={"Win prizes."}
       continueButtonText={"Continue"}
+      onContinue={() => {}}
     />
   ),
 };
@@ -29,6 +30,7 @@ export const Welcome2Story = {
       subTitleText={
         "Let’s get started on your journey to a more sustainable lifestyle."
       }
+      onContinue={() => {}}
     />
   ),
 };
