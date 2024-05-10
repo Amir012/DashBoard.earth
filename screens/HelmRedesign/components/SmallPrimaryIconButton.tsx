@@ -1,10 +1,10 @@
 import { FC } from "react";
-import { TouchableOpacity, Text, View, StyleSheet} from "react-native";
+import { TouchableOpacity, Text, View, StyleSheet } from "react-native";
 
 interface Props {
   titleText: string;
   onPress: () => void;
-  disable?: any;
+  disable?: boolean;
   icon: React.ReactNode;
 }
 
@@ -20,11 +20,7 @@ const SmallPrimaryIconButton: FC<Props> = ({
       disabled={disable}
       onPress={onPress}
     >
-      <Text
-        style={styles.text}
-      >
-        {titleText}
-      </Text>
+      <Text style={styles.text}>{titleText}</Text>
       <View style={styles.icon}>{icon}</View>
     </TouchableOpacity>
   );
@@ -52,4 +48,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
   },
-})
+});

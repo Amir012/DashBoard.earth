@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import { AvatarLevel as AvatarLevelComp } from "../../../screens/HelmRedesign/HomeScreenTab/components/AvatarLevel";
+import { AvatarLevel as AvatarLevelComp } from "../../../screens/HelmRedesign/Home/components/AvatarLevel";
 
 export default {
   title: "Avatar/Components",
@@ -16,7 +16,7 @@ export const AvatarLevel = {
         paddingHorizontal: 20,
       }}
     >
-      <AvatarLevelComp name="Cabby" streak={3} stars={15} />
+      <AvatarLevelComp name="Cabby" streak={3} stars={15} progress={0.5} />
     </View>
   ),
 };
