@@ -5,7 +5,7 @@ export default {
   title: "HelmRedesign/Authentication",
 };
 
-export const ChooseAuthenticationStory = {
+export const EmailAuthenticationStory = {
   name: "Email Authentication",
   render: () => <EmailAuthentication
     appleLoginText="Continue with Apple"
