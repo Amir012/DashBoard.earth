@@ -1,41 +1,54 @@
 import React from "react";
 
-import { useQuery } from "@apollo/client";
-import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import { BottomTabNavigationOptions } from "@react-navigation/bottom-tabs";
 import { useTheme } from "@react-navigation/native";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import WebView from "react-native-webview";
+import NativeWebView from "react-native-webview";
 
-import { CURRENT_USER_DATA } from "modules/Auth";
-import { RootTabParamList } from "navigation/HelmRedesign/types";
 import { ShareButton } from "../components/ShareButton";
 import { WebViewBackButton } from "../components/WebViewBackButton";
 import { WebViewLoader } from "../components/WebViewLoader";
+import { useAppState } from "hooks/useAppState";
 
-type Props = BottomTabScreenProps<RootTabParamList, "Partners">;
+type Share = {
+  title: string;
+  message: string;
+};
 
-const URL = "https://www.dashboard.earth/partners-2";
-
-export function PartnersScreenTab({ navigation }: Props) {
+export function WebView({
+  url,
+  share,
+  setOptions,
+}: {
+  url: string;
+  share?: Share;
+  setOptions(options: Partial<BottomTabNavigationOptions>): void;
+}) {
   const theme = useTheme();
-  const webViewRef = React.useRef<WebView>(null);
-  const [url, setUrl] = React.useState(URL);
+  const webViewRef = React.useRef<NativeWebView>(null);
+  const [currentUrl, setCurrentUrl] = React.useState(url);
   const [hasGoBack, setHasGoBack] = React.useState(false);
+  const [navigating, setNavigating] = React.useState(false);
 
-  const { data: userData } = useQuery(CURRENT_USER_DATA, {
-    fetchPolicy: "network-only",
-  });
+  const onAppStateChange = React.useCallback(async (appState: string) => {
+    if (appState === "active") {
+      webViewRef?.current?.reload();
+    }
+  }, []);
+
+  useAppState(onAppStateChange);
 
   React.useEffect(() => {
-    navigation.setOptions({
-      headerRight: () => (
-        <ShareButton
-          url={url}
-          title={`Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!`}
-          message="I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?"
-        />
-      ),
+    setOptions({
+      headerRight: () =>
+        share ? (
+          <ShareButton
+            url={currentUrl}
+            title={share.title}
+            message={share.message}
+          />
+        ) : null,
       headerLeft: () => (
         <WebViewBackButton
           webViewRef={webViewRef}
@@ -44,26 +57,27 @@ export function PartnersScreenTab({ navigation }: Props) {
         />
       ),
     });
-  }, [hasGoBack, url]);
+  }, [hasGoBack, currentUrl]);
 
   return (
     <SafeAreaView style={styles.safeViewArea} edges={[]}>
       <View style={styles.container}>
-        <WebView
+        {navigating && <WebViewLoader />}
+        <NativeWebView
           style={[styles.webView, { backgroundColor: theme.colors.background }]}
           ref={webViewRef}
           source={{
-            uri: URL,
+            uri: url,
           }}
           mediaPlaybackRequiresUserAction={true}
           allowsInlineMediaPlayback={true}
           allowsFullscreenVideo={true}
           domStorageEnabled={true}
           allowFileAccess={false}
-          renderLoading={() => <WebViewLoader />}
-          startInLoadingState={true}
+          onLoadStart={() => setNavigating(true)}
+          onLoadEnd={() => setNavigating(false)}
           onNavigationStateChange={(navState) => {
-            setUrl(navState?.url);
+            setCurrentUrl(navState?.url);
             setHasGoBack(navState?.canGoBack);
           }}
         />

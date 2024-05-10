@@ -10,14 +10,14 @@ import {
   NavigationContainer,
 } from "@react-navigation/native";
 import * as Linking from "expo-linking";
-import { ColorSchemeName, StyleSheet, View } from "react-native";
+import { ColorSchemeName, StyleSheet } from "react-native";
 
-import { DiscoverScreenTab } from "screens/HelmRedesign/DiscoverScreenTab";
+import { DiscoverScreen } from "screens/HelmRedesign/Discover/DiscoverScreen";
 import { HomeScreen } from "screens/HelmRedesign/Home/HomeScreen";
-import { PartnersScreenTab } from "screens/HelmRedesign/PartnersScreenTab";
-import { ProfileScreenTab } from "screens/HelmRedesign/ProfileScreenTab";
+import { PartnersScreen } from "screens/HelmRedesign/Partners/PartnersScreen";
+import { ProfileScreen } from "screens/HelmRedesign/Profile/ProfileScreen";
 import { ScreenWrapper } from "screens/HelmRedesign/ScreenWrapper";
-import TrackPlus from "../../assets/svg/TrackPlus.svg";
+import { PlusVector } from "screens/HelmRedesign/images/PlusVector";
 import LinkingConfiguration from "../LinkingConfiguration";
 import { DiscoverVector } from "./images/DiscoverVector";
 import { HomeVector } from "./images/HomeVector";
@@ -35,30 +35,36 @@ function HomeTab() {
   );
 }
 
-function PartnersScreen({
+function PartnersTab({
   navigation,
   route,
 }: BottomTabScreenProps<RootTabParamList, "Partners">) {
   return (
-    <ScreenWrapper style={styles.webViewWrapper}>
-      <PartnersScreenTab navigation={navigation} route={route} />
+    <ScreenWrapper style={styles.webView}>
+      <PartnersScreen navigation={navigation} route={route} />
     </ScreenWrapper>
   );
 }
 
-function DiscoverScreen() {
+function DiscoverTab({
+  navigation,
+  route,
+}: BottomTabScreenProps<RootTabParamList, "Discover">) {
   return (
-    <View>
-      <DiscoverScreenTab />
-    </View>
+    <ScreenWrapper style={styles.webView}>
+      <DiscoverScreen navigation={navigation} route={route} />
+    </ScreenWrapper>
   );
 }
 
-function ProfileScreen() {
+function ProfileTab({
+  navigation,
+  route,
+}: BottomTabScreenProps<RootTabParamList, "Profile">) {
   return (
-    <View>
-      <ProfileScreenTab />
-    </View>
+    <ScreenWrapper style={styles.whiteBackground}>
+      <ProfileScreen navigation={navigation} route={route} />
+    </ScreenWrapper>
   );
 }
 
@@ -80,6 +86,9 @@ function BottomNavigation({
       initialRouteName="Home"
       screenOptions={{
         tabBarActiveTintColor: "#000",
+        tabBarLabelStyle: {
+          fontWeight: "bold",
+        },
         headerRightContainerStyle: {
           paddingRight: 20,
         },
@@ -100,7 +109,7 @@ function BottomNavigation({
       />
       <Tab.Screen
         name="Partners"
-        component={PartnersScreen}
+        component={PartnersTab}
         options={{
           tabBarLabel: partnersLabel,
           title: "",
@@ -113,13 +122,13 @@ function BottomNavigation({
         options={{
           tabBarLabel: "",
           tabBarAccessibilityLabel: trackLabel,
-          tabBarIcon: () => <TrackPlus />,
+          tabBarIcon: () => <PlusVector />,
           tabBarItemStyle: { height: 70 },
         }}
       />
       <Tab.Screen
         name="Discover"
-        component={DiscoverScreen}
+        component={DiscoverTab}
         options={{
           tabBarLabel: discoverLabel,
           title: "",
@@ -128,10 +137,11 @@ function BottomNavigation({
       />
       <Tab.Screen
         name="Profile"
-        component={ProfileScreen}
+        component={ProfileTab}
         options={{
           tabBarLabel: profileLabel,
           title: "",
+          header: () => null,
           tabBarIcon: ({ focused }) => <ProfileVector focused={focused} />,
         }}
       />
@@ -172,8 +182,13 @@ export default function HelmBottomNavigation({
 }
 
 const styles = StyleSheet.create({
-  webViewWrapper: {
+  webView: {
     paddingTop: 0,
     paddingBottom: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+  },
+  whiteBackground: {
+    backgroundColor: "#FFF",
   },
 });
