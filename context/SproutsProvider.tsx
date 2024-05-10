@@ -1,7 +1,12 @@
-import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
+import React, {
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { useLazyQuery, useMutation } from "@apollo/client";
-import { GET_USER_ACTION_COUNT } from "modules/Objects";
-import { FETCH_STREAK, INCREMENT_STREAK } from 'modules/Actions';
+import { GET_USER_ACTION_COUNT } from "modules2/Objects";
+import { INCREMENT_STREAK, FETCH_STREAK } from "modules2/Actions";
 
 interface SproutsValue {
   updateSprouts: () => void;
@@ -12,27 +17,36 @@ interface SproutsValue {
 }
 
 const SproutsContext = React.createContext<SproutsValue>({
-  updateSprouts: () => { },
-  fetchStreak: () => { },
-  incrementStreak: () => { },
+  updateSprouts: () => {},
+  fetchStreak: () => {},
+  incrementStreak: () => {},
   sproutsCount: 0,
   currentStreak: 0,
 });
 
 const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
-  const [getUserActionCount, { data: sproutsData }] = useLazyQuery(GET_USER_ACTION_COUNT, {
-    context: { clientName: 'customBE' },
+  const [getUserActionCount, { data: sproutsData }] = useLazyQuery(
+    GET_USER_ACTION_COUNT,
+    {
+      context: { clientName: "customBE" },
+      fetchPolicy: "no-cache",
+    }
+  );
+  const [
+    incrementStreak,
+    { data: incrementResult, loading: incrementLoading },
+  ] = useMutation(INCREMENT_STREAK, {
+    context: { clientName: "customBE" },
     fetchPolicy: "no-cache",
   });
-  const [incrementStreak, { data: incrementResult, loading: incrementLoading }] = useMutation(INCREMENT_STREAK, {
-      context: { clientName: 'customBE' },
+  const [fetchStreak, { data: fetchResult, loading: fetchLoading }] =
+    useMutation(FETCH_STREAK, {
+      context: { clientName: "customBE" },
       fetchPolicy: "no-cache",
     });
-  const [fetchStreak, { data: fetchResult, loading: fetchLoading }] = useMutation(FETCH_STREAK, {
-    context: { clientName: 'customBE' },
-    fetchPolicy: "no-cache",
-  });
-  const [currentStreak, setCurrentStreak] = useState<number | undefined>(undefined);
+  const [currentStreak, setCurrentStreak] = useState<number | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     if (!fetchLoading && fetchResult?.fetchStreak) {
@@ -67,7 +81,7 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
       {children}
     </SproutsContext.Provider>
   );
-}
+};
 
 const useSprouts = () => React.useContext(SproutsContext);
 

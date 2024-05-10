@@ -31,56 +31,23 @@ export const Create_User_Characteristic = gql`
     }
   }
 `;
-export const CREATE_NEW_BACKEND_USER=gql`
-mutation (
-  $displayName: String!
-  $userId: String!
-  $userSettingId: String!
-  $lastName: String!
-  $firstName: String!
-  $zip: Int!
-) {
-  createUpdateUserDetails(
-    userInput: { 
-	  id: $userId, 
-	  displayName: $displayName 
-	}
-    userSettingInput: {
-      id: $userSettingId
-      userId: $userId
-      firstName: $firstName
-      lastName: $lastName
-      zip: $zip
-    }
-  ) {
-    id
-    username
-    displayName
-    profilePicture
-    searchTsv
-    type
-    createdAt
-    updatedAt
-    dataTags
-    isAnonymousUser
-    createdAt
-    updatedAt
-    userSetting{
-      zip
-    }
-  }
-}`;
-export const Update_User_characteristic=gql`
-mutation updateUserCharacteristic($id: UUID!, $climateInterest: [ClimateInterest]) {
 
-  updateUserCharacteristic(input: {patch: {climateInterest: $climateInterest}, id: $id}) {
-    userCharacteristic {
-      id
-      userId
-      climateInterest
+export const Update_User_characteristic = gql`
+  mutation updateUserCharacteristic(
+    $id: UUID!
+    $climateInterest: [ClimateInterest]
+  ) {
+    updateUserCharacteristic(
+      input: { patch: { climateInterest: $climateInterest }, id: $id }
+    ) {
+      userCharacteristic {
+        id
+        userId
+        climateInterest
       }
     }
-  }`;
+  }
+`;
 export const UPDATE_USER_PROFILE_DATA = gql`
   mutation UserSettings(
     $userSettingId: UUID!
@@ -158,7 +125,7 @@ export const SOCIAL_LOGIN_NEW = gql`
 `;
 
 export const SOCIAL_LOGIN = gql`
-  mutation loginSocialNew(
+  mutation SocialLogin(
     $email: String!
     $socialType: Socialtype!
     $socialid: String!
@@ -201,13 +168,13 @@ export const UPDATE_USER = gql`
 `;
 
 export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
-  mutation CreateUserSettings(
+  mutation CreateUserSettingsAndProfile(
     $userId: UUID!
     $displayName: String!
     $firstName: String!
     $lastName: String!
     $location: GeoJSON
-    $neighborhood:String!
+    $neighborhood: String!
   ) {
     createUserSetting(
       input: {
@@ -236,7 +203,7 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
 `;
 
 export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
-  mutation CreateUserSettings(
+  mutation CreateUserSettingsAndProfileForCompost(
     $userId: UUID!
     $displayName: String!
     $firstName: String!
@@ -266,14 +233,8 @@ export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
   }
 `;
 
-
-export const FORGOT_PASWORD = gql`
-mutation forgotPasswordMutation($email: String!) {
-   forgotPassword(email: $email)
-   }
-`;
 export const SEND_EMAIL_VERIFICATION = gql`
-  mutation sendVerificationEmailMutation($email: String!) {
+  mutation sendVerificationEmailMutation($email: LaunchqlInternalTypeEmail!) {
     sendVerificationEmail(input: { email: $email }) {
       boolean
     }
@@ -302,13 +263,14 @@ export const DELETE_USER = gql`
     }
   }
 `;
-export const UPDATE_USER_LOCATION=gql`
-mutation updateAdress($location: GeoJSON, $id: UUID!) {
-  updateUserLocation(input: {patch: {coords: $location}, id: $id}) {
-    userLocation {
-      coords {
-        geojson
+export const UPDATE_USER_LOCATION = gql`
+  mutation updateAdress($location: GeoJSON, $id: UUID!) {
+    updateUserLocation(input: { patch: { coords: $location }, id: $id }) {
+      userLocation {
+        coords {
+          geojson
+        }
       }
     }
   }
-}`
+`;

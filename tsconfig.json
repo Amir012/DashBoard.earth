@@ -10,14 +10,14 @@
     "resolveJsonModule": true,
     "strict": true,
     "paths": {
-      "assets": ["./assets/*"],
-      "components": ["./components/*"],
-      "constants": ["./constants/*"],
-      "hooks": ["./hooks/*"],
-      "navigation": ["./navigation/*"],
-      "screens": ["./screens/*"],
-      "services": ["./services/*"],
-      "types": ["./types/*"]
+      "assets/*": ["./assets/*"],
+      "components/*": ["./components/*"],
+      "constants/*": ["./constants/*"],
+      "hooks/*": ["./hooks/*"],
+      "navigation/*": ["./navigation/*"],
+      "screens/*": ["./screens/*"],
+      "services/*": ["./services/*"],
+      "types/*": ["./types/*"]
     }
   },
   "extends": "expo/tsconfig.base"

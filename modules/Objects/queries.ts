@@ -339,12 +339,6 @@ export const GET_ALL_USER_IMPACTS = gql`
   }
 `;
 
-export const GET_USER_ACTION_COUNT = gql`
-  query {
-    getUserActionCount
-  }
-`;
-
 export const GET_IMPACT_BY_TAG = gql`
   query getImpactsByTag($tags: [String!]) {
     impacts(filter: { dataTags: { overlaps: $tags } }) {
@@ -357,31 +351,6 @@ export const GET_IMPACT_BY_TAG = gql`
         richDescription
         description
         impactUnitValue
-        pureImage
-      }
-    }
-  }
-`;
-
-export const GET_TOTAL_ACTION_WEEKS = gql`
-  query getTotalActionWeeks($neighbourhood: String!) {
-    getTotalActionWeeks(neighbourhood: $neighbourhood)
-  }
-`;
-
-export const GET_USER_ACTION_WEEK_IMPACT = gql`
-  query getUserActionWeekImpact {
-    getUserActionWeekImpact {
-      id
-      userId
-      actionWeeks
-      lastActionCompletionWeek
-      impacts {
-        id
-        name
-        dataTags
-        image
-        richDescription
         pureImage
       }
     }

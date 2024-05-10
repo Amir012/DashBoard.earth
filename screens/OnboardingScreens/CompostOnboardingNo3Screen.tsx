@@ -18,7 +18,7 @@ import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
-} from "modules/Actions";
+} from "modules2/Actions";
 import { useState } from "react";
 import { apiClient2 } from "services/api";
 import { useImpacts } from "context/ImpactProvider";
@@ -53,7 +53,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
         actionId: actionId,
       },
-      client:apiClient2,
+      client: apiClient2,
     });
     if (loggedInUserId) {
       setFirebaseVersionAndUserProfile(loggedInUserId, secondExperiment);
@@ -91,12 +91,11 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_no_flow_arrow_3_clicked",
       userId: loggedInUserId,
     });
-    let CompostTrackID=CompostData?.trackId;
-    let ActionId=CompostData?.id;
-      setLoading(true);
-      createUserAction(CompostTrackID,ActionId);
+    let CompostTrackID = CompostData?.trackId;
+    let ActionId = CompostData?.id;
+    setLoading(true);
+    createUserAction(CompostTrackID, ActionId);
   };
-
 
   const onText1Press = (expanded: boolean) => {
     if (expanded) {

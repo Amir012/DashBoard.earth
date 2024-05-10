@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const GET_FORM_LENGTH = gql`
-  query form($formId: UUID!, $userId: UUID) {
+  query GetFormLength($formId: UUID!, $userId: UUID) {
     userForms(
       condition: { complete: false, formId: $formId, userId: $userId }
     ) {
@@ -23,7 +23,7 @@ export const GET_FORM_LENGTH = gql`
 `;
 
 export const GET_FORMS_ANSWERS = gql`
-  query($userId: UUID!) {
+  query GetFormAnswers($userId: UUID!) {
     memberships(condition: { isApproved: true, actorId: $userId }) {
       totalCount
       nodes {
@@ -31,15 +31,18 @@ export const GET_FORMS_ANSWERS = gql`
           actionsByOwnerId {
             totalCount
             nodes {
-              localeStrings{
+              localeStrings {
                 name
               }
               name
-              owner{
+              owner {
                 displayName
               }
               id
-              userActions(condition: { complete: true } orderBy: UPDATED_AT_DESC) {
+              userActions(
+                condition: { complete: true }
+                orderBy: UPDATED_AT_DESC
+              ) {
                 totalCount
                 nodes {
                   id

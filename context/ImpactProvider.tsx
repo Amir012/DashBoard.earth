@@ -1,7 +1,7 @@
 import React, { PropsWithChildren, useEffect } from "react";
 
 import { useLazyQuery } from "@apollo/client";
-import { GET_USER_ACTION_WEEK_IMPACT } from "modules/Objects";
+import { GET_USER_ACTION_WEEK_IMPACT } from "modules2/Objects";
 import { UserImpact } from "modules/Objects/types";
 
 type ImpactContextType = {

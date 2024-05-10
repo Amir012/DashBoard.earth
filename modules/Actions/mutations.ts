@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const COMPLETE_ACTION = gql`
-  mutation completeUserActions($userId: UUID!, $userActionId: UUID!) {
+  mutation CompleteUserActions($userId: UUID!, $userActionId: UUID!) {
     updateUserAction(input: { id: $userActionId, patch: { complete: true } }) {
       clientMutationId
       userAction {
@@ -60,16 +60,23 @@ export const COMPLETE_ACTION = gql`
 `;
 
 export const COMPLETE_ACTION_WITH_DATE = gql`
-  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
-    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate } }) {
+  mutation CompleteUserActionsWithDate(
+    $userActionId: UUID!
+    $actionCompleteDate: String
+  ) {
+    updateUserAction(
+      input: {
+        id: $userActionId
+        patch: { complete: true, actionCompleteDate: $actionCompleteDate }
+      }
+    ) {
       clientMutationId
     }
   }
 `;
 
-
 export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
-  mutation createUserActionWeek(
+  mutation CreateUserActionWeek(
     $trackId: UUID!
     $actionWeeks: Int
     $userId: UUID!
@@ -92,93 +99,6 @@ export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
       }
     }
   }
-`;
-
-export const CREATE_COMPOST_USER_ACTION = gql`
-mutation createUserAction(
-  $trackId: String
-  $userId: String
-  $actionId: String
-) {
-  upsertUserActionAndActionItem(
-    userActionInput: {
-      trackId: $trackId
-      userId: $userId
-      actionId: $actionId
-      complete: false
-    }
-  ) {
-    id
-    userId
-    trackId
-    actionId
-    complete
-    actionCompleteDate
-    userActionItems {
-      id
-      userActionId
-      actionItemId
-      complete
-    }
-  }
-}
-`;
-export const UPDATE_COMPOST_USER_ACTION = gql`
-mutation completeUserAction(
-  $userActionId: String
-  $actionCompleteDate: String
-  $complete: Boolean
-) {
-  upsertUserActionAndActionItem(
-    userActionInput: {
-      id: $userActionId
-      actionCompleteDate: $actionCompleteDate
-      complete: $complete
-    }
-  ) {
-    id
-    userId
-    trackId
-    actionId
-    complete
-    actionCompleteDate
-    userActionItems {
-      id
-      userActionId
-      actionItemId
-      complete
-    }
-  }
-}
-`;
-export const COMPLETE_COMPOST_USER_ACTION = gql`
-mutation completeUserAction(
-  $userActionId: String
-  $actionCompleteDate: String
-  $complete: Boolean
-) {
-  upsertUserActionAndActionItem(
-    userActionInput: {
-      id: $userActionId
-      actionCompleteDate: $actionCompleteDate
-      complete: $complete
-    }
-    isCompostMVP: true
-  ) {
-    id
-    userId
-    trackId
-    actionId
-    complete
-    actionCompleteDate
-    userActionItems {
-      id
-      userActionId
-      actionItemId
-      complete
-    }
-  }
-}
 `;
 
 export const DELETE_SAVE_ACTION = gql`
@@ -302,44 +222,8 @@ export const COMPLETE_USER_ACTION_WITH_OBJECT = gql`
   }
 `;
 
-export const COMPLETE_USER_ACTION = gql`
-mutation completeUserActionItem(
-  $userActionItemId: String
-  $complete: Boolean
-  $file: Upload
-) {
-  upsertUserActionAndActionItem(
-    userActionItemInput: {
-      id: $userActionItemId
-      complete: $complete
-      imageUpload: $file
-    }
-  ) {
-    id
-    actionId
-    userId
-    trackId
-    ownerId
-    complete
-    rejected
-    verified
-    createdBy
-    createdAt
-    userActionItems {
-      id
-      actionItemId
-      userActionId
-      image
-      data
-      location
-      complete
-    }
-  }
-}
-`;
-
 export const COMPLETE_USER_ACTION_FOR_FORM = gql`
-  mutation completeUserActionItem($userActionItemId: UUID!) {
+  mutation CompleteUserActionItemForForm($userActionItemId: UUID!) {
     updateUserActionItem(
       input: { id: $userActionItemId, patch: { complete: true } }
     ) {
@@ -355,7 +239,7 @@ export const COMPLETE_USER_ACTION_FOR_FORM = gql`
 `;
 
 export const COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE = gql`
-  mutation completeUserActionItemForNumeric(
+  mutation CompleteUserActionItemForNumeric(
     $userActionItemId: UUID!
     $image: Upload
     $DateTime: Datetime
@@ -392,7 +276,7 @@ export const COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE = gql`
 `;
 
 export const COMPLETE_USER_ACTION_FOR_COMPOST_WITHOUT_OBJECT = gql`
-  mutation completeUserActionItemForCompostwithoutObject(
+  mutation CompleteUserActionItemForCompostWithoutObject(
     $userActionItemId: UUID!
     $compostAmount: BigFloat
   ) {
@@ -451,7 +335,7 @@ export const COMPLETE_USER_ACTION_FOR_COMPOST = gql`
 `;
 
 export const UPDATE_USER_SETTINGS = gql`
-  mutation createUserSettingMutation(
+  mutation CreateUserSettingMutation(
     $zip: Int
     $location: GeoJSON
     $userId: UUID!
@@ -474,19 +358,31 @@ export const UPDATE_USER_SETTINGS = gql`
   }
 `;
 export const UPDATE_USER_SETTINGS_NEIGHBORHOOD = gql`
-mutation createUserSettingMutation($location: GeoJSON, $userId: UUID!, $id: UUID!, $neighborhood: String) {
-  updateUserSetting(
-    input: {id: $id, patch: {location: $location, userId: $userId, neighbourhood: $neighborhood}}
+  mutation CreateUserSettingNeighborhood(
+    $location: GeoJSON
+    $userId: UUID!
+    $id: UUID!
+    $neighborhood: String
   ) {
-    userSetting {
-      id
-      neighbourhood
-      location {
-        geojson
+    updateUserSetting(
+      input: {
+        id: $id
+        patch: {
+          location: $location
+          userId: $userId
+          neighbourhood: $neighborhood
+        }
+      }
+    ) {
+      userSetting {
+        id
+        neighbourhood
+        location {
+          geojson
+        }
       }
     }
   }
-}
 `;
 export const CREATE_USER_LOCATION = gql`
   mutation createUserLocation(
@@ -554,7 +450,7 @@ export const CREATE_USER_ADDRESS = gql`
 `;
 
 export const UPDATE_USER_ADDRESS_CITY_STATE = gql`
-  mutation updateAdress(
+  mutation UpdateAddressCityState(
     $county: String
     $addressLine3: String
     $city: String
@@ -591,7 +487,7 @@ export const UPDATE_USER_ADDRESS_CITY_STATE = gql`
 `;
 
 export const UPDATE_USER_ADDRESS = gql`
-  mutation updateAdress(
+  mutation UpdateAddress(
     $addressLine1: String!
     $ownerId: UUID!
     $postCode: String
@@ -768,32 +664,18 @@ export const updateUserAnswerMutation = gql`
   }
 `;
 export const UPDATE_USER_SETTINGS_TIMEZONE = gql`
-mutation createUserSettingMutation($timezone: String, $userId: UUID!, $id: UUID!) {
-  updateUserSetting(
-    input: {id: $id, patch: {timezone: $timezone, userId: $userId}}
+  mutation CreateUserSettingMutationTimeZone(
+    $timezone: String
+    $userId: UUID!
+    $id: UUID!
   ) {
-    userSetting {
-      id
-      timezone
-    }
-  }
-}
-`;
-
-export const INCREMENT_STREAK = gql`
-  mutation incrementStreak {
-    incrementStreak {
-      streak
-      streakUpdatedAt
+    updateUserSetting(
+      input: { id: $id, patch: { timezone: $timezone, userId: $userId } }
+    ) {
+      userSetting {
+        id
+        timezone
+      }
     }
   }
 `;
-
-export const FETCH_STREAK = gql`
-  mutation fetchStreak {
-    fetchStreak {
-      streak
-      streakUpdatedAt
-    }
-  }`;
-
