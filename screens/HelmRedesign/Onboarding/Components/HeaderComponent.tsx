@@ -16,7 +16,7 @@ interface Props {
   headerProgress?: Progress;
   headerStyle?: any;
   CloseIcon?: any;
-  HeadingText?:string;
+  HeadingText?: string;
 }
 
 const CustomHeader: React.FC<Props> = ({
@@ -57,15 +57,16 @@ const CustomHeader: React.FC<Props> = ({
           {CloseIcon ? <CloseIcon /> : <BackIcon />}
         </TouchableOpacity>
       </View>
-      {getProgressImage()!=undefined?<View style={styles.Image_Container}>
-        <ProgressBar
-          progress={getProgressImage()}
-          style={styles.progressBar}
-          color={Colors.grey}
-        />
-      </View>:null}
-      {HeadingText&&
-        <Text style={styles.HeadingText}>{HeadingText}</Text>}
+      {getProgressImage() != undefined ? (
+        <View style={styles.Image_Container}>
+          <ProgressBar
+            progress={getProgressImage()}
+            style={styles.progressBar}
+            color={Colors.grey}
+          />
+        </View>
+      ) : null}
+      {HeadingText && <Text style={styles.HeadingText}>{HeadingText}</Text>}
     </View>
   );
 };
