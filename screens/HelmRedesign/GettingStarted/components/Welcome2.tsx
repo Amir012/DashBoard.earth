@@ -2,7 +2,7 @@ import { View, Text, StyleSheet } from "react-native";
 import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
 import ActivityStar from "../../../../assets/svg/ActivityStar.svg";
 import ActivityStarBadge from "../../../../assets/svg/ActivityStarBadge.svg";
-import GlobeLogo from "./GlobeLogo";
+import GlobeLogo from "../../components/GlobeLogo";
 import ProgressDotSlider from "./ProgressDotSlider";
 import StarBadge from "./StarBadge";
 

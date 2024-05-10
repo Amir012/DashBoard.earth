@@ -2,6 +2,7 @@ import Colors from "constants/Colors";
 import { FC } from "react";
 import { TouchableOpacity, Text, StyleSheet } from "react-native";
 import { ActivityIndicator } from "react-native-paper";
+import { opacity } from "react-native-reanimated/lib/typescript/reanimated2/Colors";
 
 interface Props {
   titleText?: string;
@@ -13,7 +14,7 @@ interface Props {
 const PrimaryButton: FC<Props> = ({ titleText, onPress, disable, loading }) => {
   return (
     <TouchableOpacity
-      style={styles.container}
+      style={[styles.container, { opacity: disable ? 0.5 : 1 }]}
       disabled={disable}
       onPress={onPress}
     >

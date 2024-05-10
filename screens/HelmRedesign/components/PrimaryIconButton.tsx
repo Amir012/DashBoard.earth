@@ -20,9 +20,7 @@ const PrimaryIconButton: FC<Props> = ({
       disabled={disable}
       onPress={onPress}
     >
-      <View style={styles.icon}>
-        {icon}
-      </View>
+
       <View style={styles.title}>
         <Text
           style={styles.titleText}
@@ -30,6 +28,9 @@ const PrimaryIconButton: FC<Props> = ({
           {titleText}
         </Text>
       </View>
+      <View style={styles.icon}>
+        {icon}
+      </View> 
     </TouchableOpacity>
   );
 };
@@ -46,16 +47,20 @@ const styles = StyleSheet.create({
   },
   title: {
     justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
   },
   icon: {
     paddingHorizontal: 20,
+    position: 'absolute',
+    left: 0,
   },
   container: {
     width: "100%",
     height: 68,
     backgroundColor: "#1A3E14",
     borderRadius: 14,
-    justifyContent: "flex-start",
+    justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
   },
