@@ -4,8 +4,8 @@ import { TouchableOpacity, Text, StyleSheet } from "react-native";
 import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
-  titleText: string;
-  onPress: () => void;
+  titleText?: string;
+  onPress?: () => void;
   disable?: any;
   loading?: boolean;
 }
