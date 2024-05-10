@@ -5,7 +5,7 @@ import {
   KeyboardAvoidingView,
   TouchableOpacity,
   Platform,
-  StyleSheet
+  StyleSheet,
 } from "react-native";
 import BackArrow from "../../../assets/svg/BackArrow.svg";
 import PrimaryIconButton from "../components/PrimaryIconButton";
@@ -13,6 +13,7 @@ import Apple2 from "../../../assets/svg/Apple2.svg";
 import Google2 from "../../../assets/svg/Google2.svg";
 import Facebook2 from "../../../assets/svg/Facebook2.svg";
 import PrimaryButton from "../components/PrimaryButton";
+import { useState } from "react";
 
 interface Props {
   titleText: string;
@@ -24,7 +25,7 @@ interface Props {
   facebookLoginText: string;
   onSelectFacebookLogin: () => void;
   forgotYourPasswordText: string;
-  onGetStartedPress: () => void;
+  onGetStartedPress: (email: string, password: string) => void;
   getStartedText: string;
   emailInputPlaceholder: string;
   passwordInputPlaceholder: string;
@@ -45,33 +46,22 @@ const EmailAuthentication = ({
   emailInputPlaceholder,
   passwordInputPlaceholder,
 }: Props) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={styles.container}
     >
       <View style={styles.topSection}>
-        <View
-          style={styles.topBar}
-        >
+        <View style={styles.topBar}>
           <BackArrow />
         </View>
-        <View
-          style={styles.title}
-        >
-          <Text
-            style={styles.titleText}
-          >
-            {titleText}
-          </Text>
-          <View
-            style={styles.subTitle}
-          >
-            <Text
-              style={styles.subTitleText}
-            >
-              {subTitleText}
-            </Text>
+        <View style={styles.title}>
+          <Text style={styles.titleText}>{titleText}</Text>
+          <View style={styles.subTitle}>
+            <Text style={styles.subTitleText}>{subTitleText}</Text>
           </View>
         </View>
         <View>
@@ -98,44 +88,39 @@ const EmailAuthentication = ({
           </View>
         </View>
         <View style={styles.separator}>
-          <View
-            style={styles.separatorLine}
-          />
-          <View
-            style={styles.separatorOr}
-          >
-            <Text
-              style={styles.separatorOrText}
-            >
-              Or
-            </Text>
+          <View style={styles.separatorLine} />
+          <View style={styles.separatorOr}>
+            <Text style={styles.separatorOrText}>Or</Text>
           </View>
         </View>
         <View style={styles.input}>
           <TextInput
+            onChangeText={setEmail}
             placeholder={emailInputPlaceholder}
             style={styles.inputField}
-            
           />
         </View>
         <View style={styles.input}>
           <TextInput
+            onChangeText={setPassword}
             placeholder={passwordInputPlaceholder}
             style={styles.inputField}
           />
         </View>
         <View style={styles.forgotPassword}>
           <TouchableOpacity>
-            <Text
-              style={styles.forgotPasswordText}
-            >
+            <Text style={styles.forgotPasswordText}>
               {forgotYourPasswordText}
             </Text>
           </TouchableOpacity>
         </View>
       </View>
       <View style={styles.getStartedButton}>
-        <PrimaryButton onPress={onGetStartedPress} titleText={getStartedText} />
+        <PrimaryButton
+          onPress={() => onGetStartedPress(email, password)}
+          titleText={getStartedText}
+          disable={email === "" || password === ""}
+        />
       </View>
     </KeyboardAvoidingView>
   );
@@ -150,9 +135,9 @@ const styles = StyleSheet.create({
   forgotPasswordText: {
     textDecorationLine: "underline",
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: "500",
     lineHeight: 16,
-    fontFamily: 'gilroy-medium',
+    fontFamily: "gilroy-medium",
   },
   forgotPassword: {
     paddingTop: 10,
@@ -225,4 +210,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     flex: 1,
   },
-})
+});
