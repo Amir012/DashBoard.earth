@@ -33,19 +33,17 @@ const ForkNext: React.FC<Props> = ({
   loading,
   headerImageSource,
   headerProgress,
-  ButtonText
+  ButtonText,
 }) => {
   return (
     <View style={styles.container}>
       <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false} bounces={false}>
-        <View>
           <Image
             style={styles.headerImage}
             source={headerImageSource}
             resizeMode={"stretch"}
           />
-        </View>
         <View style={styles.title}>
           {titleText ? <Text style={styles.titleText}>{titleText}</Text> : null}
           <View style={styles.body}>
@@ -75,11 +73,11 @@ export default ForkNext;
 
 const styles = StyleSheet.create({
   additionalContent: {
-    paddingTop: 5,
+    paddingTop: 25,
     paddingBottom: 90,
   },
   nextAction: {
-    bottom: "2.5%",
+    bottom: "0%",
     alignItems: "center",
     paddingHorizontal:16,
     justifyContent: "center",
@@ -87,7 +85,7 @@ const styles = StyleSheet.create({
   bodyText: {
     color: Colors.black,
     ...Typography.gilroysemi_28_line33,
-    letterSpacing:-0.28,
+    letterSpacing:-1,
   },
   body: {
     paddingTop: 4,
@@ -109,7 +107,6 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    paddingTop: 10,
     paddingHorizontal: 16,
     backgroundColor: Colors.white,
   },

@@ -17,6 +17,7 @@ export const FirstOnboarding = {
     bodyText={"Are you vegetarian or vegan? "}
     noButtonText={"Yes"}
     yesButtonText={"No"}
+    bodystyle={{letterSpacing:-1}}
     headerProgress={Progress.firstStep}
     PlantBasedOnboarding={true}
     onYesPress={()=>{}}
@@ -44,7 +45,8 @@ export const NoFlow = {
     <ForkNext
         onBackPress={()=>{}}
         onNextPress={()=>{}}
-        bodyText1={"That’s great! Eating plant-based meals is healthier for the planet and your neighborhood; it prevents pollution and lowers methane emissions in LA.\n\nEarn 2 sprouts every day that you eat all plant-based meals!"}
+        bodyText1={"Eating plant-based meals is healthier for the planet and your neighborhood; it prevents pollution and lowers methane emissions in LA."}
+        bodyText2="Earn 2 sprouts every day that you eat all plant-based meals!"
         headerImageSource={require('../../../../assets/images/PlantBased2.png')}
         headerProgress={Progress.fifthStep}
         ButtonText={"Continue"}

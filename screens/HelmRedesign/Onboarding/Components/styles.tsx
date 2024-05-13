@@ -11,8 +11,8 @@ export const styles = StyleSheet.create({
   },
   progressBar: {
     height: 8,
-    borderRadius: 24,
-    width:"98%",
+    borderRadius: 50,
+    width:"100%",
   },
   HeadingText:{
     alignSelf:'center',
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   Image_Container:{
     justifyContent: "center",
-    paddingLeft: "3%",
+    paddingLeft: "5%",
     flex: 1,
     backgroundColor: "transparent",
   },

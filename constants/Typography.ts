@@ -112,7 +112,7 @@ export default {
   },
   gilorymedium_12_line14: {
     fontSize: 12,
-    fontFamily: "gilroy-medium",
+    fontFamily: "gilroy-semibold",
     lineHeight: 14.4,
   },
   gilorybold_12_line16: {
@@ -350,6 +350,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 21.03,
   },
+  gilroy_medium18_line24: {
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 24,
+  },
   NotLA: {
     fontSize: 16,
     fontFamily: "gilroy",
@@ -431,9 +436,9 @@ export default {
     fontFamily: "Gilroy-Heavy",
     lineHeight: 16.2,
   },
-  giloryExtraBold_15_line1245: {
+  giloryHavey_15_line1245: {
     fontSize: 15,
-    fontFamily: "gilroy-extrabold",
+    fontFamily: "Gilroy-Heavy",
     lineHeight: 12.45,
   },
   giloryExtraBold_16_line19: {
