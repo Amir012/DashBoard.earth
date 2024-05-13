@@ -17,7 +17,7 @@ export const CompostNo1 = {
     bodyText1={"Composting is easier than you think, and it makes a huge impact towards LA’s climate goals."}
     headerImageSource={require("../../../../assets/images/Fork_Image5.png")}
     ButtonText={"Continue"}
-    headerProgress={Progress.secondStep}
+    headerProgress={Progress.thirdStep}
   />
   ),
 };
@@ -50,7 +50,9 @@ export const CompostNo3 = {
     list3Text={"Decide where to drop it off"}
     answerText1={"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut"}
     answerText2={"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut"}
-    answer3Text={"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut"}
+    answer3Text={`# Heading (H1) \n## Heading (H2)\n### Heading (H3)
+    \n**Bold Text**
+    asdkskalj`}
     headerProgress={Progress.fifthStep}
     onText1Press={()=>{}}
     onText2Press={()=>{}}

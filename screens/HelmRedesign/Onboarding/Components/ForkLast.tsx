@@ -171,6 +171,7 @@ const ForkLast: React.FC<Props> = ({
               </View>
             </Animated.View>
           ) : null}
+           <View style={styles.bottomLine}></View>
         </View>
         <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
       </ScrollView>
@@ -192,7 +193,6 @@ const localStyle = StyleSheet.create({
     paddingTop: 30,
   },
   nextAction: {
-    bottom: "2.5%",
     paddingHorizontal:16,
   },
   title: {
