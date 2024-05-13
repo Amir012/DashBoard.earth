@@ -5,7 +5,7 @@ import Colors from "constants/Colors";
 import { ActivityIndicator } from "react-native-paper";
 import AntDesign from "react-native-vector-icons/AntDesign";
 interface Props {
-  onPress: () => void;
+  onPress?: () => void;
   loading?: any;
   ContainerStyle?: any;
   IconStyle?: any;

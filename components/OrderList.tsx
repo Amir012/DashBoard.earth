@@ -27,17 +27,16 @@ const OrderedList: React.FC<OrderedListProps> = ({ items,NumberStyle }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 8,
+    paddingLeft: 6,
   },
   rowDescription: {
     flexDirection: "row",
     marginTop: 16,
   },
   NumberStyle:{
-    paddingTop:2,
-    paddingRight: 24,
-    ...Typography.gilroy_medium24_line,
-    color:Colors.primaryGround900,
+    paddingRight: 6,
+    ...Typography.gilroy_medium18_line24,
+    color:Colors.black,
   },
   number:{
     alignSelf:"center",
@@ -46,20 +45,12 @@ const styles = StyleSheet.create({
     ...Typography.gilroy_medium24_line,
     color:Colors.primaryGround900,
   },
-  textPrizeDescription: {
-    fontSize: 16,
-    fontFamily: "gilroy-bold",
-    fontWeight: "800",
-    lineHeight: 22.4,
-    color: "#253837",
-    textAlign: "center",
-  },
   description: {
     flexShrink: 1,
   },
   textDescription: {
-    color: "#253837",
-    ...Typography.giloryMedium_16_line21,
+    color:Colors.black,
+    ...Typography.gilroy_medium18_line24,
   },
 });
 

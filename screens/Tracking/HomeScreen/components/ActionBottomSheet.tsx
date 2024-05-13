@@ -52,7 +52,7 @@ const OrderListBottomSheet: React.FC<Props> = ({
               <Text style={styles.heading}>{HeadingText}</Text>
               <Text style={styles.desc}>{Desc}</Text>
             </View>
-            <View style={{ marginTop: 20 }}>
+            <View style={{ marginTop: 30 }}>
               <Text style={styles.ListHeading}>{ListHeading}</Text>
               <OrderedList items={listItems} NumberStyle={true}/>
             </View>
@@ -80,9 +80,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderRadius: 24,
+    backgroundColor:Colors.cream
   },
   heading: {
     ...Typography.gilorysemi_12_line14,
+    letterSpacing:1.5,
   },
   desc: {
     ...Typography.giloryExtraBold_16_line19,
