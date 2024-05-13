@@ -59,6 +59,7 @@ const CustomHeader: React.FC<Props> = ({
         <ProgressBar
           progress={getProgressImage()}
           style={styles.progressBar}
+          fillStyle={{borderRadius:24}}
           color={Colors.grey}
         />
       </View>:null}

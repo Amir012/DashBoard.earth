@@ -1,5 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
-import Fork from "../../Components/Fork";
+import Fork from "../Components/Fork";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
@@ -7,8 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import useScreenHeight from "components/UserscreenHeight";
 import { analyticsService } from "services/analytics";
-import { Progress } from "../../Components/HeaderComponent";
-import ForkNext from "../../Components/NextFork";
+import { Progress } from "../Components/HeaderComponent";
 interface Props {
   route: any;
 }
@@ -42,14 +41,6 @@ const PlantBasedOnboarding: React.FC<Props> = ({route}) => {
     : require("../../../assets/images/PlantBased1.png");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-       <ForkNext
-    onBackPress={()=>{}}
-    onNextPress={()=>{}}
-    titleText="That’s great!"
-    bodyText1={"That’s great! Eating plant-based meals is healthier for the planet and your neighborhood; it prevents pollution and lowers methane emissions in LA.\n\nEarn 2 sprouts every day that you eat all plant-based meals!"}
-    headerImageSource={require('../../../../assets/images/PlantBased2.png')}
-    headerProgress={Progress.fourthStep}
-  />
       <Fork
         PlantStyle={true}
         ImageStyle={isScreenHeightLessThan700&&true}
