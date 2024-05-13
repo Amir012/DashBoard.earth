@@ -1,18 +1,24 @@
-import { gql } from '@apollo/client';
+import { gql } from "@apollo/client";
 
 export const ADD_USER_TO_PROGRAM = gql`
-  mutation addUserToProgram($trackId: UUID!, $userId: UUID!, $joinedAt: Datetime) {
+  mutation addUserToProgram(
+    $trackId: UUID!
+    $userId: UUID!
+    $joinedAt: Datetime
+  ) {
     createUserTrack(
-      input: { userTrack: {joinedAt:$joinedAt, userId: $userId, trackId: $trackId } }
+      input: {
+        userTrack: { joinedAt: $joinedAt, userId: $userId, trackId: $trackId }
+      }
     ) {
       userTrack {
         id
-        track{
+        track {
           id
-          trackActions{
-            nodes{
+          trackActions {
+            nodes {
               dataTags
-              action{
+              action {
                 id
               }
             }
@@ -36,7 +42,7 @@ export const ADD_GROUP_MEMBERSHIP = gql`
 `;
 
 export const APPROVE_LOCALE_ACTION = gql`
-  mutation createUserActionVerification($userActionId: UUID!) {
+  mutation ApproveLocaleAction($userActionId: UUID!) {
     createUserActionVerification(
       input: {
         userActionVerification: {
@@ -54,7 +60,7 @@ export const APPROVE_LOCALE_ACTION = gql`
 `;
 
 export const REJECT_LOCALE_ACTION = gql`
-  mutation rejectLocaleLeader($userActionId: UUID!) {
+  mutation RejectLocaleAction($userActionId: UUID!) {
     createUserActionVerification(
       input: {
         userActionVerification: {
@@ -71,7 +77,7 @@ export const REJECT_LOCALE_ACTION = gql`
   }
 `;
 export const CREATE_USER_ACTION_ITEM_VERIFICATION = gql`
-  mutation createUserActionItemVerification(
+  mutation CreateUserActionItemVerification(
     $userActionItemId: UUID!
     $verified: Boolean
     $reject: Boolean
@@ -93,10 +99,10 @@ export const CREATE_USER_ACTION_ITEM_VERIFICATION = gql`
 `;
 
 export const REJECT_LOCALE_LEADER_ACTION = gql`
- mutation createUserActionItemVerification(
+  mutation RejectLocaleLeaderAction(
     $userActionItemId: UUID!
     $verified: Boolean
-  	$notes: String
+    $notes: String
     $reject: Boolean
   ) {
     createUserActionItemVerification(
@@ -115,10 +121,10 @@ export const REJECT_LOCALE_LEADER_ACTION = gql`
       }
     }
   }
-`
+`;
 
 export const CREATE_USER_ACTION_VERIFICATION = gql`
-  mutation createUserActionVerification(
+  mutation CreateUserActionVerification(
     $userActionId: UUID!
     $verified: Boolean
     $reject: Boolean
@@ -132,7 +138,7 @@ export const CREATE_USER_ACTION_VERIFICATION = gql`
         }
       }
     ) {
-      userActionVerification{
+      userActionVerification {
         id
       }
       userAction {

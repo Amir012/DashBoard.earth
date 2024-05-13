@@ -22,32 +22,9 @@ export const CALENDAR_TASK = gql`
     }
   }
 `;
-export const GET_COMPOST_ACTION_COMPLETEION_COUNT = gql`
-  query getCurrentActionWeek {
-    getCurrentActionWeek {
-      id
-      userId
-      actionId
-      trackId
-      actionWeeks
-      lastActionCompletionWeek
-      neighbourhood
-      state
-      createdAt
-      updatedAt
-      createdBy
-      updatedBy
-      ownerId
-      user {
-        displayName
-        profilePicture
-      }
-    }
-  }
-`;
 
 export const GET_COMPOST_TRACK_ID = gql`
-  query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
+  query GetCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
     tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
       totalCount
       nodes {
@@ -58,7 +35,7 @@ export const GET_COMPOST_TRACK_ID = gql`
 `;
 
 export const GET_COMPOST_TRACK_LIST = gql`
-  query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
+  query GetCompostTrackList($userId: UUID!, $datatag: [String]) {
     tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
       totalCount
       nodes {
@@ -756,7 +733,10 @@ export const GET_USER_ACTIONS = gql`
         }
       }
     }
-    userActions(condition: { trackId: $trackId, userId: $userId } orderBy: UPDATED_AT_DESC) {
+    userActions(
+      condition: { trackId: $trackId, userId: $userId }
+      orderBy: UPDATED_AT_DESC
+    ) {
       totalCount
       nodes {
         id
@@ -765,15 +745,15 @@ export const GET_USER_ACTIONS = gql`
         track {
           id
           dataTags
-          trackActions{
-            nodes{
+          trackActions {
+            nodes {
               actionId
               dataTags
             }
           }
         }
-        userActionItems{
-          nodes{
+        userActionItems {
+          nodes {
             id
           }
         }
@@ -785,7 +765,7 @@ export const GET_USER_ACTIONS = gql`
 `;
 
 export const GET_ACTIONS = gql`
-  query GetUserActions($trackId: UUID!) {
+  query GetActions($trackId: UUID!) {
     userActions(condition: { trackId: $trackId }) {
       totalCount
       nodes {
@@ -834,7 +814,7 @@ export const GET_TRACK_TYPES = gql`
 `;
 
 export const GET_TRACK_NAME = gql`
-  query getTrackInfo($trackId: UUID!) {
+  query GetTrackName($trackId: UUID!) {
     track(id: $trackId) {
       name
       dataTags
@@ -907,7 +887,7 @@ export const GET_USER_NAME = gql`
   }
 `;
 export const FilterCompare = gql`
-  query FilteredTrackbyDataTags($dataTags: [String]) {
+  query FilteredTrackByDataTags($dataTags: [String]) {
     tracks(filter: { dataTags: { overlaps: $dataTags } }) {
       totalCount
       nodes {
@@ -920,7 +900,7 @@ export const FilterCompare = gql`
 `;
 
 export const GET_TRACK_ACTIONS = gql`
-  query getTrackInfo($trackId: UUID!) {
+  query GetTrackActions($trackId: UUID!) {
     track(id: $trackId) {
       trackActions {
         nodes {
@@ -931,39 +911,9 @@ export const GET_TRACK_ACTIONS = gql`
     }
   }
 `;
-export const All_Track_Action=gql`
-query ActionDetails{
-  getActionDetails{
-    id
-    name
-    title
-    dataTags
-    isRecurring
-    trackId
-    trackOrder
-    rewardAmount
-    onBoardingCompleted
-    actionCompleted
-    callToAction
-    completedActionText
-    userActions{
-      id
-      complete
-      actionCompleteDate
-      userActionItems{
-        id
-        
-      }
-    }
-    localeString{
-      name
-      title
-      rewardAmountText
-    }
-  }
-}`;
+
 export const GET_COMPOST_TRACK = gql`
-  query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
+  query GetCompostTrack($userId: UUID!, $datatag: [String]) {
     userTracks(
       condition: { userId: $userId }
       filter: { joinedAt: { isNull: false } }

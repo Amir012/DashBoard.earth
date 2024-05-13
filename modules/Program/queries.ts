@@ -1652,7 +1652,7 @@ export const AVAILABLE_PATH = gql`
 `;
 
 export const DATA_TAGS = gql`
-  query {
+  query GetDataTags {
     dataTags(filter: { name: { like: "explore-%" } }) {
       totalCount
       nodes {
@@ -1666,7 +1666,7 @@ export const DATA_TAGS = gql`
   }
 `;
 export const GET_USER = gql`
-  query FilteredTrackbyDataTags($dataags: [String], $location: GeoJSON) {
+  query ProgramFilteredTrackByDataTags($dataags: [String], $location: GeoJSON) {
     tracks(
       filter: {
         or: [

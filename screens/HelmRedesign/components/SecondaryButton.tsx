@@ -2,8 +2,8 @@ import { FC } from "react";
 import { TouchableOpacity, Text, StyleSheet } from "react-native";
 
 interface Props {
-  titleText: string;
-  onPress: () => void;
+  titleText?: string;
+  onPress?: () => void;
   disable?: any;
 }
 

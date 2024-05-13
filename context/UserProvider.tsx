@@ -20,7 +20,7 @@ import { CURRENT_USER_NEIGHBORHOOD } from "modules/Program/queries";
 import { Neighborhood } from "types/userTypes";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LocationTypeData } from "services/state";
-import { GET_TOTAL_ACTION_WEEKS } from "modules/Objects";
+import { GET_TOTAL_ACTION_WEEKS } from "modules2/Objects";
 import { TooltipStep } from "types/tooltip";
 
 interface UserSettingsValue {
@@ -78,7 +78,7 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     }
   );
 
-  const [getTotalActionWeeks, { data: actionWeekData, error }] = useLazyQuery(
+  const [getTotalActionWeeks, { data: actionWeekData }] = useLazyQuery(
     GET_TOTAL_ACTION_WEEKS,
     {
       context: { clientName: "customBE" },

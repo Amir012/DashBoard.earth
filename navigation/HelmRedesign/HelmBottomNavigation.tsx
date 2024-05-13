@@ -1,18 +1,22 @@
 import { useEffect, useState } from "react";
 
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import {
+  BottomTabScreenProps,
+  createBottomTabNavigator,
+} from "@react-navigation/bottom-tabs";
 import {
   DarkTheme,
   DefaultTheme,
   NavigationContainer,
 } from "@react-navigation/native";
 import * as Linking from "expo-linking";
-import { ColorSchemeName, View } from "react-native";
+import { ColorSchemeName, StyleSheet, View } from "react-native";
 
 import { DiscoverScreenTab } from "screens/HelmRedesign/DiscoverScreenTab";
-import { HomeScreenTab } from "screens/HelmRedesign/HomeScreenTab";
+import { HomeScreen } from "screens/HelmRedesign/Home/HomeScreen";
 import { PartnersScreenTab } from "screens/HelmRedesign/PartnersScreenTab";
 import { ProfileScreenTab } from "screens/HelmRedesign/ProfileScreenTab";
+import { ScreenWrapper } from "screens/HelmRedesign/ScreenWrapper";
 import TrackPlus from "../../assets/svg/TrackPlus.svg";
 import LinkingConfiguration from "../LinkingConfiguration";
 import { DiscoverVector } from "./images/DiscoverVector";
@@ -23,19 +27,22 @@ import { RootTabParamList } from "./types";
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
-function HomeScreen() {
+function HomeTab() {
   return (
-    <View>
-      <HomeScreenTab />
-    </View>
+    <ScreenWrapper>
+      <HomeScreen />
+    </ScreenWrapper>
   );
 }
 
-function PartnersScreen() {
+function PartnersScreen({
+  navigation,
+  route,
+}: BottomTabScreenProps<RootTabParamList, "Partners">) {
   return (
-    <View>
-      <PartnersScreenTab />
-    </View>
+    <ScreenWrapper style={styles.webViewWrapper}>
+      <PartnersScreenTab navigation={navigation} route={route} />
+    </ScreenWrapper>
   );
 }
 
@@ -73,14 +80,21 @@ function BottomNavigation({
       initialRouteName="Home"
       screenOptions={{
         tabBarActiveTintColor: "#000",
+        headerRightContainerStyle: {
+          paddingRight: 20,
+        },
+        headerLeftContainerStyle: {
+          paddingLeft: 20,
+        },
       }}
     >
       <Tab.Screen
         name="Home"
-        component={HomeScreen}
+        component={HomeTab}
         options={{
           tabBarLabel: homeLabel,
           title: "",
+          header: () => null,
           tabBarIcon: ({ focused }) => <HomeVector focused={focused} />,
         }}
       />
@@ -100,6 +114,7 @@ function BottomNavigation({
           tabBarLabel: "",
           tabBarAccessibilityLabel: trackLabel,
           tabBarIcon: () => <TrackPlus />,
+          tabBarItemStyle: { height: 70 },
         }}
       />
       <Tab.Screen
@@ -155,3 +170,10 @@ export default function HelmBottomNavigation({
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  webViewWrapper: {
+    paddingTop: 0,
+    paddingBottom: 0,
+  },
+});

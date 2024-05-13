@@ -25,10 +25,10 @@ import {
   ACTION_QUESTIONS,
   CREATE_USER_ACTIONS,
   INCOMPLETE_USER_ACTIONS,
-  COMPLETE_USER_ACTION,
   TREES_COMPLETE_ACTION,
   DELETE_SAVE_ACTION,
 } from "modules/Actions";
+import { COMPLETE_USER_ACTION } from "modules2/Actions";
 import Colors from "constants/Colors";
 import Screen from "components/Screen";
 import {

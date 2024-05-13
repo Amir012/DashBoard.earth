@@ -12,15 +12,13 @@ import ImageUpload from "../EWaste/components/ImageUpload";
 import { Platform, View } from "react-native";
 import ImagePicker from "react-native-image-crop-picker";
 import Colors from "constants/Colors";
-import {
-  COMPLETE_ACTION_WITH_DATE,
-  COMPLETE_USER_ACTION,
-  INCREMENT_STREAK,
-} from "modules/Actions";
+import { COMPLETE_ACTION_WITH_DATE } from "modules/Actions";
+import { INCREMENT_STREAK } from "modules2/Actions";
+import { COMPLETE_USER_ACTION } from "modules2/Actions";
 import { useMutation } from "@apollo/client";
 import moment from "moment";
 import { analyticsService } from "services/analytics";
-import { GET_USER_ACTION_COUNT } from "modules/Objects";
+import { GET_USER_ACTION_COUNT } from "modules2/Objects";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import * as mime from "react-native-mime-types";
 // @ts-expect-error Could not find a declaration file for module 'apollo-upload-client'. Current @type is empty
@@ -140,10 +138,7 @@ const OhmImageUploadScreen = ({ route }: Props) => {
       console.error("Error recording camera usage", error);
     }
     setImageLoading(true);
-    let locationData = {
-      type: "Point",
-      coordinates: [null, null],
-    };
+
     const options = [
       `${LanguageTranslation("LIBRARY", languagevalue[0])}`,
       `${LanguageTranslation("CAMERA", languagevalue[0])}`,

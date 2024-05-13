@@ -21,10 +21,12 @@ export function AvatarLevel({
   name,
   streak,
   stars,
+  progress,
 }: {
   name: string;
   streak: number;
   stars: number;
+  progress: number;
 }) {
   const [truth] = React.useState(() => {
     const pick = Math.floor(Math.random() * truths.length);
@@ -32,7 +34,7 @@ export function AvatarLevel({
   });
 
   return (
-    <Card style={styles.card}>
+    <Card style={styles.card} elevation={1} mode="elevated">
       <Card.Title
         title={name}
         titleStyle={styles.title}
@@ -55,7 +57,7 @@ export function AvatarLevel({
       />
       <Card.Content>
         <ProgressBar
-          progress={0.5}
+          progress={progress}
           style={styles.progressBar}
           color={Colors.impactGreen}
         />

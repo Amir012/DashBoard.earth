@@ -14,7 +14,6 @@ import {
   Keyboard,
   TextInput,
   findNodeHandle,
-  StyleSheet,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -33,14 +32,13 @@ import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
-  All_Track_Action,
   COMPLETE_COMPOST_USER_ACTION,
   CREATE_COMPOST_USER_ACTION,
-  GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
-} from "modules/Actions";
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
+  All_Track_Action,
+} from "modules2/Actions";
 import moment from "moment";
-import { ActivityIndicator } from "react-native-paper";
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
 import ImpactTab from "./Tabs/ImpactTab";
 import NeighborhoodTab from "./Tabs/NeighborhoodTab";
