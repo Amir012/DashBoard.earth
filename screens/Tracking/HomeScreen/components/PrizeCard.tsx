@@ -58,9 +58,10 @@ const styles = StyleSheet.create({
   heading: {
     color: Colors.black,
     opacity: 0.4,
-    paddingBottom: 12,
+    paddingBottom: 11,
     ...Typography.gilorymedium_12_line14,
     textTransform: "uppercase",
+    letterSpacing:1.5,
   },
   desc: {
     color: Colors.black,
@@ -102,6 +103,6 @@ const styles = StyleSheet.create({
     paddingTop: 4,
     paddingRight: 4,
     color: Colors.black,
-    ...Typography.giloryExtraBold_15_line1245,
+    ...Typography.giloryHavey_15_line1245,
   },
 });

@@ -20,11 +20,7 @@ import { RenderTabs } from "../../../screens/Tracking/HomeScreen/components/Rend
 import TrackActionButton from "../../../screens/Tracking/components/TrackActionButton";
 import PrizeBadge from "../../../screens/Tracking/HomeScreen/components/PrizeBadge";
 import SocialActionsBadge from "../../../screens/Tracking/HomeScreen/components/SocialActionsBadge";
-import Colors  from "../../../constants/Colors";
-import OrderListBottomSheet from "../../../screens/Tracking/HomeScreen/components/ActionBottomSheet"
-import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import TrackImageComponent from "../../../screens/Tracking/HomeScreen/components/TrackImageComponent";
-import PrizeCard from '../../../screens/Tracking/HomeScreen/components/PrizeCard'
 export default {
   title: "Tracking/Components",
 };
@@ -354,66 +350,4 @@ export const PrizeBadgeStory = {
     </View>
   ),
 };
-export const PrizeCardstory = {
-  name: "Prize Card",
-  render: () => (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        paddingHorizontal: 15,
-        backgroundColor:Colors.cream
-      }}
-    >
-      <PrizeCard
-        title={"This Week's PRIZE"}
-        desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy\nbeing outside, keep talking to see w.."}
-        TicketText={"My Tickets"}
-        count={"13"}
-      />
-    </View>
-  ),
-};
-export const BottomSheet = {
-  name: "Bottom Sheet",
-  render: (bottomSheetRef: any) => {
-    const [bottomSheetIndex, setBottomSheetIndex] = useState(-1);
-    const snapPoints = useMemo(() => {
-      return ["35%", "50%", "70%"];
-    }, []);
-    const handleOpenBottomSheet = () => {
-      bottomSheetRef.current?.expand();
-      setBottomSheetIndex(2);
-    };
-    const renderBackdrop = useCallback(
-      (props) => (
-        <BottomSheetBackdrop
-          {...props}
-          disappearsOnIndex={1}
-          appearsOnIndex={2}
-        />
-      ),
-      []
-    );
-    return (
-      <View style={{flex: 1}}>
-        <TrackButtonInitial
-        titleText="Separate Food Scraps"
-        sproutsCount={1}
-        onPress={handleOpenBottomSheet}
-        loading={false}
-      />
-        <OrderListBottomSheet
-          index={bottomSheetIndex}
-          bottomSheetRef={bottomSheetRef}
-          snapPoints={snapPoints}
-          renderBackdrop={renderBackdrop}
-          HeadingText={"This Week’s Prize"}
-          Desc={"Win a $100 Farmer’s Market�Gift Certificate eat green and enjoy being out side"}
-          ListHeading={"How It Works"}
-        />
-      </View>
-    );
-  },
-};
+

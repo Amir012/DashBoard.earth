@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
 import PrimaryButton from "../../../screens/HelmRedesign/components/PrimaryButton";
 import PrimaryIconButton from "../../../screens/HelmRedesign/components/PrimaryIconButton";
@@ -9,7 +9,11 @@ import SmallSecondaryButton from "../../../screens/HelmRedesign/components/Small
 import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/SmallSecondaryIconButton";
 import SubmitArrow from "../../../assets/svg/SubmitArrow.svg";
 import CheckCircle2 from "../../../assets/svg/CheckCircle2.svg";
-
+import Colors  from "../../../constants/Colors";
+import OrderListBottomSheet from "../../../screens/Tracking/HomeScreen/components/ActionBottomSheet";
+import TrackButtonInitial from "../../../screens/Tracking/HomeScreen/components/TrackButtonInitial";
+import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
+import PrizeCard from '../../../screens/Tracking/HomeScreen/components/PrizeCard'
 export default {
   title: "HelmRedesign/Components",
 };
@@ -200,6 +204,70 @@ export const SmallSecondaryIconButtonStory = {
           titleText={"Button"}
           disable={modalVisible}
           icon={<CheckCircle2 />}
+        />
+      </View>
+    );
+  },
+};
+export const PrizeCardstory = {
+  name: "Prize Card",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+        backgroundColor:Colors.cream
+      }}
+    >
+      <PrizeCard
+        title={"This Week's PRIZE"}
+        desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy\nbeing outside, keep talking to see w.."}
+        TicketText={"My Tickets"}
+        count={"13"}
+      />
+    </View>
+  ),
+};
+export const BottomSheet = {
+  name: "Bottom Sheet",
+  render: (bottomSheetRef: any) => {
+    const [bottomSheetIndex, setBottomSheetIndex] = useState(-1);
+    const snapPoints = useMemo(() => {
+      return ["35%", "50%", "70%"];
+    }, []);
+    const handleOpenBottomSheet = () => {
+      bottomSheetRef.current?.expand();
+      setBottomSheetIndex(2);
+    };
+    const renderBackdrop = useCallback(
+      (props) => (
+        <BottomSheetBackdrop
+          {...props}
+          disappearsOnIndex={1}
+          appearsOnIndex={2}
+        />
+      ),
+      []
+    );
+    return (
+      <View style={{flex: 1}}>
+        <View style={{paddingHorizontal:16}}>
+        <PrimaryButton
+        titleText="Separate Food Scraps"
+        onPress={handleOpenBottomSheet}
+        loading={false}
+      />
+        </View>
+        <OrderListBottomSheet
+          index={bottomSheetIndex}
+          bottomSheetRef={bottomSheetRef}
+          snapPoints={snapPoints}
+          renderBackdrop={renderBackdrop}
+          HeadingText={"This Week’s Prize"}
+          Desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy being out side"}
+          ListHeading={"How It Works"}
         />
       </View>
     );
