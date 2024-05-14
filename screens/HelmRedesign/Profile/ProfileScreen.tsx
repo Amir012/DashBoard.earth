@@ -1,53 +1,133 @@
 import React from "react";
 
-import {
-  View,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  Image,
-  ScrollView,
-} from "react-native";
-import { useQuery } from "@apollo/client";
-import { useRecoilValue } from "recoil";
-import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import { useApolloClient, useQuery } from "@apollo/client";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button } from "react-native-paper";
+// @ts-ignore Cannot find module 'customerio-reactnative' or its corresponding type declarations.
+import { CustomerIO } from "customerio-reactnative";
+import * as Localization from "expo-localization";
+import { useRecoilValue, useResetRecoilState } from "recoil";
+import { StackScreenProps } from "@react-navigation/stack";
 
 import Colors from "constants/Colors";
-import { CURRENT_USER_DATA } from "modules/Auth";
-import {
-  LanguageData,
-  LoggedInUserEmail,
-  LoggedInUserId,
-  UserInfo,
-} from "services/state";
-import { RootTabParamList } from "navigation/HelmRedesign/types";
-
-import { LanguagePreferences } from "./components/LanguagePreferences";
-import { ProfileImage } from "./components/ProfileImage";
-import { NotificationPreferences } from "./components/NotificationPreferences";
-import { ResetPassword } from "./components/ResetPassword";
+import { useNotifications } from "context/NotificationsProvider";
+import { useUserSettings } from "context/UserProvider";
+import { useSegment } from "hooks/useSegment";
+import { CURRENT_USER_DATA, IS_LOGGED_IN } from "modules/Auth";
+import { ProfileNavigatorParamList } from "navigation/HelmRedesign/types";
+import { analytics } from "services/analytics";
+import { BranchParamsList, LoggedInUserId } from "services/state";
+import { storageService } from "services/storage";
 import PrimaryButton from "../components/PrimaryButton";
+import { LanguagePreferences } from "./components/LanguagePreferences";
+import { NotificationPreferences } from "./components/NotificationPreferences";
+import { ProfileImage } from "./components/ProfileImage";
+import { ResetPassword } from "./components/ResetPassword";
 
-type Props = BottomTabScreenProps<RootTabParamList, "Profile">;
+type Props = StackScreenProps<ProfileNavigatorParamList, "Profile">;
 
 export function ProfileScreen({ navigation }: Props) {
+  const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { deviceToken } = useNotifications();
+  const { reset } = useUserSettings();
+  const client = useApolloClient();
+  const resetList: any = useResetRecoilState(LoggedInUserId);
+  const BranchParams = useResetRecoilState(BranchParamsList);
+  const [language, setLanguage] = React.useState<string | null>();
+
   const { data: userImpactData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
 
-  const handleDeleteAccount = React.useCallback(() => {
-    navigation.navigate("AccountDeletionScreen");
+  React.useEffect(() => {
+    setUpLanguage();
   }, []);
 
-  const handleLogout = React.useCallback(() => {}, []);
+  const setUpLanguage = async () => {
+    const localStoreLanguage = await storageService.getLanguage();
+
+    if (localStoreLanguage) {
+      setLanguage(localStoreLanguage as any);
+    } else {
+      const locales = await Localization.getLocales();
+      const locale = locales[0].languageCode;
+
+      storageService.setLanguage(locale);
+
+      if (locale === "es") {
+        setLanguage("es-mx");
+      } else {
+        setLanguage("en-us");
+      }
+    }
+  };
+
+  const handleLogout = async () => {
+    analytics.track("logout", { "logged in": false });
+
+    if (loggedInUserId) {
+      Segment?.cio?.track(loggedInUserId, {
+        name: "logout",
+        data: { "logged in": false },
+      });
+    }
+    CustomerIO?.clearIdentify();
+
+    try {
+      if (!__DEV__) {
+        if (deviceToken && deviceToken !== "" && loggedInUserId) {
+          Segment?.cio?.deleteDevice(loggedInUserId, deviceToken);
+        }
+      }
+    } catch (error) {}
+
+    AsyncStorage.removeItem("pagination");
+    AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem("currentDateForTransit");
+    AsyncStorage.removeItem("currentDateForCompost");
+    AsyncStorage.removeItem("currentDate");
+    reset();
+    storageService.removeUserId();
+    storageService.removeUserNeighborhood();
+    storageService.removeAccessToken().then(() => {
+      client.writeQuery({
+        query: IS_LOGGED_IN,
+        data: {
+          isLoggedIn: false,
+        },
+      });
+      client.resetStore();
+      resetList();
+      BranchParams();
+
+      analytics.reset();
+
+      const rootNavigation = navigation.getParent();
+
+      rootNavigation?.reset({
+        index: 0,
+        routes: [{ name: "LoadingScreen" }],
+      });
+    });
+  };
 
   const handleReset = React.useCallback(() => {
-    navigation.reset({
+    const rootNavigation = navigation.getParent();
+
+    rootNavigation?.reset({
       index: 0,
-      routes: [{ name: "Loading" }],
+      routes: [{ name: "LoadingScreen" }],
     });
+  }, []);
+
+  const handleResetPasswordNavigation = () => {
+    navigation.navigate("ResetPasswordScreen");
+  };
+
+  const handleDeleteAccount = React.useCallback(() => {
+    navigation.navigate("AccountDeletionScreen");
   }, []);
 
   return (
@@ -59,12 +139,14 @@ export function ProfileScreen({ navigation }: Props) {
         displayName={userImpactData?.getCurrentUser?.displayName}
         imageUrl={userImpactData?.getCurrentUser?.profilePicture?.url}
       />
-      <LanguagePreferences onSave={handleReset} />
+      <LanguagePreferences onSave={handleReset} language={language} />
       <NotificationPreferences />
-      <ResetPassword />
+      <ResetPassword onPress={handleResetPasswordNavigation} />
       <View style={styles.controls}>
         <PrimaryButton titleText="Logout" onPress={handleLogout} />
-        <Button onPress={handleDeleteAccount}>Delete Account</Button>
+        <Button onPress={handleDeleteAccount} labelStyle={styles.logoutButton}>
+          Delete Account
+        </Button>
       </View>
     </ScrollView>
   );
@@ -72,7 +154,7 @@ export function ProfileScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 50,
+    width: "100%",
   },
   header: {
     fontSize: 28,
@@ -82,8 +164,15 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     textAlign: "center",
     color: Colors.newGreenColor,
+    marginTop: 40,
   },
   controls: {
     marginTop: 20,
+  },
+  logoutButton: {
+    color: "#000",
+    fontFamily: "Gilroy-extrabold",
+    fontWeight: "800",
+    textDecorationLine: "underline",
   },
 });

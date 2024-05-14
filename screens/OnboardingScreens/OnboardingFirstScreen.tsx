@@ -32,17 +32,18 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
     navigation.navigate("Onboarding2");
   };
   useEffect(() => {
-    if (secondExperiment?.length > 0) {
+    if (secondExperiment?.length && secondExperiment.length > 0) {
       handleVarient();
     }
   }, [secondExperiment]);
 
   const handleVarient = async () => {
     const userId = await storageService.getUserId();
+
     analyticsService.track({
       event: "firebase_varient",
       eventProperties: { varient: secondExperiment },
-      userId,
+      userId: userId ?? "unknown",
     });
   };
 

@@ -1,16 +1,20 @@
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View, Text, Linking } from "react-native";
 import { Button } from "react-native-paper";
 
 import Colors from "constants/Colors";
 
 export function NotificationPreferences() {
+  const handleGoToSetting = () => {
+    Linking.openSettings();
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Notification Preferences</Text>
-      <View style={styles.languageContainer}>
-        <View style={styles.language}>
-          <Button>Update</Button>
-        </View>
+      <View style={styles.buttonContainer}>
+        <Button onPress={handleGoToSetting} labelStyle={styles.buttonLabel}>
+          Update
+        </Button>
       </View>
     </View>
   );
@@ -29,5 +33,19 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     fontFamily: "Gilroy-extrabold",
     lineHeight: 22,
+  },
+  buttonContainer: {
+    backgroundColor: Colors.newGreenColor,
+    width: 200,
+    marginTop: 10,
+    borderRadius: 15,
+    display: "flex",
+  },
+  buttonLabel: {
+    color: "#FFF",
+    fontFamily: "Gilroy-extrabold",
+    textTransform: "uppercase",
+    paddingLeft: 5,
+    fontWeight: "800",
   },
 });

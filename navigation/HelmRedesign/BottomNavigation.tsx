@@ -1,31 +1,22 @@
-import { useEffect, useState } from "react";
-
 import {
   BottomTabScreenProps,
   createBottomTabNavigator,
 } from "@react-navigation/bottom-tabs";
-import {
-  DarkTheme,
-  DefaultTheme,
-  NavigationContainer,
-} from "@react-navigation/native";
-import * as Linking from "expo-linking";
-import { ColorSchemeName, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
 import { DiscoverScreen } from "screens/HelmRedesign/Discover/DiscoverScreen";
 import { HomeScreen } from "screens/HelmRedesign/Home/HomeScreen";
 import { PartnersScreen } from "screens/HelmRedesign/Partners/PartnersScreen";
-import { ProfileScreen } from "screens/HelmRedesign/Profile/ProfileScreen";
 import { ScreenWrapper } from "screens/HelmRedesign/ScreenWrapper";
 import { PlusVector } from "screens/HelmRedesign/images/PlusVector";
-import LinkingConfiguration from "../LinkingConfiguration";
+import { ProfileNavigator } from "./ProfileNavigator";
 import { DiscoverVector } from "./images/DiscoverVector";
 import { HomeVector } from "./images/HomeVector";
 import { PartnersVector } from "./images/PartnersVector";
 import { ProfileVector } from "./images/ProfileVector";
-import { RootTabParamList } from "./types";
+import { BottomTabParamList } from "./types";
 
-const Tab = createBottomTabNavigator<RootTabParamList>();
+const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 function HomeTab() {
   return (
@@ -38,7 +29,7 @@ function HomeTab() {
 function PartnersTab({
   navigation,
   route,
-}: BottomTabScreenProps<RootTabParamList, "Partners">) {
+}: BottomTabScreenProps<BottomTabParamList, "PartnersTab">) {
   return (
     <ScreenWrapper style={styles.webView}>
       <PartnersScreen navigation={navigation} route={route} />
@@ -49,7 +40,7 @@ function PartnersTab({
 function DiscoverTab({
   navigation,
   route,
-}: BottomTabScreenProps<RootTabParamList, "Discover">) {
+}: BottomTabScreenProps<BottomTabParamList, "DiscoverTab">) {
   return (
     <ScreenWrapper style={styles.webView}>
       <DiscoverScreen navigation={navigation} route={route} />
@@ -57,18 +48,7 @@ function DiscoverTab({
   );
 }
 
-function ProfileTab({
-  navigation,
-  route,
-}: BottomTabScreenProps<RootTabParamList, "Profile">) {
-  return (
-    <ScreenWrapper style={styles.whiteBackground}>
-      <ProfileScreen navigation={navigation} route={route} />
-    </ScreenWrapper>
-  );
-}
-
-function BottomNavigation({
+export function BottomNavigationScreen({
   homeLabel = "Home",
   partnersLabel = "Partners",
   trackLabel = "Track",
@@ -83,7 +63,7 @@ function BottomNavigation({
 }) {
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="HomeTab"
       screenOptions={{
         tabBarActiveTintColor: "#000",
         tabBarLabelStyle: {
@@ -98,7 +78,7 @@ function BottomNavigation({
       }}
     >
       <Tab.Screen
-        name="Home"
+        name="HomeTab"
         component={HomeTab}
         options={{
           tabBarLabel: homeLabel,
@@ -108,7 +88,7 @@ function BottomNavigation({
         }}
       />
       <Tab.Screen
-        name="Partners"
+        name="PartnersTab"
         component={PartnersTab}
         options={{
           tabBarLabel: partnersLabel,
@@ -117,7 +97,7 @@ function BottomNavigation({
         }}
       />
       <Tab.Screen
-        name="Track"
+        name="TrackTab"
         component={HomeScreen}
         options={{
           tabBarLabel: "",
@@ -127,7 +107,7 @@ function BottomNavigation({
         }}
       />
       <Tab.Screen
-        name="Discover"
+        name="DiscoverTab"
         component={DiscoverTab}
         options={{
           tabBarLabel: discoverLabel,
@@ -136,8 +116,8 @@ function BottomNavigation({
         }}
       />
       <Tab.Screen
-        name="Profile"
-        component={ProfileTab}
+        name="ProfileTab"
+        component={ProfileNavigator}
         options={{
           tabBarLabel: profileLabel,
           title: "",
@@ -146,38 +126,6 @@ function BottomNavigation({
         }}
       />
     </Tab.Navigator>
-  );
-}
-
-export default function HelmBottomNavigation({
-  colorScheme,
-}: {
-  colorScheme: ColorSchemeName;
-}) {
-  const [data, setData] = useState<Linking.ParsedURL | null>(null);
-
-  useEffect(() => {
-    const getInitialUrl = async () => {
-      const initialUrl = await Linking.getInitialURL();
-      if (initialUrl) {
-        const deepLinkData = Linking.parse(initialUrl);
-
-        setData(deepLinkData);
-      }
-    };
-
-    if (!data) {
-      getInitialUrl();
-    }
-  }, []);
-
-  return (
-    <NavigationContainer
-      linking={LinkingConfiguration}
-      theme={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-    >
-      <BottomNavigation />
-    </NavigationContainer>
   );
 }
 

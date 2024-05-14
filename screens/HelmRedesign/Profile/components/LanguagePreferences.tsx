@@ -9,8 +9,17 @@ import Colors from "constants/Colors";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { LoggedInUserEmail, LoggedInUserId } from "services/state";
+import EnglishFlag from "assets/svg/english.svg";
+import SpanishFlag from "assets/svg/spenish.svg";
+import { GreenCircle } from "../images/GreenCircle";
 
-export function LanguagePreferences({ onSave }: { onSave: () => void }) {
+export function LanguagePreferences({
+  onSave,
+  language,
+}: {
+  onSave: () => void;
+  language?: string | null;
+}) {
   const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
@@ -73,12 +82,28 @@ export function LanguagePreferences({ onSave }: { onSave: () => void }) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Language Preferences</Text>
-      <View style={styles.languageContainer}>
-        <View style={styles.language}>
-          <Button onPress={handleEnglish}>English</Button>
+      <View>
+        <View style={styles.buttonContainer}>
+          <Button
+            onPress={handleEnglish}
+            labelStyle={styles.buttonLabel}
+            contentStyle={styles.button}
+            icon={() => <EnglishFlag />}
+          >
+            English
+          </Button>
+          {language === "en-us" && <GreenCircle />}
         </View>
-        <View style={styles.language}>
-          <Button onPress={handleSpanish}>Spanish</Button>
+        <View style={styles.buttonContainer}>
+          <Button
+            onPress={handleSpanish}
+            labelStyle={styles.buttonLabel}
+            contentStyle={styles.button}
+            icon={() => <SpanishFlag />}
+          >
+            Español
+          </Button>
+          {language === "es-mx" && <GreenCircle />}
         </View>
       </View>
     </View>
@@ -98,5 +123,26 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     fontFamily: "Gilroy-extrabold",
     lineHeight: 22,
+  },
+  buttonContainer: {
+    backgroundColor: Colors.newGreenColor,
+    width: 200,
+    marginTop: 10,
+    borderRadius: 15,
+    display: "flex",
+    justifyContent: "space-between",
+    flexDirection: "row",
+    alignItems: "center",
+    paddingRight: 10,
+  },
+  button: {
+    display: "flex",
+    justifyContent: "flex-start",
+  },
+  buttonLabel: {
+    color: "#FFF",
+    fontFamily: "Gilroy-extrabold",
+    textTransform: "uppercase",
+    paddingLeft: 5,
   },
 });

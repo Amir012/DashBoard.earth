@@ -4,10 +4,10 @@ import { useQuery } from "@apollo/client";
 import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 
 import { CURRENT_USER_DATA } from "modules/Auth";
-import { RootTabParamList } from "navigation/HelmRedesign/types";
+import { BottomTabParamList } from "navigation/HelmRedesign/types";
 import { WebView } from "../components/WebView";
 
-type Props = BottomTabScreenProps<RootTabParamList, "Discover">;
+type Props = BottomTabScreenProps<BottomTabParamList, "DiscoverTab">;
 
 const URL = "https://www.dashboard.earth/discover";
 

@@ -72,7 +72,7 @@ class StorageService {
   }
 
   async setUserNeighborhood(neighborhood: Neighborhood) {
-    await AsyncStorage.setItem(USER_NEIGHBORHOOD,  JSON.stringify(neighborhood));
+    await AsyncStorage.setItem(USER_NEIGHBORHOOD, JSON.stringify(neighborhood));
   }
 
   async getUserNeighborhood(): Promise<Neighborhood> {
@@ -86,11 +86,12 @@ class StorageService {
 
   async getNotificationPermission() {
     return await AsyncStorage.getItem(NOTIFICATION_PERMISSION);
-  } 
+  }
 
   async setNotificationPermission(permission: string) {
     await AsyncStorage.setItem(NOTIFICATION_PERMISSION, permission);
   }
+
   async setFirebaseVersion(version: string) {
     await AsyncStorage.setItem(FIREBASE_VERSION, version);
   }
@@ -98,6 +99,27 @@ class StorageService {
   async getFirebaseVersion() {
     return await AsyncStorage.getItem(FIREBASE_VERSION);
   }
+
+  async getToken() {
+    return AsyncStorage.getItem(ACCESS_TOKEN);
+  }
+
+  getLanguage() {
+    return AsyncStorage.getItem("Language");
+  }
+
+  async setLanguage(locale: string | null) {
+    if (locale === "es") {
+      await AsyncStorage.setItem("Language", "es-mx");
+    } else {
+      await AsyncStorage.setItem("Language", "en-us");
+    }
+  }
+
+  async getSignUp() {
+    return (await AsyncStorage.getItem("SignUp")) === "true";
+  }
+
   async clear() {
     await AsyncStorage.clear();
   }

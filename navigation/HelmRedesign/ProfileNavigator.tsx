@@ -1,0 +1,59 @@
+import React from "react";
+
+import {
+  StackScreenProps,
+  createStackNavigator,
+} from "@react-navigation/stack";
+import { StyleSheet } from "react-native";
+
+import { ProfileNavigatorParamList } from "./types";
+import { ScreenWrapper } from "screens/HelmRedesign/ScreenWrapper";
+import { ProfileScreen } from "screens/HelmRedesign/Profile/ProfileScreen";
+import ResetPasswordScreen from "screens/userSettingScreen/ResetPasswordScreen";
+import AccountDeletionScreen from "screens/Profile/AccountDeletion/AccountDeleteScreen";
+
+const Stack = createStackNavigator<ProfileNavigatorParamList>();
+
+function ProfileHomeScreen({
+  navigation,
+  route,
+}: StackScreenProps<ProfileNavigatorParamList, "Profile">) {
+  return (
+    <ScreenWrapper style={styles.whiteBackground}>
+      <ProfileScreen navigation={navigation} route={route} />
+    </ScreenWrapper>
+  );
+}
+
+export function ProfileNavigator() {
+  return (
+    <Stack.Navigator
+      initialRouteName="Profile"
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="Profile" component={ProfileHomeScreen} />
+      <Stack.Screen
+        name="ResetPasswordScreen"
+        component={ResetPasswordScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="AccountDeletionScreen"
+        component={AccountDeletionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+    </Stack.Navigator>
+  );
+}
+
+const styles = StyleSheet.create({
+  whiteBackground: {
+    backgroundColor: "#FFF",
+  },
+});

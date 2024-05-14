@@ -88,7 +88,7 @@ export type RootStackParamList = {
   PartnerWebView: undefined;
   ExploreWebView: undefined;
   WebViewEWaste: undefined;
-  OnboardingScreenFirst: undefined;
+  // OnboardingScreenFirst: undefined;
   OnboardingScreenSecond: undefined;
   OnboardingLetsGo: undefined;
   PledgeScreen: undefined;
