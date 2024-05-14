@@ -1,3 +1,5 @@
+import { GetCurrentUserQuery } from "graphql/__generated__/apiClient1/graphql";
+
 export type RootStackParamList = {
   AppUpdateScreen: undefined;
   LoadingScreen: undefined;
@@ -28,4 +30,9 @@ export type ProfileNavigatorParamList = {
   Profile: undefined;
   ResetPasswordScreen: undefined;
   AccountDeletionScreen: undefined;
+  DeleteQueryScreen: undefined;
+  userAvatarScreen: {
+    userImpactData?: GetCurrentUserQuery;
+    loggedInUserId?: string;
+  };
 };

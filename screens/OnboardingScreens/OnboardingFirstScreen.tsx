@@ -65,7 +65,9 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
     renderedComponent = (
       <OnboardingFirstDefault
         onboardingTitle=""
-        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
+        buttonCTA={
+          LanguageTranslation("SPLASH_SCREEN_CTA_DD", language) ?? "Get Started"
+        }
         onCTAPress={handleNavigation}
         onNonResidentPress={handleNonResident}
         nonResidentText={LanguageTranslation(
@@ -169,17 +171,20 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
     renderedComponent = (
       <OnboardingFirstVarient_B
         onboardingTitle=""
-        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
+        buttonCTA={
+          LanguageTranslation("SPLASH_SCREEN_CTA_BB", language) ?? "Get Started"
+        }
         onCTAPress={handleNavigation}
         onNonResidentPress={handleNonResident}
-        nonResidentText={LanguageTranslation(
-          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
-          language
-        )}
-        signInButtonText={LanguageTranslation(
-          "SPLASH_SCREEN_LOG_IN_AA",
-          language
-        )}
+        nonResidentText={
+          LanguageTranslation(
+            "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+            language
+          ) ?? "Not an LA resident?"
+        }
+        signInButtonText={
+          LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language) ?? "Log in"
+        }
         alreadyHaveAnAccountText={LanguageTranslation(
           "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
           language

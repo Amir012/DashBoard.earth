@@ -93,7 +93,7 @@ export const CURRENT_USER_DISPLAY_NAME = gql`
 `;
 
 export const CURRENT_USER_DATA = gql`
-  query getGetCurrentUserQuery {
+  query GetCurrentUser {
     getCurrentUser {
       id
       displayName

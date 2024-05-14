@@ -4,11 +4,11 @@ import { useApolloClient, useQuery } from "@apollo/client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button } from "react-native-paper";
+import { StackScreenProps } from "@react-navigation/stack";
 // @ts-ignore Cannot find module 'customerio-reactnative' or its corresponding type declarations.
 import { CustomerIO } from "customerio-reactnative";
 import * as Localization from "expo-localization";
 import { useRecoilValue, useResetRecoilState } from "recoil";
-import { StackScreenProps } from "@react-navigation/stack";
 
 import Colors from "constants/Colors";
 import { useNotifications } from "context/NotificationsProvider";
@@ -19,11 +19,13 @@ import { ProfileNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analytics } from "services/analytics";
 import { BranchParamsList, LoggedInUserId } from "services/state";
 import { storageService } from "services/storage";
+import { LanguageTranslation } from "utils/LanguageData";
 import PrimaryButton from "../components/PrimaryButton";
 import { LanguagePreferences } from "./components/LanguagePreferences";
 import { NotificationPreferences } from "./components/NotificationPreferences";
 import { ProfileImage } from "./components/ProfileImage";
 import { ResetPassword } from "./components/ResetPassword";
+import { GetCurrentUserQuery } from "graphql/__generated__/apiClient1/graphql";
 
 type Props = StackScreenProps<ProfileNavigatorParamList, "Profile">;
 
@@ -37,9 +39,12 @@ export function ProfileScreen({ navigation }: Props) {
   const BranchParams = useResetRecoilState(BranchParamsList);
   const [language, setLanguage] = React.useState<string | null>();
 
-  const { data: userImpactData } = useQuery(CURRENT_USER_DATA, {
-    fetchPolicy: "network-only",
-  });
+  const { data: userImpactData } = useQuery<GetCurrentUserQuery>(
+    CURRENT_USER_DATA,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   React.useEffect(() => {
     setUpLanguage();
@@ -67,12 +72,13 @@ export function ProfileScreen({ navigation }: Props) {
   const handleLogout = async () => {
     analytics.track("logout", { "logged in": false });
 
-    if (loggedInUserId) {
+    if (loggedInUserId != null) {
       Segment?.cio?.track(loggedInUserId, {
         name: "logout",
         data: { "logged in": false },
       });
     }
+
     CustomerIO?.clearIdentify();
 
     try {
@@ -130,22 +136,34 @@ export function ProfileScreen({ navigation }: Props) {
     navigation.navigate("AccountDeletionScreen");
   }, []);
 
+  const handleProfilePicture = () => {
+    navigation.navigate("userAvatarScreen", {
+      userImpactData,
+      loggedInUserId,
+    });
+  };
+
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.header}>
-        Hey, {userImpactData?.getCurrentUser?.userSetting.firstName}!
+        {LanguageTranslation("HEY", language) ?? "Hey"},{" "}
+        {userImpactData?.getCurrentUser?.userSetting?.firstName}!
       </Text>
       <ProfileImage
-        displayName={userImpactData?.getCurrentUser?.displayName}
+        displayName={userImpactData?.getCurrentUser?.displayName ?? "D B"}
         imageUrl={userImpactData?.getCurrentUser?.profilePicture?.url}
+        handleProfilePicture={handleProfilePicture}
       />
       <LanguagePreferences onSave={handleReset} language={language} />
       <NotificationPreferences />
       <ResetPassword onPress={handleResetPasswordNavigation} />
       <View style={styles.controls}>
-        <PrimaryButton titleText="Logout" onPress={handleLogout} />
+        <PrimaryButton
+          titleText={LanguageTranslation("LOGOUT", language) || "LOGOUT"}
+          onPress={handleLogout}
+        />
         <Button onPress={handleDeleteAccount} labelStyle={styles.logoutButton}>
-          Delete Account
+          {LanguageTranslation("DELETE_ACCOUNT", language) ?? "Delete Account"}
         </Button>
       </View>
     </ScrollView>

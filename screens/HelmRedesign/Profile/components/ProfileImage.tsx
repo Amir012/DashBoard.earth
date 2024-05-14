@@ -9,17 +9,12 @@ import { PlusVector } from "../../images/PlusVector";
 export function ProfileImage({
   imageUrl,
   displayName,
+  handleProfilePicture,
 }: {
   imageUrl?: string;
   displayName: string;
+  handleProfilePicture: () => void;
 }) {
-  const handleProfilePicture = () => {
-    // navigation.navigate("userAvatarScreen", {
-    //   userImpactData,
-    //   loggedInUserId,
-    // });
-  };
-
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={handleProfilePicture} style={styles.button}>
