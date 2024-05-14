@@ -13,8 +13,8 @@ export const Compost1 = {
       onBackPress={() => {}}
       titleText="Let’s get started."
       bodyText="Do you already separate your food scraps from the rest of your trash and put them in the green bin or a compost pile?"
-      noButtonText="No"
-      yesButtonText="Yes"
+      noButtonText="Yes"
+      yesButtonText="No"
       notSureButtonText="Sometimes"
       onYesPress={() => {}}
       onNoButtonPress={() => {}}

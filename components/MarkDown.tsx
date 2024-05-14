@@ -44,25 +44,21 @@ export default MarkDown;
 
 const styles = StyleSheet.create({
   body: {
-    ...Typography.giloryMed_16_line22,
-    color: Colors.primaryGround900,
+    ...Typography.gilorymed_15_line21,
+    color: Colors.black,
     marginTop: 0,
   },
   heading1: {
-    ...Typography.markDownH1,
-    marginTop: 15,
-    color: Colors.primaryGround900,
+    ...Typography.giloryBold_20_line26,
+    color: Colors.black,
   },
   heading2: {
-    ...Typography.markDownH2,
-    marginTop: 15,
-    color: Colors.primaryGround900,
+    ...Typography.giloryBold_18_23,
+    color: Colors.black,
   },
   heading3: {
     ...Typography.markDownH3,
-    marginTop: 15,
-    letterSpacing: 1,
-    color: Colors.primaryGround900,
+    color: Colors.black,
   },
   bullet_list: {
     marginTop: 15,
@@ -71,8 +67,8 @@ const styles = StyleSheet.create({
     marginTop:15,
   },
   strong: {
-    ...Typography.giloryBold_20_line26,
-    color: Colors.primaryGround900,
+    ...Typography.gilorybold_15_line24,
+    color: Colors.black,
     marginBottom: 10,
   },
   hr: {
