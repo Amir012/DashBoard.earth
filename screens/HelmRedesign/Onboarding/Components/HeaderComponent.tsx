@@ -1,9 +1,10 @@
 import React, { useCallback } from "react";
-import { View, TouchableOpacity, Image, Text } from "react-native";
+import { View, TouchableOpacity, Text } from "react-native";
 import BackIcon from "../../../../assets/svg/BackIconBeta.svg";
 import { styles } from "./styles";
 import { ProgressBar } from "react-native-paper";
 import Colors from "constants/Colors";
+import Animated from "react-native-reanimated";
 export enum Progress {
   firstStep,
   secondStep,
@@ -12,7 +13,7 @@ export enum Progress {
   fifthStep,
 }
 interface Props {
-  onBackPress: any;
+  onBackPress: ()=>void;
   headerProgress?: Progress;
   headerStyle?: any;
   CloseIcon?: any;
@@ -46,6 +47,9 @@ const CustomHeader: React.FC<Props> = ({
         return undefined;
     }
   }, [headerProgress]);
+  const progressBarStyle = headerProgress === Progress.firstStep
+  ? [styles.progressBar_radius]
+  : [{ borderRadius: 50 }];
 
   return (
     <View style={[headerStyle ? headerStyle : styles.welcome_compost_header]}>
@@ -58,13 +62,14 @@ const CustomHeader: React.FC<Props> = ({
         </TouchableOpacity>
       </View>
       {getProgressImage() != undefined ? (
-        <View style={styles.Image_Container}>
+        <Animated.View style={styles.Image_Container}>
           <ProgressBar
             progress={getProgressImage()}
             style={styles.progressBar}
             color={Colors.grey}
+            fillStyle={progressBarStyle}
           />
-        </View>
+        </Animated.View>
       ) : null}
       {HeadingText && <Text style={styles.HeadingText}>{HeadingText}</Text>}
     </View>

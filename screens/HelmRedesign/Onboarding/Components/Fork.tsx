@@ -77,7 +77,7 @@ const Fork: React.FC<Props> = ({
           </View>
         </View>
       </ScrollView>
-        <View style={{ bottom: "2.5%",paddingHorizontal:16 }}>
+        <View style={{paddingHorizontal:16 }}>
           <Button />
           {notSureButtonText && (
           <PrimaryButton

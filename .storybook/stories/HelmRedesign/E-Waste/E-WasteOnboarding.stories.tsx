@@ -80,6 +80,7 @@ export const EWasteActionScreen = {
       step3HeaderTitle={"Upload your photo to earn rewards"}
       buttonText={"Upload Photo"}
       ButtonOnpress={()=>{}}
+      MapDisplay={true}
     />
   ),
 };
