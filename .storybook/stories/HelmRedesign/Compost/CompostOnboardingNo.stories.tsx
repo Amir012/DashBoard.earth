@@ -46,13 +46,13 @@ export const CompostNo3 = {
     titleText={"Subtitle Text"}
     headerText1={"Here’s how you can get started"}
     list1Text={"Choose a place to put your food scraps"}
-    list2Text={"Make it unstinky"}
+    list2Text={"Lorem ipsum dolor"}
     list3Text={"Decide where to drop it off"}
     answerText1={"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut"}
     answerText2={"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut"}
     answer3Text={`# Heading (H1) \n## Heading (H2)\n### Heading (H3)
     \n**Bold Text**
-    asdkskalj`}
+    Dashboard.earth`}
     headerProgress={Progress.fifthStep}
     onText1Press={()=>{}}
     onText2Press={()=>{}}

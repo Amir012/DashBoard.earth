@@ -25,11 +25,11 @@ const StepCard = ({
     <View style={styles.container}>
       <View>
         <Text style={styles.title}>{cardTitle}</Text>
-        <View
+      {headerTitle &&  <View
           style={MarkDownText ? styles.header : styles.withoutmarkdownheading}
         >
           <Text style={styles.headerTitleText}>{headerTitle}</Text>
-        </View>
+        </View>}
         {MarkDownText && (
           <View style={{ paddingHorizontal: 2 }}>
             <MarkDown
@@ -89,6 +89,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   url: {
+    paddingTop:15,
     width: "100%",
     justifyContent: "center",
     paddingHorizontal: 2,

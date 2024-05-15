@@ -108,7 +108,6 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       </ScrollView>
       <View style={{ paddingHorizontal: 16 }}>
         <PrimaryButton
-          disable={!imageSource?.uri}
           titleText={buttonText}
           onPress={OnCTAPress}
         />

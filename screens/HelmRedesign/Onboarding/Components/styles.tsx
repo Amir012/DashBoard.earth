@@ -4,7 +4,7 @@ import { StyleSheet, Dimensions, Platform, PixelRatio } from "react-native";
 export const styles = StyleSheet.create({
   welcome_compost_header: {
     width: "100%",
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     paddingBottom: "3%",
     flexDirection: "row",
     backgroundColor: "transparent",
@@ -13,6 +13,9 @@ export const styles = StyleSheet.create({
     height: 8,
     borderRadius: 50,
     width:"100%",
+  },
+  progressBar_radius:{
+    borderRadius:24,
   },
   HeadingText:{
     alignSelf:'center',
