@@ -15,7 +15,7 @@ export function HomeScreen() {
       </View>
       <View style={styles.lowerSection}>
         <AvatarPortrait />
-        <AvatarLevel name={"Cabby"} streak={7} stars={35} progress={0.3} />
+        <AvatarLevel name={"Cabby"} streak={7} progress={0.3} />
       </View>
     </View>
   );
