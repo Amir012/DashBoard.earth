@@ -21,7 +21,7 @@ interface ImageUploadProps {
   OnCTAPress: () => void;
   OnCameraCTA: () => void;
   ImageLoading?: any;
-  imageSource?: ImageSourcePropType;
+  imageSource?: any;
   descriptionText?: string;
   buttonText: string;
   headerstyle?: any;
@@ -68,10 +68,10 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             {descriptionText}
           </Text>
         ) : null}
-        {imageSource?.uri ? (
+        {imageSource ||imageSource?.uri ? (
           <View style={imageUploadStyle.boxForImage}>
             <Image
-              source={imageSource?.uri}
+              source={imageSource||imageSource?.uri}
               style={[imageUploadStyle.image,{borderWidth:1,borderColor:"#3C3C3C"}]}
               resizeMethod="resize"
             />
@@ -123,7 +123,7 @@ const imageUploadStyle = StyleSheet.create({
     height: "100%",
     width: "100%",
     borderRadius: 15,
-
+    borderColor:"#3C3C3C"
   },
   Pressable: {
     flex: 1,
@@ -143,9 +143,9 @@ const imageUploadStyle = StyleSheet.create({
     alignItems: "center",
   },
   boxForImage: {
-    width: 320,
-    height: 320,
-    marginTop: "10%",
+    width: 303,
+    height: 303,
+    marginTop: "13%",
     backgroundColor: Colors.box_color,
     alignSelf: "center",
     borderRadius: 15,

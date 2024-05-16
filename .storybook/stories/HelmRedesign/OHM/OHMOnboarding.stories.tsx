@@ -1,8 +1,9 @@
 import React from "react";
 import { Progress } from "../../../../screens/HelmRedesign/Onboarding/Components/HeaderComponent";
 import ForkNext from "../../../../screens/HelmRedesign/Onboarding/Components/NextFork";
-import OhmConnectSteps from "../../../../screens/HelmRedesign/Onboarding/OHM/OhmConnectSteps";
+import OhmConnectSteps from "../../../../screens/HelmRedesign/Onboarding/OHM/Component/OhmConnectSteps";
 import ImageUpload from '../../../../screens/HelmRedesign/Onboarding/E-Waste/components/ImageUpload'
+import OhmConnectWebviewScreen from '../../../../screens/HelmRedesign/Onboarding/OHM/OhmConnectWebviewScreen'
 export default {
   title: "HelmRedesign/OHM",
 };
@@ -70,7 +71,7 @@ export const OHMActionScreen = {
       buttonText={"Upload Screenshot"}/>
   ),
 };
-export const ImageUploadStory = {
+export const OHMImageUpload = {
   name: "ImageUpload",
   render: () => (
     <ImageUpload
@@ -84,9 +85,36 @@ export const ImageUploadStory = {
       buttonText="Verify and Complete"
       titleText="Upload your OhmConnect screenshot"
       descriptionText="We'll use to use your photo to verify that you've completed setting up your OhmConnect profile."
-      imageSource={require("../../../../assets/images/testUpload.png")}
       OnCameraCTA={() => { }}
       OnCTAPress={() => { }}
     />
   ),
-};
+};     
+export const AfterImageUpload = {
+  name: "ImageUpload",
+  render: () => (
+    <ImageUpload
+      onBackPress={() => { }}
+      headerstyle={{    width: "100%",
+      paddingHorizontal: 20,
+      paddingBottom: "3%",
+      flexDirection: "row",
+      backgroundColor: "transparent",}}
+      OHMstyle={true}
+      buttonText="Verify and Complete"
+      titleText="Upload your OhmConnect screenshot"
+      imageSource={require("../../../../assets/images/Fork_Image2.png")}
+      descriptionText="We'll use to use your photo to verify that you've completed setting up your OhmConnect profile."
+      OnCameraCTA={() => { }}
+      OnCTAPress={() => { }}
+    />
+  ),
+}; 
+export const WebView = {
+  name: "WebView",
+  render: () => (
+    <OhmConnectWebviewScreen
+    Heading={"Back to Dashboard.Earth"}
+    />
+  ),
+};  

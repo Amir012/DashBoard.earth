@@ -1,7 +1,7 @@
 import { View, ScrollView, StyleSheet } from "react-native";
-import CustomHeader from "../Components/HeaderComponent";
-import StepCard from "../E-Waste/components/StepCard";
-import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
+import CustomHeader from "../../Components/HeaderComponent";
+import StepCard from "../../E-Waste/components/StepCard";
+import PrimaryButton from "../../../components/PrimaryButton";
 
 interface OhmConnectStepsProps {
   title: string;
@@ -17,9 +17,9 @@ interface OhmConnectStepsProps {
   headerstyle: any;
   headerText: string;
   onBackPress: () => void;
-  urlheading?: string;
+  urlheading: string;
   onButtonPress: () => void;
-  buttonText?: string;
+  buttonText: string;
 }
 
 const OhmConnectSteps = ({

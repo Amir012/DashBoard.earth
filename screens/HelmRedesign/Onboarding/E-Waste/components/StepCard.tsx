@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   },
   headerTitleText: {
     color: Colors.black,
-    ...Typography.giloryBold_20_line24,
+    ...Typography.giloryExtraBold_20_line22,
   },
   header: {
     paddingTop: 4,
