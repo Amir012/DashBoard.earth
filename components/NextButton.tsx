@@ -31,7 +31,7 @@ const NextButton: FC<Props> = ({
           onPress={onPress}
         >
           {IconStyle ? (
-            <AntDesign name="arrowright" size={15} color={Colors.fff_white} />
+            <AntDesign name="arrowright" size={20} color={Colors.fff_white} />
           ) : (
             <NextIcon />
           )}

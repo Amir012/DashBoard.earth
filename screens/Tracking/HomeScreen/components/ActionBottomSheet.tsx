@@ -30,7 +30,6 @@ const OrderListBottomSheet: React.FC<Props> = ({
     "Your prize entries will reset each Monday, but your overall progress will be saved!",
   ];
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheet
         index={index}
         ref={bottomSheetRef}
@@ -45,6 +44,7 @@ const OrderListBottomSheet: React.FC<Props> = ({
           showsVerticalScrollIndicator={false}
           style={{
             flex: 1,
+           
           }}
         >
           <View style={styles.main_Container}>
@@ -59,7 +59,6 @@ const OrderListBottomSheet: React.FC<Props> = ({
           </View>
         </BottomSheetScrollView>
       </BottomSheet>
-    </GestureHandlerRootView>
   );
 };
 export default OrderListBottomSheet;
@@ -84,11 +83,13 @@ const styles = StyleSheet.create({
   },
   heading: {
     ...Typography.gilorysemi_12_line14,
+    color:Colors.black,
     letterSpacing:1.5,
   },
   desc: {
     ...Typography.giloryExtraBold_16_line19,
-    paddingTop: 12,
+    width:'89%',
+    marginTop: 7,
   },
   ListHeading: {
     ...Typography.giloryGilroyHeavy_18_line162,

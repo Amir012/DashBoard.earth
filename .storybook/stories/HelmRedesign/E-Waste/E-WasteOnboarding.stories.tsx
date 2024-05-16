@@ -80,7 +80,6 @@ export const EWasteActionScreen = {
       step3HeaderTitle={"Upload your photo to earn rewards"}
       buttonText={"Upload Photo"}
       ButtonOnpress={()=>{}}
-      MapDisplay={true}
     />
   ),
 };
@@ -89,6 +88,12 @@ export const ImageUploadStory = {
   render: () => (
     <ImageUpload
       onBackPress={() => {}}
+      headerstyle={{    width: "100%",
+      paddingHorizontal: 20,
+      paddingBottom: "3%",
+      flexDirection: "row",
+      backgroundColor: "transparent",}}
+      OHMstyle={false}
       buttonText="Verify and Complete"
       titleText="Upload your selfie at a collection site"
       descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."

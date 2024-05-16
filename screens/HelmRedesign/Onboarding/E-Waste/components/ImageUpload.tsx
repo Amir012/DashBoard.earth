@@ -106,7 +106,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           </View>
         )}
       </ScrollView>
-      <View style={{ paddingHorizontal: 16 }}>
+      <View style={{ paddingHorizontal: 20 }}>
         <PrimaryButton
           titleText={buttonText}
           onPress={OnCTAPress}
@@ -152,10 +152,10 @@ const imageUploadStyle = StyleSheet.create({
     borderColor: "#3C3C3C",
   },
   OHMdescription: {
-    textAlign: "center",
     alignContent: "center",
     marginTop: 22,
-    paddingHorizontal: 16,
+    paddingHorizontal:23,
+    width:'90%',
     ...Typography.dropdownText_deading,
   },
   description: {
@@ -163,19 +163,19 @@ const imageUploadStyle = StyleSheet.create({
     alignContent: "center",
     marginTop: 18,
     width:"80%",
-    paddingHorizontal: 16,
+    paddingHorizontal:23,
     ...Typography.dropdownText_deading,
   },
   Heading: {
     marginTop: 23,
-    paddingHorizontal:16,
+    paddingHorizontal:23,
     textAlign: "left",
     ...Typography.giloryBold_24_line25,
     color: Colors.black,
   },
   OHMHeading: {
     marginTop: 49,
-    paddingHorizontal:16,
+    paddingHorizontal:23,
     textAlign: "left",
     ...Typography.giloryBold_24_line25,
     color: Colors.black,

@@ -857,10 +857,10 @@ export default {
     lineHeight: 31,
   },
   //Sprint 33
-  gilorysemi_15_line20: {
+  gilorysemi_15_line18: {
     fontFamily: "gilroy-semibold",
     fontSize: 15,
-    lineHeight: 20,
+    lineHeight: 18,
   },
   Description: {
     fontSize: 18,
