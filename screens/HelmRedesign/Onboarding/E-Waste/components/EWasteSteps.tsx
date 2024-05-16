@@ -71,11 +71,13 @@ const EWasteSteps = ({
           <View style={styles.step3}>
             <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
           </View>
-          <PrimaryButton
+        </ScrollView>
+        <View style={{ paddingHorizontal: 18, bottom: 0 }}>
+        <PrimaryButton
             titleText={buttonText}
             onPress={ButtonOnpress}
           />
-        </ScrollView>
+      </View>
       </>
   </View>  
   );

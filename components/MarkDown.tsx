@@ -44,7 +44,7 @@ export default MarkDown;
 
 const styles = StyleSheet.create({
   body: {
-    ...Typography.gilorymed_15_line21,
+    ...Typography.giloryMedium_20_line26,
     color: Colors.black,
     marginTop: 0,
   },

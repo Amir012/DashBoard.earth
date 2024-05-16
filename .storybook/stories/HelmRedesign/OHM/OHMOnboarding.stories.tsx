@@ -75,9 +75,15 @@ export const ImageUploadStory = {
   render: () => (
     <ImageUpload
       onBackPress={() => { }}
+      headerstyle={{    width: "100%",
+      paddingHorizontal: 20,
+      paddingBottom: "3%",
+      flexDirection: "row",
+      backgroundColor: "transparent",}}
+      OHMstyle={true}
       buttonText="Verify and Complete"
-      titleText="Upload your selfie at a collection site"
-      descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
+      titleText="Upload your OhmConnect screenshot"
+      descriptionText="We'll use to use your photo to verify that you've completed setting up your OhmConnect profile."
       imageSource={require("../../../../assets/images/testUpload.png")}
       OnCameraCTA={() => { }}
       OnCTAPress={() => { }}

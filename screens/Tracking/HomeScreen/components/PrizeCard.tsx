@@ -9,19 +9,21 @@ interface Props {
   desc?: string;
   TicketText?: String;
   count?: string;
+  onPress: () => void;
 }
-const PrizeCard: React.FC<Props> = ({ title, desc, TicketText, count }) => {
+const PrizeCard: React.FC<Props> = ({ title, desc, TicketText, count, onPress }) => {
   return (
     <View style={styles.Main_Container}>
-    <View style={{flexDirection:'row'}}>
-    <View style={{flexDirection:'column'}}>
-     <Text style={styles.heading} numberOfLines={1}>{title}</Text>
-     <Text style={styles.desc} numberOfLines={3}>{desc}</Text>
-     </View>
-    <View style={styles.arrowContainer}>
-    <NextButton ContainerStyle={styles.ArrowIcon} IconStyle={styles.NextArrow}/>
-    </View>
-    </View>
+      
+      <View style={{ flexDirection: 'row' }}>
+        <View style={{ flexDirection: 'column' }}>
+          <Text style={styles.heading} numberOfLines={1}>{title}</Text>
+          <Text style={styles.desc} numberOfLines={3}>{desc}</Text>
+        </View>
+        <TouchableOpacity style={styles.arrowContainer} onPress={onPress}>
+          <NextButton ContainerStyle={styles.ArrowIcon} IconStyle={styles.NextArrow} />
+        </TouchableOpacity>
+      </View>
       <View style={styles.sub_Container}>
         <Text style={styles.ticketsText}>{TicketText}</Text>
         <View style={styles.reward}>
@@ -44,39 +46,39 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     alignSelf: "center",
   },
-  NextArrow:{
-    flex:1,
-    color:Colors.fff_white,
-    justifyContent:'center',
-    alignSelf:'center',
+  NextArrow: {
+    flex: 1,
+    color: Colors.fff_white,
+    justifyContent: 'center',
+    alignSelf: 'center',
   },
-  arrowContainer:{
-    flex:1,
-    justifyContent:'center',
-    alignItems:'flex-end'
+  arrowContainer: {
+    flex: 1,
+    marginTop: -15,
+    justifyContent: 'center',
+    alignItems: 'flex-end'
   },
   heading: {
     color: Colors.black,
     opacity: 0.4,
-    paddingBottom: 11,
-    ...Typography.gilorymedium_12_line14,
+    paddingBottom: 8,
+    ...Typography.gilorysemi_12_line14,
     textTransform: "uppercase",
-    letterSpacing:1.5,
+    letterSpacing: 1.5,
   },
   desc: {
     color: Colors.black,
     paddingBottom: 16,
-    alignSelf:'stretch',
-    width:'100%',
+    alignSelf: 'stretch',
+    width: '100%',
     ...Typography.giloryExtraBold_16_line19,
   },
-  ArrowIcon:{
-    backgroundColor:Colors.DeepGreen,
-    height:28,
-    width:28,
-    borderRadius:63,
-    marginTop:10,
-    marginLeft:8,
+  ArrowIcon: {
+    backgroundColor: Colors.DeepGreen,
+    height: 28,
+    width: 28,
+    borderRadius: 63,
+    marginLeft: 8,
   },
   sub_Container: {
     borderTopWidth: 1,
@@ -97,7 +99,7 @@ const styles = StyleSheet.create({
   },
   ticketsText: {
     color: Colors.black,
-    ...Typography.gilorysemi_15_line20,
+    ...Typography.gilorysemi_15_line18,
   },
   count: {
     paddingTop: 4,

@@ -11,9 +11,9 @@ import SubmitArrow from "../../../assets/svg/SubmitArrow.svg";
 import CheckCircle2 from "../../../assets/svg/CheckCircle2.svg";
 import Colors  from "../../../constants/Colors";
 import OrderListBottomSheet from "../../../screens/Tracking/HomeScreen/components/ActionBottomSheet";
-import TrackButtonInitial from "../../../screens/Tracking/HomeScreen/components/TrackButtonInitial";
 import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import PrizeCard from '../../../screens/Tracking/HomeScreen/components/PrizeCard'
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 export default {
   title: "HelmRedesign/Components",
 };
@@ -225,6 +225,7 @@ export const PrizeCardstory = {
         title={"This Week's PRIZE"}
         desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy\nbeing outside, keep talking to see w.."}
         TicketText={"My Tickets"}
+        onPress={()=>{}}
         count={"13"}
       />
     </View>
@@ -252,7 +253,7 @@ export const BottomSheet = {
       []
     );
     return (
-      <View style={{flex: 1}}>
+      <GestureHandlerRootView style={{flex: 1}}>
         <View style={{paddingHorizontal:16}}>
         <PrimaryButton
         titleText="Separate Food Scraps"
@@ -269,7 +270,7 @@ export const BottomSheet = {
           Desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy being out side"}
           ListHeading={"How It Works"}
         />
-      </View>
+      </GestureHandlerRootView>
     );
   },
 };

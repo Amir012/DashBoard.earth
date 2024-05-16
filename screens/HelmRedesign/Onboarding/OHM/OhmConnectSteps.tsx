@@ -6,33 +6,26 @@ import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryBu
 interface OhmConnectStepsProps {
   title: string;
   step1NameText: string;
-  step1TitleText: string;
   step1BodyText: string;
-  step1ActionText: string;
   onStep1ActionPress: () => void;
-  loading?:boolean;
   step2NameText: string;
   step2TitleText: string;
   step2BodyText: string;
   step3TitleText: string;
   step3BodyText: string;
   step3ActionText: string;
-  onStep3ActionPress: () => void;
-  OHMImage:any;
-  headerstyle:any;
-  headerText:string;
-  onBackPress:()=>void;
-  urlheading?:string;
-  onButtonPress:()=>void;
-  buttonText?:string;
+  headerstyle: any;
+  headerText: string;
+  onBackPress: () => void;
+  urlheading?: string;
+  onButtonPress: () => void;
+  buttonText?: string;
 }
 
 const OhmConnectSteps = ({
   title,
   step1NameText,
-  step1TitleText,
   step1BodyText,
-  step1ActionText,
   onStep1ActionPress,
   step2NameText,
   step2TitleText,
@@ -40,9 +33,6 @@ const OhmConnectSteps = ({
   step3TitleText,
   step3BodyText,
   step3ActionText,
-  onStep3ActionPress,
-  loading,
-  OHMImage,
   headerstyle,
   headerText,
   onBackPress,
@@ -51,39 +41,41 @@ const OhmConnectSteps = ({
   buttonText
 }: OhmConnectStepsProps) => {
   return (
-    <View style={{flex:1}}> 
-     <CustomHeader headerStyle={headerstyle} HeadingText={headerText} onBackPress={onBackPress} />
-     <ScrollView
-          style={{ flexGrow: 1, paddingHorizontal: 18 }}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-        >
-           <StepCard
-              cardTitle={title}
-              headerTitle={step1NameText}
-              MarkDownText={step1BodyText}
-              OnLinkPress={onStep1ActionPress}
-              url={urlheading}
-            />
-            <View style={styles.step2}>
-            <StepCard
-              cardTitle={step2NameText}
-              headerTitle={step2TitleText}
-              MarkDownText={step2BodyText}
-            />
-            </View>
-        <View style={styles.step3}>
-        <StepCard 
-             cardTitle={step3TitleText}
-              headerTitle={step3ActionText}
-              MarkDownText={step3BodyText}
-            />
-        </View>
-        <PrimaryButton
-            titleText={buttonText}
-            onPress={onButtonPress}
+    <View style={{ flex: 1 }}>
+      <CustomHeader headerStyle={headerstyle} HeadingText={headerText} onBackPress={onBackPress} />
+      <ScrollView
+        style={{ flexGrow: 1, paddingHorizontal: 18 }}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+      >
+        <StepCard
+          cardTitle={title}
+          headerTitle={step1NameText}
+          MarkDownText={step1BodyText}
+          OnLinkPress={onStep1ActionPress}
+          url={urlheading}
+        />
+        <View style={styles.step2}>
+          <StepCard
+            cardTitle={step2NameText}
+            headerTitle={step2TitleText}
+            MarkDownText={step2BodyText}
           />
-    </ScrollView>
+        </View>
+        <View style={styles.step3}>
+          <StepCard
+            cardTitle={step3TitleText}
+            headerTitle={step3ActionText}
+            MarkDownText={step3BodyText}
+          />
+        </View>
+      </ScrollView>
+      <View style={{ paddingHorizontal: 18, bottom: 0 }}>
+        <PrimaryButton
+          titleText={buttonText}
+          onPress={onButtonPress}
+        />
+      </View>
     </View>
   );
 };
