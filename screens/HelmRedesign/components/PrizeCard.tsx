@@ -1,31 +1,48 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+
+import { View, Text, StyleSheet } from "react-native";
+
 import Colors from "constants/Colors";
-import StarIcon from "../../../../assets/svg/StarIcon.svg";
+import StarIcon from "assets/svg/StarIcon.svg";
 import Typography from "constants/Typography";
 import NextButton from "components/NextButton";
-interface Props {
+
+type Props = {
   title?: string;
-  desc?: string;
-  TicketText?: String;
+  description?: string;
+  ticketText?: string;
   count?: string;
   onPress: () => void;
-}
-const PrizeCard: React.FC<Props> = ({ title, desc, TicketText, count, onPress }) => {
+};
+
+export function PrizeCard({
+  title,
+  description,
+  ticketText,
+  count,
+  onPress,
+}: Props) {
   return (
     <View style={styles.Main_Container}>
-      
-      <View style={{ flexDirection: 'row' }}>
-        <View style={{ flexDirection: 'column' }}>
-          <Text style={styles.heading} numberOfLines={1}>{title}</Text>
-          <Text style={styles.desc} numberOfLines={3}>{desc}</Text>
+      <View style={{ flexDirection: "row" }}>
+        <View style={{ flexDirection: "column" }}>
+          <Text style={styles.heading} numberOfLines={1}>
+            {title}
+          </Text>
+          <Text style={styles.desc} numberOfLines={3}>
+            {description}
+          </Text>
         </View>
-        <TouchableOpacity style={styles.arrowContainer} onPress={onPress}>
-          <NextButton ContainerStyle={styles.ArrowIcon} IconStyle={styles.NextArrow} />
-        </TouchableOpacity>
+        <View style={styles.arrowContainer}>
+          <NextButton
+            ContainerStyle={styles.ArrowIcon}
+            IconStyle={styles.NextArrow}
+            onPress={onPress}
+          />
+        </View>
       </View>
       <View style={styles.sub_Container}>
-        <Text style={styles.ticketsText}>{TicketText}</Text>
+        <Text style={styles.ticketsText}>{ticketText}</Text>
         <View style={styles.reward}>
           <Text style={styles.count}>{count}</Text>
           <StarIcon />
@@ -33,9 +50,8 @@ const PrizeCard: React.FC<Props> = ({ title, desc, TicketText, count, onPress })
       </View>
     </View>
   );
-};
+}
 
-export default PrizeCard;
 const styles = StyleSheet.create({
   Main_Container: {
     width: 351,
@@ -49,14 +65,14 @@ const styles = StyleSheet.create({
   NextArrow: {
     flex: 1,
     color: Colors.fff_white,
-    justifyContent: 'center',
-    alignSelf: 'center',
+    justifyContent: "center",
+    alignSelf: "center",
   },
   arrowContainer: {
     flex: 1,
     marginTop: -15,
-    justifyContent: 'center',
-    alignItems: 'flex-end'
+    justifyContent: "center",
+    alignItems: "flex-end",
   },
   heading: {
     color: Colors.black,
@@ -69,8 +85,8 @@ const styles = StyleSheet.create({
   desc: {
     color: Colors.black,
     paddingBottom: 16,
-    alignSelf: 'stretch',
-    width: '100%',
+    alignSelf: "stretch",
+    width: "100%",
     ...Typography.giloryExtraBold_16_line19,
   },
   ArrowIcon: {

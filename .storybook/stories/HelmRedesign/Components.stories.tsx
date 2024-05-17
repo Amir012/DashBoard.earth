@@ -1,19 +1,22 @@
 import React, { useCallback, useMemo, useState } from "react";
+
+import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import { View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
+import CheckCircle2 from "../../../assets/svg/CheckCircle2.svg";
+import SubmitArrow from "../../../assets/svg/SubmitArrow.svg";
+import Colors from "../../../constants/Colors";
+import { PrizeCardBottomSheet } from "../../../screens/HelmRedesign/components/PrizeCardBottomSheet";
 import PrimaryButton from "../../../screens/HelmRedesign/components/PrimaryButton";
 import PrimaryIconButton from "../../../screens/HelmRedesign/components/PrimaryIconButton";
+import { PrizeCard } from "../../../screens/HelmRedesign/components/PrizeCard";
 import SecondaryButton from "../../../screens/HelmRedesign/components/SecondaryButton";
 import SmallPrimaryButton from "../../../screens/HelmRedesign/components/SmallPrimaryButton";
 import SmallPrimaryIconButton from "../../../screens/HelmRedesign/components/SmallPrimaryIconButton";
 import SmallSecondaryButton from "../../../screens/HelmRedesign/components/SmallSecondaryButton";
 import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/SmallSecondaryIconButton";
-import SubmitArrow from "../../../assets/svg/SubmitArrow.svg";
-import CheckCircle2 from "../../../assets/svg/CheckCircle2.svg";
-import Colors  from "../../../constants/Colors";
-import OrderListBottomSheet from "../../../screens/Tracking/HomeScreen/components/ActionBottomSheet";
-import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
-import PrizeCard from '../../../screens/Tracking/HomeScreen/components/PrizeCard'
-import { GestureHandlerRootView } from "react-native-gesture-handler";
+
 export default {
   title: "HelmRedesign/Components",
 };
@@ -218,14 +221,16 @@ export const PrizeCardstory = {
         justifyContent: "center",
         alignItems: "center",
         paddingHorizontal: 15,
-        backgroundColor:Colors.cream
+        backgroundColor: Colors.cream,
       }}
     >
       <PrizeCard
         title={"This Week's PRIZE"}
-        desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy\nbeing outside, keep talking to see w.."}
-        TicketText={"My Tickets"}
-        onPress={()=>{}}
+        description={
+          "Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy\nbeing outside, keep talking to see w.."
+        }
+        ticketText={"My Tickets"}
+        onPress={() => {}}
         count={"13"}
       />
     </View>
@@ -253,22 +258,22 @@ export const BottomSheet = {
       []
     );
     return (
-      <GestureHandlerRootView style={{flex: 1}}>
-        <View style={{paddingHorizontal:16}}>
-        <PrimaryButton
-        titleText="Separate Food Scraps"
-        onPress={handleOpenBottomSheet}
-        loading={false}
-      />
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <View style={{ paddingHorizontal: 16 }}>
+          <PrimaryButton
+            titleText="Separate Food Scraps"
+            onPress={handleOpenBottomSheet}
+            loading={false}
+          />
         </View>
-        <OrderListBottomSheet
+        <PrizeCardBottomSheet
           index={bottomSheetIndex}
           bottomSheetRef={bottomSheetRef}
           snapPoints={snapPoints}
           renderBackdrop={renderBackdrop}
-          HeadingText={"This Week’s Prize"}
-          Desc={"Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy being out side"}
-          ListHeading={"How It Works"}
+          headingText="This Week’s Prize"
+          description="Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy being out side"
+          listHeading="How It Works"
         />
       </GestureHandlerRootView>
     );
