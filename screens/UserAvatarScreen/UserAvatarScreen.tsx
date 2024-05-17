@@ -18,6 +18,8 @@ import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import { styles } from "./styles";
 import ImagePicker from "react-native-image-crop-picker";
+import { GetCurrentUserQuery } from "graphql/__generated__/apiClient1/graphql";
+
 interface Props {
   route: any;
   navigation: any;
@@ -26,7 +28,8 @@ interface Props {
 const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { loggedInUserId } = route.params;
-  const data = route?.params?.userImpactData?.getCurrentUser;
+  const data = route?.params?.userImpactData
+    ?.getCurrentUser as GetCurrentUserQuery["getCurrentUser"];
   const [image, setImage] = useState(data?.profilePicture?.url);
   const [uploadingImage, setUploadingImage] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
@@ -65,9 +68,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const OpenActionSheet = () => {
     const options = [
-      `${LanguageTranslation("LIBRARY", language[0])}`,
-      `${LanguageTranslation("CAMERA", language[0])}`,
-      `${LanguageTranslation("cancel", language[0])}`,
+      `${LanguageTranslation("LIBRARY", language[0]) ?? "Library"}`,
+      `${LanguageTranslation("CAMERA", language[0]) ?? "Camera"}`,
+      `${LanguageTranslation("cancel", language[0]) ?? "Cancel"}`,
     ];
     const cancelButtonIndex = 2;
 
@@ -113,15 +116,13 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     <Screen style={styles.container}>
       <View style={styles.header}>
         <View style={styles.back}>
-          <TouchableOpacity
-            onPress={() => navigation.navigate("UserSettingScreen")}
-          >
+          <TouchableOpacity onPress={() => navigation.goBack()}>
             <Back width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
         </View>
         <View style={styles.editContainer}>
           <Text style={styles.edit}>
-            {LanguageTranslation("Edit_Photo", language[0])}
+            {LanguageTranslation("Edit_Photo", language[0]) ?? "Edit Photo"}
           </Text>
         </View>
       </View>
@@ -138,7 +139,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             ) : (
               <ProfilePicture
                 Styles={styles.profile}
-                displayName={data?.displayName}
+                displayName={data?.displayName ?? ""}
                 profilePicture={{ url: image }}
               />
             )}
@@ -151,7 +152,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         labelStyle={{ color: "#FFFF" }}
         onPress={OpenActionSheet}
         style={styles.change}
-        label={LanguageTranslation("CHANGE_IMAGE", language[0])}
+        label={LanguageTranslation("CHANGE_IMAGE", language[0]) ?? "Change"}
       />
     </Screen>
   );

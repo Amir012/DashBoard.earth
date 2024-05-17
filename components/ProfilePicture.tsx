@@ -1,9 +1,9 @@
-import React, { memo } from 'react';
-import { View, Image, StyleSheet } from 'react-native';
-import TitleText from 'components/TitleText';
-import Colors from 'constants/Colors';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { ActivityIndicator } from 'react-native-paper';
+import React, { memo } from "react";
+import { View, StyleSheet } from "react-native";
+import TitleText from "components/TitleText";
+import Colors from "constants/Colors";
+import { default as ProgressImage } from "react-native-image-progress";
+import { ActivityIndicator } from "react-native-paper";
 interface Props {
   profilePicture?: any;
   displayName?: string;
@@ -18,12 +18,14 @@ const UserPick: React.FC<Props> = ({
   textStyles = null,
 }) => {
   if (displayName) {
-    const array = displayName.split(' ');
+    const array = displayName.split(" ");
     const firstLetter = array[0]?.charAt(0)?.toUpperCase();
     const secondLetter = array[1]?.charAt(0)?.toUpperCase();
     return profilePicture && profilePicture.url ? (
       <ProgressImage
-        renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+        renderIndicator={() => (
+          <ActivityIndicator color={Colors.boldGreenGround} />
+        )}
         style={(styles.image, Styles)}
         source={{ uri: profilePicture?.url }}
         borderRadius={100}
@@ -52,8 +54,8 @@ const styles = StyleSheet.create({
     borderRadius: 27,
     borderWidth: 3,
     borderColor: Colors.tagText,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: Colors.contrastBlueNotForGround,
   },
   color: {

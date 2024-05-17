@@ -1,7 +1,38 @@
-export type RootTabParamList = {
-  Home: undefined;
-  Partners: undefined;
-  Track: undefined;
-  Discover: undefined;
+import { GetCurrentUserQuery } from "graphql/__generated__/apiClient1/graphql";
+
+export type RootStackParamList = {
+  AppUpdateScreen: undefined;
+  LoadingScreen: undefined;
+  BottomNavigation: undefined;
+
+  NetworkErrorScreen: undefined;
+  ForgotPassword: undefined;
+  BetaSocialSignUp: undefined;
+
+  OnboardingScreen1: undefined;
+  Onboarding2: undefined;
+  OnboardingCityScreen: undefined;
+  LAThankYouScreen: undefined;
+  CompostSignInScreen: undefined;
+  Onboarding3: undefined;
+  Onboarding4: undefined;
+};
+
+export type BottomTabParamList = {
+  HomeTab: undefined;
+  PartnersTab: undefined;
+  TrackTab: undefined;
+  DiscoverTab: undefined;
+  ProfileTab: undefined;
+};
+
+export type ProfileNavigatorParamList = {
   Profile: undefined;
+  ResetPasswordScreen: undefined;
+  AccountDeletionScreen: undefined;
+  DeleteQueryScreen: undefined;
+  userAvatarScreen: {
+    userImpactData?: GetCurrentUserQuery;
+    loggedInUserId?: string;
+  };
 };

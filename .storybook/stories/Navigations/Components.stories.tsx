@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import HelmBottomNavigation from "../../../navigation/HelmRedesign/HelmBottomNavigation";
+import { BottomNavigationScreen } from "../../../navigation/HelmRedesign/BottomNavigation";
 
 export default {
   title: "Navigation/Components",
@@ -15,7 +15,7 @@ export const HelmBottomNav = {
         justifyContent: "center",
       }}
     >
-      <HelmBottomNavigation colorScheme="light" />
+      <BottomNavigationScreen />
     </View>
   ),
 };

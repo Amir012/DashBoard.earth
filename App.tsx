@@ -8,7 +8,6 @@ import { ApolloProvider } from "@apollo/client";
 import { apiClient } from "./services/api";
 import { RecoilRoot } from "recoil";
 import useCachedResources from "./hooks/useCachedResources";
-import useColorScheme from "./hooks/useColorScheme";
 import { NativeBaseProvider } from "native-base";
 import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -25,7 +24,7 @@ import { NotificationsProvider } from "context/NotificationsProvider";
 import { ActionsProvider } from "context/ActionsProvider";
 import { ImpactProvider } from "context/ImpactProvider";
 import { remoteConfigService } from "services/remoteConfig";
-import HelmBottomNavigation from "navigation/HelmRedesign/HelmBottomNavigation";
+import { RootNavigator } from "navigation/HelmRedesign/RootNavigation";
 
 const tracking = () => {
   if (Platform.OS === "ios") {
@@ -43,7 +42,6 @@ remoteConfigService.init();
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
-  const colorScheme = useColorScheme();
   let [fontsLoaded] = useFonts({
     Lato_700Bold,
   });
@@ -86,7 +84,7 @@ export default function App() {
                         <ActionsProvider>
                           <SproutsProvider>
                             <StatusBar style={"dark"} />
-                            <HelmBottomNavigation colorScheme={colorScheme} />
+                            <RootNavigator />
                           </SproutsProvider>
                         </ActionsProvider>
                       </ImpactProvider>

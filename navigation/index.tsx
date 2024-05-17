@@ -11,8 +11,6 @@ import {
   TransitionPresets,
 } from "@react-navigation/stack";
 import { analyticsService } from "services/analytics";
-import SignUpScreen from "screens/Auth/SignUp";
-import SignInScreen from "screens/Auth/SignIn";
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
 import SendEmailScreen from "screens/Auth/sendEmail";
 import WebViewScreen from "screens/WebViewScreen";
@@ -26,13 +24,8 @@ import LinkingConfiguration from "./LinkingConfiguration";
 import MainNavigation from "./MainNavigator";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
-import OnboardingLetsGo from "screens/OnboardingScreens/Old/onboardingLetsGo";
-import OnboardingWelcome from "screens/OnboardingScreens/Old/OnboardingGetStarted";
-import OnboardingScreenFirst from "screens/OnboardingScreens/Old/OnboardingScreenFirst";
-import OnboardingScreenSecond from "screens/OnboardingScreens/Old/OnboardingScreenSecond";
 import FormDownload from "screens/Profile/FormDownload";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
-import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
 import FormActionScreen from "screens/FormActionScreen";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
@@ -42,11 +35,9 @@ import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCitySc
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScreen";
-import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
-import BetaWelcomeScreen from "screens/Tracking/welcome";
 import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
 import SignUpBeta from "screens/Tracking/SignUpBeta";
 import TrackingBottomTabNavigator from "./Tracking/TrackingBottomTabNavigator";
@@ -70,7 +61,6 @@ import CompostOnboardingYes2Screen from "screens/OnboardingScreens/CompostOnboar
 import CompostOnboardingYes1Screen from "screens/OnboardingScreens/CompostOnboardingYes1Screen";
 import CompostOnboardingNo2Screen from "screens/OnboardingScreens/CompostOnboardingNo2Screen";
 import CompostOnboardingNo3Screen from "screens/OnboardingScreens/CompostOnboardingNo3Screen";
-import { OnboardingFifthScreen } from "screens/OnboardingScreens/OnboardingFifthScreen";
 import EWasteOnboardingForkScreen from "screens/OnboardingScreens/EWasteOnboardingForkScreen";
 import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboardingNoScreen";
 import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
@@ -192,13 +182,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="SignIn"
-        component={SignInScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
+
       <Stack.Screen
         name="SendEmail"
         component={SendEmailScreen}
@@ -213,13 +197,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="SignUpSocialScreen"
-        component={SignUpSocialScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
+
       <Stack.Screen
         name="OnboardingScreen1"
         component={OnboardingFirstScreen}
@@ -227,13 +205,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="BetaWelcomeScreen"
-        component={BetaWelcomeScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
+
       <Stack.Screen
         name="SignUpBeta"
         component={SignUpBeta}
@@ -332,14 +304,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="Onboarding5"
-        component={OnboardingFifthScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
+
       <Stack.Screen
         name="NetworkErrorScreen"
         component={NetworkErrorScreen}
@@ -363,13 +328,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="SignUp"
-        component={SignUpScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
+
       <Stack.Screen
         name="GetEmailScreen"
         component={GetEmailScreen}
@@ -393,14 +352,7 @@ export const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-      <Stack.Screen
-        name="GetStarted"
-        component={OnboardingWelcome}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
+
       <Stack.Screen
         name="ProgramsDetail"
         component={ProgramsDetail}
@@ -458,30 +410,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="OnboardingScreenFirst"
-        component={OnboardingScreenFirst}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="OnboardingScreenSecond"
-        component={OnboardingScreenSecond}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
 
-      <Stack.Screen
-        name="OnboardingLetsGo"
-        component={OnboardingLetsGo}
-        options={{
-          headerShown: false,
-        }}
-      />
       <Stack.Screen
         name="PledgeScreen"
         component={PledgeScreen}
@@ -505,13 +434,7 @@ export const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="YardRightTree"
-        component={YardRightTree}
-        options={{
-          headerShown: false,
-        }}
-      />
+
       <Stack.Screen
         name="YardAvailableTrees"
         component={YardAvailableTrees}

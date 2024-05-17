@@ -2,13 +2,14 @@ import React, { useState, useCallback } from "react";
 import { View, Text, Alert, TextInput } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
-import { LanguageData, UserInfo } from "services/state";
+import { LanguageData } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import Button from "components/Button";
 import { isEmailValid } from "screens/Auth/helpers";
 import { useMutation } from "@apollo/client";
-import { FORGOT_PASWORD, LoginResponse } from "modules/Auth";
+import { LoginResponse } from "modules/Auth";
+import { FORGOT_PASSWORD } from "modules2/Auth";
 import LoadingButton from "components/LoadinButton";
 import { apiClient2 } from "services/api";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -20,19 +21,21 @@ interface Props {
 }
 
 const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
-  const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilValue(LanguageData);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [forgotPassword, { loading }] = useMutation<LoginResponse>(
-    FORGOT_PASWORD,
+    FORGOT_PASSWORD,
     { client: apiClient2 }
   );
 
   const HandleResetPassword = useCallback(() => {
     if (!isEmailValid(email)) {
       setEmailError(
-        `${LanguageTranslation("email_incorrect_format", language)}`
+        `${
+          LanguageTranslation("email_incorrect_format", language) ??
+          "Email is not valid"
+        }`
       );
       return;
     }
@@ -65,10 +68,12 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
         }}
       >
         <Text style={styles.resetPasswordHeading}>
-          {LanguageTranslation("RESET_YOUR_PASSWORD", language)}
+          {LanguageTranslation("RESET_YOUR_PASSWORD", language) ??
+            "Reset Password"}
         </Text>
         <Text style={styles.resetPasswordDes}>
-          {LanguageTranslation("RESET_YOUR_PASSWORD_TEXT", language)}
+          {LanguageTranslation("RESET_YOUR_PASSWORD_TEXT", language) ??
+            "Enter your email address below to reset your password"}
         </Text>
       </View>
       <View style={{ paddingHorizontal: 25, paddingTop: 10 }}>
@@ -81,9 +86,9 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
             lineHeight: 22,
           }}
         >
-          {LanguageTranslation("ENTER_EMAIL", language)}
+          {LanguageTranslation("ENTER_EMAIL", language) ?? "Enter Email"}
         </Text>
-        <View style={{width: '100%', paddingTop: 15}}>
+        <View style={{ width: "100%", paddingTop: 15 }}>
           <TextInput
             value={email}
             returnKeyType="next"
@@ -91,26 +96,29 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
             keyboardType="email-address"
             autoCapitalize="none"
             style={{
-              color: '#525D5C',
-              fontFamily: 'gilroy-medium',
+              color: "#525D5C",
+              fontFamily: "gilroy-medium",
               fontSize: 16,
-              fontWeight: '500',
+              fontWeight: "500",
               lineHeight: 17,
               borderWidth: 1,
               borderRadius: 8,
               height: 48,
               padding: 15,
-              borderColor: 'rgba(37, 56, 55, 0.30)',
+              borderColor: "rgba(37, 56, 55, 0.30)",
             }}
             onChangeText={setEmail}
           />
           {emailError && (
-            <View style={{marginTop: 8}}>
+            <View style={{ marginTop: 8 }}>
               <RegularText
-                style={[{
-                  color: "red",
-                  marginLeft: 15,
-                }, Typography.Bodyregular]}
+                style={[
+                  {
+                    color: "red",
+                    marginLeft: 15,
+                  },
+                  Typography.Bodyregular,
+                ]}
               >
                 {emailError || "Email is not valid"}
               </RegularText>
@@ -125,9 +133,8 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
           <Button
             onPress={HandleResetPassword}
             disabled={!email}
-            inputStyle={{ borderRadius: 4 }}
             labelStyle={{ color: "#FFF" }}
-            label={LanguageTranslation("SEND_EMAIL", language)}
+            label={LanguageTranslation("SEND_EMAIL", language) ?? "Send Email"}
             style={styles.resetPasswordBtn}
           />
         </View>
