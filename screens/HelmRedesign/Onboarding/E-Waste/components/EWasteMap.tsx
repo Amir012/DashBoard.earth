@@ -10,7 +10,7 @@ import {
   Alert,
   Pressable,
 } from "react-native";
-import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
+import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from "react-native-maps";
 import MapPin from "../../../../../assets/svg/MapPin.svg";
 import MapPinSelect from '../../../../../assets/svg/MapPinLine.svg'
 import CustomHeader from "../../Components/HeaderComponent";
@@ -31,9 +31,6 @@ interface MarkerInterface {
   title?: string;
   description?: string;
   address?: string;
-  website?: string;
-  phone?: string;
-  hours?: string;
   id?: string;
 }
 
@@ -132,7 +129,7 @@ const EWasteMap = () => {
         <MapView
           onMapReady={() => {}}
           onPress={() => {}}
-          provider={PROVIDER_GOOGLE}
+          provider={PROVIDER_DEFAULT}
           style={{ ...StyleSheet.absoluteFillObject }}
           region={region}
           showsUserLocation={true}
@@ -191,28 +188,29 @@ const EWasteMap = () => {
               style={styles.BottomSheetScrollView}
             >
               {markers && markers.length > 0
-            ? markers.map((marker: MarkerInterface) => {
-                return (
-                  <Pressable
-                  style={styles.BottomSheetContainer}
-                onPress={() =>
-                  openGoogleMaps(selectedMarker.address || "")
-                }
-              >
-                  <View style={styles.subContainer}>
+                ? markers.map((marker: MarkerInterface) => {
+                  return (
+                    <Pressable
+                    key={marker.id}
+                      style={styles.BottomSheetContainer}
+                      onPress={() =>
+                        openGoogleMaps(selectedMarker.address || "")
+                      }
+                    >
+                      <View style={styles.subContainer}>
                     {selectedMarker?.id===marker?.id ?<MapPinSelect/>:<MapPin />}
                     <View style={{ width:"80%",paddingLeft:8}}>
-                      <Text style={styles.locationName}>{marker?.title}</Text>
-                      <Text style={styles.Date}>{marker?.hours}</Text>
-                    </View>
-                  </View>
-                  <View style={styles.mins}>
-                    <Text style={styles.locationName} numberOfLines={1}>4 mi</Text>
-                  </View>
-                </Pressable>
-                );
-              })
-            : null}
+                          <Text style={styles.locationName}>{marker?.title}</Text>
+                          <Text style={styles.Date}>{marker?.hours}</Text>
+                        </View>
+                      </View>
+                      <View style={styles.mins}>
+                        <Text style={styles.locationName} numberOfLines={1}>4 mi</Text>
+                      </View>
+                    </Pressable>
+                  );
+                })
+                : null}
             </BottomSheetScrollView>
           </BottomSheet>
         </GestureHandlerRootView>

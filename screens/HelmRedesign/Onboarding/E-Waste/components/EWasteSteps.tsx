@@ -4,6 +4,7 @@ import StepCard from "./StepCard";
 import Colors from "constants/Colors";
 import CustomHeader from "../../Components/HeaderComponent";
 import PrimaryButton  from "../../../components/PrimaryButton";
+import Typography from "constants/Typography";
 interface Props {
   onBackPress: any;
   headerText: string;
@@ -44,7 +45,7 @@ const EWasteSteps = ({
   return (
     <View style={styles.container}>
       <>
-        <CustomHeader headerStyle={headerstyle} HeadingText={headerText} onBackPress={onBackPress} />
+        <CustomHeader headerStyle={headerstyle} HeadingStyle={styles.HeadingStyle} HeadingText={headerText} onBackPress={onBackPress} />
         <ScrollView
           style={{ flexGrow: 1, paddingHorizontal: 18 }}
           bounces={false}
@@ -58,12 +59,14 @@ const EWasteSteps = ({
               OnLinkPress={OnLinkPress}
               url={urlheading}
             />
-             <StepCard
+           <View style={{paddingTop:10}}>
+           <StepCard
              cardTitle={step2Title}
               headerTitle={mapHeading}
               OnMapPress={OnMapPress}
               map={true}
             />
+            </View>
           </View>
           <View style={styles.step2}>
             <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
@@ -85,7 +88,6 @@ const EWasteSteps = ({
 
 const styles = StyleSheet.create({
   step3: {
-    paddingTop: 14,
     marginBottom:30,
   },
   step2: {
@@ -98,6 +100,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.fff_white,
   },
+  HeadingStyle:{
+    alignSelf:'center',
+    paddingLeft:16,
+    color:Colors.black,
+    ...Typography.giloryExtraBold_16_line16,
+    letterSpacing:-0.16,
+  }
 });
 
 export default EWasteSteps;

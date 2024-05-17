@@ -18,6 +18,7 @@ interface Props {
   headerStyle?: any;
   CloseIcon?: any;
   HeadingText?: string;
+  HeadingStyle?:any;
 }
 
 const CustomHeader: React.FC<Props> = ({
@@ -26,6 +27,7 @@ const CustomHeader: React.FC<Props> = ({
   headerStyle,
   CloseIcon,
   HeadingText,
+  HeadingStyle,
 }) => {
   const getProgressImage = useCallback(() => {
     if (headerProgress === undefined) {
@@ -71,7 +73,7 @@ const CustomHeader: React.FC<Props> = ({
           />
         </Animated.View>
       ) : null}
-      {HeadingText && <Text style={styles.HeadingText}>{HeadingText}</Text>}
+      {HeadingText && <Text style={HeadingStyle?HeadingStyle:styles.HeadingText}>{HeadingText}</Text>}
     </View>
   );
 };
