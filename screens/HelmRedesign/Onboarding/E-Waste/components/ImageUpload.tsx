@@ -77,7 +77,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             />
           </View>
         ) : (
-          <View style={imageUploadStyle.CameraImage}>
+          <View style={OHMstyle?imageUploadStyle.OHMCameraImage:imageUploadStyle.CameraImage}>
             <ImageBackground
               source={require("../../../../../assets/images/HelmCameraIcon.png")}
               style={imageUploadStyle.image}
@@ -161,7 +161,7 @@ const imageUploadStyle = StyleSheet.create({
   description: {
     textAlign: "left",
     alignContent: "center",
-    marginTop: 18,
+    marginTop: 37,
     width:"80%",
     paddingHorizontal:23,
     ...Typography.dropdownText_deading,
@@ -181,6 +181,12 @@ const imageUploadStyle = StyleSheet.create({
     color: Colors.black,
   },
   CameraImage: {
+    width: 190,
+    height: 149,
+    marginTop: "19%",
+    alignSelf: "center",
+  },
+  OHMCameraImage: {
     width: 190,
     height: 149,
     marginTop: "15%",
