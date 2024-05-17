@@ -28,8 +28,8 @@
     </intent>
     <package android:name="com.instagram.android" />
   </queries>
-  <application android:name=".MainApplication" android:label="@string/app_name"
-    android:icon="@mipmap/ic_launcher" android:allowBackup="true" android:theme="@style/AppTheme"
+  <application android:name="com.dbe.dashboardearth.v2.MainApplication" android:label="@string/app_name"
+    android:icon="@mipmap/ic_launcher" android:allowBackup="true" android:theme="@style/Theme.App.Dashboard"
     android:usesCleartextTraffic="true">
     <meta-data android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled" android:value="false" />
     <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id" />
@@ -56,11 +56,10 @@
         <action android:name="com.android.vending.INSTALL_REFERRER" />
       </intent-filter>
     </receiver>
-    <activity android:name=".MainActivity" android:label="@string/app_name"
+    <activity android:name="com.dbe.dashboardearth.v2.MainActivity" android:label="@string/app_name"
       android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
-      android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
-      android:theme="@style/Theme.App.SplashScreen" android:exported="true"
-      android:screenOrientation="portrait">
+      android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:exported="true"
+      android:screenOrientation="portrait" android:theme="@style/Theme.App.Dashboard">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
