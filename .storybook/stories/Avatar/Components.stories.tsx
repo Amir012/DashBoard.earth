@@ -16,7 +16,7 @@ export const AvatarLevel = {
         paddingHorizontal: 20,
       }}
     >
-      <AvatarLevelComp name="Cabby" streak={3} stars={15} progress={0.5} />
+      <AvatarLevelComp name="Cabby" streak={3} progress={0.5} />
     </View>
   ),
 };

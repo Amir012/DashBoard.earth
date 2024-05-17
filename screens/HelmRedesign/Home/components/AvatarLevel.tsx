@@ -3,7 +3,6 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Card, ProgressBar } from "react-native-paper";
 
-import StarPoint from "assets/svg/StarPoint.svg";
 import StreakFlat from "assets/svg/StreakFlat.svg";
 import { Chip } from "components/Chip";
 import { HelmPrimaryButton } from "components/HelmPrimaryButton";
@@ -20,12 +19,10 @@ const truths = [
 export function AvatarLevel({
   name,
   streak,
-  stars,
   progress,
 }: {
   name: string;
   streak: number;
-  stars: number;
   progress: number;
 }) {
   const [truth] = React.useState(() => {
@@ -41,11 +38,6 @@ export function AvatarLevel({
         right={() => {
           return (
             <View style={styles.chips}>
-              <Chip
-                text={stars}
-                icon={<StarPoint />}
-                accessibilityLabel={`${stars} stars earned`}
-              />
               <Chip
                 text={`${streak}d`}
                 icon={<StreakFlat />}
