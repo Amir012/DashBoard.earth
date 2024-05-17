@@ -8,7 +8,6 @@ import {
 
 import { HelmPrimaryButton } from "components/HelmPrimaryButton";
 import Colors from "constants/Colors";
-import { DateHeader } from "./components/DateHeader";
 import { Earnings } from "./components/Earnings";
 import { EarningsList } from "./components/EarningsList";
 import { EarningsItemType } from "./components/types";
@@ -29,7 +28,6 @@ export function GraduatingScreen({
   return (
     <View style={styles.container}>
       <View style={styles.topSection}>
-        <DateHeader />
         <View style={styles.imageContainer}>
           <Image
             source={imageSource}
