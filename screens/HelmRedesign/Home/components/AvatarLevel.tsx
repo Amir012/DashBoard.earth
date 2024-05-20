@@ -7,17 +7,10 @@ import StreakFlat from "assets/svg/StreakFlat.svg";
 import { Chip } from "components/Chip";
 import { HelmPrimaryButton } from "components/HelmPrimaryButton";
 import Colors from "constants/Colors";
+import { SocialProof } from "./SocialProof";
 import { useBottomSheet } from "screens/HelmRedesign/components/BottomSheet";
 import { TrackActionSheet } from "screens/HelmRedesign/components/TrackActionSheet";
 import { TrackSection } from "screens/HelmRedesign/components/types";
-import { SocialTruth } from "./SocialTruth";
-
-const truths = [
-  {
-    avatarUrl: null,
-    action: "Reilly V. just composted!",
-  },
-];
 
 const sections: TrackSection[] = [
   {
@@ -56,17 +49,17 @@ export function AvatarLevel({
   name,
   streak,
   progress,
+  socialProof,
 }: {
   name: string;
   streak: number;
   progress: number;
+  socialProof: {
+    detail: string;
+    profilePictureUrl?: string | null;
+    userName: string;
+  };
 }) {
-  const [truth] = React.useState(() => {
-    const pick = Math.floor(Math.random() * truths.length);
-    return truths[pick];
-  });
-  const { ref: bottomSheetRef, openSheet, sheetIndex } = useBottomSheet();
-
   return (
     <>
       <Card style={styles.card} elevation={1} mode="elevated">
@@ -92,7 +85,11 @@ export function AvatarLevel({
             color={Colors.impactGreen}
           />
           <HelmPrimaryButton titleText="Track an action!" onPress={openSheet} />
-          <SocialTruth avatarUrl={truth.avatarUrl} action={truth.action} />
+          <SocialProof
+            detail={socialProof.detail}
+            profilePicture={socialProof.profilePictureUrl}
+            userName={socialProof.userName}
+          />
         </Card.Content>
       </Card>
       <TrackActionSheet

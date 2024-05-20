@@ -13,6 +13,7 @@ import { GET_EMAIL, GET_USER_LOCATION } from "modules/Auth";
 import { GET_PROGRAM_TRACK_ACTIONS } from "modules/Program";
 import { analytics } from "services/analytics";
 import {
+  LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
   SelectedLanguageString,
@@ -27,6 +28,7 @@ export function useInitialData() {
   const selectedLanguageString = useSetRecoilState(SelectedLanguageString);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
+  const setLanguageData = useSetRecoilState(LanguageData);
 
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
@@ -74,11 +76,15 @@ export function useInitialData() {
       selectedLanguageString(selectedLanguage);
       userLanguage({
         variables: { langCode: selectedLanguage },
+      }).then(({ data }) => {
+        setLanguageData(data);
       });
     } else {
       selectedLanguageString("en-us");
       userLanguage({
         variables: { langCode: "en-us" },
+      }).then(({ data }) => {
+        setLanguageData(data);
       });
     }
 

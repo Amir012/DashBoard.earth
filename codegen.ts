@@ -13,7 +13,7 @@ const config: CodegenConfig = {
     },
     "./graphql/__generated__/apiClient2/": {
       preset: "client",
-      schema: "https://prod-dbe.dbe.la/graphql",
+      schema: "https://stage-dbe.dbe.la/graphql",
       plugins: [],
       presetConfig: {
         gqlTagName: "gql",
