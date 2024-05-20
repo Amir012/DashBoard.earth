@@ -16,6 +16,8 @@ import SmallPrimaryButton from "../../../screens/HelmRedesign/components/SmallPr
 import SmallPrimaryIconButton from "../../../screens/HelmRedesign/components/SmallPrimaryIconButton";
 import SmallSecondaryButton from "../../../screens/HelmRedesign/components/SmallSecondaryButton";
 import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/SmallSecondaryIconButton";
+import { TrackSection } from "../../../screens/HelmRedesign/components/types";
+import { useBottomSheet } from "../../../screens/HelmRedesign/components/BottomSheet";
 
 export default {
   title: "HelmRedesign/Components",
@@ -278,4 +280,55 @@ export const BottomSheet = {
       </GestureHandlerRootView>
     );
   },
+};
+
+export const TrackActionSheetStory = () => {
+  const { ref: bottomSheetRef, openSheet, sheetIndex } = useBottomSheet();
+
+  const sections: TrackSection[] = [
+    {
+      sectionTitle: "Everyday Habits",
+      items: [
+        {
+          title: "Separate Food Scraps",
+          tickets: 1,
+        },
+        {
+          title: "Take car-free transport",
+          tickets: 3,
+        },
+        {
+          title: "Eat meatless meals",
+          tickets: 2,
+        },
+      ],
+    },
+    {
+      sectionTitle: "Impactful Actions",
+      items: [
+        {
+          title: "Recycle old electronics",
+          tickets: 50,
+        },
+        {
+          title: "Lower your energy bill",
+          tickets: 20,
+        },
+      ],
+    },
+  ];
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <View style={{ paddingHorizontal: 16 }}>
+        <PrimaryButton titleText="Open" onPress={openSheet} loading={false} />
+      </View>
+
+      <TrackActionSheet
+        bottomSheetRef={bottomSheetRef}
+        index={sheetIndex}
+        sections={sections}
+      />
+    </GestureHandlerRootView>
+  );
 };
