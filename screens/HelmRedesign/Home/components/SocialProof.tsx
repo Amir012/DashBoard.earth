@@ -31,6 +31,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
+    display: "flex",
+    justifyContent: "center",
     marginTop: 10,
   },
   image: {
@@ -39,7 +41,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     resizeMode: "cover",
     marginRight: 10,
-    flexBasis: "20%",
+    flexBasis: 28,
   },
   noAvatar: {
     height: 28,
@@ -54,6 +56,5 @@ const styles = StyleSheet.create({
     fontFamily: "gilroy-bold",
     color: Colors.black,
     fontSize: 15,
-    flexBasis: "80%",
   },
 });

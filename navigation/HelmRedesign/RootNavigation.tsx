@@ -1,28 +1,28 @@
 import React from "react";
 
-import { createStackNavigator } from "@react-navigation/stack";
-import { useColorScheme } from "react-native";
 import {
   DarkTheme,
   DefaultTheme,
   NavigationContainer,
 } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import { useColorScheme } from "react-native";
 
+import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
 import { AppUpdateScreen } from "screens/HelmRedesign/AppUpdateScreen";
+import { LoadingScreen } from "screens/HelmRedesign/LoadingScreen";
+import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
+import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
+import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
+import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
+import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnboardingSecondScreen";
+import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen";
+import CompostSignInScreen from "screens/Tracking/BetaSignIn";
+import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
+import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import LinkingConfiguration from "../LinkingConfiguration";
 import { BottomNavigationScreen } from "./BottomNavigation";
 import { RootStackParamList } from "./types";
-import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
-import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
-import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
-import { LoadingScreen } from "screens/HelmRedesign/LoadingScreen";
-import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnboardingSecondScreen";
-import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
-import CompostSignInScreen from "screens/Tracking/BetaSignIn";
-import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen";
-import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
-import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
-import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
 
 const Stack = createStackNavigator<RootStackParamList>();
 

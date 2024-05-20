@@ -8,48 +8,13 @@ import { Chip } from "components/Chip";
 import { HelmPrimaryButton } from "components/HelmPrimaryButton";
 import Colors from "constants/Colors";
 import { SocialProof } from "./SocialProof";
-import { useBottomSheet } from "screens/HelmRedesign/components/BottomSheet";
-import { TrackActionSheet } from "screens/HelmRedesign/components/TrackActionSheet";
-import { TrackSection } from "screens/HelmRedesign/components/types";
-
-const sections: TrackSection[] = [
-  {
-    sectionTitle: "Everyday Habits",
-    items: [
-      {
-        title: "Separate Food Scraps",
-        tickets: 1,
-      },
-      {
-        title: "Take car-free transport",
-        tickets: 3,
-      },
-      {
-        title: "Eat meatless meals",
-        tickets: 2,
-      },
-    ],
-  },
-  {
-    sectionTitle: "Impactful Actions",
-    items: [
-      {
-        title: "Recycle old electronics",
-        tickets: 50,
-      },
-      {
-        title: "Lower your energy bill",
-        tickets: 20,
-      },
-    ],
-  },
-];
 
 export function AvatarLevel({
   name,
   streak,
   progress,
   socialProof,
+  trackOnPress,
 }: {
   name: string;
   streak: number;
@@ -59,6 +24,7 @@ export function AvatarLevel({
     profilePictureUrl?: string | null;
     userName: string;
   };
+  trackOnPress: () => void;
 }) {
   return (
     <>
@@ -84,7 +50,10 @@ export function AvatarLevel({
             style={styles.progressBar}
             color={Colors.impactGreen}
           />
-          <HelmPrimaryButton titleText="Track an action!" onPress={openSheet} />
+          <HelmPrimaryButton
+            titleText="Track an action!"
+            onPress={trackOnPress}
+          />
           <SocialProof
             detail={socialProof.detail}
             profilePicture={socialProof.profilePictureUrl}
@@ -92,11 +61,6 @@ export function AvatarLevel({
           />
         </Card.Content>
       </Card>
-      <TrackActionSheet
-        index={sheetIndex}
-        bottomSheetRef={bottomSheetRef}
-        sections={sections}
-      />
     </>
   );
 }

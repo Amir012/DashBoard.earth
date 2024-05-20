@@ -6,7 +6,7 @@ import { SharedValue } from "react-native-reanimated";
 
 export type TrackSectionItem = {
   title: string;
-  tickets: number;
+  rewardAmount: number;
 };
 
 export type TrackSection = {

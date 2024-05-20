@@ -1,45 +1,35 @@
 import React from "react";
 
-import { Text, View, StyleSheet, ActivityIndicator } from "react-native";
-import BottomSheet, {
-  BottomSheetBackdrop,
-  BottomSheetBackdropProps,
-} from "@gorhom/bottom-sheet";
-import { useRecoilValue } from "recoil";
 import { useQuery } from "@apollo/client";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useRecoilValue } from "recoil";
 
 import Colors from "constants/Colors";
-import { AvatarLevel } from "./components/AvatarLevel";
-import { AvatarPortrait } from "./components/AvatarPortrait";
+import { GetUserProgressDetailQuery } from "graphql/__generated__/apiClient2/graphql";
+import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
+import { apiClient2 } from "services/api";
+import { LanguageData } from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import { ScreenWrapper } from "../ScreenWrapper";
+import { useBottomSheet } from "../components/BottomSheet";
 import { PrizeCard } from "../components/PrizeCard";
 import { PrizeCardBottomSheet } from "../components/PrizeCardBottomSheet";
-import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
-import { apiClient2 } from "services/api";
-import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
-import { GetUserProgressDetailQuery } from "graphql/__generated__/apiClient2/graphql";
-import { ScreenWrapper } from "../ScreenWrapper";
+import { TrackActionSheet } from "../components/TrackActionSheet";
+import { AvatarLevel } from "./components/AvatarLevel";
+import { AvatarPortrait } from "./components/AvatarPortrait";
 
 export function HomeScreen() {
-  const [bottomSheetIndex, setBottomSheetIndex] = React.useState(-1);
-  const bottomSheetRef = React.useRef<BottomSheet>(null);
   const language = useRecoilValue(LanguageData);
-
-  const handleOpenBottomSheet = React.useCallback(() => {
-    bottomSheetRef.current?.expand();
-    setBottomSheetIndex(2);
-  }, [bottomSheetRef.current]);
-
-  const renderBackdrop = React.useCallback(
-    (props: BottomSheetBackdropProps) => (
-      <BottomSheetBackdrop
-        {...props}
-        disappearsOnIndex={1}
-        appearsOnIndex={2}
-      />
-    ),
-    []
-  );
+  const {
+    ref: trackSheetRef,
+    sheetIndex: trackSheetIndex,
+    openSheet: trackOpenSheet,
+  } = useBottomSheet();
+  const {
+    ref: prizeBottomSheetRef,
+    sheetIndex: prizeBottomSheetIndex,
+    openSheet: prizeOpenSheet,
+  } = useBottomSheet();
 
   const { data, loading } = useQuery<GetUserProgressDetailQuery>(
     GET_USER_PROGRESS_DETAIL,
@@ -63,7 +53,6 @@ export function HomeScreen() {
 
   const { getUserProgressDetail } = data ?? {};
 
-  console.log(getUserProgressDetail?.progressImage.url);
   return (
     <>
       <View style={styles.container}>
@@ -79,7 +68,7 @@ export function HomeScreen() {
                 language
               )}
               ticketText={"My Tickets"}
-              onPress={() => handleOpenBottomSheet()}
+              onPress={prizeOpenSheet}
               count={data?.getUserProgressDetail.sproutCount?.toString() ?? "0"}
             />
           </View>
@@ -97,19 +86,23 @@ export function HomeScreen() {
                 getUserProgressDetail?.socialProof?.profilePicture?.url ?? null,
               userName: getUserProgressDetail?.socialProof?.userName ?? "",
             }}
+            trackOnPress={trackOpenSheet}
           />
         </View>
       </View>
       <PrizeCardBottomSheet
-        index={bottomSheetIndex}
-        bottomSheetRef={bottomSheetRef}
-        renderBackdrop={renderBackdrop}
+        index={prizeBottomSheetIndex}
+        bottomSheetRef={prizeBottomSheetRef}
         headingText={
           LanguageTranslation("REWARDS_PRIZE_HEADER", language) ??
           "This Week's PRIZE"
         }
         description={LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
         listHeading="How It Works"
+      />
+      <TrackActionSheet
+        index={trackSheetIndex}
+        bottomSheetRef={trackSheetRef}
       />
     </>
   );

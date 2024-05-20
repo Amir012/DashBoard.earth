@@ -17,7 +17,7 @@ export function TrackActionSection({
         <TrackActionItem
           key={index}
           title={item.title}
-          tickets={item.tickets}
+          tickets={item.rewardAmount}
           loading={false}
           onPress={() => {}}
         />

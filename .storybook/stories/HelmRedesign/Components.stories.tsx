@@ -1,6 +1,5 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useState } from "react";
 
-import { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
@@ -18,6 +17,7 @@ import SmallSecondaryButton from "../../../screens/HelmRedesign/components/Small
 import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/SmallSecondaryIconButton";
 import { TrackSection } from "../../../screens/HelmRedesign/components/types";
 import { useBottomSheet } from "../../../screens/HelmRedesign/components/BottomSheet";
+import { TrackActionSheet } from "../../../screens/HelmRedesign/components/TrackActionSheet";
 
 export default {
   title: "HelmRedesign/Components",
@@ -240,39 +240,21 @@ export const PrizeCardstory = {
 };
 export const BottomSheet = {
   name: "Bottom Sheet",
-  render: (bottomSheetRef: any) => {
-    const [bottomSheetIndex, setBottomSheetIndex] = useState(-1);
-    const snapPoints = useMemo(() => {
-      return ["35%", "50%", "70%"];
-    }, []);
-    const handleOpenBottomSheet = () => {
-      bottomSheetRef.current?.expand();
-      setBottomSheetIndex(2);
-    };
-    const renderBackdrop = useCallback(
-      (props) => (
-        <BottomSheetBackdrop
-          {...props}
-          disappearsOnIndex={1}
-          appearsOnIndex={2}
-        />
-      ),
-      []
-    );
+  render: () => {
+    const { ref: bottomSheetRef, openSheet, sheetIndex } = useBottomSheet();
+
     return (
       <GestureHandlerRootView style={{ flex: 1 }}>
         <View style={{ paddingHorizontal: 16 }}>
           <PrimaryButton
             titleText="Separate Food Scraps"
-            onPress={handleOpenBottomSheet}
+            onPress={openSheet}
             loading={false}
           />
         </View>
         <PrizeCardBottomSheet
-          index={bottomSheetIndex}
+          index={sheetIndex}
           bottomSheetRef={bottomSheetRef}
-          snapPoints={snapPoints}
-          renderBackdrop={renderBackdrop}
           headingText="This Week’s Prize"
           description="Win a $100 Farmer’s Market\nGift Certificate eat green and enjoy being out side"
           listHeading="How It Works"
@@ -291,15 +273,15 @@ export const TrackActionSheetStory = () => {
       items: [
         {
           title: "Separate Food Scraps",
-          tickets: 1,
+          rewardAmount: 1,
         },
         {
           title: "Take car-free transport",
-          tickets: 3,
+          rewardAmount: 3,
         },
         {
           title: "Eat meatless meals",
-          tickets: 2,
+          rewardAmount: 2,
         },
       ],
     },
@@ -308,11 +290,11 @@ export const TrackActionSheetStory = () => {
       items: [
         {
           title: "Recycle old electronics",
-          tickets: 50,
+          rewardAmount: 50,
         },
         {
           title: "Lower your energy bill",
-          tickets: 20,
+          rewardAmount: 20,
         },
       ],
     },

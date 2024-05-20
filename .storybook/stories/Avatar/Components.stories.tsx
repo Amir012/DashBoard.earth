@@ -26,6 +26,7 @@ export const AvatarLevel = {
             "https://avatars.githubusercontent.com/u/19864447?v=4",
           userName: "Cabby",
         }}
+        trackOnPress={() => {}}
       />
     </View>
   ),
