@@ -1,11 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import { StackNavigationProp } from "@react-navigation/stack";
 import { ActivityIndicator } from "react-native";
 
 import Colors from "constants/Colors";
 import { RootStackParamList } from "navigation/HelmRedesign/types";
-import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 import { ScreenWrapper } from "./ScreenWrapper";
 import { useInitialData } from "./hooks/useInitialData";
 import { useSignUp } from "./hooks/useSignUp";
@@ -18,13 +17,16 @@ export function LoadingScreen({
   const { loading: checkingSignUp } = useSignUp();
   const { isLoggedIn, loading } = useInitialData();
 
-  React.useEffect(() => {
-    if (isLoggedIn && !checkingSignUp && !loading) {
-      navigation.replace("BottomNavigation");
+  useEffect(() => {
+    if (!checkingSignUp && !loading) {
+      if (isLoggedIn) {
+        navigation.replace("BottomNavigation");
+      } else if (!isLoggedIn) {
+        navigation.replace("Welcome1");
+      }
     }
   }, [isLoggedIn, checkingSignUp, loading]);
 
-  if (checkingSignUp || loading) {
     return (
       <ScreenWrapper>
         <ActivityIndicator
@@ -34,9 +36,4 @@ export function LoadingScreen({
         />
       </ScreenWrapper>
     );
-  }
-
-  if (!isLoggedIn) {
-    return <OnboardingFirstScreen {...{ navigation }} />;
-  }
 }

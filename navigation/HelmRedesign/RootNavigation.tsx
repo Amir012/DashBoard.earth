@@ -23,6 +23,11 @@ import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThird
 import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
 import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
+import Welcome1Screen from "screens/HelmRedesign/GettingStarted/Wecome1Screen";
+import Welcome2Screen from "screens/HelmRedesign/GettingStarted/Wecome2Screen";
+import ChooseAuthenticationScreen from "screens/HelmRedesign/Authentication/ChooseAuthenticationScreen";
+import EmailAuthentication from "screens/HelmRedesign/Authentication/components/EmailAuthentication";
+import EmailAuthenticationScreen from "screens/HelmRedesign/Authentication/EmailAuthenticationScreen";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -83,7 +88,7 @@ function Navigator() {
 
       {/* Onboarding Screens */}
       <Stack.Screen
-        name="OnboardingScreen1"
+        name="Onboarding1"
         component={OnboardingFirstScreen}
         options={{
           headerShown: false,
@@ -135,6 +140,38 @@ function Navigator() {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="Welcome1"
+        component={Welcome1Screen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Welcome2"
+        component={Welcome2Screen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+       <Stack.Screen
+        name="ChooseAuthentication"
+        component={ChooseAuthenticationScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="EmailAuthentication"
+        component={EmailAuthenticationScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
     </Stack.Navigator>
   );
 }
@@ -146,6 +183,9 @@ export function RootNavigator() {
     <NavigationContainer
       linking={LinkingConfiguration}
       theme={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+      onStateChange={(state) => {
+        console.log("RootNavigator state", state);
+      }}
     >
       <Navigator />
     </NavigationContainer>

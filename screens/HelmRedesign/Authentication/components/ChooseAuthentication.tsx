@@ -5,12 +5,12 @@ import {
   ScrollView,
   StyleSheet,
 } from "react-native";
-import PrimaryIconButton from "../components/PrimaryIconButton";
-import Apple2 from "../../../assets/svg/Apple2.svg";
-import Google2 from "../../../assets/svg/Google2.svg";
-import Facebook2 from "../../../assets/svg/Facebook2.svg";
-import PaperPlane from "../../../assets/svg/PaperPlane.svg";
-import Globe from "../../../assets/svg/Globe.svg";
+import PrimaryIconButton from "../../components/PrimaryIconButton";
+import Apple2 from "../../../../assets/svg/Apple2.svg";
+import Google2 from "../../../../assets/svg/Google2.svg";
+import Facebook2 from "../../../../assets/svg/Facebook2.svg";
+import PaperPlane from "../../../../assets/svg/PaperPlane.svg";
+import Globe from "../../../../assets/svg/Globe.svg";
 
 interface Props {
   titleText: string;
@@ -63,21 +63,21 @@ const ChooseAuthentication = ({
             icon={<Apple2 />}
           />
         </View>
-        <View style={{ paddingTop: 8 }}>
+        <View style={styles.button}>
           <PrimaryIconButton
             titleText={googleLoginText}
             onPress={onSelectGoogleLogin}
             icon={<Google2 />}
           />
         </View>
-        <View style={{ paddingTop: 8 }}>
+        <View style={styles.button}>
           <PrimaryIconButton
             titleText={facebookLoginText}
             onPress={onSelectFacebookLogin}
             icon={<Facebook2 />}
           />
         </View>
-        <View style={{ paddingTop: 8 }}>
+        <View style={styles.button}>
           <PrimaryIconButton
             titleText={emailLoginText}
             onPress={onSelectEmailLogin}
@@ -93,11 +93,7 @@ const ChooseAuthentication = ({
             {haveAccountText}
           </Text>
           <TouchableOpacity
-            style={{
-              paddingLeft: 6,
-              justifyContent: "center",
-              alignItems: "center",
-            }}
+            style={styles.signInLink}
             onPress={onSignInLinkPress}
           >
             <Text
@@ -121,6 +117,14 @@ const ChooseAuthentication = ({
 export default ChooseAuthentication;
 
 const styles = StyleSheet.create({
+  button: {
+    paddingTop: 8,
+  },
+  signInLink: {
+    paddingLeft: 6,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   haveAccounText: {
     fontFamily: "gilroy-medium",
     fontSize: 14,

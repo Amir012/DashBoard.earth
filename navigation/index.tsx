@@ -199,7 +199,7 @@ export const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="OnboardingScreen1"
+        name="Onboarding1"
         component={OnboardingFirstScreen}
         options={{
           headerShown: false,
@@ -270,14 +270,6 @@ export const RootNavigator = () => {
           headerShown: false,
           gestureEnabled: false,
           animationEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="Onboarding1"
-        component={OnboardingFirstScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
         }}
       />
       <Stack.Screen

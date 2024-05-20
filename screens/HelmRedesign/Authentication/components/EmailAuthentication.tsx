@@ -7,12 +7,12 @@ import {
   Platform,
   StyleSheet,
 } from "react-native";
-import BackArrow from "../../../assets/svg/BackArrow.svg";
-import PrimaryIconButton from "../components/PrimaryIconButton";
-import Apple2 from "../../../assets/svg/Apple2.svg";
-import Google2 from "../../../assets/svg/Google2.svg";
-import Facebook2 from "../../../assets/svg/Facebook2.svg";
-import PrimaryButton from "../components/PrimaryButton";
+import BackArrow from "../../../../assets/svg/BackArrow.svg";
+import PrimaryIconButton from "../../components/PrimaryIconButton";
+import Apple2 from "../../../../assets/svg/Apple2.svg";
+import Google2 from "../../../../assets/svg/Google2.svg";
+import Facebook2 from "../../../../assets/svg/Facebook2.svg";
+import PrimaryButton from "../../../../components/PrimaryButton";
 import { useState } from "react";
 
 interface Props {
@@ -29,6 +29,7 @@ interface Props {
   getStartedText: string;
   emailInputPlaceholder: string;
   passwordInputPlaceholder: string;
+  onBackPress: () => void;
 }
 
 const EmailAuthentication = ({
@@ -45,6 +46,7 @@ const EmailAuthentication = ({
   getStartedText,
   emailInputPlaceholder,
   passwordInputPlaceholder,
+  onBackPress,
 }: Props) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,7 +58,9 @@ const EmailAuthentication = ({
     >
       <View style={styles.topSection}>
         <View style={styles.topBar}>
-          <BackArrow />
+          <TouchableOpacity onPress={onBackPress}>
+            <BackArrow />
+          </TouchableOpacity>
         </View>
         <View style={styles.title}>
           <Text style={styles.titleText}>{titleText}</Text>
@@ -130,7 +134,9 @@ export default EmailAuthentication;
 
 const styles = StyleSheet.create({
   getStartedButton: {
-    paddingBottom: 20,
+    paddingBottom: 10,
+    width: "100%",
+    height: 78,
   },
   forgotPasswordText: {
     textDecorationLine: "underline",
