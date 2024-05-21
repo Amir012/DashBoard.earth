@@ -18,7 +18,6 @@ import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/S
 import { TrackSection } from "../../../screens/HelmRedesign/components/types";
 import { useBottomSheet } from "../../../screens/HelmRedesign/components/BottomSheet";
 import { TrackActionSheet } from "../../../screens/HelmRedesign/components/TrackActionSheet";
-
 export default {
   title: "HelmRedesign/Components",
 };
