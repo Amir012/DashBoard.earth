@@ -18,7 +18,7 @@ import SmallSecondaryIconButton from "../../../screens/HelmRedesign/components/S
 import { TrackSection } from "../../../screens/HelmRedesign/components/types";
 import { useBottomSheet } from "../../../screens/HelmRedesign/components/BottomSheet";
 import { TrackActionSheet } from "../../../screens/HelmRedesign/components/TrackActionSheet";
-
+import WelcomeScreen from '../../../screens/HelmRedesign/Welcome'
 export default {
   title: "HelmRedesign/Components",
 };
@@ -313,4 +313,16 @@ export const TrackActionSheetStory = () => {
       />
     </GestureHandlerRootView>
   );
+};
+export const WelComeScreen = {
+  name: "Welcome SCreen",
+  render: () => {
+    return (
+        <WelcomeScreen 
+        count={12}
+        Heading={"Welcome!"}
+        BodyText={"You’ve earned 2 points for signing up! Each point is a ticket into this week’s prize. Take your first climate action to earn more points and see your impact grow!"}
+    />
+      );
+  },
 };
