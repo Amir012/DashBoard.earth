@@ -1,20 +1,23 @@
 import Colors from "constants/Colors";
 import { SafeAreaView, StatusBar, StyleSheet, Text, View } from "react-native";
-import SmallCabbyVector from "../../screens/HelmRedesign/images/SmallCabbyVector.svg";
-import StarIcon from "assets/svg/StarIcon.svg";
+import SmallCabbyVector from "../images/SmallCabbyVector.svg";
 import Typography from "constants/Typography";
-import PrimaryButton from "../../screens/HelmRedesign/components/PrimaryButton";
-import CustomHeader from "./Onboarding/Components/HeaderComponent";
+import PrimaryButton from "./PrimaryButton";
+import RewardContainer from "../Home/components/RewardContainer";
+import { PrizeCard } from "./PrizeCard";
 interface Props {
   Heading?: string;
   count?: number;
   BodyText?: string;
+  prizecardTitle?:string;
+  PrizeCardDescription?:string;
 }
 
-const WelcomeScreen: React.FC<Props> = ({
+const NiceWorkScreen: React.FC<Props> = ({
   Heading,
   count,
-  BodyText,
+  prizecardTitle,
+  PrizeCardDescription,
 }) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.cream }}>
@@ -24,13 +27,14 @@ const WelcomeScreen: React.FC<Props> = ({
       </View>
       <View style={{ flex: 1, paddingHorizontal: 28 }}>
         <Text style={styles.heading} numberOfLines={1}>{Heading}</Text>
-        <View style={styles.sub_Container}>
-          <View style={styles.reward}>
-            <Text style={styles.count}>{count}</Text>
-            <StarIcon height={24} width={24} />
-          </View>
-        </View>
-        <Text style={styles.bodyText} numberOfLines={4}>{BodyText}</Text>
+       <RewardContainer count={count} rewardStyle={styles.reward}/>
+      <View style={{marginTop:20}}>
+      <PrizeCard
+       ContainerStyle={styles.card}
+       title={prizecardTitle}
+       description={PrizeCardDescription}
+      />
+      </View>
       </View>
       <View style={styles.action}>
         <PrimaryButton titleText="Open" onPress={() => {}} loading={false} />
@@ -39,37 +43,31 @@ const WelcomeScreen: React.FC<Props> = ({
   );
 };
 
-export default WelcomeScreen;
+export default NiceWorkScreen;
 const styles = StyleSheet.create({
+  card:{
+    color: Colors.black,
+    alignSelf: "stretch",
+    width: "100%",
+    ...Typography.giloryExtraBold_16_line19,
+  },
   container: { height: "55%", width: "100%", justifyContent: "center" },
   heading: {
     ...Typography.giloryExtraBold_48_line48,
     letterSpacing: -3,
   },
-  sub_Container: {
-    borderTopWidth: 1,
-    borderColor: "#F2F1EF",
-    flexDirection: "row",
-    paddingTop: 14,
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
   reward: {
     backgroundColor: Colors.white,
     height: 40,
-    paddingHorizontal: 13,
+    paddingHorizontal: 20,
     borderRadius: 55,
     flexDirection: "row",
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
   },
-  ticketsText: {
-    color: Colors.black,
-    ...Typography.gilorysemi_15_line18,
-  },
   count: {
-    paddingTop: 4,
+    paddingTop: 8,
     paddingRight: 4,
     color: Colors.black,
     ...Typography.gilroyhavey_25_line20,
