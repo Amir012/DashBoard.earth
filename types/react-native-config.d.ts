@@ -17,6 +17,7 @@ declare module 'react-native-config' {
         APPSFLYER_DEV_KEY?: string;
         APPSFLYER_APP_ID?: string;
         APPSFLYER_ENABLED?: boolean;
+        GOOGLE_CLIENT_ID?: string;
     }
     
     export const Config: NativeConfig

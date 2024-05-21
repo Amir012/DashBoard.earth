@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
+  Platform,
 } from "react-native";
 import PrimaryIconButton from "../../components/PrimaryIconButton";
 import Apple2 from "../../../../assets/svg/Apple2.svg";
@@ -56,13 +57,15 @@ const ChooseAuthentication = ({
         <Text style={styles.titleText}>{titleText}</Text>
       </View>
       <View style={styles.actions}>
-        <View>
-          <PrimaryIconButton
-            titleText={appleLoginText}
-            onPress={onSelectAppleLogin}
-            icon={<Apple2 />}
-          />
-        </View>
+        {Platform.OS === "ios" && (
+          <View>
+            <PrimaryIconButton
+              titleText={appleLoginText}
+              onPress={onSelectAppleLogin}
+              icon={<Apple2 />}
+            />
+          </View>
+        )}
         <View style={styles.button}>
           <PrimaryIconButton
             titleText={googleLoginText}
@@ -87,20 +90,12 @@ const ChooseAuthentication = ({
       </View>
       <View style={styles.footer}>
         <View style={styles.footer1}>
-          <Text
-            style={styles.haveAccounText}
-          >
-            {haveAccountText}
-          </Text>
+          <Text style={styles.haveAccounText}>{haveAccountText}</Text>
           <TouchableOpacity
             style={styles.signInLink}
             onPress={onSignInLinkPress}
           >
-            <Text
-              style={styles.signInText}
-            >
-              {signInLinkText}
-            </Text>
+            <Text style={styles.signInText}>{signInLinkText}</Text>
           </TouchableOpacity>
         </View>
         <View style={styles.footer2}>

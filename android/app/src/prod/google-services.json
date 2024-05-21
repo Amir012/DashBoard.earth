@@ -22,7 +22,23 @@
           }
         },
         {
-          "client_id": "102960126051696127004",
+          "client_id": "57421375169-22vdt1t7jgemmki2ascue8fdelf5tbbf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dbe.dashboardearth.v2",
+            "certificate_hash": "a2611dea168e8536f6a64d3cd2a0354cd7a01926"
+          }
+        },
+        {
+          "client_id": "57421375169-urlggd92oegmbarcv00qq2rt5is4cedb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dbe.dashboardearth.v2",
+            "certificate_hash": "f8d80bac98536536f90ad2b8adad9fb9b742a14c"
+          }
+        },
+        {
+          "client_id": "57421375169-7of3nhmhipi6ii0db9ta266cug851u2n.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
