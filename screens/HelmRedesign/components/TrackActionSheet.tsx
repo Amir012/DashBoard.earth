@@ -22,13 +22,10 @@ export function TrackActionSheet({
 }: BottomSheetProps & {
   sections?: TrackSection[];
 }) {
-  const { data, loading, refetch } = useQuery<ActionDetailsQuery>(
-    All_Track_Action,
-    {
-      client: apiClient2,
-      fetchPolicy: "no-cache",
-    }
-  );
+  const { data, loading } = useQuery<ActionDetailsQuery>(All_Track_Action, {
+    client: apiClient2,
+    fetchPolicy: "no-cache",
+  });
 
   const navigation = useNavigation();
 
@@ -62,7 +59,6 @@ export function TrackActionSheet({
         sectionTitle={section.sectionTitle}
         items={section.items}
         navigation={navigation}
-        refetchActions={refetch}
       />
     ));
   }, [data?.getActionDetails, loading]);

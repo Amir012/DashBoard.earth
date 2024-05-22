@@ -25,6 +25,7 @@ import LinkingConfiguration from "../LinkingConfiguration";
 import { BottomNavigationScreen } from "./BottomNavigation";
 import { TransitNavigator } from "./actions/TransitNavigator";
 import { RootStackParamList } from "./types";
+import { CompostNavigator } from "./actions/CompostNavigator";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -101,6 +102,10 @@ function Navigator() {
         <Stack.Screen
           name="TransitActionNavigation"
           component={TransitNavigator}
+        />
+        <Stack.Screen
+          name="CompostActionNavigation"
+          component={CompostNavigator}
         />
       </Stack.Group>
 
