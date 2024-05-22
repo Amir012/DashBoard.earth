@@ -54,6 +54,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
 import * as LinkingExpo from "expo-linking";
 import ActivityLoader from "components/ActivityLoader";
+import Config from "react-native-config";
 
 const EmailAuthenticationScreen = () => {
   const { navigate, replace, goBack } = useNavigation<any>();
@@ -87,7 +88,7 @@ const EmailAuthenticationScreen = () => {
 
   GoogleSignin.configure({
     webClientId:
-      "856569151065-ir3h39u3g4bn66vk6opgi9h3s28b7fbi.apps.googleusercontent.com",
+      Config.GOOGLE_CLIENT_ID,
   });
 
   const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
@@ -827,7 +828,7 @@ const EmailAuthenticationScreen = () => {
         facebookLoginText={LanguageTranslation("LOGIN_FACEBOOK", language)}
         forgotYourPasswordText={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
         getStartedText={LanguageTranslation("LOGIN_CTA", language) || "Get Started"}
-        googleLoginText={LanguageTranslation("LOGIN_APPLE", language)}
+        googleLoginText={LanguageTranslation("LOGIN_GOOGLE", language)}
         onGetStartedPress={handleNext}
         onSelectAppleLogin={appleLogin}
         onSelectFacebookLogin={facebookLogin}

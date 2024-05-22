@@ -56,6 +56,7 @@ import {
 } from "react-native-fbsdk-next";
 import { LanguageTranslation } from "utils/LanguageData";
 import ActivityLoader from "components/ActivityLoader";
+import Config from "react-native-config";
 
 interface Props {
   navigation: any;
@@ -65,7 +66,7 @@ interface Props {
 const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   GoogleSignin.configure({
     webClientId:
-      "856569151065-ir3h39u3g4bn66vk6opgi9h3s28b7fbi.apps.googleusercontent.com",
+      Config.GOOGLE_CLIENT_ID,
   });
 
   const data = route?.params?.data;
