@@ -197,7 +197,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   }, [email, firstName, password, confirmPassword]);
 
   useEffect(() => {
-    console.log("response1", registerResponse);
     if (registerResponse) {
       (async () => {
         let climate_interset: any = await storageService.getClimateInterest();

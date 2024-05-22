@@ -21,7 +21,6 @@ export type LoginData = {
   password: string;
 };
 
-console.log("auth", Config.GOOGLE_CLIENT_ID);
 GoogleSignin.configure({
   webClientId: Config.GOOGLE_CLIENT_ID,
 });
@@ -30,7 +29,6 @@ const googleSignIn = async (): Promise<AuthResponse> => {
   try {
     await GoogleSignin.hasPlayServices();
     let userInfo = await GoogleSignin.signIn();
-    console.log("userInfo", userInfo);
 
     return {
       user: {
