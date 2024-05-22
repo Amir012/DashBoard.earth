@@ -113,6 +113,10 @@ class StorageService {
     return AsyncStorage.getItem("Language");
   }
 
+  getLocation() {
+    return AsyncStorage.getItem("LOCATION");
+  }
+
   async setLanguage(locale: string | null) {
     if (locale === "es") {
       await AsyncStorage.setItem("Language", "es-mx");

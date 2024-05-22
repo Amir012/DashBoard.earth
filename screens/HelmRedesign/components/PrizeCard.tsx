@@ -13,6 +13,7 @@ type Props = {
   ticketText?: string;
   count?: string;
   onPress: () => void;
+  ContainerStyle?:any;
 };
 
 export function PrizeCard({
@@ -21,6 +22,7 @@ export function PrizeCard({
   ticketText,
   count,
   onPress,
+  ContainerStyle,
 }: Props) {
   return (
     <View style={styles.Main_Container}>
@@ -29,25 +31,25 @@ export function PrizeCard({
           <Text style={styles.heading} numberOfLines={1}>
             {title}
           </Text>
-          <Text style={styles.desc} numberOfLines={3}>
+          <Text style={ContainerStyle?ContainerStyle:styles.desc} numberOfLines={3}>
             {description}
           </Text>
         </View>
-        <View style={styles.arrowContainer}>
+      {ticketText &&  <View style={styles.arrowContainer}>
           <NextButton
             ContainerStyle={styles.ArrowIcon}
             IconStyle={styles.NextArrow}
             onPress={onPress}
           />
-        </View>
+        </View>}
       </View>
-      <View style={styles.sub_Container}>
+     {ticketText && <View style={styles.sub_Container}>
         <Text style={styles.ticketsText}>{ticketText}</Text>
         <View style={styles.reward}>
           <Text style={styles.count}>{count}</Text>
           <StarIcon />
         </View>
-      </View>
+      </View>}
     </View>
   );
 }

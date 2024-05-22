@@ -136,7 +136,7 @@ const MainNavigation = ({ navigation }: Props) => {
     if (AppState.currentState === "active") {
       checkAppUpdates();
     }
-    AppState.addEventListener("change", (nextAppState) => {
+    AppState.addEventListener("change", () => {
       checkAppUpdates();
     });
   }, []);

@@ -29,6 +29,10 @@ interface Props {
   getStartedText: string;
   emailInputPlaceholder: string;
   passwordInputPlaceholder: string;
+  appleLoading: boolean;
+  googleLoading: boolean;
+  facebookLoading: boolean;
+  onForgotPassword: () => void;
   onBackPress: () => void;
 }
 
@@ -46,10 +50,16 @@ const EmailAuthentication = ({
   getStartedText,
   emailInputPlaceholder,
   passwordInputPlaceholder,
+  appleLoading,
+  googleLoading,
+  facebookLoading,
+  onForgotPassword,
   onBackPress,
 }: Props) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailInputSelected, setEmailInputSelected] = useState(false);
+  const [passwordInputSelected, setPasswordInputSelected] = useState(false);
 
   return (
     <KeyboardAvoidingView
@@ -71,6 +81,7 @@ const EmailAuthentication = ({
         <View>
           <View>
             <PrimaryIconButton
+              disable={appleLoading}
               titleText={appleLoginText}
               onPress={onSelectAppleLogin}
               icon={<Apple2 />}
@@ -78,6 +89,7 @@ const EmailAuthentication = ({
           </View>
           <View style={styles.button}>
             <PrimaryIconButton
+              disable={googleLoading}
               titleText={googleLoginText}
               onPress={onSelectGoogleLogin}
               icon={<Google2 />}
@@ -85,6 +97,7 @@ const EmailAuthentication = ({
           </View>
           <View style={styles.button}>
             <PrimaryIconButton
+              disable={facebookLoading}
               titleText={facebookLoginText}
               onPress={onSelectFacebookLogin}
               icon={<Facebook2 />}
@@ -99,20 +112,35 @@ const EmailAuthentication = ({
         </View>
         <View style={styles.input}>
           <TextInput
+            autoCapitalize="none"
+            keyboardType="email-address"
             onChangeText={setEmail}
+            onBlur={() => setEmailInputSelected(false)}
+            onFocus={() => setEmailInputSelected(true)}
             placeholder={emailInputPlaceholder}
-            style={styles.inputField}
+            style={[
+              styles.inputField,
+              emailInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
         <View style={styles.input}>
           <TextInput
+            textContentType="password"
+            returnKeyType="next"
+            secureTextEntry={true}
+            onBlur={() => setPasswordInputSelected(false)}
+            onFocus={() => setPasswordInputSelected(true)}
             onChangeText={setPassword}
             placeholder={passwordInputPlaceholder}
-            style={styles.inputField}
+            style={[
+              styles.inputField,
+              passwordInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
         <View style={styles.forgotPassword}>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={onForgotPassword}>
             <Text style={styles.forgotPasswordText}>
               {forgotYourPasswordText}
             </Text>

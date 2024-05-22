@@ -45,15 +45,19 @@ const EmailSignup = ({
   const [lastName, setLastName] = useState("");
   const [password, setPassword] = useState("");
   const [confrimPassword, setConfirmPassword] = useState("");
+  const [emailInputSelected, setEmailInputSelected] = useState(false);
+  const [passwordInputSelected, setPasswordInputSelected] = useState(false);
+  const [firstNameInputSelected, setFirstNameInputSelected] = useState(false);
+  const [lastNameInputSelected, setLastNameInputSelected] = useState(false);
+  const [confirmPasswordInputSelected, setConfirmPasswordInputSelected] =
+    useState(false);
 
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={styles.container}
     >
-      <View
-        style={styles.topSection}
-      >
+      <View style={styles.topSection}>
         <View style={styles.topBar}>
           <TouchableOpacity onPress={onBackPress}>
             <BackArrow />
@@ -64,43 +68,74 @@ const EmailSignup = ({
         </View>
         <View style={styles.topInput}>
           <TextInput
+            autoCapitalize="none"
+            keyboardType="email-address"
             onChangeText={setEmail}
             placeholder={emailInputPlaceholder}
-            style={styles.inputField}
+            onBlur={() => setEmailInputSelected(false)}
+            onFocus={() => setEmailInputSelected(true)}
+            style={[
+              styles.inputField,
+              emailInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
         <View style={styles.input}>
           <TextInput
             onChangeText={setFirstName}
             placeholder={firstNameInputPlaceholder}
-            style={styles.inputField}
+            onBlur={() => setFirstNameInputSelected(false)}
+            onFocus={() => setFirstNameInputSelected(true)}
+            style={[
+              styles.inputField,
+              firstNameInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
         <View style={styles.input}>
           <TextInput
             onChangeText={setLastName}
             placeholder={lastNameInputPlaceholder}
-            style={styles.inputField}
+            onBlur={() => setLastNameInputSelected(false)}
+            onFocus={() => setLastNameInputSelected(true)}
+            style={[
+              styles.inputField,
+              lastNameInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
         <View style={styles.input}>
           <TextInput
+            textContentType="password"
+            returnKeyType="next"
+            secureTextEntry={true}
             onChangeText={setPassword}
             placeholder={passwordInputPlaceholder}
-            style={styles.inputField}
+            onBlur={() => setPasswordInputSelected(false)}
+            onFocus={() => setPasswordInputSelected(true)}
+            style={[
+              styles.inputField,
+              passwordInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
         <View style={styles.input}>
           <TextInput
+            textContentType="password"
+            returnKeyType="next"
+            secureTextEntry={true}
             onChangeText={setConfirmPassword}
             placeholder={confirmPasswordInputPlaceholder}
-            style={styles.inputField}
+            onBlur={() => setConfirmPasswordInputSelected(false)}
+            onFocus={() => setConfirmPasswordInputSelected(true)}
+            style={[
+              styles.inputField,
+              confirmPasswordInputSelected ? { borderColor: "#253837" } : {},
+            ]}
           />
         </View>
       </View>
-      <View
-        style={styles.button}
-      >
+      <View style={styles.button}>
         <PrimaryButton
           onPress={() =>
             onSingUpPress(email, password, firstName, lastName, password)

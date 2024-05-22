@@ -1,23 +1,18 @@
-import { ImageSourcePropType, Image, View, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { SvgUri } from "react-native-svg";
 
 import SmallCabbyVector from "../../images/SmallCabbyVector.svg";
 
-export function AvatarPortrait({
-  imageSource,
-}: {
-  imageSource?: ImageSourcePropType;
-}) {
+export function AvatarPortrait({ src }: { src?: string }) {
   return (
     <View style={styles.container}>
-      <View style={styles.image}>
-        {imageSource && (
-          <Image
-            source={imageSource}
-            style={styles.image}
-            resizeMode="contain"
-          />
+      <View style={styles.imageContainer}>
+        {src && <SvgUri uri={src} style={styles.image} />}
+        {!src && (
+          <View style={styles.defaultImage}>
+            <SmallCabbyVector />
+          </View>
         )}
-        {!imageSource && <SmallCabbyVector />}
       </View>
     </View>
   );
@@ -26,14 +21,21 @@ export function AvatarPortrait({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  imageContainer: {
+    position: "relative",
     width: "100%",
     height: "100%",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "flex-end",
   },
   image: {
     position: "absolute",
-    bottom: "-20%",
+    top: "-20%",
+    left: -20,
+    right: 0,
+  },
+  defaultImage: {
+    position: "absolute",
+    left: "25%",
+    bottom: "5%",
   },
 });

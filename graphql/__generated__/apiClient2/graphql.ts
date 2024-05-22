@@ -63,7 +63,7 @@ export type Action = {
   photo?: Maybe<Scalars['JSON']['output']>;
   recurringInterval?: Maybe<IntervalType>;
   reputationAmount?: Maybe<Scalars['String']['output']>;
-  rewardAmount?: Maybe<Scalars['String']['output']>;
+  rewardAmount?: Maybe<Scalars['Float']['output']>;
   rewardAmountText?: Maybe<Scalars['String']['output']>;
   rewardId?: Maybe<Scalars['String']['output']>;
   search?: Maybe<Scalars['String']['output']>;
@@ -126,7 +126,7 @@ export type ActionDetail = {
   photo?: Maybe<Scalars['JSON']['output']>;
   recurringInterval?: Maybe<IntervalType>;
   reputationAmount?: Maybe<Scalars['String']['output']>;
-  rewardAmount?: Maybe<Scalars['String']['output']>;
+  rewardAmount?: Maybe<Scalars['Float']['output']>;
   rewardAmountText?: Maybe<Scalars['String']['output']>;
   rewardId?: Maybe<Scalars['String']['output']>;
   search?: Maybe<Scalars['String']['output']>;
@@ -277,6 +277,7 @@ export type Mutation = {
   createUpdateUserDetails: User;
   createUser: User;
   createUserAddress: UserAddress;
+  createUserReward?: Maybe<UserReward>;
   createUserSetting: UserSetting;
   fetchStreak: StreakInfo;
   forgotPassword: Scalars['String']['output'];
@@ -306,6 +307,11 @@ export type MutationCreateUserArgs = {
 
 export type MutationCreateUserAddressArgs = {
   userAddressInput: UserAddressInput;
+};
+
+
+export type MutationCreateUserRewardArgs = {
+  userRewardInput: UserRewardInput;
 };
 
 
@@ -367,18 +373,45 @@ export type NeighbourhoodImpact = {
   totalUsers?: Maybe<Scalars['Float']['output']>;
 };
 
+export type ProgressLevelImage = {
+  __typename?: 'ProgressLevelImage';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['String']['output'];
+  image?: Maybe<Scalars['JSON']['output']>;
+  progressLevelId: Scalars['String']['output'];
+  progresssPercnetageFrom: Scalars['Float']['output'];
+  progresssPercnetageTo: Scalars['Float']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type ProgressLevelLanguageVariation = {
+  __typename?: 'ProgressLevelLanguageVariation';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  description: Scalars['String']['output'];
+  displayName: Scalars['String']['output'];
+  header: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  langCode: Scalars['String']['output'];
+  progressLevelId: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
 export type Query = {
   __typename?: 'Query';
   actions: Array<Action>;
   getActionDetails: Array<ActionDetail>;
   getActionTrackForSearch: Array<ActionTrackSearch>;
   getCurrentActionWeek: Array<UserActionWeek>;
+  getSocialProof: SocialProof;
   getTopNeighbourhood: Array<NeighbourhoodImpact>;
   getTotalActionWeeks: Scalars['Float']['output'];
   getTrackActionsbyLocation: Array<Action>;
   getTracksbyLocation: Array<Track>;
   getUserActionCount: Scalars['Float']['output'];
   getUserActionWeekImpact: Array<UserActionWeek>;
+  getUserCurrentProgress: UserCurrentProgress;
+  getUserProgressDetail: UserProgressLevel;
+  getUserProgressLevelUpDetail: Array<UserProgressLevelUpDetail>;
   tracks: Array<Track>;
   user: User;
   userAddress: UserAddress;
@@ -426,6 +459,13 @@ export type SignonResponse = {
   __typename?: 'SignonResponse';
   apiToken?: Maybe<ApiToken>;
   isNewUser: Scalars['Boolean']['output'];
+};
+
+export type SocialProof = {
+  __typename?: 'SocialProof';
+  detail?: Maybe<Scalars['String']['output']>;
+  profilePicture?: Maybe<Scalars['JSON']['output']>;
+  userName?: Maybe<Scalars['String']['output']>;
 };
 
 export enum SocialType {
@@ -586,6 +626,13 @@ export type UserActionWeek = {
   userId?: Maybe<Scalars['String']['output']>;
 };
 
+export enum UserActivityType {
+  ActionCompleted = 'ACTION_COMPLETED',
+  Admin = 'ADMIN',
+  Onboarded = 'ONBOARDED',
+  Referral = 'REFERRAL'
+}
+
 export type UserAddress = {
   __typename?: 'UserAddress';
   addressLine1?: Maybe<Scalars['String']['output']>;
@@ -617,6 +664,12 @@ export type UserAddressInput = {
   state?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type UserCurrentProgress = {
+  __typename?: 'UserCurrentProgress';
+  progressImage?: Maybe<Scalars['JSON']['output']>;
+  sproutCount?: Maybe<Scalars['Float']['output']>;
+};
+
 export type UserInput = {
   dataTags?: InputMaybe<Array<Scalars['String']['input']>>;
   displayName?: InputMaybe<Scalars['String']['input']>;
@@ -626,6 +679,61 @@ export type UserInput = {
   searchTsv?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<Scalars['Float']['input']>;
   username?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type UserProgressLevel = {
+  __typename?: 'UserProgressLevel';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  createdBy: Scalars['String']['output'];
+  dataTags?: Maybe<Array<Scalars['String']['output']>>;
+  description: Scalars['String']['output'];
+  displayName: Scalars['String']['output'];
+  header: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  image?: Maybe<Scalars['JSON']['output']>;
+  levelRangeFrom: Scalars['Float']['output'];
+  levelRangeTo: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  progressImage?: Maybe<Scalars['JSON']['output']>;
+  progressLevelImages?: Maybe<Array<ProgressLevelImage>>;
+  progressLevelLanguageVariations?: Maybe<Array<ProgressLevelLanguageVariation>>;
+  progressPercentage?: Maybe<Scalars['Float']['output']>;
+  socialProof?: Maybe<SocialProof>;
+  sproutCount?: Maybe<Scalars['Float']['output']>;
+  streakCount?: Maybe<Scalars['Float']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedBy: Scalars['String']['output'];
+};
+
+export type UserProgressLevelUpDetail = {
+  __typename?: 'UserProgressLevelUpDetail';
+  count?: Maybe<Scalars['Float']['output']>;
+  progressDetail?: Maybe<Scalars['String']['output']>;
+};
+
+export type UserReward = {
+  __typename?: 'UserReward';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  createdBy?: Maybe<Scalars['String']['output']>;
+  dateAcquired?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['String']['output'];
+  progressLevelId?: Maybe<Scalars['String']['output']>;
+  referenceId?: Maybe<Scalars['String']['output']>;
+  rewardActivityType: UserActivityType;
+  rewardPoints?: Maybe<Scalars['Float']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedBy?: Maybe<Scalars['String']['output']>;
+  userId: Scalars['String']['output'];
+};
+
+export type UserRewardInput = {
+  dateAcquired?: InputMaybe<Scalars['DateTime']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  progressLevelId?: InputMaybe<Scalars['String']['input']>;
+  referenceId?: InputMaybe<Scalars['String']['input']>;
+  rewardActivityType: UserActivityType;
+  rewardPoints?: InputMaybe<Scalars['Float']['input']>;
+  userId: Scalars['String']['input'];
 };
 
 export type UserSetting = {
@@ -780,7 +888,7 @@ export type GetCurrentActionWeekQuery = { __typename?: 'Query', getCurrentAction
 export type ActionDetailsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ActionDetailsQuery = { __typename?: 'Query', getActionDetails: Array<{ __typename?: 'ActionDetail', id: string, name?: string | null, title?: string | null, dataTags?: Array<string> | null, isRecurring?: boolean | null, trackId?: string | null, trackOrder?: number | null, rewardAmount?: string | null, onBoardingCompleted?: boolean | null, actionCompleted?: boolean | null, callToAction?: string | null, completedActionText?: string | null, userActions?: Array<{ __typename?: 'UserAction', id: string, complete?: boolean | null, actionCompleteDate?: string | null, userActionItems?: Array<{ __typename?: 'UserActionItem', id: string }> | null }> | null, localeString?: { __typename?: 'ActionLanguageVariation', name?: string | null, title?: string | null, rewardAmountText?: string | null } | null }> };
+export type ActionDetailsQuery = { __typename?: 'Query', getActionDetails: Array<{ __typename?: 'ActionDetail', id: string, name?: string | null, title?: string | null, dataTags?: Array<string> | null, isRecurring?: boolean | null, trackId?: string | null, trackOrder?: number | null, rewardAmount?: number | null, onBoardingCompleted?: boolean | null, actionCompleted?: boolean | null, callToAction?: string | null, completedActionText?: string | null, userActions?: Array<{ __typename?: 'UserAction', id: string, complete?: boolean | null, actionCompleteDate?: string | null, userActionItems?: Array<{ __typename?: 'UserActionItem', id: string }> | null }> | null, localeString?: { __typename?: 'ActionLanguageVariation', name?: string | null, title?: string | null, rewardAmountText?: string | null } | null }> };
 
 export type ForgotPasswordMutationMutationVariables = Exact<{
   email: Scalars['String']['input'];
@@ -800,6 +908,11 @@ export type CreateNewBackendUserMutationVariables = Exact<{
 
 
 export type CreateNewBackendUserMutation = { __typename?: 'Mutation', createUpdateUserDetails: { __typename?: 'User', id: string, username?: string | null, displayName?: string | null, profilePicture?: any | null, searchTsv?: string | null, type?: number | null, createdAt?: any | null, updatedAt?: any | null, dataTags?: Array<string> | null, isAnonymousUser?: boolean | null, userSetting?: { __typename?: 'UserSetting', zip?: number | null } | null } };
+
+export type GetUserProgressDetailQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetUserProgressDetailQuery = { __typename?: 'Query', getUserProgressDetail: { __typename?: 'UserProgressLevel', description: string, name: string, sproutCount?: number | null, progressImage?: any | null, progressPercentage?: number | null, streakCount?: number | null, socialProof?: { __typename?: 'SocialProof', detail?: string | null, profilePicture?: any | null, userName?: string | null } | null } };
 
 export type GetUserActionCountQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -829,6 +942,7 @@ export const GetCurrentActionWeekDocument = {"kind":"Document","definitions":[{"
 export const ActionDetailsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ActionDetails"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getActionDetails"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"dataTags"}},{"kind":"Field","name":{"kind":"Name","value":"isRecurring"}},{"kind":"Field","name":{"kind":"Name","value":"trackId"}},{"kind":"Field","name":{"kind":"Name","value":"trackOrder"}},{"kind":"Field","name":{"kind":"Name","value":"rewardAmount"}},{"kind":"Field","name":{"kind":"Name","value":"onBoardingCompleted"}},{"kind":"Field","name":{"kind":"Name","value":"actionCompleted"}},{"kind":"Field","name":{"kind":"Name","value":"callToAction"}},{"kind":"Field","name":{"kind":"Name","value":"completedActionText"}},{"kind":"Field","name":{"kind":"Name","value":"userActions"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"complete"}},{"kind":"Field","name":{"kind":"Name","value":"actionCompleteDate"}},{"kind":"Field","name":{"kind":"Name","value":"userActionItems"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"localeString"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"rewardAmountText"}}]}}]}}]}}]} as unknown as DocumentNode<ActionDetailsQuery, ActionDetailsQueryVariables>;
 export const ForgotPasswordMutationDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"forgotPasswordMutation"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"email"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"forgotPassword"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"email"},"value":{"kind":"Variable","name":{"kind":"Name","value":"email"}}}]}]}}]} as unknown as DocumentNode<ForgotPasswordMutationMutation, ForgotPasswordMutationMutationVariables>;
 export const CreateNewBackendUserDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateNewBackendUser"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"displayName"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"userId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"userSettingId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"lastName"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"firstName"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"zip"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createUpdateUserDetails"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"userInput"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userId"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"displayName"},"value":{"kind":"Variable","name":{"kind":"Name","value":"displayName"}}}]}},{"kind":"Argument","name":{"kind":"Name","value":"userSettingInput"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userSettingId"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"userId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userId"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"firstName"},"value":{"kind":"Variable","name":{"kind":"Name","value":"firstName"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"lastName"},"value":{"kind":"Variable","name":{"kind":"Name","value":"lastName"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"zip"},"value":{"kind":"Variable","name":{"kind":"Name","value":"zip"}}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"username"}},{"kind":"Field","name":{"kind":"Name","value":"displayName"}},{"kind":"Field","name":{"kind":"Name","value":"profilePicture"}},{"kind":"Field","name":{"kind":"Name","value":"searchTsv"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"updatedAt"}},{"kind":"Field","name":{"kind":"Name","value":"dataTags"}},{"kind":"Field","name":{"kind":"Name","value":"isAnonymousUser"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"updatedAt"}},{"kind":"Field","name":{"kind":"Name","value":"userSetting"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"zip"}}]}}]}}]}}]} as unknown as DocumentNode<CreateNewBackendUserMutation, CreateNewBackendUserMutationVariables>;
+export const GetUserProgressDetailDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetUserProgressDetail"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getUserProgressDetail"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"sproutCount"}},{"kind":"Field","name":{"kind":"Name","value":"socialProof"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"detail"}},{"kind":"Field","name":{"kind":"Name","value":"profilePicture"}},{"kind":"Field","name":{"kind":"Name","value":"userName"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sproutCount"}},{"kind":"Field","name":{"kind":"Name","value":"progressImage"}},{"kind":"Field","name":{"kind":"Name","value":"progressPercentage"}},{"kind":"Field","name":{"kind":"Name","value":"streakCount"}}]}}]}}]} as unknown as DocumentNode<GetUserProgressDetailQuery, GetUserProgressDetailQueryVariables>;
 export const GetUserActionCountDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetUserActionCount"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getUserActionCount"}}]}}]} as unknown as DocumentNode<GetUserActionCountQuery, GetUserActionCountQueryVariables>;
 export const GetTotalActionWeeksDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"getTotalActionWeeks"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"neighbourhood"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getTotalActionWeeks"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"neighbourhood"},"value":{"kind":"Variable","name":{"kind":"Name","value":"neighbourhood"}}}]}]}}]} as unknown as DocumentNode<GetTotalActionWeeksQuery, GetTotalActionWeeksQueryVariables>;
 export const GetUserActionWeekImpactDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"getUserActionWeekImpact"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getUserActionWeekImpact"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"userId"}},{"kind":"Field","name":{"kind":"Name","value":"actionWeeks"}},{"kind":"Field","name":{"kind":"Name","value":"lastActionCompletionWeek"}},{"kind":"Field","name":{"kind":"Name","value":"impacts"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"dataTags"}},{"kind":"Field","name":{"kind":"Name","value":"image"}},{"kind":"Field","name":{"kind":"Name","value":"richDescription"}},{"kind":"Field","name":{"kind":"Name","value":"pureImage"}}]}}]}}]}}]} as unknown as DocumentNode<GetUserActionWeekImpactQuery, GetUserActionWeekImpactQueryVariables>;

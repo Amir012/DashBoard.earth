@@ -778,6 +778,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
+  
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: Colors.white }}

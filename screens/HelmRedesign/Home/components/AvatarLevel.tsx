@@ -7,56 +7,61 @@ import StreakFlat from "assets/svg/StreakFlat.svg";
 import { Chip } from "components/Chip";
 import { HelmPrimaryButton } from "components/HelmPrimaryButton";
 import Colors from "constants/Colors";
-import { SocialTruth } from "./SocialTruth";
-
-const truths = [
-  {
-    avatarUrl: null,
-    action: "Reilly V. just composted!",
-  },
-];
+import { SocialProof } from "./SocialProof";
 
 export function AvatarLevel({
   name,
   streak,
   progress,
+  socialProof,
+  trackOnPress,
 }: {
   name: string;
   streak: number;
   progress: number;
+  socialProof: {
+    detail: string;
+    profilePictureUrl?: string | null;
+    userName: string;
+  };
+  trackOnPress: () => void;
 }) {
-  const [truth] = React.useState(() => {
-    const pick = Math.floor(Math.random() * truths.length);
-    return truths[pick];
-  });
-
   return (
-    <Card style={styles.card} elevation={1} mode="elevated">
-      <Card.Title
-        title={name}
-        titleStyle={styles.title}
-        right={() => {
-          return (
-            <View style={styles.chips}>
-              <Chip
-                text={`${streak}d`}
-                icon={<StreakFlat />}
-                accessibilityLabel={`${streak} days streak`}
-              />
-            </View>
-          );
-        }}
-      />
-      <Card.Content>
-        <ProgressBar
-          progress={progress}
-          style={styles.progressBar}
-          color={Colors.impactGreen}
+    <>
+      <Card style={styles.card} elevation={1} mode="elevated">
+        <Card.Title
+          title={name}
+          titleStyle={styles.title}
+          right={() => {
+            return (
+              <View style={styles.chips}>
+                <Chip
+                  text={`${streak}d`}
+                  icon={<StreakFlat />}
+                  accessibilityLabel={`${streak} days streak`}
+                />
+              </View>
+            );
+          }}
         />
-        <HelmPrimaryButton titleText="Track an action!" onPress={() => {}} />
-        <SocialTruth avatarUrl={truth.avatarUrl} action={truth.action} />
-      </Card.Content>
-    </Card>
+        <Card.Content>
+          <ProgressBar
+            progress={progress}
+            style={styles.progressBar}
+            color={Colors.impactGreen}
+          />
+          <HelmPrimaryButton
+            titleText="Track an action!"
+            onPress={trackOnPress}
+          />
+          <SocialProof
+            detail={socialProof.detail}
+            profilePicture={socialProof.profilePictureUrl}
+            userName={socialProof.userName}
+          />
+        </Card.Content>
+      </Card>
+    </>
   );
 }
 

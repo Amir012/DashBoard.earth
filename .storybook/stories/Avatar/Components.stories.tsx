@@ -16,7 +16,18 @@ export const AvatarLevel = {
         paddingHorizontal: 20,
       }}
     >
-      <AvatarLevelComp name="Cabby" streak={3} progress={0.5} />
+      <AvatarLevelComp
+        name="Cabby"
+        streak={3}
+        progress={0.5}
+        socialProof={{
+          detail: "ate a plant based meal!",
+          profilePictureUrl:
+            "https://avatars.githubusercontent.com/u/19864447?v=4",
+          userName: "Cabby",
+        }}
+        trackOnPress={() => {}}
+      />
     </View>
   ),
 };

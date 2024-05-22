@@ -1,8 +1,12 @@
 import { useNavigation } from "@react-navigation/native";
 import Welcome2 from "./components/Welcome2";
 import { SafeAreaView } from "react-native";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
 
 const Welcome2Screen = () => {
+  const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
 
   const onContinue = () => {
@@ -13,8 +17,8 @@ const Welcome2Screen = () => {
     <SafeAreaView style={{ flex: 1 }}>
       <Welcome2
         badgeValue2="7"
-        titleText="Earn tickets with each action you take."
-        subTitleText="Every ticket gives you another chance to win weekly prizes."
+        titleText={LanguageTranslation("ONBOARDING_2_HEADER", language)}
+        subTitleText={LanguageTranslation("ONBOARDING_2_SUBHEADER", language)}
         continueButtonText="Continue"
         onContinue={onContinue}
       />

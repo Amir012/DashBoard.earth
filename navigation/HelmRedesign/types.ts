@@ -20,6 +20,8 @@ export type RootStackParamList = {
   Welcome2: undefined;
   ChooseAuthentication: undefined;
   EmailAuthentication: undefined;
+  EmailSignup: undefined;
+  WebView: undefined;
 };
 
 export type BottomTabParamList = {

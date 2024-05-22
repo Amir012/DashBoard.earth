@@ -27,6 +27,9 @@ interface Props {
   signInLinkText: string;
   termsText: string;
   termsLinkText: string;
+  appleLoading: boolean;
+  googleLoading: boolean;
+  facebookLoading: boolean;
   onSignInLinkPress: () => void;
   onTermsLinkPress: () => void;
 }
@@ -46,6 +49,9 @@ const ChooseAuthentication = ({
   onSignInLinkPress,
   termsText,
   termsLinkText,
+  appleLoading,
+  googleLoading,
+  facebookLoading,
   onTermsLinkPress,
 }: Props) => {
   return (
@@ -60,6 +66,7 @@ const ChooseAuthentication = ({
         {Platform.OS === "ios" && (
           <View>
             <PrimaryIconButton
+              disable={appleLoading}
               titleText={appleLoginText}
               onPress={onSelectAppleLogin}
               icon={<Apple2 />}
@@ -68,6 +75,7 @@ const ChooseAuthentication = ({
         )}
         <View style={styles.button}>
           <PrimaryIconButton
+            disable={googleLoading}
             titleText={googleLoginText}
             onPress={onSelectGoogleLogin}
             icon={<Google2 />}
@@ -75,6 +83,7 @@ const ChooseAuthentication = ({
         </View>
         <View style={styles.button}>
           <PrimaryIconButton
+            disable={facebookLoading}
             titleText={facebookLoginText}
             onPress={onSelectFacebookLogin}
             icon={<Facebook2 />}
