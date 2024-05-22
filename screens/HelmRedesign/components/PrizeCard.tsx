@@ -1,11 +1,12 @@
 import React from "react";
 
-import { View, Text, StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import Colors from "constants/Colors";
 import StarIcon from "assets/svg/StarIcon.svg";
-import Typography from "constants/Typography";
 import NextButton from "components/NextButton";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import { PrizeCardDescription } from "./PrizeCardDescription";
 
 type Props = {
   title?: string;
@@ -13,7 +14,6 @@ type Props = {
   ticketText?: string;
   count?: string;
   onPress: () => void;
-  ContainerStyle?:any;
 };
 
 export function PrizeCard({
@@ -22,40 +22,32 @@ export function PrizeCard({
   ticketText,
   count,
   onPress,
-  ContainerStyle,
 }: Props) {
   return (
-    <View style={styles.Main_Container}>
+    <View style={styles.container}>
       <View style={{ flexDirection: "row" }}>
-        <View style={{ flexDirection: "column" }}>
-          <Text style={styles.heading} numberOfLines={1}>
-            {title}
-          </Text>
-          <Text style={ContainerStyle?ContainerStyle:styles.desc} numberOfLines={3}>
-            {description}
-          </Text>
-        </View>
-      {ticketText &&  <View style={styles.arrowContainer}>
+        <PrizeCardDescription title={title} description={description} />
+        <View style={styles.arrowContainer}>
           <NextButton
             ContainerStyle={styles.ArrowIcon}
-            IconStyle={styles.NextArrow}
+            IconStyle={styles.nextArrow}
             onPress={onPress}
           />
-        </View>}
+        </View>
       </View>
-     {ticketText && <View style={styles.sub_Container}>
+      <View style={styles.sub_Container}>
         <Text style={styles.ticketsText}>{ticketText}</Text>
         <View style={styles.reward}>
           <Text style={styles.count}>{count}</Text>
           <StarIcon />
         </View>
-      </View>}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  Main_Container: {
+  container: {
     width: 351,
     borderRadius: 20,
     backgroundColor: Colors.fff_white,
@@ -64,7 +56,7 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     alignSelf: "center",
   },
-  NextArrow: {
+  nextArrow: {
     flex: 1,
     color: Colors.fff_white,
     justifyContent: "center",
@@ -75,21 +67,6 @@ const styles = StyleSheet.create({
     marginTop: -15,
     justifyContent: "center",
     alignItems: "flex-end",
-  },
-  heading: {
-    color: Colors.black,
-    opacity: 0.4,
-    paddingBottom: 8,
-    ...Typography.gilorysemi_12_line14,
-    textTransform: "uppercase",
-    letterSpacing: 1.5,
-  },
-  desc: {
-    color: Colors.black,
-    paddingBottom: 16,
-    alignSelf: "stretch",
-    width: "100%",
-    ...Typography.giloryExtraBold_16_line19,
   },
   ArrowIcon: {
     backgroundColor: Colors.DeepGreen,

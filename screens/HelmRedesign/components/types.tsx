@@ -4,14 +4,11 @@ import GorhamBottomSheet from "@gorhom/bottom-sheet";
 import { StyleProp, ViewStyle } from "react-native";
 import { SharedValue } from "react-native-reanimated";
 
-export type TrackSectionItem = {
-  title: string;
-  rewardAmount: number;
-};
+import { ActionDetail } from "graphql/__generated__/apiClient2/graphql";
 
 export type TrackSection = {
   sectionTitle: string;
-  items: TrackSectionItem[];
+  items: ActionDetail[];
 };
 
 export type BottomSheetProps = {

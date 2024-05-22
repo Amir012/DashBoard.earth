@@ -1,38 +1,42 @@
-import { useNavigation } from "@react-navigation/native";
+import React from "react";
+
+import { useMutation } from "@apollo/client";
+import { StackScreenProps } from "@react-navigation/stack";
 import { useRecoilValue } from "recoil";
+
+import { CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
+import { TransitNavigatorParamList } from "navigation/HelmRedesign/types";
+import { analyticsService } from "services/analytics";
+import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
-import { SafeAreaView } from "react-native-safe-area-context";
-import Colors from "constants/Colors";
-import { useMutation } from "@apollo/client";
-import { CREATE_COMPOST_USER_ACTION } from "modules/Actions";
-import { useState } from "react";
-import { apiClient2 } from "services/api";
-import { analyticsService } from "services/analytics";
 import ForkNext from "../Components/NextFork";
-interface Props {
-  route?: any;
-}
-const TransitOnBoarding: React.FC<Props> = ({ route }) => {
+
+type Props = StackScreenProps<TransitNavigatorParamList, "Onboarding">;
+
+export function TransitOnBoarding({ route, navigation }: Props) {
   const language = useRecoilValue(LanguageData);
-  const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [Loading, setLoading] = useState(false);
-  const onBackPress = () => {
-    navigation.goBack();
-  };
+  const [loading, setLoading] = React.useState(false);
 
-  const onNextPress = () => {
+  const onBackPress = React.useCallback(() => {
+    navigation.goBack();
+  }, []);
+
+  const onNextPress = React.useCallback(async () => {
     setLoading(true);
-    let actionId=route?.params?.id;
-    let track_Id=route?.params?.trackId;
+    const { trackId, id } = route.params;
+
     analyticsService.track({
       event: "clicked_continue_transit_onboarding_screen_1",
       userId: loggedInUserId,
     });
-    createUserAction(track_Id,actionId)
-  };
+
+    await createUserAction(trackId, id);
+    setLoading(false);
+  }, [route.params]);
+
   const createUserAction = async (trackId: any, actionId: any) => {
     try {
       await createCompostUserAction({
@@ -41,42 +45,32 @@ const TransitOnBoarding: React.FC<Props> = ({ route }) => {
           userId: loggedInUserId,
           actionId: actionId,
         },
-        client:apiClient2
-      }).then((res)=>{
-        navigation.replace("TrackingRoot", {
-          screen: "Track",
-          params: {
-            screen: "TrackingHome",
-            params: {
-              openActionSheet: true,
-            },
-          },
-        })
-      }).catch((error)=>{
-        alert(JSON?.stringify(error,null,2))
+        client: apiClient2,
       });
+
+      const rootNavigation = navigation.getParent();
+      rootNavigation?.navigate("BottomNavigation");
     } catch (error) {
-      alert(JSON?.stringify(error,null,2))
+      alert(JSON?.stringify(error, null, 2));
       setLoading(false);
     }
   };
 
   let imageIs = ImageTranslation("TRANSIT_ONBORDING_IMAGE", language)
     ? { uri: ImageTranslation("TRANSIT_ONBORADING_IMAGE", language) }
-    : require("../../assets/images/Transit.png");
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <ForkNext
-        loading={Loading}
-        headerImageSource={imageIs}
-        bodyText1={LanguageTranslation("TRANSIT_ONBOARDING_BODY", language)}
-        ButtonText={LanguageTranslation("TRANSIT_ONBORADING_CTA", language)}
-        titleText={LanguageTranslation("TRANSIT_ONBOARDING_HEADER", language)}
-        onBackPress={onBackPress}
-        onNextPress={onNextPress}
-      />
-    </SafeAreaView>
-  );
-};
+    : require("assets/images/Transit.png");
 
-export default TransitOnBoarding;
+  return (
+    <ForkNext
+      loading={loading}
+      headerImageSource={imageIs}
+      bodyText1={LanguageTranslation("TRANSIT_ONBOARDING_BODY", language)}
+      buttonText={
+        LanguageTranslation("TRANSIT_ONBORADING_CTA", language) ?? "Continue"
+      }
+      titleText={LanguageTranslation("TRANSIT_ONBOARDING_HEADER", language)}
+      onBackPress={onBackPress}
+      onNextPress={onNextPress}
+    />
+  );
+}

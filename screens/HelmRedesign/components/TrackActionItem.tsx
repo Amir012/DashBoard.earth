@@ -1,36 +1,75 @@
+import React from "react";
+
 import {
-  View,
+  ActivityIndicator,
   StyleSheet,
   Text,
-  ActivityIndicator,
   TouchableOpacity,
+  View,
 } from "react-native";
 
-import Colors from "constants/Colors";
-import { Chip } from "components/Chip";
 import StarIcon from "assets/svg/StarIcon.svg";
+import { Chip } from "components/Chip";
+import Colors from "constants/Colors";
+import CheckedCheckMark from "../images/CheckedCheckMark.svg";
+import CheckMark from "../images/EmptyCheckMark.svg";
 import { RightArrowVector } from "../images/RightArrowVector";
+
+function ActionCompletedMark({
+  actionCompleted,
+  onBoardingCompleted,
+}: {
+  actionCompleted: boolean;
+  onBoardingCompleted: boolean;
+}) {
+  if (actionCompleted) {
+    return <CheckedCheckMark />;
+  }
+  if (onBoardingCompleted) {
+    return <CheckMark />;
+  }
+  return <RightArrowVector />;
+}
 
 export function TrackActionItem({
   title,
   tickets,
-  loading,
   onPress,
+  actionCompleted,
+  onBoardingCompleted,
 }: {
   title: string;
   tickets: number;
-  loading: boolean;
   onPress: () => void;
+  actionCompleted: boolean;
+  onBoardingCompleted: boolean;
 }) {
+  const [loading, setLoading] = React.useState(false);
+
+  const handleOnPress = () => {
+    setLoading(true);
+    onPress();
+    setLoading(false);
+  };
+
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <TouchableOpacity
+      style={styles.container}
+      onPress={handleOnPress}
+      disabled={actionCompleted}
+    >
       <View style={styles.description}>
-        <Text style={styles.title} numberOfLines={2}>
+        <Text
+          style={[styles.title, actionCompleted ? styles.titleCompleted : {}]}
+          numberOfLines={2}
+        >
           {title}
         </Text>
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Chip text={`+${tickets}`} icon={<StarIcon />} />
-        </View>
+        {!actionCompleted && !loading && (
+          <View style={{ flexDirection: "row", marginTop: 10 }}>
+            <Chip text={`+${tickets}`} icon={<StarIcon />} />
+          </View>
+        )}
       </View>
       <View style={styles.options}>
         {loading ? (
@@ -41,7 +80,10 @@ export function TrackActionItem({
           />
         ) : (
           <View style={{ flexDirection: "row" }}>
-            <RightArrowVector />
+            <ActionCompletedMark
+              actionCompleted={actionCompleted}
+              onBoardingCompleted={onBoardingCompleted}
+            />
           </View>
         )}
       </View>
@@ -74,7 +116,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "700",
     color: "black",
-    marginBottom: 10,
+  },
+  titleCompleted: {
+    textDecorationLine: "line-through",
+    color: Colors.mediumGray,
   },
   buttonBody: {
     flex: 1,

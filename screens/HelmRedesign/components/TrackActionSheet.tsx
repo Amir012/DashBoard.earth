@@ -1,14 +1,16 @@
 import React from "react";
 
-import { ActivityIndicator, StyleSheet } from "react-native";
 import { useQuery } from "@apollo/client";
+import { useNavigation } from "@react-navigation/native";
+import { ActivityIndicator, StyleSheet } from "react-native";
 
 import Colors from "constants/Colors";
+import { ActionDetailsQuery } from "graphql/__generated__/apiClient2/graphql";
+import { All_Track_Action } from "modules2/Actions";
+import { apiClient2 } from "services/api";
 import { BottomSheet } from "./BottomSheet";
 import { TrackActionSection } from "./TrackActionSection";
 import { BottomSheetProps, TrackSection } from "./types";
-import { All_Track_Action } from "modules2/Actions";
-import { apiClient2 } from "services/api";
 
 /**
  * Arguments are supplied by `import { useBottomSheet } from "screens/HelmRedesign/components/BottomSheet"`
@@ -17,11 +19,18 @@ export function TrackActionSheet({
   index,
   bottomSheetRef,
   sections,
-}: BottomSheetProps & { sections?: TrackSection[] }) {
-  const { data, loading } = useQuery(All_Track_Action, {
-    client: apiClient2,
-    fetchPolicy: "no-cache",
-  });
+}: BottomSheetProps & {
+  sections?: TrackSection[];
+}) {
+  const { data, loading, refetch } = useQuery<ActionDetailsQuery>(
+    All_Track_Action,
+    {
+      client: apiClient2,
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const navigation = useNavigation();
 
   const comp = React.useMemo(() => {
     if (loading) {
@@ -34,16 +43,16 @@ export function TrackActionSheet({
       );
     }
 
-    const actionsArray = data.getActionDetails;
+    const actionsArray = data?.getActionDetails ?? [];
 
-    const trackSections: TrackSection[] = sections ?? [
+    const trackSections = sections ?? [
       {
         sectionTitle: "Everyday Habits",
-        items: actionsArray.filter((action: any) => action?.isRecurring),
+        items: actionsArray.filter((action) => action?.isRecurring),
       },
       {
         sectionTitle: "Impactful Actions",
-        items: actionsArray.filter((action: any) => !action?.isRecurring),
+        items: actionsArray.filter((action) => !action?.isRecurring),
       },
     ];
 
@@ -52,6 +61,8 @@ export function TrackActionSheet({
         key={section.sectionTitle}
         sectionTitle={section.sectionTitle}
         items={section.items}
+        navigation={navigation}
+        refetchActions={refetch}
       />
     ));
   }, [data?.getActionDetails, loading]);

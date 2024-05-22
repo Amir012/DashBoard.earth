@@ -65,6 +65,40 @@ export const CREATE_COMPOST_USER_ACTION = gql`
     }
   }
 `;
+
+export const CREATE_USER_ACTION = gql`
+  mutation CreateUserAction(
+    $trackId: String
+    $userId: String
+    $actionId: String
+    $complete: Boolean
+    $actionCompleteDate: String
+  ) {
+    upsertUserActionAndActionItem(
+      userActionInput: {
+        trackId: $trackId
+        userId: $userId
+        actionId: $actionId
+        complete: $complete
+        actionCompleteDate: $actionCompleteDate
+      }
+    ) {
+      id
+      userId
+      trackId
+      actionId
+      complete
+      actionCompleteDate
+      userActionItems {
+        id
+        userActionId
+        actionItemId
+        complete
+      }
+    }
+  }
+`;
+
 export const UPDATE_COMPOST_USER_ACTION = gql`
   mutation UpdateUserActionCompost(
     $userActionId: String

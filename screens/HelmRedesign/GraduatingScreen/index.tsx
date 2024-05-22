@@ -6,7 +6,7 @@ import {
   View,
 } from "react-native";
 
-import { HelmPrimaryButton } from "components/HelmPrimaryButton";
+import { HelmPrimaryButton } from "screens/HelmRedesign/components/HelmPrimaryButton";
 import Colors from "constants/Colors";
 import { Earnings } from "./components/Earnings";
 import { EarningsList } from "./components/EarningsList";
