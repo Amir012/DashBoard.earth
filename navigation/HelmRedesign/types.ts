@@ -15,13 +15,19 @@ export type RootStackParamList = {
   ForgotPassword: undefined;
   BetaSocialSignUp: undefined;
 
-  OnboardingScreen1: undefined;
+  Onboarding1: undefined;
   Onboarding2: undefined;
   OnboardingCityScreen: undefined;
   LAThankYouScreen: undefined;
   CompostSignInScreen: undefined;
   Onboarding3: undefined;
   Onboarding4: undefined;
+  Welcome1: undefined;
+  Welcome2: undefined;
+  ChooseAuthentication: undefined;
+  EmailAuthentication: undefined;
+  EmailSignup: undefined;
+  WebView: undefined;
 
   TransitActionNavigation: {
     id: string;

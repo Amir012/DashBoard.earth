@@ -7,8 +7,8 @@ import ProgressDotSlider from "./ProgressDotSlider";
 import StarBadge from "./StarBadge";
 
 interface Props {
-  badgeValue1: string;
-  badgeValue2: string;
+  badgeValue1?: string;
+  badgeValue2?: string;
   continueButtonText: string;
   titleText: string;
   subTitleText: string;
@@ -29,32 +29,24 @@ const Welcome2 = ({
         <View style={styles.logo}>
           <GlobeLogo />
         </View>
-        <View
-          style={styles.badges}
-        >
+        <View style={styles.badges}>
           <View style={styles.badgeItems}>
-            <View style={styles.leftBadge}>
-              <StarBadge text={badgeValue1} icon={<ActivityStar />} />
-            </View>
-            <StarBadge text={badgeValue2} icon={<ActivityStarBadge />} />
+            {badgeValue1 && (
+              <View style={styles.leftBadge}>
+                <StarBadge text={badgeValue1} icon={<ActivityStar />} />
+              </View>
+            )}
+            {badgeValue2 && (
+              <StarBadge text={badgeValue2} icon={<ActivityStarBadge />} />
+            )}
           </View>
         </View>
-        <View
-          style={styles.title}
-        >
+        <View style={styles.title}>
           <View>
-            <Text
-              style={styles.titleText}
-            >
-              {titleText}
-            </Text>
+            <Text style={styles.titleText}>{titleText}</Text>
           </View>
           <View style={styles.subTitle}>
-            <Text
-              style={styles.subTitleText}
-            >
-              {subTitleText}
-            </Text>
+            <Text style={styles.subTitleText}>{subTitleText}</Text>
           </View>
         </View>
       </View>
@@ -97,11 +89,13 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "800",
     lineHeight: 26.4,
+    textAlign: 'center',
   },
   title: {
     justifyContent: "center",
     alignItems: "center",
     paddingTop: 30,
+    width: 300,
   },
   button: {
     width: "100%",

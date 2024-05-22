@@ -12,7 +12,20 @@
           "package_name": "com.dbe.dashboardearth.v2.stage"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "856569151065-8g12o9eiqpgi6ich8ee1lpl5h1pkkm8o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dbe.dashboardearth.v2.stage",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "856569151065-ir3h39u3g4bn66vk6opgi9h3s28b7fbi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBel2yourHeEviBOdoj3EdIUQih5QYKbzw"
@@ -20,7 +33,20 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "856569151065-ir3h39u3g4bn66vk6opgi9h3s28b7fbi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "856569151065-frp2ir4i2cpt3q7ibcrtp2p3hn520hrq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dbe.dashboardearth.stage",
+                "app_store_id": "6479709827"
+              }
+            }
+          ]
         }
       }
     },
@@ -31,7 +57,20 @@
           "package_name": "com.dbe.dashboardearth.v2.stage.debug"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "856569151065-5fto1dstrgb1kpokivkl6g0og9gtvcvs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dbe.dashboardearth.v2.stage.debug",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "856569151065-ir3h39u3g4bn66vk6opgi9h3s28b7fbi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBel2yourHeEviBOdoj3EdIUQih5QYKbzw"
@@ -39,7 +78,20 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "856569151065-ir3h39u3g4bn66vk6opgi9h3s28b7fbi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "856569151065-frp2ir4i2cpt3q7ibcrtp2p3hn520hrq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dbe.dashboardearth.stage",
+                "app_store_id": "6479709827"
+              }
+            }
+          ]
         }
       }
     }

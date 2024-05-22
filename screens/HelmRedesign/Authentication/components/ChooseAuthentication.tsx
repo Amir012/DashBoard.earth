@@ -4,13 +4,14 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
+  Platform,
 } from "react-native";
-import PrimaryIconButton from "../components/PrimaryIconButton";
-import Apple2 from "../../../assets/svg/Apple2.svg";
-import Google2 from "../../../assets/svg/Google2.svg";
-import Facebook2 from "../../../assets/svg/Facebook2.svg";
-import PaperPlane from "../../../assets/svg/PaperPlane.svg";
-import Globe from "../../../assets/svg/Globe.svg";
+import PrimaryIconButton from "../../components/PrimaryIconButton";
+import Apple2 from "../../../../assets/svg/Apple2.svg";
+import Google2 from "../../../../assets/svg/Google2.svg";
+import Facebook2 from "../../../../assets/svg/Facebook2.svg";
+import PaperPlane from "../../../../assets/svg/PaperPlane.svg";
+import Globe from "../../../../assets/svg/Globe.svg";
 
 interface Props {
   titleText: string;
@@ -26,6 +27,9 @@ interface Props {
   signInLinkText: string;
   termsText: string;
   termsLinkText: string;
+  appleLoading: boolean;
+  googleLoading: boolean;
+  facebookLoading: boolean;
   onSignInLinkPress: () => void;
   onTermsLinkPress: () => void;
 }
@@ -45,6 +49,9 @@ const ChooseAuthentication = ({
   onSignInLinkPress,
   termsText,
   termsLinkText,
+  appleLoading,
+  googleLoading,
+  facebookLoading,
   onTermsLinkPress,
 }: Props) => {
   return (
@@ -56,28 +63,33 @@ const ChooseAuthentication = ({
         <Text style={styles.titleText}>{titleText}</Text>
       </View>
       <View style={styles.actions}>
-        <View>
+        {Platform.OS === "ios" && (
+          <View>
+            <PrimaryIconButton
+              disable={appleLoading}
+              titleText={appleLoginText}
+              onPress={onSelectAppleLogin}
+              icon={<Apple2 />}
+            />
+          </View>
+        )}
+        <View style={styles.button}>
           <PrimaryIconButton
-            titleText={appleLoginText}
-            onPress={onSelectAppleLogin}
-            icon={<Apple2 />}
-          />
-        </View>
-        <View style={{ paddingTop: 8 }}>
-          <PrimaryIconButton
+            disable={googleLoading}
             titleText={googleLoginText}
             onPress={onSelectGoogleLogin}
             icon={<Google2 />}
           />
         </View>
-        <View style={{ paddingTop: 8 }}>
+        <View style={styles.button}>
           <PrimaryIconButton
+            disable={facebookLoading}
             titleText={facebookLoginText}
             onPress={onSelectFacebookLogin}
             icon={<Facebook2 />}
           />
         </View>
-        <View style={{ paddingTop: 8 }}>
+        <View style={styles.button}>
           <PrimaryIconButton
             titleText={emailLoginText}
             onPress={onSelectEmailLogin}
@@ -87,24 +99,12 @@ const ChooseAuthentication = ({
       </View>
       <View style={styles.footer}>
         <View style={styles.footer1}>
-          <Text
-            style={styles.haveAccounText}
-          >
-            {haveAccountText}
-          </Text>
+          <Text style={styles.haveAccounText}>{haveAccountText}</Text>
           <TouchableOpacity
-            style={{
-              paddingLeft: 6,
-              justifyContent: "center",
-              alignItems: "center",
-            }}
+            style={styles.signInLink}
             onPress={onSignInLinkPress}
           >
-            <Text
-              style={styles.signInText}
-            >
-              {signInLinkText}
-            </Text>
+            <Text style={styles.signInText}>{signInLinkText}</Text>
           </TouchableOpacity>
         </View>
         <View style={styles.footer2}>
@@ -121,6 +121,14 @@ const ChooseAuthentication = ({
 export default ChooseAuthentication;
 
 const styles = StyleSheet.create({
+  button: {
+    paddingTop: 8,
+  },
+  signInLink: {
+    paddingLeft: 6,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   haveAccounText: {
     fontFamily: "gilroy-medium",
     fontSize: 14,
