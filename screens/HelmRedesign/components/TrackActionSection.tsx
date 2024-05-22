@@ -83,6 +83,28 @@ export function TrackActionSection({
             await handleCreateUserAction(item);
           }
         )
+        .with(
+          {
+            dataTags: ["plant-based-meals"],
+            onBoardingCompleted: false,
+            actionCompleted: false,
+          },
+          () =>
+            navigation.navigate("PlantBasedNavigation", {
+              id: item.id,
+              trackId: item.trackId ?? "",
+            })
+        )
+        .with(
+          {
+            dataTags: ["plant-based-meals"],
+            onBoardingCompleted: true,
+            actionCompleted: false,
+          },
+          async () => {
+            await handleCreateUserAction(item);
+          }
+        )
         .otherwise(() =>
           console.log("TrackActionSection handleAction default")
         );

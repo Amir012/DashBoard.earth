@@ -59,6 +59,7 @@ const Fork: React.FC<Props> = ({
       </View>
     </View>
   );
+  
   return (
     <View style={styles.container}>
       <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} CloseIcon={CloseIcon} />

@@ -34,6 +34,11 @@ export type RootStackParamList = {
     trackId: string;
   };
 
+  PlantBasedNavigation: {
+    id: string;
+    trackId: string;
+  };
+
   NiceWorkModal: {
     heading: string;
     count: number;
@@ -67,4 +72,10 @@ export type TransitNavigatorParamList = {
     id: string;
     trackId: string;
   };
+};
+
+export type PlantBasedNavigatorParamList = {
+  OnboardingFirstScreen: {};
+  OnboardingNoScreen: {};
+  OnboardingYesScreen: {};
 };

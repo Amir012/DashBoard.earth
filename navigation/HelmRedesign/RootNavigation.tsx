@@ -31,6 +31,7 @@ import { TransitNavigator } from "./actions/TransitNavigator";
 import { RootStackParamList } from "./types";
 import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupScreen";
 import WebViewScreen from "screens/WebViewScreen";
+import { PlantBasedNavigator } from "./actions/PlantBasedNavigator";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -154,6 +155,10 @@ function Navigator() {
         <Stack.Screen
           name="TransitActionNavigation"
           component={TransitNavigator}
+        />
+        <Stack.Screen
+          name="PlantBasedNavigation"
+          component={PlantBasedNavigator}
         />
       </Stack.Group>
 
