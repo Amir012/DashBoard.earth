@@ -17,8 +17,14 @@ const Welcome2Screen = () => {
     <SafeAreaView style={{ flex: 1 }}>
       <Welcome2
         badgeValue2="7"
-        titleText={LanguageTranslation("ONBOARDING_2_HEADER", language)}
-        subTitleText={LanguageTranslation("ONBOARDING_2_SUBHEADER", language)}
+        titleText={
+          LanguageTranslation("ONBOARDING_2_HEADER", language) ||
+          "Earn tickets with each action you take."
+        }
+        subTitleText={
+          LanguageTranslation("ONBOARDING_2_SUBHEADER", language) ||
+          "Every ticket gives you another chance to win weekly prizes."
+        }
         continueButtonText="Continue"
         onContinue={onContinue}
       />

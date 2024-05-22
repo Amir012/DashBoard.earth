@@ -16,9 +16,9 @@ const Welcome1Screen = () => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <Welcome1
-        firstDescriptionText={LanguageTranslation("ONBOARDING_1_BULLET_1", language)}
-        secondDescriptionText={LanguageTranslation("ONBOARDING_1_BULLET_2", language)}
-        thridDescriptionText={LanguageTranslation("ONBOARDING_1_BULLET_3", language)}
+        firstDescriptionText={LanguageTranslation("ONBOARDING_1_BULLET_1", language) || "Take climate action."}
+        secondDescriptionText={LanguageTranslation("ONBOARDING_1_BULLET_2", language) || "See your impact."}
+        thridDescriptionText={LanguageTranslation("ONBOARDING_1_BULLET_3", language) || "Win prizes."}
         continueButtonText={"Continue"}
         onContinue={onContinue}
       />
