@@ -14,6 +14,8 @@ import Google2 from "../../../../assets/svg/Google2.svg";
 import Facebook2 from "../../../../assets/svg/Facebook2.svg";
 import PrimaryButton from "../../../../components/PrimaryButton";
 import { useState } from "react";
+import { ScrollView } from "native-base";
+import PrimaryInput from "components/PrimaryInput";
 
 interface Props {
   titleText: string;
@@ -32,6 +34,7 @@ interface Props {
   appleLoading: boolean;
   googleLoading: boolean;
   facebookLoading: boolean;
+  emailError: boolean;
   onForgotPassword: () => void;
   onBackPress: () => void;
 }
@@ -53,116 +56,118 @@ const EmailAuthentication = ({
   appleLoading,
   googleLoading,
   facebookLoading,
+  emailError,
   onForgotPassword,
   onBackPress,
 }: Props) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [emailInputSelected, setEmailInputSelected] = useState(false);
-  const [passwordInputSelected, setPasswordInputSelected] = useState(false);
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={styles.container}
-    >
-      <View style={styles.topSection}>
-        <View style={styles.topBar}>
-          <TouchableOpacity onPress={onBackPress}>
-            <BackArrow />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.title}>
-          <Text style={styles.titleText}>{titleText}</Text>
-          <View style={styles.subTitle}>
-            <Text style={styles.subTitleText}>{subTitleText}</Text>
+    <View style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={styles.keyboardView}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          <View style={styles.topSection}>
+            <View style={styles.topBar}>
+              <TouchableOpacity onPress={onBackPress}>
+                <BackArrow />
+              </TouchableOpacity>
+            </View>
+            <View style={styles.title}>
+              <Text style={styles.titleText}>{titleText}</Text>
+              <View style={styles.subTitle}>
+                <Text style={styles.subTitleText}>{subTitleText}</Text>
+              </View>
+            </View>
+            <View>
+              <View>
+                <PrimaryIconButton
+                  disable={appleLoading}
+                  titleText={appleLoginText}
+                  onPress={onSelectAppleLogin}
+                  icon={<Apple2 />}
+                />
+              </View>
+              <View style={styles.button}>
+                <PrimaryIconButton
+                  disable={googleLoading}
+                  titleText={googleLoginText}
+                  onPress={onSelectGoogleLogin}
+                  icon={<Google2 />}
+                />
+              </View>
+              <View style={styles.button}>
+                <PrimaryIconButton
+                  disable={facebookLoading}
+                  titleText={facebookLoginText}
+                  onPress={onSelectFacebookLogin}
+                  icon={<Facebook2 />}
+                />
+              </View>
+            </View>
+            <View style={styles.separator}>
+              <View style={styles.separatorLine} />
+              <View style={styles.separatorOr}>
+                <Text style={styles.separatorOrText}>Or</Text>
+              </View>
+            </View>
+            <View style={styles.input}>
+              <PrimaryInput
+                onChangeText={setEmail}
+                placeholderText={emailInputPlaceholder}
+                isError={emailError}
+                textContentType="emailAddress"
+                autoCapitalize={"none"}
+              />
+            </View>
+            <View style={styles.input}>
+              <PrimaryInput
+                onChangeText={setPassword}
+                placeholderText={passwordInputPlaceholder}
+                isError={false}
+                textContentType="password"
+                secureTextEntry={true}
+              />
+            </View>
+            <View style={styles.forgotPassword}>
+              <TouchableOpacity onPress={onForgotPassword}>
+                <Text style={styles.forgotPasswordText}>
+                  {forgotYourPasswordText}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
-        <View>
-          <View>
-            <PrimaryIconButton
-              disable={appleLoading}
-              titleText={appleLoginText}
-              onPress={onSelectAppleLogin}
-              icon={<Apple2 />}
+          <View style={styles.getStartedButton}>
+            <PrimaryButton
+              onPress={() => onGetStartedPress(email, password)}
+              titleText={getStartedText}
+              disable={email === "" || password === ""}
             />
           </View>
-          <View style={styles.button}>
-            <PrimaryIconButton
-              disable={googleLoading}
-              titleText={googleLoginText}
-              onPress={onSelectGoogleLogin}
-              icon={<Google2 />}
-            />
-          </View>
-          <View style={styles.button}>
-            <PrimaryIconButton
-              disable={facebookLoading}
-              titleText={facebookLoginText}
-              onPress={onSelectFacebookLogin}
-              icon={<Facebook2 />}
-            />
-          </View>
-        </View>
-        <View style={styles.separator}>
-          <View style={styles.separatorLine} />
-          <View style={styles.separatorOr}>
-            <Text style={styles.separatorOrText}>Or</Text>
-          </View>
-        </View>
-        <View style={styles.input}>
-          <TextInput
-            autoCapitalize="none"
-            keyboardType="email-address"
-            onChangeText={setEmail}
-            onBlur={() => setEmailInputSelected(false)}
-            onFocus={() => setEmailInputSelected(true)}
-            placeholder={emailInputPlaceholder}
-            style={[
-              styles.inputField,
-              emailInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-        <View style={styles.input}>
-          <TextInput
-            textContentType="password"
-            returnKeyType="next"
-            secureTextEntry={true}
-            onBlur={() => setPasswordInputSelected(false)}
-            onFocus={() => setPasswordInputSelected(true)}
-            onChangeText={setPassword}
-            placeholder={passwordInputPlaceholder}
-            style={[
-              styles.inputField,
-              passwordInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-        <View style={styles.forgotPassword}>
-          <TouchableOpacity onPress={onForgotPassword}>
-            <Text style={styles.forgotPasswordText}>
-              {forgotYourPasswordText}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-      <View style={styles.getStartedButton}>
-        <PrimaryButton
-          onPress={() => onGetStartedPress(email, password)}
-          titleText={getStartedText}
-          disable={email === "" || password === ""}
-        />
-      </View>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 };
 
 export default EmailAuthentication;
 
 const styles = StyleSheet.create({
+  scroll: {
+    flexGrow: 1,
+  },
+  keyboardView: {
+    flex: 1,
+  },
   getStartedButton: {
-    paddingBottom: 10,
+    paddingVertical: 10,
     width: "100%",
     height: 78,
   },
@@ -207,6 +212,7 @@ const styles = StyleSheet.create({
   },
   separator: {
     paddingTop: 30,
+    paddingBottom: 20,
   },
   button: {
     paddingTop: 8,

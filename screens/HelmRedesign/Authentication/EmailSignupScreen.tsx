@@ -42,13 +42,10 @@ const EmailAuthenticationScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [emailError, setEmailError] = useState<string | undefined>(undefined);
-  const [passwordError, setPasswordError] = useState<string | undefined>(
-    undefined
-  );
-  const [passwordConfirmError, setPasswordConfirmError] = useState<
-    string | undefined
-  >(undefined);
+  const [emailError, setEmailError] = useState<boolean>(false);
+  const [passwordError, setPasswordError] = useState<boolean>(false);
+  const [passwordConfirmError, setPasswordConfirmError] =
+    useState<boolean>(true);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const nonCompostFlow = useRecoilValue(NonCompostFlow);
@@ -101,7 +98,6 @@ const EmailAuthenticationScreen = () => {
     inputLastName: string,
     inputConfirmPassword: string
   ) => {
-    console.log("inputEmail", inputEmail, "inputPassword", inputPassword);
     if (!isNameValid(inputFirstName)) {
       setFirstNameError("Name is too long");
       return;
@@ -111,17 +107,15 @@ const EmailAuthenticationScreen = () => {
       return;
     }
     if (!isEmailValid(inputEmail)) {
-      setEmailError(
-        `${LanguageTranslation("email_incorrect_format", language)}`
-      );
+      setEmailError(true);
       return;
     }
     if (!isPasswordValid(inputPassword)) {
-      setPasswordError("Password is to short");
+      setPasswordError(true);
       return;
     }
     if (!isPasswordsMatch(inputPassword, inputConfirmPassword)) {
-      setPasswordConfirmError("Passwords don't match");
+      setPasswordConfirmError(true);
       return;
     }
     setLoading(true);
@@ -278,16 +272,30 @@ const EmailAuthenticationScreen = () => {
     <SafeAreaView style={{ flex: 1 }}>
       <EmailSignup
         titleText={LanguageTranslation("SIGN_UP_EMAIL", language)}
-        emailInputPlaceholder={LanguageTranslation("SIGN_UP_ENTER_EMAIL", language)}
-        firstNameInputPlaceholder={LanguageTranslation("SIGN_UP_NAME", language)}
-        lastNameInputPlaceholder={LanguageTranslation("SIGN_UP_NAME_LAST", language)}
-        passwordInputPlaceholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
-        confirmPasswordInputPlaceholder={LanguageTranslation("CONFIRM_PASSWORD", language)}
+        emailInputPlaceholder={
+          LanguageTranslation("SIGN_UP_ENTER_EMAIL", language) || "Email"
+        }
+        firstNameInputPlaceholder={
+          LanguageTranslation("SIGN_UP_NAME", language) || "First Name"
+        }
+        lastNameInputPlaceholder={
+          LanguageTranslation("SIGN_UP_NAME_LAST", language) || "Last Name"
+        }
+        passwordInputPlaceholder={
+          LanguageTranslation("SIGN_UP_PASSWORD", language) || "Password"
+        }
+        confirmPasswordInputPlaceholder={
+          LanguageTranslation("CONFIRM_PASSWORD", language) ||
+          "Confirm Password"
+        }
         signupButtonText="Sign Up"
         onSingUpPress={handleNext}
         onBackPress={onBackPress}
+        emailError={emailError}
+        passwordError={passwordError}
+        passwordConfirmError={passwordConfirmError}
       />
-       {loading && <ActivityLoader />}
+      {loading && <ActivityLoader />}
     </SafeAreaView>
   );
 };

@@ -69,7 +69,7 @@ const EmailAuthenticationScreen = () => {
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
-  const [emailError, setEmailError] = useState<string | undefined>(undefined);
+  const [emailError, setEmailError] = useState<boolean>(false);
   const { syncTimezone } = useUserSettings();
 
   const client = useApolloClient();
@@ -363,7 +363,7 @@ const EmailAuthenticationScreen = () => {
   };
 
   useEffect(() => {
-    if (emailError) setEmailError(undefined);
+    if (emailError) setEmailError(false);
   }, [email]);
 
   useEffect(() => {
@@ -801,7 +801,7 @@ const EmailAuthenticationScreen = () => {
 
   const handleNext = async (inputEmail: string, inputPassword: string) => {
     if (!isEmailValid(inputEmail)) {
-      setEmailError(LanguageTranslation("email_incorrect_format", language));
+      setEmailError(true);
       return;
     }
     setLoading(true);
@@ -840,6 +840,8 @@ const EmailAuthenticationScreen = () => {
         googleLoading={googleLoading}
         onForgotPassword={handleForgotPassword}
         onBackPress={onBackPress}
+        emailError={emailError}
+        
       />
       {loading && <ActivityLoader />}
     </SafeAreaView>

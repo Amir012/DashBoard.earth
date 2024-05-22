@@ -6,10 +6,12 @@ import {
   Platform,
   StyleSheet,
   TouchableOpacity,
+  ScrollView,
 } from "react-native";
 import PrimaryButton from "../../components/PrimaryButton";
 import BackArrow from "../../../../assets/svg/BackArrow.svg";
 import { useState } from "react";
+import PrimaryInput from "components/PrimaryInput";
 
 interface Props {
   titleText: string;
@@ -19,6 +21,9 @@ interface Props {
   passwordInputPlaceholder: string;
   confirmPasswordInputPlaceholder: string;
   signupButtonText: string;
+  emailError: boolean;
+  passwordError: boolean;
+  passwordConfirmError: boolean;
   onSingUpPress: (
     email: string,
     password: string,
@@ -37,6 +42,9 @@ const EmailSignup = ({
   passwordInputPlaceholder,
   confirmPasswordInputPlaceholder,
   signupButtonText,
+  emailError,
+  passwordError,
+  passwordConfirmError,
   onSingUpPress,
   onBackPress,
 }: Props) => {
@@ -45,113 +53,88 @@ const EmailSignup = ({
   const [lastName, setLastName] = useState("");
   const [password, setPassword] = useState("");
   const [confrimPassword, setConfirmPassword] = useState("");
-  const [emailInputSelected, setEmailInputSelected] = useState(false);
-  const [passwordInputSelected, setPasswordInputSelected] = useState(false);
-  const [firstNameInputSelected, setFirstNameInputSelected] = useState(false);
-  const [lastNameInputSelected, setLastNameInputSelected] = useState(false);
-  const [confirmPasswordInputSelected, setConfirmPasswordInputSelected] =
-    useState(false);
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={styles.container}
-    >
-      <View style={styles.topSection}>
-        <View style={styles.topBar}>
-          <TouchableOpacity onPress={onBackPress}>
-            <BackArrow />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.title}>
-          <Text style={styles.titleText}>{titleText}</Text>
-        </View>
-        <View style={styles.topInput}>
-          <TextInput
-            autoCapitalize="none"
-            keyboardType="email-address"
-            onChangeText={setEmail}
-            placeholder={emailInputPlaceholder}
-            onBlur={() => setEmailInputSelected(false)}
-            onFocus={() => setEmailInputSelected(true)}
-            style={[
-              styles.inputField,
-              emailInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-        <View style={styles.input}>
-          <TextInput
-            onChangeText={setFirstName}
-            placeholder={firstNameInputPlaceholder}
-            onBlur={() => setFirstNameInputSelected(false)}
-            onFocus={() => setFirstNameInputSelected(true)}
-            style={[
-              styles.inputField,
-              firstNameInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-        <View style={styles.input}>
-          <TextInput
-            onChangeText={setLastName}
-            placeholder={lastNameInputPlaceholder}
-            onBlur={() => setLastNameInputSelected(false)}
-            onFocus={() => setLastNameInputSelected(true)}
-            style={[
-              styles.inputField,
-              lastNameInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-        <View style={styles.input}>
-          <TextInput
-            textContentType="password"
-            returnKeyType="next"
-            secureTextEntry={true}
-            onChangeText={setPassword}
-            placeholder={passwordInputPlaceholder}
-            onBlur={() => setPasswordInputSelected(false)}
-            onFocus={() => setPasswordInputSelected(true)}
-            style={[
-              styles.inputField,
-              passwordInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-        <View style={styles.input}>
-          <TextInput
-            textContentType="password"
-            returnKeyType="next"
-            secureTextEntry={true}
-            onChangeText={setConfirmPassword}
-            placeholder={confirmPasswordInputPlaceholder}
-            onBlur={() => setConfirmPasswordInputSelected(false)}
-            onFocus={() => setConfirmPasswordInputSelected(true)}
-            style={[
-              styles.inputField,
-              confirmPasswordInputSelected ? { borderColor: "#253837" } : {},
-            ]}
-          />
-        </View>
-      </View>
-      <View style={styles.button}>
-        <PrimaryButton
-          onPress={() =>
-            onSingUpPress(email, password, firstName, lastName, password)
-          }
-          titleText={signupButtonText}
-          disable={
-            email === "" ||
-            password === "" ||
-            firstName === "" ||
-            lastName === "" ||
-            confrimPassword === "" ||
-            password !== confrimPassword
-          }
-        />
-      </View>
-    </KeyboardAvoidingView>
+    <View style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={styles.container}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          <View style={styles.topSection}>
+            <View style={styles.topBar}>
+              <TouchableOpacity onPress={onBackPress}>
+                <BackArrow />
+              </TouchableOpacity>
+            </View>
+            <View style={styles.title}>
+              <Text style={styles.titleText}>{titleText}</Text>
+            </View>
+            <View style={styles.topInput}>
+              <PrimaryInput
+                autoCapitalize="none"
+                keyboardType="email-address"
+                onChangeText={setEmail}
+                placeholderText={emailInputPlaceholder}
+                isError={emailError}
+              />
+            </View>
+            <View style={styles.input}>
+              <PrimaryInput
+                onChangeText={setFirstName}
+                placeholderText={firstNameInputPlaceholder}
+                isError={false}
+              />
+            </View>
+            <View style={styles.input}>
+              <PrimaryInput
+                onChangeText={setLastName}
+                placeholderText={lastNameInputPlaceholder}
+                isError={false}
+              />
+            </View>
+            <View style={styles.input}>
+              <PrimaryInput
+                textContentType="password"
+                secureTextEntry={true}
+                onChangeText={setPassword}
+                placeholderText={passwordInputPlaceholder}
+                isError={passwordError}
+              />
+            </View>
+            <View style={styles.input}>
+              <PrimaryInput
+                textContentType="password"
+                secureTextEntry={true}
+                onChangeText={setConfirmPassword}
+                placeholderText={confirmPasswordInputPlaceholder}
+                isError={passwordConfirmError}
+              />
+            </View>
+          </View>
+          <View style={styles.button}>
+            <PrimaryButton
+              onPress={() =>
+                onSingUpPress(email, password, firstName, lastName, password)
+              }
+              titleText={signupButtonText}
+              disable={
+                email === "" ||
+                password === "" ||
+                firstName === "" ||
+                lastName === "" ||
+                confrimPassword === "" ||
+                password !== confrimPassword
+              }
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 };
 
@@ -173,10 +156,6 @@ const styles = StyleSheet.create({
   topSection: {
     flex: 1,
   },
-  container: {
-    flex: 1,
-    paddingHorizontal: 16,
-  },
   titleText: {
     fontFamily: "gilroy-extrabold",
     fontSize: 28,
@@ -194,5 +173,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     paddingTop: 7,
     paddingBottom: 13,
+  },
+  container: {
+    backgroundColor: "#F2F1EF",
+    paddingHorizontal: 18,
+    flex: 1,
+  },
+  scroll: {
+    flexGrow: 1,
   },
 });
