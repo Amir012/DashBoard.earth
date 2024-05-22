@@ -826,7 +826,7 @@ const EmailAuthenticationScreen = () => {
         emailInputPlaceholder={LanguageTranslation("LOGIN_ENTER_EMAIL", language)}
         facebookLoginText={LanguageTranslation("LOGIN_FACEBOOK", language)}
         forgotYourPasswordText={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
-        getStartedText={LanguageTranslation("LOGIN_CTA", language)}
+        getStartedText={LanguageTranslation("LOGIN_CTA", language) || "Get Started"}
         googleLoginText={LanguageTranslation("LOGIN_APPLE", language)}
         onGetStartedPress={handleNext}
         onSelectAppleLogin={appleLogin}
@@ -841,7 +841,7 @@ const EmailAuthenticationScreen = () => {
         onForgotPassword={handleForgotPassword}
         onBackPress={onBackPress}
         emailError={emailError}
-        
+
       />
       {loading && <ActivityLoader />}
     </SafeAreaView>
