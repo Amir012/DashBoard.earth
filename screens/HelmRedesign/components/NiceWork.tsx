@@ -1,55 +1,60 @@
-import Colors from "constants/Colors";
 import { SafeAreaView, StatusBar, StyleSheet, Text, View } from "react-native";
+
+import Colors from "constants/Colors";
 import SmallCabbyVector from "../images/SmallCabbyVector.svg";
 import Typography from "constants/Typography";
 import PrimaryButton from "./PrimaryButton";
 import RewardContainer from "../Home/components/RewardContainer";
-import { PrizeCard } from "./PrizeCard";
-interface Props {
-  Heading?: string;
-  count?: number;
-  BodyText?: string;
-  prizecardTitle?:string;
-  PrizeCardDescription?:string;
-}
+import { PrizeCardDescription } from "./PrizeCardDescription";
 
-const NiceWorkScreen: React.FC<Props> = ({
-  Heading,
+type Props = {
+  heading: string;
+  count: number;
+  prizeCardTitle: string;
+  prizeCardDescription: string;
+  buttonText: string;
+  onPress: () => void;
+};
+
+export function NiceWork({
+  heading,
   count,
-  prizecardTitle,
-  PrizeCardDescription,
-}) => {
+  prizeCardTitle,
+  prizeCardDescription,
+  buttonText,
+  onPress,
+}: Props) {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.cream }}>
-       <StatusBar backgroundColor={Colors.cream} barStyle="dark-content" />
+      <StatusBar backgroundColor={Colors.cream} barStyle="dark-content" />
       <View style={styles.container}>
         <SmallCabbyVector style={{ alignSelf: "center" }} />
       </View>
       <View style={{ flex: 1, paddingHorizontal: 28 }}>
-        <Text style={styles.heading} numberOfLines={1}>{Heading}</Text>
-       <RewardContainer count={count} rewardStyle={styles.reward}/>
-      <View style={{marginTop:20}}>
-      <PrizeCard
-       ContainerStyle={styles.card}
-       title={prizecardTitle}
-       description={PrizeCardDescription}
-      />
-      </View>
+        <Text style={styles.heading} numberOfLines={1}>
+          {heading}
+        </Text>
+        <RewardContainer count={count} rewardStyle={styles.reward} />
+        <View style={styles.card}>
+          <PrizeCardDescription
+            title={prizeCardTitle}
+            description={prizeCardDescription}
+          />
+        </View>
       </View>
       <View style={styles.action}>
-        <PrimaryButton titleText="Open" onPress={() => {}} loading={false} />
+        <PrimaryButton titleText={buttonText} onPress={onPress} />
       </View>
     </SafeAreaView>
   );
-};
+}
 
-export default NiceWorkScreen;
 const styles = StyleSheet.create({
-  card:{
-    color: Colors.black,
-    alignSelf: "stretch",
-    width: "100%",
-    ...Typography.giloryExtraBold_16_line19,
+  card: {
+    backgroundColor: Colors.white,
+    borderRadius: 20,
+    padding: 16,
+    marginTop: 24,
   },
   container: { height: "55%", width: "100%", justifyContent: "center" },
   heading: {
@@ -65,16 +70,6 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
-  },
-  count: {
-    paddingTop: 8,
-    paddingRight: 4,
-    color: Colors.black,
-    ...Typography.gilroyhavey_25_line20,
-  },
-  bodyText: {
-    marginTop: 14,
-    ...Typography.gilorysemi_15_line18,
   },
   action: {
     bottom: "0%",

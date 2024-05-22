@@ -5,7 +5,7 @@ import { Card, ProgressBar } from "react-native-paper";
 
 import StreakFlat from "assets/svg/StreakFlat.svg";
 import { Chip } from "components/Chip";
-import { HelmPrimaryButton } from "components/HelmPrimaryButton";
+import { HelmPrimaryButton } from "screens/HelmRedesign/components/HelmPrimaryButton";
 import Colors from "constants/Colors";
 import { SocialProof } from "./SocialProof";
 

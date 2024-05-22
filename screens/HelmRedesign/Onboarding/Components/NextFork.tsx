@@ -1,7 +1,5 @@
-import Typography from "constants/Typography";
-import Colors from "constants/Colors";
 import React from "react";
-import PrimaryButton from "../../components/PrimaryButton";
+
 import {
   ScrollView,
   View,
@@ -10,19 +8,25 @@ import {
   StyleSheet,
   ImageSourcePropType,
 } from "react-native";
-import CustomHeader, { Progress } from "screens/HelmRedesign/Onboarding/Components/HeaderComponent";
 
-interface Props {
+import Typography from "constants/Typography";
+import Colors from "constants/Colors";
+import PrimaryButton from "../../components/PrimaryButton";
+import CustomHeader, {
+  Progress,
+} from "screens/HelmRedesign/Onboarding/Components/HeaderComponent";
+
+type Props = {
   onBackPress: () => void;
   onNextPress: () => void;
-  loading?: any;
+  loading?: boolean;
   titleText?: string;
   bodyText1: string;
   bodyText2?: string;
   headerImageSource: ImageSourcePropType;
   headerProgress?: Progress;
-  ButtonText?:String;
-}
+  buttonText?: string;
+};
 
 const ForkNext: React.FC<Props> = ({
   onBackPress,
@@ -33,17 +37,21 @@ const ForkNext: React.FC<Props> = ({
   loading,
   headerImageSource,
   headerProgress,
-  ButtonText,
+  buttonText,
 }) => {
   return (
     <View style={styles.container}>
       <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false} bounces={false}>
-          <Image
-            style={styles.headerImage}
-            source={headerImageSource}
-            resizeMode={"stretch"}
-          />
+      <ScrollView
+        style={styles.content}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+      >
+        <Image
+          style={styles.headerImage}
+          source={headerImageSource}
+          resizeMode={"stretch"}
+        />
         <View style={styles.title}>
           {titleText ? <Text style={styles.titleText}>{titleText}</Text> : null}
           <View style={styles.body}>
@@ -56,13 +64,12 @@ const ForkNext: React.FC<Props> = ({
           </View>
         </View>
       </ScrollView>
-      <View
-        style={styles.nextAction}
-      >
+      <View style={styles.nextAction}>
         <PrimaryButton
           onPress={onNextPress}
           loading={loading}
-          titleText={ButtonText}
+          titleText={buttonText}
+          disable={loading}
         />
       </View>
     </View>
@@ -79,13 +86,13 @@ const styles = StyleSheet.create({
   nextAction: {
     bottom: "0%",
     alignItems: "center",
-    paddingHorizontal:16,
+    paddingHorizontal: 16,
     justifyContent: "center",
   },
   bodyText: {
     color: Colors.black,
     ...Typography.gilroysemi_28_line33,
-    letterSpacing:-1,
+    letterSpacing: -1,
   },
   body: {
     paddingTop: 4,
@@ -93,7 +100,7 @@ const styles = StyleSheet.create({
   titleText: {
     color: Colors.DeepGreen,
     ...Typography.giloryExtraBold_18_line25,
-    textTransform: 'capitalize',
+    textTransform: "capitalize",
     height: 20,
     marginBottom: 10,
   },

@@ -3,7 +3,13 @@ import { GetCurrentUserQuery } from "graphql/__generated__/apiClient1/graphql";
 export type RootStackParamList = {
   AppUpdateScreen: undefined;
   LoadingScreen: undefined;
-  BottomNavigation: undefined;
+  BottomNavigation: {
+    homeLabel: string;
+    partnersLabel: string;
+    trackLabel: string;
+    discoverLabel: string;
+    profileLabel: string;
+  };
 
   NetworkErrorScreen: undefined;
   ForgotPassword: undefined;
@@ -22,6 +28,19 @@ export type RootStackParamList = {
   EmailAuthentication: undefined;
   EmailSignup: undefined;
   WebView: undefined;
+
+  TransitActionNavigation: {
+    id: string;
+    trackId: string;
+  };
+
+  NiceWorkModal: {
+    heading: string;
+    count: number;
+    prizeCardTitle: string;
+    prizeCardDescription: string;
+    buttonText: string;
+  };
 };
 
 export type BottomTabParamList = {
@@ -40,5 +59,12 @@ export type ProfileNavigatorParamList = {
   userAvatarScreen: {
     userImpactData?: GetCurrentUserQuery;
     loggedInUserId?: string;
+  };
+};
+
+export type TransitNavigatorParamList = {
+  Onboarding: {
+    id: string;
+    trackId: string;
   };
 };

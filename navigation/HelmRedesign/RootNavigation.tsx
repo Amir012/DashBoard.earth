@@ -11,6 +11,7 @@ import { useColorScheme } from "react-native";
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
 import { AppUpdateScreen } from "screens/HelmRedesign/AppUpdateScreen";
 import { LoadingScreen } from "screens/HelmRedesign/LoadingScreen";
+import { NiceWorkModal } from "screens/HelmRedesign/NiceWorkModal";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
 import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
@@ -26,6 +27,7 @@ import EmailAuthenticationScreen from "screens/HelmRedesign/Authentication/Email
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import LinkingConfiguration from "../LinkingConfiguration";
 import { BottomNavigationScreen } from "./BottomNavigation";
+import { TransitNavigator } from "./actions/TransitNavigator";
 import { RootStackParamList } from "./types";
 import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupScreen";
 import WebViewScreen from "screens/WebViewScreen";
@@ -42,57 +44,30 @@ function Navigator() {
       }}
     >
       {/* Start up and main Screens */}
-      <Stack.Screen
-        name="AppUpdateScreen"
-        component={AppUpdateScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="LoadingScreen"
-        component={LoadingScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen name="AppUpdateScreen" component={AppUpdateScreen} />
+      <Stack.Screen name="LoadingScreen" component={LoadingScreen} />
       <Stack.Screen
         name="BottomNavigation"
         component={BottomNavigationScreen}
-        options={{
-          headerShown: false,
+        initialParams={{
+          homeLabel: "Home",
+          partnersLabel: "Partners",
+          trackLabel: "Track",
+          discoverLabel: "Discover",
+          profileLabel: "Profile",
         }}
       />
 
       {/* Utility Screens */}
-      <Stack.Screen
-        name="NetworkErrorScreen"
-        component={NetworkErrorScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ForgotPassword"
-        component={ForgotPasswordScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="BetaSocialSignUp"
-        component={BetaSocialSignUp}
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen name="NetworkErrorScreen" component={NetworkErrorScreen} />
+      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+      <Stack.Screen name="BetaSocialSignUp" component={BetaSocialSignUp} />
 
       {/* Onboarding Screens */}
       <Stack.Screen
         name="Onboarding1"
         component={OnboardingFirstScreen}
         options={{
-          headerShown: false,
           gestureEnabled: false,
         }}
       />
@@ -101,36 +76,22 @@ function Navigator() {
         component={OnboardingSecondScreen}
         options={{
           gestureEnabled: false,
-          headerShown: false,
         }}
       />
       <Stack.Screen
         name="OnboardingCityScreen"
         component={OnboardingCityScreen}
-        options={{
-          headerShown: false,
-        }}
       />
-      <Stack.Screen
-        name="LAThankYouScreen"
-        component={LAThankYouScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen name="LAThankYouScreen" component={LAThankYouScreen} />
       <Stack.Screen
         name="CompostSignInScreen"
         component={CompostSignInScreen}
-        options={{
-          headerShown: false,
-        }}
       />
       <Stack.Screen
         name="Onboarding3"
         component={OnboardingThirdScreen}
         options={{
           gestureEnabled: false,
-          headerShown: false,
         }}
       />
       <Stack.Screen
@@ -138,7 +99,6 @@ function Navigator() {
         component={OnboardingForthScreen}
         options={{
           gestureEnabled: false,
-          headerShown: false,
         }}
       />
       <Stack.Screen
@@ -188,6 +148,18 @@ function Navigator() {
           headerShown: false,
         }}
       />
+
+      {/* Action Screens */}
+      <Stack.Group>
+        <Stack.Screen
+          name="TransitActionNavigation"
+          component={TransitNavigator}
+        />
+      </Stack.Group>
+
+      <Stack.Group screenOptions={{ presentation: "modal" }}>
+        <Stack.Screen name="NiceWorkModal" component={NiceWorkModal} />
+      </Stack.Group>
     </Stack.Navigator>
   );
 }
@@ -199,9 +171,6 @@ export function RootNavigator() {
     <NavigationContainer
       linking={LinkingConfiguration}
       theme={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-      onStateChange={(state) => {
-        console.log("RootNavigator state", state);
-      }}
     >
       <Navigator />
     </NavigationContainer>

@@ -2,6 +2,7 @@ import {
   BottomTabScreenProps,
   createBottomTabNavigator,
 } from "@react-navigation/bottom-tabs";
+import { StackScreenProps } from "@react-navigation/stack";
 import { StyleSheet, TouchableOpacity } from "react-native";
 
 import { DiscoverScreen } from "screens/HelmRedesign/Discover/DiscoverScreen";
@@ -16,7 +17,7 @@ import { DiscoverVector } from "./images/DiscoverVector";
 import { HomeVector } from "./images/HomeVector";
 import { PartnersVector } from "./images/PartnersVector";
 import { ProfileVector } from "./images/ProfileVector";
-import { BottomTabParamList } from "./types";
+import { BottomTabParamList, RootStackParamList } from "./types";
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -26,6 +27,10 @@ function HomeTab() {
       <HomeScreen />
     </ScreenWrapper>
   );
+}
+
+function TrackTab() {
+  return null;
 }
 
 function PartnersTab({
@@ -51,18 +56,8 @@ function DiscoverTab({
 }
 
 export function BottomNavigationScreen({
-  homeLabel = "Home",
-  partnersLabel = "Partners",
-  trackLabel = "Track",
-  discoverLabel = "Discover",
-  profileLabel = "Profile",
-}: {
-  homeLabel?: string;
-  partnersLabel?: string;
-  trackLabel?: string;
-  discoverLabel?: string;
-  profileLabel?: string;
-}) {
+  route,
+}: StackScreenProps<RootStackParamList, "BottomNavigation">) {
   const { ref, sheetIndex, openSheet } = useBottomSheet();
 
   return (
@@ -90,7 +85,7 @@ export function BottomNavigationScreen({
           name="HomeTab"
           component={HomeTab}
           options={{
-            tabBarLabel: homeLabel,
+            tabBarLabel: route.params.homeLabel,
             title: "",
             header: () => null,
             tabBarIcon: ({ focused }) => <HomeVector focused={focused} />,
@@ -100,17 +95,17 @@ export function BottomNavigationScreen({
           name="PartnersTab"
           component={PartnersTab}
           options={{
-            tabBarLabel: partnersLabel,
+            tabBarLabel: route.params.partnersLabel,
             title: "",
             tabBarIcon: ({ focused }) => <PartnersVector focused={focused} />,
           }}
         />
         <Tab.Screen
           name="TrackTab"
-          component={HomeScreen}
+          component={TrackTab}
           options={{
             tabBarLabel: "",
-            tabBarAccessibilityLabel: trackLabel,
+            tabBarAccessibilityLabel: route.params.trackLabel,
             tabBarButton: () => {
               return (
                 <TouchableOpacity
@@ -127,7 +122,7 @@ export function BottomNavigationScreen({
           name="DiscoverTab"
           component={DiscoverTab}
           options={{
-            tabBarLabel: discoverLabel,
+            tabBarLabel: route.params.discoverLabel,
             title: "",
             tabBarIcon: ({ focused }) => <DiscoverVector focused={focused} />,
           }}
@@ -136,7 +131,7 @@ export function BottomNavigationScreen({
           name="ProfileTab"
           component={ProfileNavigator}
           options={{
-            tabBarLabel: profileLabel,
+            tabBarLabel: route.params.profileLabel,
             title: "",
             header: () => null,
             tabBarIcon: ({ focused }) => <ProfileVector focused={focused} />,

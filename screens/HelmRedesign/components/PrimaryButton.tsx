@@ -1,13 +1,14 @@
-import Colors from "constants/Colors";
 import { FC } from "react";
+
 import { TouchableOpacity, Text, StyleSheet } from "react-native";
 import { ActivityIndicator } from "react-native-paper";
-import { opacity } from "react-native-reanimated/lib/typescript/reanimated2/Colors";
+
+import Colors from "constants/Colors";
 
 interface Props {
   titleText?: string;
   onPress?: () => void;
-  disable?: any;
+  disable?: boolean;
   loading?: boolean;
 }
 
