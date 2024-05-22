@@ -4,10 +4,10 @@ import ForkNext from "../../../../screens/HelmRedesign/Onboarding/Components/Nex
 import ForkLast from "../../../../screens/HelmRedesign/Onboarding/Components/ForkLast";
 
 export default {
-  title: "HelmRedesign/Compost/Onboarding/No",
+  title: "HelmRedesign/Onboarding",
 };
 
-export const CompostNo1 = {
+export const CompostNo1Story = {
   name: "Compost No Flow 1",
   render: () => (
     <ForkNext
@@ -21,7 +21,7 @@ export const CompostNo1 = {
   />
   ),
 };
-export const CompostNo2 = {
+export const CompostNo2Story = {
   name: "Compost No Flow 2",
   render: () => (
     <ForkNext
@@ -35,7 +35,7 @@ export const CompostNo2 = {
   />
   ),
 };
-export const CompostNo3 = {
+export const CompostNo3Story = {
   name: "Compost No Flow 3",
   render: () => (
     <ForkLast

@@ -3,10 +3,10 @@ import Fork from "../../../../screens/HelmRedesign/Onboarding/Components/Fork";
 import { Progress } from "../../../../screens/HelmRedesign/Onboarding/Components/HeaderComponent";
 import ForkNext from "../../../../screens/HelmRedesign/Onboarding/Components/NextFork";
 export default {
-  title: "HelmRedesign/Compost/Onboarding/Yes",
+  title: "HelmRedesign/Onboarding",
 };
 
-export const Compost1 = {
+export const Compost1Story = {
   name: "Fork",
   render: () => (
     <Fork
@@ -24,7 +24,7 @@ export const Compost1 = {
     />
   ),
 };
-export const CompostYes1 = {
+export const CompostYes1Story = {
   name: "Fork Yes Screen 1",
   render: () => (
     <ForkNext
@@ -38,7 +38,7 @@ export const CompostYes1 = {
       />
   ),
 };
-export const CompostYes2 = {
+export const CompostYes2Story = {
   name: "Fork Yes Screen 2",
   render: () => (
     <ForkNext

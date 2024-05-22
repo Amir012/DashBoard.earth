@@ -20,11 +20,17 @@ import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnboardingSeco
 import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen";
 import CompostSignInScreen from "screens/Tracking/BetaSignIn";
 import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
+import Welcome1Screen from "screens/HelmRedesign/GettingStarted/Welcome1Screen";
+import Welcome2Screen from "screens/HelmRedesign/GettingStarted/Welcome2Screen";
+import ChooseAuthenticationScreen from "screens/HelmRedesign/Authentication/ChooseAuthenticationScreen";
+import EmailAuthenticationScreen from "screens/HelmRedesign/Authentication/EmailAuthenticationScreen";
 import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
 import LinkingConfiguration from "../LinkingConfiguration";
 import { BottomNavigationScreen } from "./BottomNavigation";
 import { TransitNavigator } from "./actions/TransitNavigator";
 import { RootStackParamList } from "./types";
+import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupScreen";
+import WebViewScreen from "screens/WebViewScreen";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -59,7 +65,7 @@ function Navigator() {
 
       {/* Onboarding Screens */}
       <Stack.Screen
-        name="OnboardingScreen1"
+        name="Onboarding1"
         component={OnboardingFirstScreen}
         options={{
           gestureEnabled: false,
@@ -93,6 +99,53 @@ function Navigator() {
         component={OnboardingForthScreen}
         options={{
           gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="Welcome1"
+        component={Welcome1Screen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Welcome2"
+        component={Welcome2Screen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+       <Stack.Screen
+        name="ChooseAuthentication"
+        component={ChooseAuthenticationScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="EmailAuthentication"
+        component={EmailAuthenticationScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+       <Stack.Screen
+        name="EmailSignup"
+        component={EmailSignupScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="WebView"
+        component={WebViewScreen}
+        options={{
+          headerShown: false,
         }}
       />
 

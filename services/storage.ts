@@ -3,6 +3,7 @@ import { Neighborhood } from "types/userTypes";
 
 export const ACCESS_TOKEN = "access-token";
 export const USER_ID = "USER_ID";
+export const USER_EMAIL = "USER_EMAIL";
 export const USER_SETTING_TIMEZONE = "user-setting-timezone";
 export const Comptost_MVP = "COMPOST_MVP_LOGIN";
 export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
@@ -29,6 +30,10 @@ class StorageService {
 
   async setUserId(userId: string) {
     await AsyncStorage.setItem(USER_ID, userId);
+  }
+
+  async setUserEmail(email: string) {
+    await AsyncStorage.setItem(USER_EMAIL, email);
   }
 
   async getUserId() {
@@ -106,6 +111,10 @@ class StorageService {
 
   getLanguage() {
     return AsyncStorage.getItem("Language");
+  }
+
+  getLocation() {
+    return AsyncStorage.getItem("LOCATION");
   }
 
   async setLanguage(locale: string | null) {
