@@ -29,6 +29,7 @@ import LinkingConfiguration from "../LinkingConfiguration";
 import { BottomNavigationScreen } from "./BottomNavigation";
 import { TransitNavigator } from "./actions/TransitNavigator";
 import { RootStackParamList } from "./types";
+import { CompostNavigator } from "./actions/CompostNavigator";
 import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupScreen";
 import WebViewScreen from "screens/WebViewScreen";
 
@@ -154,6 +155,10 @@ function Navigator() {
         <Stack.Screen
           name="TransitActionNavigation"
           component={TransitNavigator}
+        />
+        <Stack.Screen
+          name="CompostActionNavigation"
+          component={CompostNavigator}
         />
       </Stack.Group>
 
