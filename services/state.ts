@@ -186,6 +186,13 @@ export const LanguageData = atom({
   default: {},
 });
 
+export const AvatarData = atom({
+  key: "AvatarData",
+  default: {
+    url: null,
+  },
+});
+
 export const setDefaultTabKey = atom({
   key: "tabKey",
   default: false,

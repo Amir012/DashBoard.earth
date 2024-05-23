@@ -15,8 +15,9 @@ import { All_Track_Action, CREATE_USER_ACTION } from "modules2/Actions";
 import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
 import { RootStackParamList } from "navigation/HelmRedesign/types";
 import { apiClient2 } from "services/api";
-import { LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { TrackActionItem } from "./TrackActionItem";
+import { LanguageTranslation } from "utils/LanguageData";
 
 export function TrackActionSection({
   sectionTitle,
@@ -34,6 +35,7 @@ export function TrackActionSection({
       refetchQueries: [All_Track_Action, GET_USER_PROGRESS_DETAIL],
     }
   );
+  const language = useRecoilValue(LanguageData);
 
   const handleCreateUserAction = async (
     item: ActionDetailsQuery["getActionDetails"][number]
@@ -54,15 +56,20 @@ export function TrackActionSection({
     navigation.navigate("NiceWorkModal", {
       heading: "Nice work!",
       count: item.rewardAmount ?? 0,
-      prizeCardTitle: "You earned a prize card!",
-      prizeCardDescription: 'You can find it in the "Prize Cards" section.',
+      prizeCardTitle:
+        LanguageTranslation("PRIZE_BOX_HEADER", language) ??
+        "This Week's PRIZE",
+      prizeCardDescription: LanguageTranslation(
+        "PRIZE_BOX_DESCRIPTION",
+        language
+      ),
       buttonText: "Continue",
     });
   };
 
   const handleAction = React.useCallback(
     (item: ActionDetailsQuery["getActionDetails"][number]) => {
-      console.log(item)
+      console.log(item);
       match(item)
         .with(
           {
@@ -126,7 +133,7 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["compost-mvp"],
+            dataTags: ["compost-mvp", ...P.array(P.string)],
             onBoardingCompleted: false,
             actionCompleted: false,
           },
@@ -138,12 +145,13 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["compost-mvp"],
+            dataTags: ["compost-mvp", ...P.array(P.string)],
             onBoardingCompleted: true,
             actionCompleted: false,
           },
           async () => await handleCreateUserAction(item)
-        ).with(
+        )
+        .with(
           {
             dataTags: ["OhmconnectMVP"],
             onBoardingCompleted: false,

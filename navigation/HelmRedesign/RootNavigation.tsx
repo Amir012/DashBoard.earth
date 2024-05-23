@@ -171,10 +171,7 @@ function Navigator() {
           name="EWasteActionNavigation"
           component={EWasteNavigator}
         />
-         <Stack.Screen
-          name="OHMActionNavigation"
-          component={OHMNavigator}
-        />
+        <Stack.Screen name="OHMActionNavigation" component={OHMNavigator} />
       </Stack.Group>
 
       <Stack.Group screenOptions={{ presentation: "modal" }}>

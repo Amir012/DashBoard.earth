@@ -18,12 +18,13 @@ import { HomeVector } from "./images/HomeVector";
 import { PartnersVector } from "./images/PartnersVector";
 import { ProfileVector } from "./images/ProfileVector";
 import { BottomTabParamList, RootStackParamList } from "./types";
+import Colors from "constants/Colors";
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 function HomeTab() {
   return (
-    <ScreenWrapper>
+    <ScreenWrapper paddingHorizontal={0}>
       <HomeScreen />
     </ScreenWrapper>
   );
@@ -151,6 +152,6 @@ const styles = StyleSheet.create({
     paddingRight: 0,
   },
   whiteBackground: {
-    backgroundColor: "#FFF",
+    backgroundColor: Colors.white,
   },
 });
