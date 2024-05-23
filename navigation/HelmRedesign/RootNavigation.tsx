@@ -34,6 +34,7 @@ import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupSc
 import WebViewScreen from "screens/WebViewScreen";
 import { PlantBasedNavigator } from "./actions/PlantBasedNavigator";
 import { EWasteNavigator } from "./actions/EWasteNavigator";
+import { OHMNavigator } from "./actions/OHMNavigator";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -169,6 +170,10 @@ function Navigator() {
         <Stack.Screen
           name="EWasteActionNavigation"
           component={EWasteNavigator}
+        />
+         <Stack.Screen
+          name="OHMActionNavigation"
+          component={OHMNavigator}
         />
       </Stack.Group>
 

@@ -43,7 +43,10 @@ export type RootStackParamList = {
     id: string;
     trackId: string;
   };
-
+  OHMActionNavigation: {
+    id: string;
+    trackId: string;
+  };
   PlantBasedNavigation: {
     id: string;
     trackId: string;
@@ -118,4 +121,24 @@ export type EWasteNavigatorParamList = {
     id: string;
     trackId: string;
   };
+};
+export type OHMNavigatorParamList = {
+  OHMOnboarding1: {
+    id: string;
+    trackId: string;
+  };
+  OHMOnboarding2: {
+    id: string;
+    trackId: string;
+  };
+  OHMOnboarding3: {
+    id: string;
+    trackId: string;
+  };
+  OHMActionScreen:{
+    screen:string;
+    id: string;
+    trackId: string;
+    actionOd:string;
+  }
 };
