@@ -6,9 +6,10 @@ import { useRecoilValue } from "recoil";
 
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { apiClient2 } from "services/api";
-import { LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
+import { LanguageTranslation } from "utils/LanguageData";
 
 interface Props {
   route: any;
@@ -21,6 +22,7 @@ const EWasteYesOnbarding: React.FC<Props> = ({ route }) => {
   });
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const navigation = useNavigation<any>();
+  const language = useRecoilValue(LanguageData);
 
   const onBackPress = () => {
     navigation.goBack();
@@ -57,10 +59,10 @@ const EWasteYesOnbarding: React.FC<Props> = ({ route }) => {
       loading={loading}
       onBackPress={onBackPress}
       onNextPress={onNextPress}
-      buttonText={"Continue"}
+      buttonText={LanguageTranslation("EWASTE_ONBOARDING_YES_CTA", language) || "Continue"}
       headerProgress={Progress.fourthStep}
-      bodyText1="Great! You’re helping LA County when you keep electronics out of the landfill and prevent toxic materials from leaching into the environment"
-      bodyText2="Let’s find a good place to drop off your e-waste and earn sprouts!"
+      bodyText1={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_1", language)}
+      bodyText2={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_2", language)}
       headerImageSource={require("assets/images/EWaste-fork1.png")}
     />
   );
