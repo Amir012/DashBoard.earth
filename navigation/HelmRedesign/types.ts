@@ -37,6 +37,10 @@ export type RootStackParamList = {
     id: string;
     trackId: string;
   };
+  EWasteActionNavigation: {
+    id: string;
+    trackId: string;
+  };
 
   NiceWorkModal: {
     heading: string;
@@ -85,5 +89,20 @@ export type CompostNavigatorParamList = {
   No3: {
     id?: string;
     trackId?: string;
+  };
+};
+
+export type EWasteNavigatorParamList = {
+  EWasteOnboarding1: {
+    id: string;
+    trackId: string;
+  };
+  EWasteNoOnboarding: {
+    id: string;
+    trackId: string;
+  };
+  EWasteYesOnboarding: {
+    id: string;
+    trackId: string;
   };
 };

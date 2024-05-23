@@ -32,6 +32,7 @@ import { RootStackParamList } from "./types";
 import { CompostNavigator } from "./actions/CompostNavigator";
 import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupScreen";
 import WebViewScreen from "screens/WebViewScreen";
+import { EWasteNavigator } from "./actions/EWasteNavigator";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -159,6 +160,10 @@ function Navigator() {
         <Stack.Screen
           name="CompostActionNavigation"
           component={CompostNavigator}
+        />
+        <Stack.Screen
+          name="EWasteActionNavigation"
+          component={EWasteNavigator}
         />
       </Stack.Group>
 
