@@ -32,6 +32,7 @@ import { RootStackParamList } from "./types";
 import { CompostNavigator } from "./actions/CompostNavigator";
 import EmailSignupScreen from "screens/HelmRedesign/Authentication/EmailSignupScreen";
 import WebViewScreen from "screens/WebViewScreen";
+import { PlantBasedNavigator } from "./actions/PlantBasedNavigator";
 import { EWasteNavigator } from "./actions/EWasteNavigator";
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -119,7 +120,7 @@ function Navigator() {
           headerShown: false,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="ChooseAuthentication"
         component={ChooseAuthenticationScreen}
         options={{
@@ -135,7 +136,7 @@ function Navigator() {
           headerShown: false,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="EmailSignup"
         component={EmailSignupScreen}
         options={{
@@ -160,6 +161,10 @@ function Navigator() {
         <Stack.Screen
           name="CompostActionNavigation"
           component={CompostNavigator}
+        />
+        <Stack.Screen
+          name="PlantBasedNavigation"
+          component={PlantBasedNavigator}
         />
         <Stack.Screen
           name="EWasteActionNavigation"

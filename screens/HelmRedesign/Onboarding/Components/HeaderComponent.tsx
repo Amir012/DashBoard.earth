@@ -13,12 +13,12 @@ export enum Progress {
   fifthStep,
 }
 interface Props {
-  onBackPress: ()=>void;
+  onBackPress?: () => void;
   headerProgress?: Progress;
   headerStyle?: any;
   CloseIcon?: any;
   HeadingText?: string;
-  HeadingStyle?:any;
+  HeadingStyle?: any;
 }
 
 const CustomHeader: React.FC<Props> = ({
@@ -49,9 +49,10 @@ const CustomHeader: React.FC<Props> = ({
         return undefined;
     }
   }, [headerProgress]);
-  const progressBarStyle = headerProgress === Progress.firstStep
-  ? [styles.progressBar_radius]
-  : [{ borderRadius: 50 }];
+  const progressBarStyle =
+    headerProgress === Progress.firstStep
+      ? [styles.progressBar_radius]
+      : [{ borderRadius: 50 }];
 
   return (
     <View style={[headerStyle ? headerStyle : styles.welcome_compost_header]}>
@@ -73,7 +74,11 @@ const CustomHeader: React.FC<Props> = ({
           />
         </Animated.View>
       ) : null}
-      {HeadingText && <Text style={HeadingStyle?HeadingStyle:styles.HeadingText}>{HeadingText}</Text>}
+      {HeadingText && (
+        <Text style={HeadingStyle ? HeadingStyle : styles.HeadingText}>
+          {HeadingText}
+        </Text>
+      )}
     </View>
   );
 };

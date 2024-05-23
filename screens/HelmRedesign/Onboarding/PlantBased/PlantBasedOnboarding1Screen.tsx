@@ -8,10 +8,12 @@ import Colors from "constants/Colors";
 import useScreenHeight from "components/UserscreenHeight";
 import { analyticsService } from "services/analytics";
 import { Progress } from "../Components/HeaderComponent";
+
 interface Props {
   route: any;
 }
-const PlantBasedOnboarding: React.FC<Props> = ({route}) => {
+
+const PlantBasedOnboarding: React.FC<Props> = ({ route }) => {
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -19,51 +21,59 @@ const PlantBasedOnboarding: React.FC<Props> = ({route}) => {
     navigation.goBack();
   };
 
-  const IsVegrationAnalytic=(value:string)=>{
-    analyticsService.setCioUserProfile(loggedInUserId, {
-      is_vegetarian: value,
-    });
+  const IsVegrationAnalytic = (value: string) => {
+    if (loggedInUserId) {
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        is_vegetarian: value,
+      });
+    }
+
     analyticsService.setMixpanelUserProfile({
       is_vegetarian: value,
     });
-  }
+  };
+
   const onYesPress = () => {
-    IsVegrationAnalytic("yes")
-    navigation.navigate("YesPlantBasedScreen",route?.params);
+    IsVegrationAnalytic("yes");
+    navigation.navigate("OnboardingYesScreen", route?.params);
   };
+
   const onNoPress = () => {
-    IsVegrationAnalytic("no")
-    navigation.navigate("NoPlantBasedScreen",route?.params)
+    IsVegrationAnalytic("no");
+    navigation.navigate("OnboardingNoScreen", route?.params);
   };
+
   const isScreenHeightLessThan700 = useScreenHeight();
-    let imageIs = ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language)
+  let imageIs = ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language)
     ? { uri: ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language) }
-    : require("../../../assets/images/PlantBased1.png");
+    : require("../../../../assets/images/PlantBased1.png");
+
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <Fork
-        PlantStyle={true}
-        ImageStyle={isScreenHeightLessThan700&&true}
-        headerProgress={Progress.firstStep}
-        headerImageSource={imageIs}
-        onBackPress={onBackPress}
-        titleText={LanguageTranslation(
-          "PLANTBASED_ONBOARDING_FORK_HEADER",
-          language
-        )}
-        bodyText={LanguageTranslation("PLANTBASED_ONBOARDING_FORK_BODY", language)}
-        noButtonText={LanguageTranslation(
-          "PLANTBASED_ONBOARDING_FORK_YES",
-          language
-        )}
-        yesButtonText={LanguageTranslation(
-          "PLANTBASED_ONBOARDING_FORK_NO",
-          language
-        )}
-        onYesPress={onNoPress}
-        onNoButtonPress={onYesPress}
-      />
-    </SafeAreaView>
+    <Fork
+      PlantStyle={true}
+      ImageStyle={isScreenHeightLessThan700 && true}
+      headerProgress={Progress.firstStep}
+      headerImageSource={imageIs}
+      onBackPress={onBackPress}
+      titleText={LanguageTranslation(
+        "PLANTBASED_ONBOARDING_FORK_HEADER",
+        language
+      )}
+      bodyText={LanguageTranslation(
+        "PLANTBASED_ONBOARDING_FORK_BODY",
+        language
+      )}
+      noButtonText={LanguageTranslation(
+        "PLANTBASED_ONBOARDING_FORK_YES",
+        language
+      )}
+      yesButtonText={LanguageTranslation(
+        "PLANTBASED_ONBOARDING_FORK_NO",
+        language
+      )}
+      onYesPress={onNoPress}
+      onNoButtonPress={onYesPress}
+    />
   );
 };
 

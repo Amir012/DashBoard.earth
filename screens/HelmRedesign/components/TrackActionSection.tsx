@@ -107,7 +107,27 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["E-waste MVP"],
+            dataTags: ["plant-based-meals", ...P.array(P.string)],
+            onBoardingCompleted: false,
+            actionCompleted: false,
+          },
+          () =>
+            navigation.navigate("PlantBasedNavigation", {
+              id: item.id,
+              trackId: item.trackId ?? "",
+            })
+        )
+        .with(
+          {
+            dataTags: ["plant-based-meals", ...P.array(P.string)],
+            onBoardingCompleted: true,
+            actionCompleted: false,
+          },
+          async () => await handleCreateUserAction(item)
+        )
+        .with(
+          {
+            dataTags: ["E-waste MVP", ...P.array(P.string)],
             onBoardingCompleted: false,
             actionCompleted: false,
           },
@@ -119,7 +139,7 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["E-waste MVP"],
+            dataTags: ["E-waste MVP", ...P.array(P.string)],
             onBoardingCompleted: true,
             actionCompleted: false,
           },
