@@ -18,6 +18,9 @@ import { HomeVector } from "./images/HomeVector";
 import { PartnersVector } from "./images/PartnersVector";
 import { ProfileVector } from "./images/ProfileVector";
 import { BottomTabParamList, RootStackParamList } from "./types";
+import { analyticsService } from "services/analytics";
+import { useRecoilValue } from "recoil";
+import { LoggedInUserId } from "services/state";
 import Colors from "constants/Colors";
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
@@ -60,7 +63,7 @@ export function BottomNavigationScreen({
   route,
 }: StackScreenProps<RootStackParamList, "BottomNavigation">) {
   const { ref, sheetIndex, openSheet } = useBottomSheet();
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   return (
     <>
       <Tab.Navigator
@@ -85,6 +88,14 @@ export function BottomNavigationScreen({
         <Tab.Screen
           name="HomeTab"
           component={HomeTab}
+          listeners={() => ({
+            tabPress: () => {
+              analyticsService.track({
+                event: "home_tab_tapped",
+                userId: loggedInUserId,
+              });
+            },
+          })}
           options={{
             tabBarLabel: route.params.homeLabel,
             title: "",
@@ -122,6 +133,14 @@ export function BottomNavigationScreen({
         <Tab.Screen
           name="DiscoverTab"
           component={DiscoverTab}
+          listeners={() => ({
+            tabPress: () => {
+              analyticsService.track({
+                event: "discover_tab_tapped",
+                userId: loggedInUserId,
+              });
+            },
+          })}
           options={{
             tabBarLabel: route.params.discoverLabel,
             title: "",
@@ -131,10 +150,19 @@ export function BottomNavigationScreen({
         <Tab.Screen
           name="ProfileTab"
           component={ProfileNavigator}
+          listeners={() => ({
+            tabPress: () => {
+              analyticsService.track({
+                event: "profile_button_tapped",
+                userId: loggedInUserId,
+              });
+            },
+          })}
           options={{
             tabBarLabel: route.params.profileLabel,
             title: "",
             header: () => null,
+            
             tabBarIcon: ({ focused }) => <ProfileVector focused={focused} />,
           }}
         />
