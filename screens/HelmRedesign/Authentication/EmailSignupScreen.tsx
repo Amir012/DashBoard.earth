@@ -179,7 +179,6 @@ const EmailAuthenticationScreen = () => {
 
       syncTimezone();
       const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
-      console.log(userId, displayName, firstName, lastName);
       await createUserSettings({
         variables: {
           userId,
