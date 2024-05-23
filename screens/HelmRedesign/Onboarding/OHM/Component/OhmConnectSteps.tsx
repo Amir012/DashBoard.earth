@@ -1,6 +1,6 @@
 import { View, ScrollView, StyleSheet } from "react-native";
 import CustomHeader from "../../Components/HeaderComponent";
-import StepCard from "../../E-Waste/components/StepCard";
+import StepCard from "../../EWaste/components/StepCard";
 import PrimaryButton from "../../../components/PrimaryButton";
 
 interface OhmConnectStepsProps {

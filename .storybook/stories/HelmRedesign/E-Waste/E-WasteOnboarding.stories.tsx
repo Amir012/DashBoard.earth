@@ -2,9 +2,9 @@ import React from "react";
 import Fork from "../../../../screens/HelmRedesign/Onboarding/Components/Fork";
 import { Progress } from "../../../../screens/HelmRedesign/Onboarding/Components/HeaderComponent";
 import ForkNext from "../../../../screens/HelmRedesign/Onboarding/Components/NextFork";
-import EWasteSteps from "../../../../screens/HelmRedesign/Onboarding/E-Waste/components/EWasteSteps";
-import EWasteMap from '../../../../screens/HelmRedesign/Onboarding/E-Waste/components/EWasteMap';
-import ImageUpload from '../../../../screens/HelmRedesign/Onboarding/E-Waste/components/ImageUpload'
+import EWasteSteps from "../../../../screens/HelmRedesign/Onboarding/EWaste/components/EWasteSteps";
+import EWasteMap from '../../../../screens/HelmRedesign/Onboarding/EWaste/components/EWasteMap';
+import ImageUpload from '../../../../screens/HelmRedesign/Onboarding/EWaste/components/ImageUpload'
 export default {
   title: "HelmRedesign/E-Waste",
 };

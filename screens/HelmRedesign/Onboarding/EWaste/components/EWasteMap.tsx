@@ -24,7 +24,7 @@ import BottomSheet, {
 import useScreenHeight from "components/UserscreenHeight";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Typography from "constants/Typography";
-import {markers} from '../components/MarkerData';
+import {markers} from './MarkerData';
 interface MarkerInterface {
   latitude: number;
   longitude: number;
