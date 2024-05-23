@@ -35,7 +35,7 @@ import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL"
 import ActivityLoader from "components/ActivityLoader";
 
 const EmailAuthenticationScreen = () => {
-  const { navigate, replace, goBack } = useNavigation<any>();
+  const { replace, goBack, reset } = useNavigation<any>();
   const [visible, setVisible] = useState(true);
   const [CPVisible, setCPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
@@ -48,10 +48,6 @@ const EmailAuthenticationScreen = () => {
     useState<boolean>(true);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
-  const nonCompostFlow = useRecoilValue(NonCompostFlow);
-  const firstNameRef = useRef<HTMLButtonElement>(null);
-  const lastNameRef = useRef<HTMLButtonElement>(null);
-  const emailNameRef = useRef<HTMLButtonElement>(null);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const setCompostTrackData = useSetRecoilState(compostTrackData);
@@ -252,13 +248,22 @@ const EmailAuthenticationScreen = () => {
                 linkTo(pathWithSlash);
               }
             } else {
-              replace("BottomNavigation");
+              reset({
+                index: 0,
+                routes: [{ name: "BottomNavigation" }],
+              });
             }
           } else {
-            replace("BottomNavigation");
+            reset({
+              index: 0,
+              routes: [{ name: "BottomNavigation" }],
+            });
           }
         } else {
-          replace("BottomNavigation");
+          reset({
+            index: 0,
+            routes: [{ name: "BottomNavigation" }],
+          });
         }
       }
     })();

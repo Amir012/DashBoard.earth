@@ -57,7 +57,7 @@ import ActivityLoader from "components/ActivityLoader";
 import Config from "react-native-config";
 
 const EmailAuthenticationScreen = () => {
-  const { navigate, replace, goBack } = useNavigation<any>();
+  const { navigate, replace, goBack, reset } = useNavigation<any>();
 
   const language = useRecoilValue(LanguageData);
   const setCompostTrackData = useSetRecoilState(compostTrackData);
@@ -767,10 +767,16 @@ const EmailAuthenticationScreen = () => {
               const pathWithSlash = path.startsWith("/") ? path : "/" + path;
               linkTo(pathWithSlash);
             } else {
-              replace("BottomNavigation");
+              reset({
+                index: 0,
+                routes: [{ name: "BottomNavigation" }],
+              });
             }
           } else {
-            replace("BottomNavigation");
+            reset({
+              index: 0,
+              routes: [{ name: "BottomNavigation" }],
+            });
           }
         } else {
           setCompostTrack(true);
@@ -784,16 +790,25 @@ const EmailAuthenticationScreen = () => {
             );
             if (path) {
               if (path === "compost_mvp") {
-                replace("BottomNavigation");
+                reset({
+                  index: 0,
+                  routes: [{ name: "BottomNavigation" }],
+                });
               } else {
                 const pathWithSlash = path.startsWith("/") ? path : "/" + path;
                 linkTo(pathWithSlash);
               }
             } else {
-              replace("BottomNavigation");
+              reset({
+                index: 0,
+                routes: [{ name: "BottomNavigation" }],
+              });
             }
           } else {
-            replace("BottomNavigation");
+            reset({
+              index: 0,
+              routes: [{ name: "BottomNavigation" }],
+            });
           }
         }
       }
