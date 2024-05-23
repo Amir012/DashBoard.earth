@@ -34,6 +34,11 @@ export type RootStackParamList = {
     trackId: string;
   };
 
+  CompostActionNavigation: {
+    id: string;
+    trackId: string;
+  };
+
   PlantBasedNavigation: {
     id: string;
     trackId: string;
@@ -78,4 +83,19 @@ export type PlantBasedNavigatorParamList = {
   OnboardingFirstScreen: {};
   OnboardingNoScreen: {};
   OnboardingYesScreen: {};
+};
+
+export type CompostNavigatorParamList = {
+  Start: {
+    id: string;
+    trackId: string;
+  };
+  Yes1: undefined;
+  Yes2: { id?: string; trackId?: string };
+  No1: undefined;
+  No2: undefined;
+  No3: {
+    id?: string;
+    trackId?: string;
+  };
 };

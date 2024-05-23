@@ -69,13 +69,17 @@ export function HomeScreen() {
               )}
               ticketText={"My Tickets"}
               onPress={prizeOpenSheet}
-              count={data?.getUserProgressDetail.sproutCount?.toString() ?? "0"}
+              count={
+                data?.getUserProgressDetail?.sproutCount?.toString() ?? "0"
+              }
             />
           </View>
           <Text style={styles.header}>Hello there.</Text>
         </View>
         <View style={styles.lowerSection}>
-          <AvatarPortrait src={data?.getUserProgressDetail.progressImage.url} />
+          <AvatarPortrait
+            src={data?.getUserProgressDetail?.progressImage?.url}
+          />
           <AvatarLevel
             name={getUserProgressDetail?.name ?? "Cabby"}
             streak={getUserProgressDetail?.streakCount ?? 0}

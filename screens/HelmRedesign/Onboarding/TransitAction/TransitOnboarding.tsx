@@ -41,19 +41,19 @@ export function TransitOnBoarding({ route, navigation }: Props) {
     try {
       await createCompostUserAction({
         variables: {
-          trackId: trackId,
+          trackId,
           userId: loggedInUserId,
-          actionId: actionId,
+          actionId,
         },
         client: apiClient2,
       });
-
-      const rootNavigation = navigation.getParent();
-      rootNavigation?.navigate("BottomNavigation");
     } catch (error) {
       alert(JSON?.stringify(error, null, 2));
       setLoading(false);
     }
+
+    const rootNavigation = navigation.getParent();
+    rootNavigation?.navigate("BottomNavigation");
   };
 
   let imageIs = ImageTranslation("TRANSIT_ONBORDING_IMAGE", language)
