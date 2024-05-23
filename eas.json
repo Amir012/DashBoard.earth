@@ -24,7 +24,7 @@
   },
   "build": {
     "development": {
-      "channel": "production-538",
+      "channel": "production-600",
       "developmentClient": true,
       "distribution": "internal",
       "env": {
@@ -45,7 +45,7 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-538-final",
+      "channel": "production-600-final",
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth",
@@ -62,7 +62,7 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-538",
+      "channel": "production-600",
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth",
@@ -75,7 +75,7 @@
       }
     },
     "staging": {
-      "channel": "staging-538",
+      "channel": "staging-600",
       "env": {
         "APP_ENV": "staging"
       },
@@ -91,7 +91,7 @@
       }
     },
     "dev": {
-      "channel": "dev-538",
+      "channel": "dev-600",
       "env": {
         "APP_ENV": "dev"
       },
@@ -110,7 +110,7 @@
       "env": {
         "APP_ENV": "storybook"
       },
-      "channel": "storybook-538",
+      "channel": "storybook-600",
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth.Stage",
@@ -131,7 +131,7 @@
       "developmentClient": true
     },
     "stage-internal": {
-      "channel": "staging-538",
+      "channel": "staging-600",
       "env": {
         "APP_ENV": "staging"
       },
@@ -151,7 +151,7 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-538",
+      "channel": "production-600",
       "ios": {
         "image": "macos-ventura-13.6-xcode-15.2",
         "scheme": "DashboardEarth",
