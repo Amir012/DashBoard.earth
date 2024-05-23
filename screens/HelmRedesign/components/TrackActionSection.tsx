@@ -143,6 +143,17 @@ export function TrackActionSection({
             actionCompleted: false,
           },
           async () => await handleCreateUserAction(item)
+        ).with(
+          {
+            dataTags: ["OhmconnectMVP"],
+            onBoardingCompleted: false,
+            actionCompleted: false,
+          },
+          () =>
+            navigation.navigate("OHMActionNavigation", {
+              id: item.id,
+              trackId: item.trackId ?? "",
+            })
         )
         .otherwise(() => console.log(item));
     },
