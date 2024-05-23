@@ -2,7 +2,7 @@ import { useMutation } from "@apollo/client";
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
 import { useNavigation } from "@react-navigation/native";
-import { CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { useRecoilValue } from "recoil";
 import { LoggedInUserId } from "services/state";
 import { apiClient2 } from "services/api";
@@ -13,7 +13,9 @@ interface Props {
 
 const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation<any>();
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [All_Track_Action],
+  });
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const onBackPress = () => {

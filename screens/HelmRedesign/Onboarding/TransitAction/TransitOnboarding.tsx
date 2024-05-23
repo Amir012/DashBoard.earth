@@ -4,7 +4,7 @@ import { useMutation } from "@apollo/client";
 import { StackScreenProps } from "@react-navigation/stack";
 import { useRecoilValue } from "recoil";
 
-import { CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { TransitNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
 import { apiClient2 } from "services/api";
@@ -17,7 +17,9 @@ type Props = StackScreenProps<TransitNavigatorParamList, "Onboarding">;
 export function TransitOnBoarding({ route, navigation }: Props) {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [All_Track_Action],
+  });
   const [loading, setLoading] = React.useState(false);
 
   const onBackPress = React.useCallback(() => {

@@ -1,19 +1,15 @@
 import { useState } from "react";
 
-import { useLazyQuery, useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client";
 import { StackScreenProps } from "@react-navigation/stack";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue } from "recoil";
 
 import { useImpacts } from "context/ImpactProvider";
-import {
-  CREATE_COMPOST_USER_ACTION,
-  GET_COMPOST_ACTION_COMPLETEION_COUNT,
-} from "modules2/Actions";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { CompostNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
 import { apiClient2 } from "services/api";
 import {
-  compostTrackExist,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -26,16 +22,13 @@ type Props = StackScreenProps<CompostNavigatorParamList, "Yes2">;
 
 export function Yes2({ navigation, route }: Props) {
   const language = useRecoilValue(LanguageData);
-  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
   const { getUserImpacts } = useImpacts();
 
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [getCompostCount] = useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
-    client: apiClient2,
-    fetchPolicy: "no-cache",
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [All_Track_Action],
   });
 
   const onBackPress = () => {
@@ -66,14 +59,11 @@ export function Yes2({ navigation, route }: Props) {
       });
 
       getUserImpacts();
-      getCompostCount();
-      setCompostTrack(true);
-      setLoading(false);
     } catch (error) {
       alert(JSON?.stringify(error, null, 2));
-      setLoading(false);
     }
 
+    setLoading(false);
     const rootNavigation = navigation.getParent();
     rootNavigation?.navigate("BottomNavigation");
   };

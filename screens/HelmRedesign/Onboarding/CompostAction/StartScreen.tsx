@@ -31,8 +31,8 @@ export function Start({ navigation }: Props) {
       onBackPress={onBackPress}
       titleText={LanguageTranslation("FORK_HEADER", language)}
       bodyText={LanguageTranslation("FORK_BODY", language)}
-      noButtonText={LanguageTranslation("FORK_ANSWER_1", language) ?? "No"}
-      yesButtonText={LanguageTranslation("FORK_ANSWER_2", language) ?? "Yes"}
+      yesButtonText={LanguageTranslation("FORK_ANSWER_1", language) ?? "Yes"}
+      noButtonText={LanguageTranslation("FORK_ANSWER_2", language) ?? "No"}
       notSureButtonText={
         LanguageTranslation("FORK_ANSWER_3", language) ?? "Sometimes"
       }

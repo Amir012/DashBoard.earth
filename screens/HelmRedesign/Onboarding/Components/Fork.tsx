@@ -10,7 +10,7 @@ import {
   ImageSourcePropType,
 } from "react-native";
 import CustomHeader, { Progress } from "../Components/HeaderComponent";
-import CloseIcon from '../../../../assets/svg/X.svg'
+import CloseIcon from "../../../../assets/svg/X.svg";
 import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
 import SecondaryButton from "../../components/SecondaryButton";
 interface Props {
@@ -27,8 +27,8 @@ interface Props {
   onYesPress?: () => void;
   onNoButtonPress?: () => void;
   onNoSurePress?: () => void;
-  PlantBasedOnboarding?:Boolean;
-  bodystyle?:any;
+  PlantBasedOnboarding?: Boolean;
+  bodystyle?: any;
 }
 
 const Fork: React.FC<Props> = ({
@@ -50,19 +50,25 @@ const Fork: React.FC<Props> = ({
   const Button = () => (
     <View style={styles.buttonsContainer}>
       <View style={{ paddingBottom: 8 }}>
-      <PrimaryButton onPress={onNoButtonPress} titleText={noButtonText} />
+        {PlantBasedOnboarding ? (
+          <SecondaryButton onPress={onYesPress} titleText={yesButtonText} />
+        ) : (
+          <PrimaryButton onPress={onYesPress} titleText={yesButtonText} />
+        )}
       </View>
       <View style={{ paddingBottom: 8 }}>
-      {PlantBasedOnboarding?
-      <SecondaryButton onPress={onYesPress} titleText={yesButtonText}/>:<PrimaryButton onPress={onYesPress} titleText={yesButtonText} />}
-
+        <PrimaryButton onPress={onNoButtonPress} titleText={noButtonText} />
       </View>
     </View>
   );
-  
+
   return (
     <View style={styles.container}>
-      <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} CloseIcon={CloseIcon} />
+      <CustomHeader
+        onBackPress={onBackPress}
+        headerProgress={headerProgress}
+        CloseIcon={CloseIcon}
+      />
       <ScrollView style={styles.content} bounces={false}>
         <View>
           <Image
@@ -74,19 +80,19 @@ const Fork: React.FC<Props> = ({
         <View style={styles.title}>
           <Text style={styles.titleText}>{titleText}</Text>
           <View style={styles.body}>
-            <Text style={[bodystyle,styles.bodyText]}>{bodyText}</Text>
+            <Text style={[bodystyle, styles.bodyText]}>{bodyText}</Text>
           </View>
         </View>
       </ScrollView>
-        <View style={{paddingHorizontal:16 }}>
-          <Button />
-          {notSureButtonText && (
+      <View style={{ paddingHorizontal: 16 }}>
+        <Button />
+        {notSureButtonText && (
           <PrimaryButton
             onPress={onNoSurePress}
             titleText={notSureButtonText}
           />
         )}
-        </View>
+      </View>
     </View>
   );
 };
@@ -97,14 +103,14 @@ const styles = StyleSheet.create({
     height: 161,
     width: "100%",
     borderRadius: 12,
-    resizeMode: 'contain',
+    resizeMode: "contain",
   },
   buttonsContainer: {
     marginTop: 30,
   },
   bodyText: {
     color: Colors.black,
-    ...Typography.gilroysemi_28_line33
+    ...Typography.gilroysemi_28_line33,
   },
   body: {
     paddingTop: 10,
@@ -112,7 +118,7 @@ const styles = StyleSheet.create({
   titleText: {
     color: Colors.DeepGreen,
     ...Typography.giloryExtraBold_18_line25,
-    textTransform: 'capitalize'
+    textTransform: "capitalize",
   },
   title: {
     marginTop: 24,

@@ -1,12 +1,12 @@
-import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { useNavigation } from "@react-navigation/native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import Colors from "constants/Colors";
-import { useMutation } from "@apollo/client";
-import { CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { useState } from "react";
+
+import { useRecoilValue } from "recoil";
+import { useNavigation } from "@react-navigation/native";
+import { useMutation } from "@apollo/client";
+
+import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { apiClient2 } from "services/api";
 import { analyticsService } from "services/analytics";
 import { Progress } from "../Components/HeaderComponent";
@@ -19,7 +19,9 @@ interface Props {
 const YesPlantBasedScreen: React.FC<Props> = ({ route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [All_Track_Action],
+  });
   const [Loading, setLoading] = useState(false);
   const navigation = useNavigation<any>();
   const onBackPress = () => {
@@ -58,7 +60,7 @@ const YesPlantBasedScreen: React.FC<Props> = ({ route }) => {
 
   let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)
     ? { uri: ImageTranslation("PLANTBASED_ONBOARING_IMAGE", language) }
-    : require("../../../../assets/images/PlantBased2.png");
+    : require("assets/images/PlantBased2.png");
 
   return (
     <ForkNext

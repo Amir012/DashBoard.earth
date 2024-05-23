@@ -90,7 +90,7 @@ export function HomeScreen() {
           <AvatarPortrait
             src={data?.getUserProgressDetail?.progressImage?.url}
             style={{
-              top: "-20%",
+              top: "-35%",
             }}
           />
           <View style={styles.levelContainer}>
