@@ -69,6 +69,7 @@ export function No3({ navigation, route }: Props) {
   };
 
   const onNavigateNext = () => {
+    setLoading(true);
     const { trackId, id } = route.params;
 
     analyticsService.track({
@@ -76,7 +77,6 @@ export function No3({ navigation, route }: Props) {
       userId: loggedInUserId,
     });
 
-    setLoading(true);
     createUserAction(trackId, id);
   };
 

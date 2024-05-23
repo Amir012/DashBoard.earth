@@ -1,14 +1,16 @@
-import { Progress } from "../Components/HeaderComponent";
 import { useNavigation } from "@react-navigation/native";
-import ForkNext from "../Components/NextFork";
-import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 import { StackScreenProps } from "@react-navigation/stack";
-import { analyticsService } from "services/analytics";
 import { useRecoilValue } from "recoil";
+
+import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
+import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { Progress } from "../Components/HeaderComponent";
+import ForkNext from "../Components/NextFork";
 
 type Props = StackScreenProps<OHMNavigatorParamList, "OHMOnboarding2">;
+
 const OHMOnbarding2: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation<any>();
   const language = useRecoilValue(LanguageData);
@@ -25,17 +27,22 @@ const OHMOnbarding2: React.FC<Props> = ({ route }) => {
     });
     navigation.navigate("OHMOnboarding3", route?.params);
   };
+
   let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language)
-  ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language) }
-  : require("../../../../assets/images/Ohm2.png");
+    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language) }
+    : require("assets/images/Ohm2.png");
+
   return (
     <ForkNext
       onBackPress={onBackPress}
       onNextPress={onYesPress}
       buttonText={"Continue"}
       headerProgress={Progress.fourthStep}
-      bodyText1={LanguageTranslation("OHMCONNECT_ONBOARDING_2_BODY",language)}
-      titleText={LanguageTranslation("OHMCONNECT_ONBOARDING_2_HEADER",language)}
+      bodyText1={LanguageTranslation("OHMCONNECT_ONBOARDING_2_BODY", language)}
+      titleText={LanguageTranslation(
+        "OHMCONNECT_ONBOARDING_2_HEADER",
+        language
+      )}
       headerImageSource={imageIs}
     />
   );

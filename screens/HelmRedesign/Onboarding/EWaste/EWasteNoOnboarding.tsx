@@ -1,9 +1,12 @@
+import React from "react";
+
 import { useMutation } from "@apollo/client";
+import { useNavigation } from "@react-navigation/native";
+import { useRecoilValue } from "recoil";
+
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
-import { useNavigation } from "@react-navigation/native";
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
-import { useRecoilValue } from "recoil";
 import { LoggedInUserId } from "services/state";
 import { apiClient2 } from "services/api";
 
@@ -12,6 +15,7 @@ interface Props {
 }
 
 const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
+  const [loading, setLoading] = React.useState(false);
   const navigation = useNavigation<any>();
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
     refetchQueries: [All_Track_Action],
@@ -23,6 +27,7 @@ const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
   };
 
   const onNextPress = async () => {
+    setLoading(true);
     const { trackId, id } = route.params;
 
     await createUserAction(trackId, id);
@@ -42,12 +47,14 @@ const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
       alert(JSON?.stringify(error, null, 2));
     }
 
+    setLoading(false);
     const rootNavigation = navigation.getParent();
     rootNavigation?.navigate("BottomNavigation");
   };
 
   return (
     <ForkNext
+      loading={loading}
       onBackPress={onBackPress}
       onNextPress={onNextPress}
       buttonText={"Continue"}

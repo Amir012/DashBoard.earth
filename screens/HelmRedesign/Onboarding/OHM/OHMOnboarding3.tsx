@@ -1,37 +1,44 @@
-import { Progress } from "../Components/HeaderComponent";
+import React from "react";
+
+import { useMutation } from "@apollo/client";
 import { useNavigation } from "@react-navigation/native";
-import ForkNext from "../Components/NextFork";
 import { StackScreenProps } from "@react-navigation/stack";
 import { useRecoilValue } from "recoil";
-import { CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
+
+import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
+import { analyticsService } from "services/analytics";
 import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
-import { useMutation } from "@apollo/client";
-import React from "react";
-import { analyticsService } from "services/analytics";
+import { Progress } from "../Components/HeaderComponent";
+import ForkNext from "../Components/NextFork";
+
 type Props = StackScreenProps<OHMNavigatorParamList, "OHMOnboarding3">;
+
 const OHMOnbarding3: React.FC<Props> = ({ route }) => {
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation<any>();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [All_Track_Action],
+  });
   const [loading, setLoading] = React.useState(false);
+
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNextPress = React.useCallback(async () => {
+    setLoading(true);
+
     analyticsService.track({
       event: "clicked_next_ohmconnect_onboarding_3",
       userId: loggedInUserId,
     });
-    setLoading(true);
-    const { trackId, id } = route.params;
 
-    await createUserAction(trackId, id);
-    setLoading(false);
+    const { trackId, id } = route.params;
+    createUserAction(trackId, id);
   }, [route.params]);
 
   const createUserAction = async (trackId: any, actionId: any) => {
@@ -48,11 +55,16 @@ const OHMOnbarding3: React.FC<Props> = ({ route }) => {
       alert(JSON?.stringify(error, null, 2));
       setLoading(false);
     }
-    navigation.navigate("OHMOnboarding3", route?.params);
+
+    setLoading(false);
+    const rootNavigation = navigation.getParent();
+    rootNavigation?.navigate("BottomNavigation");
   };
+
   let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_3_PHOTO", language)
-  ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_3_PHOTO", language) }
-  : require("../../../../assets/images/Ohm3.png");
+    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_3_PHOTO", language) }
+    : require("assets/images/Ohm3.png");
+
   return (
     <ForkNext
       loading={loading}
@@ -60,10 +72,13 @@ const OHMOnbarding3: React.FC<Props> = ({ route }) => {
       onNextPress={onNextPress}
       buttonText="Continue"
       headerProgress={Progress.fifthStep}
-      bodyText1={LanguageTranslation("OHMCONNECT_ONBOARDING_3_BODY",language)}
-      titleText={LanguageTranslation("OHMCONNECT_ONBOARDING_3_HEADER",language)}
+      bodyText1={LanguageTranslation("OHMCONNECT_ONBOARDING_3_BODY", language)}
+      titleText={LanguageTranslation(
+        "OHMCONNECT_ONBOARDING_3_HEADER",
+        language
+      )}
       headerImageSource={imageIs}
     />
   );
-}
+};
 export default OHMOnbarding3;

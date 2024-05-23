@@ -1,14 +1,16 @@
-import { Progress } from "../Components/HeaderComponent";
+import { useRecoilValue } from "recoil";
 import { useNavigation } from "@react-navigation/native";
-import ForkNext from "../Components/NextFork";
 import { StackScreenProps } from "@react-navigation/stack";
+
+import { Progress } from "../Components/HeaderComponent";
+import ForkNext from "../Components/NextFork";
 import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
-import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
 
 type Props = StackScreenProps<OHMNavigatorParamList, "OHMOnboarding1">;
+
 const OHMOnbarding1: React.FC<Props> = ({ route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -25,17 +27,22 @@ const OHMOnbarding1: React.FC<Props> = ({ route }) => {
     });
     navigation.navigate("OHMOnboarding2", route?.params);
   };
+
   let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language)
-  ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language) }
-  : require("../../../../assets/images/Ohm1.png");
+    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language) }
+    : require("assets/images/Ohm1.png");
+
   return (
     <ForkNext
       onBackPress={onBackPress}
       onNextPress={onYesPress}
       buttonText={"Continue"}
       headerProgress={Progress.firstStep}
-      bodyText1={LanguageTranslation("OHMCONNECT_ONBOARDING_1_BODY",language)}
-      titleText={LanguageTranslation("OHMCONNECT_ONBOARDING_1_HEADER",language)}
+      bodyText1={LanguageTranslation("OHMCONNECT_ONBOARDING_1_BODY", language)}
+      titleText={LanguageTranslation(
+        "OHMCONNECT_ONBOARDING_1_HEADER",
+        language
+      )}
       headerImageSource={imageIs}
     />
   );

@@ -69,12 +69,14 @@ export function Yes2({ navigation, route }: Props) {
   };
 
   const onNavigateNext = async () => {
+    setLoading(true);
+
     analyticsService.track({
       event: "MVP_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
+
     const { trackId, id } = route.params;
-    setLoading(true);
     createUserAction(trackId, id);
   };
 

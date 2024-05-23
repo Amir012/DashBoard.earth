@@ -1,17 +1,18 @@
 import React from "react";
+
 import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
 import WebView from "react-native-webview";
-import ArrowRight from "../../../../assets/svg/ArrowRight.svg";
-import { SafeAreaView } from "react-native-safe-area-context";
+
+import ArrowRight from "assets/svg/ArrowRight.svg";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 
 interface Props {
-  navigation?:any;
-  Heading?:string
+  navigation?: any;
+  Heading?: string;
 }
 
-const OhmConnectWebviewScreen: React.FC<Props> = ({ navigation,Heading }) => {
+const OhmConnectWebviewScreen: React.FC<Props> = ({ navigation, Heading }) => {
   const onBackPress = () => {
     navigation.goBack();
   };
@@ -31,9 +32,7 @@ const OhmConnectWebviewScreen: React.FC<Props> = ({ navigation,Heading }) => {
         >
           <ArrowRight />
           <View style={{ paddingLeft: 8 }}>
-            <Text style={styles.HeadingText}>
-              {Heading}
-            </Text>
+            <Text style={styles.HeadingText}>{Heading}</Text>
           </View>
         </TouchableOpacity>
       </View>
@@ -59,9 +58,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: Colors.DeepGreen,
   },
-  HeadingText:{ color: "#FFFF",
-    ...Typography.gilorymed_14_line16
-   }
+  HeadingText: { color: "#FFFF", ...Typography.gilorymed_14_line16 },
 });
 
 export default OhmConnectWebviewScreen;
