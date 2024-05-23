@@ -32,14 +32,18 @@ export function PrizeCardBottomSheet({
   listHeading,
 }: BottomSheetProps & Props) {
   return (
-    <BottomSheet index={index} bottomSheetRef={bottomSheetRef}>
-      <View style={styles.main_Container}>
-        <View style={styles.Box_Container}>
+    <BottomSheet
+      index={index}
+      bottomSheetRef={bottomSheetRef}
+      snapPoints={["30%", "40%", "50%"]}
+    >
+      <View style={styles.container}>
+        <View style={styles.prizeContainer}>
           <Text style={styles.heading}>{headingText}</Text>
-          <Text style={styles.desc}>{description}</Text>
+          <Text style={styles.description}>{description}</Text>
         </View>
         <View style={{ marginTop: 30 }}>
-          <Text style={styles.ListHeading}>{listHeading}</Text>
+          <Text style={styles.listHeading}>{listHeading}</Text>
           <OrderedList items={listItems} NumberStyle={true} />
         </View>
       </View>
@@ -48,16 +52,10 @@ export function PrizeCardBottomSheet({
 }
 
 const styles = StyleSheet.create({
-  main_Container: {
-    paddingHorizontal: 10,
+  container: {
     paddingBottom: 10,
   },
-  Indicator_Bar: {
-    backgroundColor: "#0000001A",
-    width: 54,
-    height: 7,
-  },
-  Box_Container: {
+  prizeContainer: {
     borderWidth: 1,
     borderColor: Colors.cream,
     paddingHorizontal: 20,
@@ -69,13 +67,14 @@ const styles = StyleSheet.create({
     ...Typography.gilorysemi_12_line14,
     color: Colors.black,
     letterSpacing: 1.5,
+    textTransform: "uppercase",
   },
-  desc: {
+  description: {
     ...Typography.giloryExtraBold_16_line19,
     width: "89%",
     marginTop: 7,
   },
-  ListHeading: {
+  listHeading: {
     ...Typography.giloryGilroyHeavy_18_line162,
   },
 });

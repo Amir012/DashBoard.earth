@@ -33,7 +33,7 @@ export function useBottomSheet() {
 export function BottomSheet({
   index,
   bottomSheetRef,
-  snapPoints,
+  snapPoints = ["35%", "50%", "70%"],
   headingText,
   description,
   style,
@@ -43,8 +43,12 @@ export function BottomSheet({
     (props: BottomSheetBackdropProps) => (
       <BottomSheetBackdrop
         {...props}
-        disappearsOnIndex={1}
-        appearsOnIndex={2}
+        disappearsOnIndex={0}
+        appearsOnIndex={
+          Array.isArray(snapPoints) && snapPoints.length > 0
+            ? snapPoints.length - 1
+            : 0
+        }
       />
     ),
     []
@@ -54,7 +58,7 @@ export function BottomSheet({
     <GorhamBottomSheet
       index={index}
       ref={bottomSheetRef}
-      snapPoints={snapPoints ?? ["35%", "50%", "70%"]}
+      snapPoints={snapPoints}
       enablePanDownToClose
       enableOverDrag={false}
       backdropComponent={renderBackdrop}

@@ -115,10 +115,10 @@ export function HomeScreen() {
         index={prizeBottomSheetIndex}
         bottomSheetRef={prizeBottomSheetRef}
         headingText={
-          LanguageTranslation("REWARDS_PRIZE_HEADER", language) ??
+          LanguageTranslation("PRIZE_BOX_HEADER", language) ??
           "This Week's PRIZE"
         }
-        description={LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+        description={LanguageTranslation("PRIZE_BOX_DESCRIPTION", language)}
         listHeading="How It Works"
       />
       <TrackActionSheet
