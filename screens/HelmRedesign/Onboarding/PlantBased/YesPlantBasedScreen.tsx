@@ -73,6 +73,10 @@ const YesPlantBasedScreen: React.FC<Props> = ({ route }) => {
         LanguageTranslation("PLANTBASED_ONBOARDING_YESFLOW_CTA", language) ??
         "Continue"
       }
+      titleText={LanguageTranslation(
+        "PLANTBASED_ONBOARDING_YES_FLOW_HEADER",
+        language
+      )}
       onBackPress={onBackPress}
       onNextPress={onNextPress}
       headerImageSource={imageIs}
