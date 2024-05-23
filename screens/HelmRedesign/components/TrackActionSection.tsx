@@ -62,6 +62,7 @@ export function TrackActionSection({
 
   const handleAction = React.useCallback(
     (item: ActionDetailsQuery["getActionDetails"][number]) => {
+      console.log(item)
       match(item)
         .with(
           {
@@ -81,33 +82,11 @@ export function TrackActionSection({
             onBoardingCompleted: true,
             actionCompleted: false,
           },
-          async () => {
-            await handleCreateUserAction(item);
-          }
-        )
-        .with(
-          {
-            dataTags: ["compost-mvp", ...P.array(P.string)],
-            onBoardingCompleted: false,
-            actionCompleted: false,
-          },
-          () =>
-            navigation.navigate("CompostActionNavigation", {
-              id: item.id,
-              trackId: item.trackId ?? "",
-            })
-        )
-        .with(
-          {
-            dataTags: ["compost-mvp", ...P.array(P.string)],
-            onBoardingCompleted: true,
-            actionCompleted: false,
-          },
           async () => await handleCreateUserAction(item)
         )
         .with(
           {
-            dataTags: ["plant-based-meals", ...P.array(P.string)],
+            dataTags: ["plant-based-meals"],
             onBoardingCompleted: false,
             actionCompleted: false,
           },
@@ -119,7 +98,7 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["plant-based-meals", ...P.array(P.string)],
+            dataTags: ["plant-based-meals"],
             onBoardingCompleted: true,
             actionCompleted: false,
           },
@@ -127,7 +106,7 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["E-waste MVP", ...P.array(P.string)],
+            dataTags: ["E-waste MVP"],
             onBoardingCompleted: false,
             actionCompleted: false,
           },
@@ -139,13 +118,31 @@ export function TrackActionSection({
         )
         .with(
           {
-            dataTags: ["E-waste MVP", ...P.array(P.string)],
+            dataTags: ["E-waste MVP"],
             onBoardingCompleted: true,
             actionCompleted: false,
           },
-          async () => {
-            await handleCreateUserAction(item);
-          }
+          async () => await handleCreateUserAction(item)
+        )
+        .with(
+          {
+            dataTags: ["compost-mvp"],
+            onBoardingCompleted: false,
+            actionCompleted: false,
+          },
+          () =>
+            navigation.navigate("CompostActionNavigation", {
+              id: item.id,
+              trackId: item.trackId ?? "",
+            })
+        )
+        .with(
+          {
+            dataTags: ["compost-mvp"],
+            onBoardingCompleted: true,
+            actionCompleted: false,
+          },
+          async () => await handleCreateUserAction(item)
         )
         .otherwise(() => console.log(item));
     },
