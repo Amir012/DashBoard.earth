@@ -81,9 +81,9 @@ export function HomeScreen() {
             src={data?.getUserProgressDetail?.progressImage?.url}
           />
           <AvatarLevel
-            name={getUserProgressDetail?.name ?? "Cabby"}
+            name={getUserProgressDetail?.displayName ?? "Cabby"}
             streak={getUserProgressDetail?.streakCount ?? 0}
-            progress={getUserProgressDetail?.progressPercentage ?? 0}
+            progress={(getUserProgressDetail?.progressPercentage ?? 0) / 100}
             socialProof={{
               detail: getUserProgressDetail?.socialProof?.detail ?? "",
               profilePictureUrl:
