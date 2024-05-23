@@ -125,6 +125,28 @@ export function TrackActionSection({
           },
           async () => await handleCreateUserAction(item)
         )
+        .with(
+          {
+            dataTags: ["E-waste MVP", ...P.array(P.string)],
+            onBoardingCompleted: false,
+            actionCompleted: false,
+          },
+          () =>
+            navigation.navigate("EWasteActionNavigation", {
+              id: item.id,
+              trackId: item.trackId ?? "",
+            })
+        )
+        .with(
+          {
+            dataTags: ["E-waste MVP", ...P.array(P.string)],
+            onBoardingCompleted: true,
+            actionCompleted: false,
+          },
+          async () => {
+            await handleCreateUserAction(item);
+          }
+        )
         .otherwise(() => console.log(item));
     },
     []

@@ -2,7 +2,7 @@ import React from "react";
 import { Progress } from "../../../../screens/HelmRedesign/Onboarding/Components/HeaderComponent";
 import ForkNext from "../../../../screens/HelmRedesign/Onboarding/Components/NextFork";
 import OhmConnectSteps from "../../../../screens/HelmRedesign/Onboarding/OHM/Component/OhmConnectSteps";
-import ImageUpload from '../../../../screens/HelmRedesign/Onboarding/E-Waste/components/ImageUpload'
+import ImageUpload from '../../../../screens/HelmRedesign/Onboarding/EWaste/components/ImageUpload'
 import OhmConnectWebviewScreen from '../../../../screens/HelmRedesign/Onboarding/OHM/OhmConnectWebviewScreen'
 export default {
   title: "HelmRedesign/OHM",
@@ -14,7 +14,7 @@ export const OHM_Onbaoarding_1 = {
     <ForkNext
       onBackPress={() => { }}
       onNextPress={() => { }}
-      ButtonText={"Continue"}
+      buttonText={"Continue"}
       headerProgress={Progress.firstStep}
       bodyText1="OhmConnect is a free service that rewards you for saving energy when it matters most to the grid and the environment."
       titleText="Let’s get started."
@@ -28,7 +28,7 @@ export const OHM_Onbaoarding_2 = {
     <ForkNext
       onBackPress={() => { }}
       onNextPress={() => { }}
-      ButtonText={"Continue"}
+      buttonText={"Continue"}
       headerProgress={Progress.fourthStep}
       bodyText1="Link your SCE or SDG&E account so that OhmConnect can help you reduce your energy usage through alerts and smart home integrations during peak hours."
       titleText="How it works"
@@ -42,7 +42,7 @@ export const OHM_Onbaoarding_3 = {
     <ForkNext
       onBackPress={() => { }}
       onNextPress={() => { }}
-      ButtonText={"Continue"}
+      buttonText={"Continue"}
       headerProgress={Progress.fifthStep}
       bodyText1="Utility providers pay OhmConnect for those savings, and then OhmConnect passes along those payments to participants like you!"
       titleText="How it works"
