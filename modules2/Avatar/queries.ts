@@ -4,14 +4,13 @@ export const GET_USER_PROGRESS_DETAIL = gql`
   query GetUserProgressDetail {
     getUserProgressDetail {
       description
-      name
+      displayName
       sproutCount
       socialProof {
         detail
         profilePicture
         userName
       }
-      sproutCount
       progressImage
       progressPercentage
       streakCount

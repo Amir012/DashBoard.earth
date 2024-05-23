@@ -60,30 +60,36 @@ export function HomeScreen() {
           <View style={styles.prizeContainer}>
             <PrizeCard
               title={
-                LanguageTranslation("REWARDS_PRIZE_HEADER", language) ??
+                LanguageTranslation("PRIZE_BOX_HEADER", language) ??
                 "This Week's PRIZE"
               }
               description={LanguageTranslation(
-                "REWARDS_PRIZE_DESCRIPTION",
+                "PRIZE_BOX_DESCRIPTION",
                 language
               )}
-              ticketText={"My Tickets"}
+              ticketText={
+                LanguageTranslation("PRIZE_BOX_TICKET_COUNT", language) ??
+                "My Tickets"
+              }
               onPress={prizeOpenSheet}
               count={
                 data?.getUserProgressDetail?.sproutCount?.toString() ?? "0"
               }
             />
           </View>
-          <Text style={styles.header}>Hello there.</Text>
+          <Text style={styles.header}>
+            {LanguageTranslation("HOME_HEADER_AVATAR_1", language) ??
+              "Hello there."}
+          </Text>
         </View>
         <View style={styles.lowerSection}>
           <AvatarPortrait
             src={data?.getUserProgressDetail?.progressImage?.url}
           />
           <AvatarLevel
-            name={getUserProgressDetail?.name ?? "Cabby"}
+            name={getUserProgressDetail?.displayName ?? "Cabby"}
             streak={getUserProgressDetail?.streakCount ?? 0}
-            progress={getUserProgressDetail?.progressPercentage ?? 0}
+            progress={(getUserProgressDetail?.progressPercentage ?? 0) / 100}
             socialProof={{
               detail: getUserProgressDetail?.socialProof?.detail ?? "",
               profilePictureUrl:
@@ -91,6 +97,7 @@ export function HomeScreen() {
               userName: getUserProgressDetail?.socialProof?.userName ?? "",
             }}
             trackOnPress={trackOpenSheet}
+            buttonText={LanguageTranslation("HOME_TAKE_ACTION_CTA", language)}
           />
         </View>
       </View>

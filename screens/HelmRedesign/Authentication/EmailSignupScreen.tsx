@@ -34,7 +34,7 @@ import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL"
 import ActivityLoader from "components/ActivityLoader";
 
 const EmailAuthenticationScreen = () => {
-  const { replace, goBack } = useNavigation<any>();
+  const { replace, goBack, reset } = useNavigation<any>();
   const language = useRecoilValue(LanguageData);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -242,15 +242,28 @@ const EmailAuthenticationScreen = () => {
             } else {
               const pathWithSlash = path.startsWith("/") ? path : "/" + path;
               linkTo(pathWithSlash);
+              reset({
+                index: 0,
+                routes: [{ name: "BottomNavigation" }],
+              });
             }
           } else {
-            replace("BottomNavigation");
+            reset({
+              index: 0,
+              routes: [{ name: "BottomNavigation" }],
+            });
           }
         } else {
-          replace("BottomNavigation");
+          reset({
+            index: 0,
+            routes: [{ name: "BottomNavigation" }],
+          });
         }
       } else {
-        replace("BottomNavigation");
+        reset({
+          index: 0,
+          routes: [{ name: "BottomNavigation" }],
+        });
       }
     }
   };

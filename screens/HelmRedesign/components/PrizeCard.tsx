@@ -25,8 +25,10 @@ export function PrizeCard({
 }: Props) {
   return (
     <View style={styles.container}>
-      <View style={{ flexDirection: "row" }}>
-        <PrizeCardDescription title={title} description={description} />
+      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        <View style={{ flex: 1 }}>
+          <PrizeCardDescription title={title} description={description} />
+        </View>
         <View style={styles.arrowContainer}>
           <NextButton
             ContainerStyle={styles.ArrowIcon}
@@ -50,7 +52,7 @@ const styles = StyleSheet.create({
   container: {
     width: 351,
     borderRadius: 20,
-    backgroundColor: Colors.fff_white,
+    backgroundColor: Colors.white,
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 12,
@@ -58,15 +60,12 @@ const styles = StyleSheet.create({
   },
   nextArrow: {
     flex: 1,
-    color: Colors.fff_white,
+    color: Colors.white,
     justifyContent: "center",
     alignSelf: "center",
   },
   arrowContainer: {
-    flex: 1,
-    marginTop: -15,
     justifyContent: "center",
-    alignItems: "flex-end",
   },
   ArrowIcon: {
     backgroundColor: Colors.DeepGreen,

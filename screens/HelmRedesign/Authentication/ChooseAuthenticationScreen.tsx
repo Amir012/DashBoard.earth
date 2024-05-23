@@ -446,19 +446,31 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
             );
             if (path) {
               if (path === "compost_mvp") {
-                navigation.replace("BottomNavigation");
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: "BottomNavigation" }],
+                });
               } else {
                 const pathWithSlash = path.startsWith("/") ? path : "/" + path;
                 linkTo(pathWithSlash);
               }
             } else {
-              navigation.replace("BottomNavigation");
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "BottomNavigation" }],
+              });
             }
           } else {
-            navigation.replace("BottomNavigation");
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "BottomNavigation" }],
+            });
           }
         } else {
-          navigation.replace("BottomNavigation");
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "BottomNavigation" }],
+          });
         }
       }
       reloadingFalse();

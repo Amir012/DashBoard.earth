@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "rgba(37,56,55,0.32)",
     paddingHorizontal: 16,
+    color: Colors.black,
   },
 });
 
