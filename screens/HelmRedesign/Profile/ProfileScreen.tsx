@@ -144,7 +144,11 @@ export function ProfileScreen({ navigation }: Props) {
   };
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      showsVerticalScrollIndicator={false}
+      bounces={false}
+    >
       <Text style={styles.header}>
         {LanguageTranslation("HEY", language) ?? "Hey"},{" "}
         {userImpactData?.getCurrentUser?.userSetting?.firstName}!
