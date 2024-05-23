@@ -21,12 +21,13 @@ import { BottomTabParamList, RootStackParamList } from "./types";
 import { analyticsService } from "services/analytics";
 import { useRecoilValue } from "recoil";
 import { LoggedInUserId } from "services/state";
+import Colors from "constants/Colors";
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 function HomeTab() {
   return (
-    <ScreenWrapper>
+    <ScreenWrapper paddingHorizontal={0}>
       <HomeScreen />
     </ScreenWrapper>
   );
@@ -179,6 +180,6 @@ const styles = StyleSheet.create({
     paddingRight: 0,
   },
   whiteBackground: {
-    backgroundColor: "#FFF",
+    backgroundColor: Colors.white,
   },
 });

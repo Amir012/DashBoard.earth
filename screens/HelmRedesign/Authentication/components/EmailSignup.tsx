@@ -21,6 +21,8 @@ interface Props {
   passwordInputPlaceholder: string;
   confirmPasswordInputPlaceholder: string;
   signupButtonText: string;
+  firstNameError: boolean;
+  lastNameError: boolean;
   emailError: boolean;
   passwordError: boolean;
   passwordConfirmError: boolean;
@@ -42,6 +44,8 @@ const EmailSignup = ({
   passwordInputPlaceholder,
   confirmPasswordInputPlaceholder,
   signupButtonText,
+  firstNameError,
+  lastNameError,
   emailError,
   passwordError,
   passwordConfirmError,
@@ -87,14 +91,14 @@ const EmailSignup = ({
               <PrimaryInput
                 onChangeText={setFirstName}
                 placeholderText={firstNameInputPlaceholder}
-                isError={false}
+                isError={firstNameError}
               />
             </View>
             <View style={styles.input}>
               <PrimaryInput
                 onChangeText={setLastName}
                 placeholderText={lastNameInputPlaceholder}
-                isError={false}
+                isError={lastNameError}
               />
             </View>
             <View style={styles.input}>

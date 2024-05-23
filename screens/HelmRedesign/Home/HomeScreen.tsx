@@ -2,15 +2,14 @@ import React from "react";
 
 import { useQuery } from "@apollo/client";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import { useRecoilValue } from "recoil";
+import { useRecoilState, useRecoilValue } from "recoil";
 
 import Colors from "constants/Colors";
 import { GetUserProgressDetailQuery } from "graphql/__generated__/apiClient2/graphql";
 import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
 import { apiClient2 } from "services/api";
-import { LanguageData } from "services/state";
+import { AvatarData, LanguageData } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
-import { ScreenWrapper } from "../ScreenWrapper";
 import { useBottomSheet } from "../components/BottomSheet";
 import { PrizeCard } from "../components/PrizeCard";
 import { PrizeCardBottomSheet } from "../components/PrizeCardBottomSheet";
@@ -20,6 +19,8 @@ import { AvatarPortrait } from "./components/AvatarPortrait";
 
 export function HomeScreen() {
   const language = useRecoilValue(LanguageData);
+  const [, setAvatar] = useRecoilState(AvatarData);
+
   const {
     ref: trackSheetRef,
     sheetIndex: trackSheetIndex,
@@ -36,18 +37,21 @@ export function HomeScreen() {
     {
       client: apiClient2,
       fetchPolicy: "no-cache",
+      onCompleted: (data) => {
+        setAvatar({
+          url: data.getUserProgressDetail?.progressImage?.url ?? null,
+        });
+      },
     }
   );
 
   if (loading) {
     return (
-      <ScreenWrapper>
-        <ActivityIndicator
-          color={Colors.boldGreenGround}
-          size="small"
-          style={{ flex: 1 }}
-        />
-      </ScreenWrapper>
+      <ActivityIndicator
+        color={Colors.boldGreenGround}
+        size="small"
+        style={{ flex: 1 }}
+      />
     );
   }
 
@@ -60,38 +64,51 @@ export function HomeScreen() {
           <View style={styles.prizeContainer}>
             <PrizeCard
               title={
-                LanguageTranslation("REWARDS_PRIZE_HEADER", language) ??
+                LanguageTranslation("PRIZE_BOX_HEADER", language) ??
                 "This Week's PRIZE"
               }
               description={LanguageTranslation(
-                "REWARDS_PRIZE_DESCRIPTION",
+                "PRIZE_BOX_DESCRIPTION",
                 language
               )}
-              ticketText={"My Tickets"}
+              ticketText={
+                LanguageTranslation("PRIZE_BOX_TICKET_COUNT", language) ??
+                "My Tickets"
+              }
               onPress={prizeOpenSheet}
               count={
                 data?.getUserProgressDetail?.sproutCount?.toString() ?? "0"
               }
             />
           </View>
-          <Text style={styles.header}>Hello there.</Text>
+          <Text style={styles.header}>
+            {LanguageTranslation("HOME_HEADER_AVATAR_1", language) ??
+              "Hello there."}
+          </Text>
         </View>
         <View style={styles.lowerSection}>
           <AvatarPortrait
             src={data?.getUserProgressDetail?.progressImage?.url}
-          />
-          <AvatarLevel
-            name={getUserProgressDetail?.name ?? "Cabby"}
-            streak={getUserProgressDetail?.streakCount ?? 0}
-            progress={getUserProgressDetail?.progressPercentage ?? 0}
-            socialProof={{
-              detail: getUserProgressDetail?.socialProof?.detail ?? "",
-              profilePictureUrl:
-                getUserProgressDetail?.socialProof?.profilePicture?.url ?? null,
-              userName: getUserProgressDetail?.socialProof?.userName ?? "",
+            style={{
+              top: "-20%",
             }}
-            trackOnPress={trackOpenSheet}
           />
+          <View style={styles.levelContainer}>
+            <AvatarLevel
+              name={getUserProgressDetail?.displayName ?? "Cabby"}
+              streak={getUserProgressDetail?.streakCount ?? 0}
+              progress={(getUserProgressDetail?.progressPercentage ?? 0) / 100}
+              socialProof={{
+                detail: getUserProgressDetail?.socialProof?.detail ?? "",
+                profilePictureUrl:
+                  getUserProgressDetail?.socialProof?.profilePicture?.url ??
+                  null,
+                userName: getUserProgressDetail?.socialProof?.userName ?? "",
+              }}
+              trackOnPress={trackOpenSheet}
+              buttonText={LanguageTranslation("HOME_TAKE_ACTION_CTA", language)}
+            />
+          </View>
         </View>
       </View>
       <PrizeCardBottomSheet
@@ -116,6 +133,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "space-between",
+    width: "100%",
   },
   header: {
     fontSize: 67,
@@ -126,7 +144,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   prizeContainer: {},
-  upperSection: {},
+  upperSection: {
+    paddingHorizontal: 20,
+  },
+  levelContainer: {
+    paddingHorizontal: 20,
+  },
   lowerSection: {
     display: "flex",
     flexDirection: "column",

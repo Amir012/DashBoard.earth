@@ -1,14 +1,13 @@
 import { Alert, SafeAreaView } from "react-native";
 import EmailSignup from "./components/EmailSignup";
 import { useLinkTo, useNavigation } from "@react-navigation/native";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
-  NonCompostFlow,
   compostTrackData,
 } from "services/state";
 import { useLazyQuery, useMutation } from "@apollo/client";
@@ -35,34 +34,23 @@ import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL"
 import ActivityLoader from "components/ActivityLoader";
 
 const EmailAuthenticationScreen = () => {
-  const { navigate, replace, goBack } = useNavigation<any>();
-  const [visible, setVisible] = useState(true);
-  const [CPVisible, setCPVisible] = useState(true);
+  const { replace, goBack, reset } = useNavigation<any>();
   const language = useRecoilValue(LanguageData);
+  const setUserID = useSetRecoilState(LoggedInUserId);
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const setCompostTrackData = useSetRecoilState(compostTrackData);
+  const [loading, setLoading] = useState(false);
+  const [firstNameError, setFirstNameError] = useState<boolean>(false);
+  const [lastNameError, setLastNameError] = useState<boolean>(false);
   const [emailError, setEmailError] = useState<boolean>(false);
   const [passwordError, setPasswordError] = useState<boolean>(false);
   const [passwordConfirmError, setPasswordConfirmError] =
     useState<boolean>(true);
-  const setUserID = useSetRecoilState(LoggedInUserId);
-  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
-  const nonCompostFlow = useRecoilValue(NonCompostFlow);
-  const firstNameRef = useRef<HTMLButtonElement>(null);
-  const lastNameRef = useRef<HTMLButtonElement>(null);
-  const emailNameRef = useRef<HTMLButtonElement>(null);
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const setCompostTrackData = useSetRecoilState(compostTrackData);
-  const [loading, setLoading] = useState(false);
-  const [disable, setDisable] = useState(false);
-  const [firstNameError, setFirstNameError] = useState<string | undefined>(
-    undefined
-  );
-  const [lastNameError, setLastNameError] = useState<string | undefined>(
-    undefined
-  );
   const ParamsList: any = useRecoilValue(BranchParamsList);
 
   const [register, { data: registerResponse, error: registerError }] =
@@ -81,16 +69,6 @@ const EmailAuthenticationScreen = () => {
   const { syncTimezone } = useUserSettings();
   const linkTo = useLinkTo();
 
-  useEffect(() => {
-    const notFilled =
-      password?.length === 0 ||
-      email?.length === 0 ||
-      firstName?.length === 0 ||
-      confirmPassword?.length === 0 ||
-      lastName?.length === 0;
-    setDisable(notFilled);
-  }, [password, email, firstName, lastName, confirmPassword]);
-
   const handleNext = async (
     inputEmail: string,
     inputPassword: string,
@@ -98,12 +76,18 @@ const EmailAuthenticationScreen = () => {
     inputLastName: string,
     inputConfirmPassword: string
   ) => {
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setPassword("");
+    setConfirmPassword("");
+
     if (!isNameValid(inputFirstName)) {
-      setFirstNameError("Name is too long");
+      setFirstNameError(true);
       return;
     }
     if (!isNameValid(inputLastName)) {
-      setLastNameError("Name is too long");
+      setLastNameError(true);
       return;
     }
     if (!isEmailValid(inputEmail)) {
@@ -119,6 +103,13 @@ const EmailAuthenticationScreen = () => {
       return;
     }
     setLoading(true);
+
+    setFirstName(inputFirstName);
+    setLastName(inputLastName);
+    setEmail(inputEmail);
+    setPassword(inputPassword);
+    setConfirmPassword(inputConfirmPassword);
+
     try {
       const response = await register({
         variables: { email: inputEmail, password: inputPassword },
@@ -171,39 +162,39 @@ const EmailAuthenticationScreen = () => {
   };
 
   useEffect(() => {
-    if (emailError) setEmailError(undefined);
-    if (firstNameError) setFirstNameError(undefined);
-    if (passwordError) setPasswordError(undefined);
-    if (passwordConfirmError) setPasswordConfirmError(undefined);
+    if (emailError) setEmailError(false);
+    if (firstNameError) setFirstNameError(false);
+    if (passwordError) setPasswordError(false);
+    if (passwordConfirmError) setPasswordConfirmError(false);
   }, [email, firstName, password, confirmPassword]);
+
+  const handleRegisterResponse = async (registerResponse: any) => {
+    if (registerResponse) {
+      const { userId, accessToken } = registerResponse?.register?.apiToken;
+      setLoading(true);
+      setUserID(userId);
+      await storageService.setAccessToken(accessToken);
+      await storageService.setUserId(userId);
+      await AsyncStorage.setItem("USER_EMAIL", email);
+
+      syncTimezone();
+      const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
+      await createUserSettings({
+        variables: {
+          userId,
+          displayName,
+          firstName,
+          lastName,
+        },
+      });
+      await storageService.setCompostMVP("true");
+      getCompostTrackFun(userId);
+    }
+  };
 
   useEffect(() => {
     if (registerResponse) {
-      (async () => {
-        if (registerResponse) {
-          const { userId, accessToken } = registerResponse?.register?.apiToken;
-          setLoading(true);
-          setUserID(userId);
-          await storageService.setAccessToken(accessToken);
-          await storageService.setUserId(userId);
-          await AsyncStorage.setItem("USER_EMAIL", email);
-
-          syncTimezone();
-          const displayName = `${firstName} ${lastName
-            .charAt(0)
-            .toUpperCase()}`;
-          await createUserSettings({
-            variables: {
-              userId,
-              displayName,
-              firstName,
-              lastName,
-            },
-          });
-          await storageService.setCompostMVP("true");
-          getCompostTrackFun(userId);
-        }
-      })();
+      handleRegisterResponse(registerResponse);
     }
   }, [registerResponse]);
 
@@ -216,6 +207,7 @@ const EmailAuthenticationScreen = () => {
       setLoading(false);
     }
   }, [registerError]);
+
   const getCompostTrackFun = (userId: any) => {
     getCompostAndJoinedTrack({
       variables: {
@@ -225,43 +217,58 @@ const EmailAuthenticationScreen = () => {
     });
   };
 
-  useEffect(() => {
-    (async () => {
-      if (compostTrack?.tracks?.nodes?.length > 0) {
-        setCompostTrackData(compostTrack);
-        const idExist = compostTrack?.userTracks?.nodes.find(
-          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-        );
-        await storageService.setCompostMVP("true");
-        if (!idExist) {
-          if (
-            ParamsList?.link &&
-            ParamsList?.link?.indexOf("dashboard-earth://") > -1
-          ) {
-            const path = extractPathFromURL(
-              [LinkingExpo.createURL("/")],
-              ParamsList?.link
-            );
-            if (path) {
-              if (path === "compost_mvp") {
-                replace("TrackingRoot", {
-                  screen: "Track",
-                });
-              } else {
-                const pathWithSlash = path.startsWith("/") ? path : "/" + path;
-                linkTo(pathWithSlash);
-              }
+  const handleCompostTrack = async (compostTrack: any) => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      setCompostTrackData(compostTrack);
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      await storageService.setCompostMVP("true");
+      if (!idExist) {
+        if (
+          ParamsList?.link &&
+          ParamsList?.link?.indexOf("dashboard-earth://") > -1
+        ) {
+          const path = extractPathFromURL(
+            [LinkingExpo.createURL("/")],
+            ParamsList?.link
+          );
+          if (path) {
+            if (path === "compost_mvp") {
+              replace("TrackingRoot", {
+                screen: "Track",
+              });
             } else {
-              replace("BottomNavigation");
+              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
+              linkTo(pathWithSlash);
+              reset({
+                index: 0,
+                routes: [{ name: "BottomNavigation" }],
+              });
             }
           } else {
-            replace("BottomNavigation");
+            reset({
+              index: 0,
+              routes: [{ name: "BottomNavigation" }],
+            });
           }
         } else {
-          replace("BottomNavigation");
+          reset({
+            index: 0,
+            routes: [{ name: "BottomNavigation" }],
+          });
         }
+      } else {
+        reset({
+          index: 0,
+          routes: [{ name: "BottomNavigation" }],
+        });
       }
-    })();
+    }
+  };
+
+  useEffect(() => {
+    handleCompostTrack(compostTrack);
   }, [compostTrack]);
 
   const onBackPress = () => {
@@ -291,6 +298,8 @@ const EmailAuthenticationScreen = () => {
         signupButtonText="Sign Up"
         onSingUpPress={handleNext}
         onBackPress={onBackPress}
+        firstNameError={firstNameError}
+        lastNameError={lastNameError}
         emailError={emailError}
         passwordError={passwordError}
         passwordConfirmError={passwordConfirmError}

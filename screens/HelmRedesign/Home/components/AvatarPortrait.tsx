@@ -1,13 +1,19 @@
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, StyleProp, ViewStyle } from "react-native";
 import { SvgUri } from "react-native-svg";
 
 import SmallCabbyVector from "../../images/SmallCabbyVector.svg";
 
-export function AvatarPortrait({ src }: { src?: string }) {
+export function AvatarPortrait({
+  src,
+  style,
+}: {
+  src?: string | null;
+  style?: StyleProp<ViewStyle>;
+}) {
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        {src && <SvgUri uri={src} style={styles.image} />}
+        {src && <SvgUri uri={src} style={[styles.image, style]} />}
         {!src && (
           <View style={styles.defaultImage}>
             <SmallCabbyVector />
@@ -29,9 +35,9 @@ const styles = StyleSheet.create({
   },
   image: {
     position: "absolute",
-    top: "-20%",
-    left: -20,
-    right: 0,
+    width: "100%",
+    height: "100%",
+    left: -1,
   },
   defaultImage: {
     position: "absolute",

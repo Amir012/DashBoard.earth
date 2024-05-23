@@ -20,7 +20,10 @@ export function LoadingScreen({
   useEffect(() => {
     if (!checkingSignUp && !loading) {
       if (isLoggedIn) {
-        navigation.replace("BottomNavigation");
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "BottomNavigation" }],
+        });
       } else if (!isLoggedIn) {
         navigation.replace("Welcome1");
       }

@@ -1,10 +1,10 @@
-import { SafeAreaView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { StatusBar, StyleSheet, Text, View } from "react-native";
 
 import Colors from "constants/Colors";
-import SmallCabbyVector from "../images/SmallCabbyVector.svg";
 import Typography from "constants/Typography";
-import PrimaryButton from "./PrimaryButton";
+import { AvatarPortrait } from "../Home/components/AvatarPortrait";
 import RewardContainer from "../Home/components/RewardContainer";
+import PrimaryButton from "./PrimaryButton";
 import { PrizeCardDescription } from "./PrizeCardDescription";
 
 type Props = {
@@ -14,6 +14,7 @@ type Props = {
   prizeCardDescription: string;
   buttonText: string;
   onPress: () => void;
+  imageUrl?: string | null;
 };
 
 export function NiceWork({
@@ -23,12 +24,13 @@ export function NiceWork({
   prizeCardDescription,
   buttonText,
   onPress,
+  imageUrl,
 }: Props) {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.cream }}>
+    <>
       <StatusBar backgroundColor={Colors.cream} barStyle="dark-content" />
       <View style={styles.container}>
-        <SmallCabbyVector style={{ alignSelf: "center" }} />
+        <AvatarPortrait src={imageUrl} />
       </View>
       <View style={{ flex: 1, paddingHorizontal: 28 }}>
         <Text style={styles.heading} numberOfLines={1}>
@@ -45,7 +47,7 @@ export function NiceWork({
       <View style={styles.action}>
         <PrimaryButton titleText={buttonText} onPress={onPress} />
       </View>
-    </SafeAreaView>
+    </>
   );
 }
 

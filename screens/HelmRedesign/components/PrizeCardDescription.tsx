@@ -10,7 +10,7 @@ export function PrizeCardDescription({
   description?: string;
 }) {
   return (
-    <View style={{ flexDirection: "column" }}>
+    <View style={{ flexDirection: "column", width: "100%" }}>
       <Text style={styles.heading} numberOfLines={1}>
         {title}
       </Text>
@@ -33,8 +33,6 @@ const styles = StyleSheet.create({
   description: {
     color: Colors.black,
     paddingBottom: 16,
-    alignSelf: "stretch",
-    width: "100%",
     ...Typography.giloryExtraBold_16_line19,
   },
 });
