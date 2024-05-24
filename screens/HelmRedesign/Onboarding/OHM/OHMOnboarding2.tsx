@@ -4,7 +4,7 @@ import { useRecoilValue } from "recoil";
 import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
-import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { LanguageTranslation } from "utils/LanguageData";
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
 
@@ -26,10 +26,6 @@ const OHMOnbarding2: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("OHMOnboarding3", {});
   };
 
-  let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language)
-    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language) }
-    : require("assets/images/Ohm2.png");
-
   return (
     <ForkNext
       onBackPress={onBackPress}
@@ -41,7 +37,7 @@ const OHMOnbarding2: React.FC<Props> = ({ navigation }) => {
         "OHMCONNECT_ONBOARDING_2_HEADER",
         language
       )}
-      headerImageSource={imageIs}
+      headerImageSource={require("assets/images/Ohm2.png")}
     />
   );
 };

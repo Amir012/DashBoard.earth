@@ -9,7 +9,7 @@ import { TransitNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
 import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
-import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { LanguageTranslation } from "utils/LanguageData";
 import ForkNext from "../Components/NextFork";
 
 type Props = StackScreenProps<TransitNavigatorParamList, "Onboarding">;
@@ -58,14 +58,10 @@ export function TransitOnBoarding({ route, navigation }: Props) {
     rootNavigation?.navigate("BottomNavigation");
   };
 
-  let imageIs = ImageTranslation("TRANSIT_ONBORDING_IMAGE", language)
-    ? { uri: ImageTranslation("TRANSIT_ONBORADING_IMAGE", language) }
-    : require("assets/images/Transit.png");
-
   return (
     <ForkNext
       loading={loading}
-      headerImageSource={imageIs}
+      headerImageSource={require("assets/images/Transit.png")}
       bodyText1={LanguageTranslation("TRANSIT_ONBOARDING_BODY", language)}
       buttonText={
         LanguageTranslation("TRANSIT_ONBORADING_CTA", language) ?? "Continue"

@@ -3,7 +3,7 @@ import { useRecoilValue } from "recoil";
 
 import Fork from "../Components/Fork";
 import { LanguageData, LoggedInUserId } from "services/state";
-import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { LanguageTranslation } from "utils/LanguageData";
 import useScreenHeight from "components/UserscreenHeight";
 import { analyticsService } from "services/analytics";
 import { Progress } from "../Components/HeaderComponent";
@@ -43,16 +43,13 @@ const PlantBasedOnboarding: React.FC<Props> = ({ route }) => {
   };
 
   const isScreenHeightLessThan700 = useScreenHeight();
-  let imageIs = ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language)
-    ? { uri: ImageTranslation("PLANTBASED_ONBOADING_FORK_IMAGE", language) }
-    : require("assets/images/PlantBased1.png");
 
   return (
     <Fork
       PlantStyle={true}
       ImageStyle={isScreenHeightLessThan700 && true}
       headerProgress={Progress.firstStep}
-      headerImageSource={imageIs}
+      headerImageSource={require("assets/images/PlantBased1.png")}
       onBackPress={onBackPress}
       titleText={LanguageTranslation(
         "PLANTBASED_ONBOARDING_FORK_HEADER",

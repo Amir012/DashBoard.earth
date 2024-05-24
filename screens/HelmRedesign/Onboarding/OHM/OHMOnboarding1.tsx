@@ -6,7 +6,7 @@ import ForkNext from "../Components/NextFork";
 import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
-import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { LanguageTranslation } from "utils/LanguageData";
 
 type Props = StackScreenProps<OHMNavigatorParamList, "OHMOnboarding1">;
 
@@ -26,10 +26,6 @@ const OHMOnbarding1: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("OHMOnboarding2");
   };
 
-  let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language)
-    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_1_PHOTO", language) }
-    : require("assets/images/Ohm1.png");
-
   return (
     <ForkNext
       onBackPress={onBackPress}
@@ -41,7 +37,7 @@ const OHMOnbarding1: React.FC<Props> = ({ navigation }) => {
         "OHMCONNECT_ONBOARDING_1_HEADER",
         language
       )}
-      headerImageSource={imageIs}
+      headerImageSource={require("assets/images/Ohm1.png")}
     />
   );
 };

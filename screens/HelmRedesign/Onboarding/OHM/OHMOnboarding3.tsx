@@ -9,7 +9,7 @@ import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 import { analyticsService } from "services/analytics";
 import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
-import { ImageTranslation, LanguageTranslation } from "utils/LanguageData";
+import { LanguageTranslation } from "utils/LanguageData";
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
 import {
@@ -74,10 +74,6 @@ const OHMOnbarding3: React.FC<Props> = ({ route, navigation }) => {
     setLoading(false);
   };
 
-  let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_3_PHOTO", language)
-    ? { uri: ImageTranslation("OHMCONNECT_ONBOARDING_3_PHOTO", language) }
-    : require("assets/images/Ohm3.png");
-
   return (
     <ForkNext
       loading={loading}
@@ -90,7 +86,7 @@ const OHMOnbarding3: React.FC<Props> = ({ route, navigation }) => {
         "OHMCONNECT_ONBOARDING_3_HEADER",
         language
       )}
-      headerImageSource={imageIs}
+      headerImageSource={require("assets/images/Ohm3.png")}
     />
   );
 };

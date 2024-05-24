@@ -67,7 +67,7 @@ const EWasteNoOnboarding: React.FC<Props> = ({ route, navigation }) => {
       headerProgress={Progress.fifthStep}
       bodyText1={LanguageTranslation("EWASTE_ONBOARDING_NO_BODY_1", language)}
       bodyText2={LanguageTranslation("EWASTE_ONBOARDING_NO_BODY_2", language)}
-      headerImageSource={require("../../../../assets/images/EWaste-fork1.png")}
+      headerImageSource={require("assets/images/EWaste-fork1.png")}
     />
   );
 };
