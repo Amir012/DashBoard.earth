@@ -20,12 +20,6 @@ import {
 } from "modules/Auth";
 import { GET_USER_JOINED_AND_COMPOST_TRACK } from "modules/Program";
 import { useUserSettings } from "context/UserProvider";
-import {
-  isEmailValid,
-  isNameValid,
-  isPasswordValid,
-  isPasswordsMatch,
-} from "screens/Auth/helpers";
 import { LanguageTranslation } from "utils/LanguageData";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { analytics, analyticsService } from "services/analytics";
@@ -39,18 +33,10 @@ const EmailAuthenticationScreen = () => {
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const setCompostTrackData = useSetRecoilState(compostTrackData);
   const [loading, setLoading] = useState(false);
-  const [firstNameError, setFirstNameError] = useState<boolean>(false);
-  const [lastNameError, setLastNameError] = useState<boolean>(false);
-  const [emailError, setEmailError] = useState<boolean>(false);
-  const [passwordError, setPasswordError] = useState<boolean>(false);
-  const [passwordConfirmError, setPasswordConfirmError] =
-    useState<boolean>(true);
   const ParamsList: any = useRecoilValue(BranchParamsList);
 
   const [register, { data: registerResponse, error: registerError }] =
@@ -74,41 +60,15 @@ const EmailAuthenticationScreen = () => {
     inputPassword: string,
     inputFirstName: string,
     inputLastName: string,
-    inputConfirmPassword: string
   ) => {
     setFirstName("");
     setLastName("");
     setEmail("");
-    setPassword("");
-    setConfirmPassword("");
-
-    if (!isNameValid(inputFirstName)) {
-      setFirstNameError(true);
-      return;
-    }
-    if (!isNameValid(inputLastName)) {
-      setLastNameError(true);
-      return;
-    }
-    if (!isEmailValid(inputEmail)) {
-      setEmailError(true);
-      return;
-    }
-    if (!isPasswordValid(inputPassword)) {
-      setPasswordError(true);
-      return;
-    }
-    if (!isPasswordsMatch(inputPassword, inputConfirmPassword)) {
-      setPasswordConfirmError(true);
-      return;
-    }
     setLoading(true);
 
     setFirstName(inputFirstName);
     setLastName(inputLastName);
     setEmail(inputEmail);
-    setPassword(inputPassword);
-    setConfirmPassword(inputConfirmPassword);
 
     try {
       const response = await register({
@@ -160,13 +120,6 @@ const EmailAuthenticationScreen = () => {
       }
     }
   };
-
-  useEffect(() => {
-    if (emailError) setEmailError(false);
-    if (firstNameError) setFirstNameError(false);
-    if (passwordError) setPasswordError(false);
-    if (passwordConfirmError) setPasswordConfirmError(false);
-  }, [email, firstName, password, confirmPassword]);
 
   const handleRegisterResponse = async (registerResponse: any) => {
     if (registerResponse) {
@@ -298,11 +251,6 @@ const EmailAuthenticationScreen = () => {
         signupButtonText="Sign Up"
         onSingUpPress={handleNext}
         onBackPress={onBackPress}
-        firstNameError={firstNameError}
-        lastNameError={lastNameError}
-        emailError={emailError}
-        passwordError={passwordError}
-        passwordConfirmError={passwordConfirmError}
       />
       {loading && <ActivityLoader />}
     </SafeAreaView>

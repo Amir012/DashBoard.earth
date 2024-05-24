@@ -10,6 +10,7 @@ interface Props {
   secureTextEntry?: boolean;
   keyboardType?: any;
   autoCapitalize?: any;
+  onValidate?: (text: string) => void;
 }
 
 const PrimaryInput = ({
@@ -20,6 +21,7 @@ const PrimaryInput = ({
   secureTextEntry,
   keyboardType,
   autoCapitalize,
+  onValidate
 }: Props) => {
   const [inputSelected, setInputSelected] = useState(false);
 
@@ -37,7 +39,10 @@ const PrimaryInput = ({
       returnKeyType="next"
       secureTextEntry={secureTextEntry}
       keyboardType={keyboardType}
-      onBlur={() => setInputSelected(false)}
+      onBlur={(e) => {
+         setInputSelected(false);
+         onValidate?.(e.nativeEvent.text);
+      }}
       onFocus={() => setInputSelected(true)}
       onChangeText={onChangeText}
       placeholder={placeholderText}
