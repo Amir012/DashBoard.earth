@@ -1,4 +1,3 @@
-
 import React from "react";
 import Fork from "../../../../screens/Tracking/components/Fork";
 
@@ -20,6 +19,7 @@ export const ForkStory = {
       onNoButtonPress={() => {}}
       onNoSurePress={() => {}}
       headerImageSource={require("../../../../assets/images/EWaste-fork.png")}
+      PlantStyle={undefined}
     />
   ),
 };

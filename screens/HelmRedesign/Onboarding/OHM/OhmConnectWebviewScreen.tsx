@@ -2,17 +2,19 @@ import React from "react";
 
 import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
 import WebView from "react-native-webview";
+import { StackScreenProps } from "@react-navigation/stack";
 
 import ArrowRight from "assets/svg/ArrowRight.svg";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
+import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 
-interface Props {
-  navigation?: any;
-  Heading?: string;
-}
+type Props = StackScreenProps<OHMNavigatorParamList, "OhmConnectWebviewScreen">;
 
-const OhmConnectWebviewScreen: React.FC<Props> = ({ navigation, Heading }) => {
+export function OhmConnectWebviewScreen({
+  navigation,
+  Heading,
+}: Props & { Heading: string }) {
   const onBackPress = () => {
     navigation.goBack();
   };
@@ -37,7 +39,7 @@ const OhmConnectWebviewScreen: React.FC<Props> = ({ navigation, Heading }) => {
         </TouchableOpacity>
       </View>
       <WebView
-        source={{ uri: "https://www.ohmconnect.com/" }}
+        source={{ uri: "https://refer.ohm.co/hello999" }}
         mediaPlaybackRequiresUserAction={true}
         allowsInlineMediaPlayback={true}
         allowsFullscreenVideo={true}
@@ -46,7 +48,7 @@ const OhmConnectWebviewScreen: React.FC<Props> = ({ navigation, Heading }) => {
       />
     </>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -60,5 +62,3 @@ const styles = StyleSheet.create({
   },
   HeadingText: { color: "#FFFF", ...Typography.gilorymed_14_line16 },
 });
-
-export default OhmConnectWebviewScreen;

@@ -38,15 +38,19 @@ export type RootStackParamList = {
     id: string;
     trackId: string;
   };
-  
+
   EWasteActionNavigation: {
     id: string;
     trackId: string;
   };
+
   OHMActionNavigation: {
+    screen?: keyof OHMNavigatorParamList;
+    userActionItemId?: string;
     id: string;
     trackId: string;
   };
+
   PlantBasedNavigation: {
     id: string;
     trackId: string;
@@ -122,23 +126,19 @@ export type EWasteNavigatorParamList = {
     trackId: string;
   };
 };
+
 export type OHMNavigatorParamList = {
-  OHMOnboarding1: {
-    id: string;
-    trackId: string;
-  };
-  OHMOnboarding2: {
-    id: string;
-    trackId: string;
-  };
+  OHMOnboarding1: undefined;
+  OHMOnboarding2: undefined;
   OHMOnboarding3: {
-    id: string;
-    trackId: string;
+    id?: string;
+    trackId?: string;
   };
-  OHMActionScreen:{
-    screen:string;
-    id: string;
-    trackId: string;
-    actionOd:string;
-  }
+  OHMActionScreen: {
+    userActionItemId: string;
+  };
+  OhmConnectWebviewScreen: undefined;
+  OhmImageUploadScreen: {
+    userActionItemId: string;
+  };
 };

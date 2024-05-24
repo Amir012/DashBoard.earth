@@ -1,4 +1,3 @@
-import { useNavigation } from "@react-navigation/native";
 import { StackScreenProps } from "@react-navigation/stack";
 import { useRecoilValue } from "recoil";
 
@@ -11,8 +10,7 @@ import ForkNext from "../Components/NextFork";
 
 type Props = StackScreenProps<OHMNavigatorParamList, "OHMOnboarding2">;
 
-const OHMOnbarding2: React.FC<Props> = ({ route }) => {
-  const navigation = useNavigation<any>();
+const OHMOnbarding2: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
@@ -25,7 +23,7 @@ const OHMOnbarding2: React.FC<Props> = ({ route }) => {
       event: "clicked_next_ohmconnect_onboarding_2",
       userId: loggedInUserId,
     });
-    navigation.navigate("OHMOnboarding3", route?.params);
+    navigation.navigate("OHMOnboarding3", {});
   };
 
   let imageIs = ImageTranslation("OHMCONNECT_ONBOARDING_2_PHOTO", language)

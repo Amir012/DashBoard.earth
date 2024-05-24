@@ -10,6 +10,7 @@ import { P, match } from "ts-pattern";
 import {
   ActionDetailsQuery,
   CreateUserActionMutation,
+  CreateUserActionMutationVariables,
 } from "graphql/__generated__/apiClient2/graphql";
 import { All_Track_Action, CREATE_USER_ACTION } from "modules2/Actions";
 import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
@@ -29,12 +30,12 @@ export function TrackActionSection({
   navigation: Omit<NavigationProp<RootStackParamList>, "getState">;
 }) {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [createUserAction] = useMutation<CreateUserActionMutation>(
-    CREATE_USER_ACTION,
-    {
-      refetchQueries: [All_Track_Action, GET_USER_PROGRESS_DETAIL],
-    }
-  );
+  const [createUserAction] = useMutation<
+    CreateUserActionMutation,
+    CreateUserActionMutationVariables
+  >(CREATE_USER_ACTION, {
+    refetchQueries: [All_Track_Action, GET_USER_PROGRESS_DETAIL],
+  });
   const language = useRecoilValue(LanguageData);
 
   const handleCreateUserAction = async (
@@ -162,6 +163,21 @@ export function TrackActionSection({
               id: item.id,
               trackId: item.trackId ?? "",
             })
+        )
+        .with(
+          {
+            dataTags: ["OhmconnectMVP"],
+            onBoardingCompleted: true,
+            actionCompleted: false,
+          },
+          () => {
+            navigation.navigate("OHMActionNavigation", {
+              userActionItemId: item.userActions?.[0]?.userActionItems?.[0]?.id,
+              screen: "OHMActionScreen",
+              id: item.id,
+              trackId: item.trackId ?? "",
+            });
+          }
         )
         .otherwise(() => console.log(item));
     },

@@ -20,6 +20,10 @@ import {
 } from "services/state";
 import { storageService } from "services/storage";
 import Branch from "utils/Branch";
+import {
+  CreateMembershipMutationMutation,
+  CreateMembershipMutationMutationVariables,
+} from "graphql/__generated__/apiClient1/graphql";
 
 export function useInitialData() {
   const [loading, setLoading] = React.useState(true);
@@ -30,7 +34,10 @@ export function useInitialData() {
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setLanguageData = useSetRecoilState(LanguageData);
 
-  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
+  const [createMembership] = useMutation<
+    CreateMembershipMutationMutation,
+    CreateMembershipMutationMutationVariables
+  >(CREATE_MEMBERSHIP_MUTATION);
 
   useQuery(GET_EMAIL, {
     fetchPolicy: "network-only",

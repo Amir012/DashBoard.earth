@@ -1,48 +1,48 @@
 import React from "react";
-import {
-  View,
-  TouchableOpacity,
-  Text,
-  Image,
-  StyleSheet,
-  ImageSourcePropType,
-  ScrollView,
-  ImageBackground,
-} from "react-native";
-import CustomHeader from "screens/Tracking/components/HeaderComponent";
-import Colors from "constants/Colors";
+
 import { Ionicons } from "@expo/vector-icons";
+import {
+  Image,
+  ImageBackground,
+  ScrollView,
+  StyleProp,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from "react-native";
 import { ActivityIndicator } from "react-native-paper";
+
+import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import PrimaryButton from "../../../components/PrimaryButton";
-interface ImageUploadProps {
+import CustomHeader from "screens/Tracking/components/HeaderComponent";
+import { ReactNativeFile } from "../utils/generateReactNativeFile";
+
+type ImageUploadProps = {
   titleText: string;
   onBackPress: () => void;
-  OnCTAPress: () => void;
-  OnCameraCTA: () => void;
-  ImageLoading?: any;
-  imageSource?: any;
+  onCameraCTA: () => void;
+  imageLoading?: boolean;
+  imageSource?: ReactNativeFile;
   descriptionText?: string;
-  buttonText: string;
-  headerstyle?: any;
-  OHMstyle?: any;
-}
+  headerStyle?: StyleProp<ViewStyle>;
+  oHMstyle?: boolean;
+};
 
-const ImageUpload: React.FC<ImageUploadProps> = ({
+export function ImageUpload({
   onBackPress,
-  OnCTAPress,
-  OnCameraCTA,
-  ImageLoading,
+  onCameraCTA,
+  imageLoading,
   titleText,
   imageSource,
   descriptionText,
-  buttonText,
-  headerstyle,
-  OHMstyle,
-}) => {
+  headerStyle,
+  oHMstyle,
+}: ImageUploadProps) {
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
-      <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
+      <CustomHeader headerStyle={headerStyle} onBackPress={onBackPress} />
       <ScrollView
         style={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
@@ -50,7 +50,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       >
         <Text
           style={
-            OHMstyle ? imageUploadStyle.OHMHeading : imageUploadStyle.Heading
+            oHMstyle ? imageUploadStyle.OHMHeading : imageUploadStyle.Heading
           }
           numberOfLines={2}
         >
@@ -59,7 +59,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         {descriptionText ? (
           <Text
             style={
-              OHMstyle
+              oHMstyle
                 ? imageUploadStyle.OHMdescription
                 : imageUploadStyle.description
             }
@@ -68,21 +68,30 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             {descriptionText}
           </Text>
         ) : null}
-        {imageSource ||imageSource?.uri ? (
+        {imageSource?.uri != null ? (
           <View style={imageUploadStyle.boxForImage}>
             <Image
-              source={imageSource||imageSource?.uri}
-              style={[imageUploadStyle.image,{borderWidth:1,borderColor:"#3C3C3C"}]}
+              source={imageSource}
+              style={[
+                imageUploadStyle.image,
+                { borderWidth: 1, borderColor: "#3C3C3C" },
+              ]}
               resizeMethod="resize"
             />
           </View>
         ) : (
-          <View style={OHMstyle?imageUploadStyle.OHMCameraImage:imageUploadStyle.CameraImage}>
+          <View
+            style={
+              oHMstyle
+                ? imageUploadStyle.OHMCameraImage
+                : imageUploadStyle.CameraImage
+            }
+          >
             <ImageBackground
-              source={require("../../../../../assets/images/HelmCameraIcon.png")}
+              source={require("assets/images/HelmCameraIcon.png")}
               style={imageUploadStyle.image}
             >
-              {ImageLoading ? (
+              {imageLoading ? (
                 <ActivityIndicator
                   color={Colors.newGreenColor}
                   size="small"
@@ -90,8 +99,9 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                 />
               ) : (
                 <TouchableOpacity
-                  onPress={OnCameraCTA}
+                  onPress={onCameraCTA}
                   style={imageUploadStyle.Pressable}
+                  accessibilityLabel="take or select a photo from your library"
                 >
                   <View style={imageUploadStyle.icon}>
                     <Ionicons
@@ -106,24 +116,16 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           </View>
         )}
       </ScrollView>
-      <View style={{ paddingHorizontal: 20 }}>
-        <PrimaryButton
-          titleText={buttonText}
-          onPress={OnCTAPress}
-        />
-      </View>
     </View>
   );
-};
-
-export default ImageUpload;
+}
 
 const imageUploadStyle = StyleSheet.create({
   image: {
     height: "100%",
     width: "100%",
     borderRadius: 15,
-    borderColor:"#3C3C3C"
+    borderColor: "#3C3C3C",
   },
   Pressable: {
     flex: 1,
@@ -154,28 +156,28 @@ const imageUploadStyle = StyleSheet.create({
   OHMdescription: {
     alignContent: "center",
     marginTop: 22,
-    paddingHorizontal:23,
-    width:'90%',
+    paddingHorizontal: 23,
+    width: "90%",
     ...Typography.dropdownText_deading,
   },
   description: {
     textAlign: "left",
     alignContent: "center",
     marginTop: 37,
-    width:"80%",
-    paddingHorizontal:23,
+    width: "80%",
+    paddingHorizontal: 23,
     ...Typography.dropdownText_deading,
   },
   Heading: {
     marginTop: 23,
-    paddingHorizontal:23,
+    paddingHorizontal: 23,
     textAlign: "left",
     ...Typography.giloryBold_24_line25,
     color: Colors.black,
   },
   OHMHeading: {
     marginTop: 49,
-    paddingHorizontal:23,
+    paddingHorizontal: 23,
     textAlign: "left",
     ...Typography.giloryBold_24_line25,
     color: Colors.black,

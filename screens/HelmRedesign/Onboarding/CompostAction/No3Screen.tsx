@@ -17,6 +17,10 @@ import {
 import { LanguageTranslation } from "utils/LanguageData";
 import ForkLast from "../Components/ForkLast";
 import { Progress } from "../Components/HeaderComponent";
+import {
+  CreateUserActionCompostMutation,
+  CreateUserActionCompostMutationVariables,
+} from "graphql/__generated__/apiClient2/graphql";
 
 type Props = StackScreenProps<CompostNavigatorParamList, "No3">;
 
@@ -31,7 +35,10 @@ export function No3({ navigation, route }: Props) {
     navigation.goBack();
   };
 
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+  const [createCompostUserAction] = useMutation<
+    CreateUserActionCompostMutation,
+    CreateUserActionCompostMutationVariables
+  >(CREATE_COMPOST_USER_ACTION, {
     refetchQueries: [All_Track_Action],
   });
 
