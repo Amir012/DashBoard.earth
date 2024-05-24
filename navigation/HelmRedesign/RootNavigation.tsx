@@ -1,12 +1,7 @@
 import React from "react";
 
-import {
-  DarkTheme,
-  DefaultTheme,
-  NavigationContainer,
-} from "@react-navigation/native";
+import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { useColorScheme } from "react-native";
 
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
 import { AppUpdateScreen } from "screens/HelmRedesign/AppUpdateScreen";
@@ -182,13 +177,8 @@ function Navigator() {
 }
 
 export function RootNavigator() {
-  const colorScheme = useColorScheme();
-
   return (
-    <NavigationContainer
-      linking={LinkingConfiguration}
-      theme={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-    >
+    <NavigationContainer linking={LinkingConfiguration} theme={DefaultTheme}>
       <Navigator />
     </NavigationContainer>
   );

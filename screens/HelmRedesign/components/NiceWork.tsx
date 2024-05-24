@@ -28,7 +28,7 @@ export function NiceWork({
 }: Props) {
   return (
     <>
-      <StatusBar backgroundColor={Colors.cream} barStyle="dark-content" />
+      <StatusBar backgroundColor={Colors.cream} />
       <View style={styles.container}>
         <AvatarPortrait src={imageUrl} />
       </View>
