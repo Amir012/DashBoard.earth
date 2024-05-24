@@ -22,7 +22,7 @@ export function No1({ navigation }: Props) {
 
   const onNavigateNext = () => {
     analyticsService.track({
-      event: "MVP_no_flow_arrow_1_clicked",
+      event: "compost_no_flow_arrow_1_clicked",
       userId: loggedInUserId,
     });
     navigation.navigate("No2");
