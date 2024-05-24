@@ -72,7 +72,7 @@ export function Yes2({ navigation, route }: Props) {
     setLoading(true);
 
     analyticsService.track({
-      event: "MVP_yes_flow_arrow_2_clicked",
+      event: "compost_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
 

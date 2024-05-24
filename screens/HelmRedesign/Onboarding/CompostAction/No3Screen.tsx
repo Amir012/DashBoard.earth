@@ -73,7 +73,7 @@ export function No3({ navigation, route }: Props) {
     const { trackId, id } = route.params;
 
     analyticsService.track({
-      event: "MVP_no_flow_arrow_3_clicked",
+      event: "compost_no_flow_arrow_3_clicked",
       userId: loggedInUserId,
     });
 
@@ -83,7 +83,7 @@ export function No3({ navigation, route }: Props) {
   const onText1Press = (expanded: boolean) => {
     if (expanded) {
       analyticsService.track({
-        event: "MVP_no_flow_get_started_1_expanded",
+        event: "compost_no_flow_get_started_1_expanded",
         userId: loggedInUserId,
       });
     }
@@ -92,7 +92,7 @@ export function No3({ navigation, route }: Props) {
   const onText2Press = (expanded: boolean) => {
     if (expanded) {
       analyticsService.track({
-        event: "MVP_no_flow_get_started_2_expanded",
+        event: "compost_no_flow_get_started_2_expanded",
         userId: loggedInUserId,
       });
     }
@@ -101,7 +101,7 @@ export function No3({ navigation, route }: Props) {
   const onText3Press = (expanded: boolean) => {
     if (expanded) {
       analyticsService.track({
-        event: "MVP_no_flow_get_started_3_expanded",
+        event: "compost_no_flow_get_started_3_expanded",
         userId: loggedInUserId,
       });
     }
