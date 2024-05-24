@@ -1,10 +1,9 @@
 import { useNavigation } from "@react-navigation/native";
-
 import { Progress } from "../Components/HeaderComponent";
 import Fork from "../Components/Fork";
-import { LanguageTranslation } from "utils/LanguageData";
+import { analyticsService } from "services/analytics";
+import { LoggedInUserId } from "services/state";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
 
 interface Props {
   route: any;
@@ -12,17 +11,24 @@ interface Props {
 
 const EWasteOnbarding1: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation<any>();
-  const language = useRecoilValue(LanguageData);
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const onBackPress = () => {
     navigation.goBack();
   };
 
-  const onNoPress = () => {
+  const onYesPress = () => {
+    analyticsService.track({
+      event: "clicked_ewaste_fork_yes",
+      userId: loggedInUserId,
+    });
     navigation.navigate("EWasteNoOnboarding", route?.params);
   };
 
-  const onYesPress = () => {
+  const onNoPress = () => {
+    analyticsService.track({
+      event: "clicked_ewaste_fork_no",
+      userId: loggedInUserId,
+    });
     navigation.navigate("EWasteYesOnboarding", route?.params);
   };
 
