@@ -111,7 +111,6 @@ export function ProfileScreen({ navigation }: Props) {
       analytics.reset();
 
       const rootNavigation = navigation.getParent();
-
       rootNavigation?.reset({
         index: 0,
         routes: [{ name: "LoadingScreen" }],
