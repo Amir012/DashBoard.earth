@@ -75,7 +75,7 @@ export function HomeScreen() {
                 LanguageTranslation("PRIZE_BOX_TICKET_COUNT", language) ??
                 "My Tickets"
               }
-              onPress={prizeOpenSheet}
+              onPress={()=>prizeOpenSheet("home_tab_contest_details_clicked",false)}
               count={
                 data?.getUserProgressDetail?.sproutCount?.toString() ?? "0"
               }
@@ -105,7 +105,7 @@ export function HomeScreen() {
                   null,
                 userName: getUserProgressDetail?.socialProof?.userName ?? "",
               }}
-              trackOnPress={trackOpenSheet}
+              trackOnPress={()=>trackOpenSheet("home_track_action",true)}
               buttonText={LanguageTranslation("HOME_TAKE_ACTION_CTA", language)}
             />
           </View>

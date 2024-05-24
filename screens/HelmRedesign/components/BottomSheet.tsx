@@ -10,12 +10,35 @@ import { StyleSheet, Text, View } from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { BottomSheetProps } from "./types";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { analyticsService } from "services/analytics";
 
 export function useBottomSheet() {
   const ref = React.useRef<GorhamBottomSheet>(null);
   const [sheetIndex, setSheetIndex] = React.useState(-1);
-
-  const openSheet = React.useCallback(() => {
+  const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const openSheet = React.useCallback((value:string,actionSheet:boolean) => {
+    if(actionSheet){
+      const eventName = "actions_viewed";
+      const eventValues = {
+        weekly_prize: LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language),
+        tap_location:value
+      };
+      analyticsService.track({
+        event: eventName,
+        eventProperties: eventValues,
+        userId: loggedInUserId,
+      });
+    }
+    else{
+      analyticsService.track({
+        event: value,
+        userId: loggedInUserId,
+      });
+    }
     ref.current?.expand();
     setSheetIndex(2);
   }, [ref.current]);
