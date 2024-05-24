@@ -56,7 +56,7 @@ export function TrackActionItem({
     <TouchableOpacity
       style={styles.container}
       onPress={handleOnPress}
-      disabled={actionCompleted}
+      disabled={actionCompleted || loading}
     >
       <View style={styles.description}>
         <Text
