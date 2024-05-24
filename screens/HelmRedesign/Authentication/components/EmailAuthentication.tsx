@@ -16,6 +16,8 @@ import PrimaryButton from "../../../../components/PrimaryButton";
 import { useState } from "react";
 import { ScrollView } from "native-base";
 import PrimaryInput from "components/PrimaryInput";
+import { isEmailValid } from "screens/Auth/helpers";
+import Colors from "constants/Colors";
 
 interface Props {
   titleText: string;
@@ -34,7 +36,6 @@ interface Props {
   appleLoading: boolean;
   googleLoading: boolean;
   facebookLoading: boolean;
-  emailError: boolean;
   onForgotPassword: () => void;
   onBackPress: () => void;
 }
@@ -56,12 +57,12 @@ const EmailAuthentication = ({
   appleLoading,
   googleLoading,
   facebookLoading,
-  emailError,
   onForgotPassword,
   onBackPress,
 }: Props) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailError, setEmailError] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -120,7 +121,14 @@ const EmailAuthentication = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
-                onChangeText={setEmail}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  setEmailError(false);
+                  console.log("text", text);
+                }}
+                onValidate={(text) => {
+                  setEmailError(!isEmailValid(text));
+                }}
                 placeholderText={emailInputPlaceholder}
                 isError={emailError}
                 textContentType="emailAddress"
@@ -143,12 +151,23 @@ const EmailAuthentication = ({
                 </Text>
               </TouchableOpacity>
             </View>
+            <View
+              style={styles.errors}
+            >
+              <View>
+                <Text
+                  style={styles.error}
+                >
+                  {emailError ? "Email is invalid" : ""}
+                </Text>
+              </View>
+            </View>
           </View>
           <View style={styles.getStartedButton}>
             <PrimaryButton
               onPress={() => onGetStartedPress(email, password)}
               titleText={getStartedText}
-              disable={email === "" || password === ""}
+              disable={email === "" || !isEmailValid(email) || password === ""}
             />
           </View>
         </ScrollView>
@@ -160,6 +179,18 @@ const EmailAuthentication = ({
 export default EmailAuthentication;
 
 const styles = StyleSheet.create({
+  error: {
+    color: Colors.milanoRed,
+    fontSize: 12,
+    fontWeight: "500",
+    lineHeight: 16,
+    fontFamily: "gilroy-medium",
+  },
+  errors: {
+    justifyContent: "center",
+    alignItems: "center",
+    paddingTop: 10,
+  },
   scroll: {
     flexGrow: 1,
   },

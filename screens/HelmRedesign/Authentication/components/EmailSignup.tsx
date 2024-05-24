@@ -12,6 +12,9 @@ import PrimaryButton from "../../components/PrimaryButton";
 import BackArrow from "../../../../assets/svg/BackArrow.svg";
 import { useState } from "react";
 import PrimaryInput from "components/PrimaryInput";
+import Colors from "constants/Colors";
+import { isEmailValid, isNameValid, isPasswordValid } from "screens/Auth/helpers";
+import { set } from "ts-pattern/dist/patterns";
 
 interface Props {
   titleText: string;
@@ -21,11 +24,6 @@ interface Props {
   passwordInputPlaceholder: string;
   confirmPasswordInputPlaceholder: string;
   signupButtonText: string;
-  firstNameError: boolean;
-  lastNameError: boolean;
-  emailError: boolean;
-  passwordError: boolean;
-  passwordConfirmError: boolean;
   onSingUpPress: (
     email: string,
     password: string,
@@ -44,11 +42,6 @@ const EmailSignup = ({
   passwordInputPlaceholder,
   confirmPasswordInputPlaceholder,
   signupButtonText,
-  firstNameError,
-  lastNameError,
-  emailError,
-  passwordError,
-  passwordConfirmError,
   onSingUpPress,
   onBackPress,
 }: Props) => {
@@ -57,6 +50,12 @@ const EmailSignup = ({
   const [lastName, setLastName] = useState("");
   const [password, setPassword] = useState("");
   const [confrimPassword, setConfirmPassword] = useState("");
+
+  const [emailError, setEmailError] = useState(false);
+  const [firstNameError, setFirstNameError] = useState(false);
+  const [lastNameError, setLastNameError] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
+  const [passwordConfirmError, setPasswordConfirmError] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -82,21 +81,39 @@ const EmailSignup = ({
               <PrimaryInput
                 autoCapitalize="none"
                 keyboardType="email-address"
-                onChangeText={setEmail}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  setEmailError(false);
+                }}
+                onValidate={(text) => {
+                  setEmailError(!isEmailValid(text));
+                }}
                 placeholderText={emailInputPlaceholder}
                 isError={emailError}
               />
             </View>
             <View style={styles.input}>
               <PrimaryInput
-                onChangeText={setFirstName}
+                onChangeText={(text) => {
+                  setFirstName(text);
+                  setFirstNameError(false);
+                }}
                 placeholderText={firstNameInputPlaceholder}
+                onValidate={(text) => {
+                  setFirstNameError(!isNameValid(text));
+                }}
                 isError={firstNameError}
               />
             </View>
             <View style={styles.input}>
               <PrimaryInput
-                onChangeText={setLastName}
+                onChangeText={(text) => {
+                  setLastName(text);
+                  setLastNameError(false);
+                }}
+                onValidate={(text) => {
+                  setLastNameError(!isNameValid(text));
+                }}
                 placeholderText={lastNameInputPlaceholder}
                 isError={lastNameError}
               />
@@ -105,7 +122,13 @@ const EmailSignup = ({
               <PrimaryInput
                 textContentType="password"
                 secureTextEntry={true}
-                onChangeText={setPassword}
+                onChangeText={(text) => {
+                  setPassword(text);
+                  setPasswordError(false);
+                }}
+                onValidate={(text) => {
+                  setPasswordError(!isPasswordValid(text));
+                }}
                 placeholderText={passwordInputPlaceholder}
                 isError={passwordError}
               />
@@ -114,10 +137,55 @@ const EmailSignup = ({
               <PrimaryInput
                 textContentType="password"
                 secureTextEntry={true}
-                onChangeText={setConfirmPassword}
+                onValidate={(text) => {
+                  setPasswordConfirmError(!isPasswordValid(text));
+                }}
+                onChangeText={(text) => {
+                  setConfirmPassword(text);
+                  setPasswordConfirmError(false);
+                }}
                 placeholderText={confirmPasswordInputPlaceholder}
                 isError={passwordConfirmError}
               />
+            </View>
+            <View
+              style={styles.errors}
+            >
+              <View>
+                <Text
+                  style={styles.error}
+                >
+                  {emailError ? "Email is invalid" : ""}
+                </Text>
+              </View>
+              <View>
+                <Text
+                  style={styles.error}
+                >
+                  {passwordError ? "Password is invalid" : ""}
+                </Text>
+              </View>
+              <View>
+                <Text
+                  style={styles.error}
+                >
+                  {passwordConfirmError ? "Password does not match" : ""}
+                </Text>
+              </View>
+              <View>
+                <Text
+                  style={styles.error}
+                >
+                  {firstNameError ? "First Name is invalid" : ""}
+                </Text>
+              </View>
+              <View>
+                <Text
+                  style={styles.error}
+                >
+                  {lastNameError ? "Last Name is invalid" : ""}
+                </Text>
+              </View>
             </View>
           </View>
           <View style={styles.button}>
@@ -127,11 +195,11 @@ const EmailSignup = ({
               }
               titleText={signupButtonText}
               disable={
-                email === "" ||
-                password === "" ||
-                firstName === "" ||
-                lastName === "" ||
-                confrimPassword === "" ||
+                emailError ||
+                passwordError ||
+                passwordConfirmError ||
+                firstNameError ||
+                lastNameError ||
                 password !== confrimPassword
               }
             />
@@ -145,6 +213,18 @@ const EmailSignup = ({
 export default EmailSignup;
 
 const styles = StyleSheet.create({
+  error: {
+    color: Colors.milanoRed,
+    fontSize: 12,
+    fontWeight: "500",
+    lineHeight: 16,
+    fontFamily: "gilroy-medium",
+  },
+  errors: {
+    justifyContent: "center",
+    alignItems: "center",
+    paddingTop: 10,
+  },
   button: {
     paddingVertical: 16,
   },

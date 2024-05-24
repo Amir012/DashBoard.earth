@@ -32,7 +32,6 @@ import {
   Profile,
 } from "react-native-fbsdk-next";
 import { AppsFlyer } from "constants/AppsFlyer";
-import { isEmailValid } from "screens/Auth/helpers";
 import { LanguageTranslation } from "utils/LanguageData";
 import * as AppleAuthentication from "expo-apple-authentication";
 import LogRocket from "@logrocket/react-native";
@@ -70,7 +69,6 @@ const EmailAuthenticationScreen = () => {
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
-  const [emailError, setEmailError] = useState<boolean>(false);
   const { syncTimezone } = useUserSettings();
 
   const client = useApolloClient();
@@ -362,10 +360,6 @@ const EmailAuthenticationScreen = () => {
     signUpEvent("sign_in_with_clicked", "Google");
     signIn();
   };
-
-  useEffect(() => {
-    if (emailError) setEmailError(false);
-  }, [email]);
 
   useEffect(() => {
     (async () => {
@@ -816,10 +810,6 @@ const EmailAuthenticationScreen = () => {
   }, [compostTrack]);
 
   const handleNext = async (inputEmail: string, inputPassword: string) => {
-    if (!isEmailValid(inputEmail)) {
-      setEmailError(true);
-      return;
-    }
     setLoading(true);
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
@@ -856,8 +846,6 @@ const EmailAuthenticationScreen = () => {
         googleLoading={googleLoading}
         onForgotPassword={handleForgotPassword}
         onBackPress={onBackPress}
-        emailError={emailError}
-
       />
       {loading && <ActivityLoader />}
     </SafeAreaView>
