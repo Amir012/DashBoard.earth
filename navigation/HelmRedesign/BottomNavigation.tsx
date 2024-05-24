@@ -122,7 +122,7 @@ export function BottomNavigationScreen({
               return (
                 <TouchableOpacity
                   accessibilityLabel="Track an action"
-                  onPress={openSheet}
+                  onPress={()=>openSheet("plus_button",true)}
                 >
                   <PlusVector />
                 </TouchableOpacity>
