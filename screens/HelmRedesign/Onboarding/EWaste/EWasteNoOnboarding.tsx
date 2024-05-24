@@ -1,7 +1,6 @@
 import React from "react";
 
 import { useMutation } from "@apollo/client";
-import { useNavigation } from "@react-navigation/native";
 import { useRecoilValue } from "recoil";
 
 import { Progress } from "../Components/HeaderComponent";
@@ -11,14 +10,13 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { apiClient2 } from "services/api";
 import { LanguageTranslation } from "utils/LanguageData";
 import { analyticsService } from "services/analytics";
+import { StackScreenProps } from "@react-navigation/stack";
+import { EWasteNavigatorParamList } from "navigation/HelmRedesign/types";
 
-interface Props {
-  route: any;
-}
+type Props = StackScreenProps<EWasteNavigatorParamList, "EWasteNoOnboarding">;
 
-const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
+const EWasteNoOnboarding: React.FC<Props> = ({ route, navigation }) => {
   const [loading, setLoading] = React.useState(false);
-  const navigation = useNavigation<any>();
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
     refetchQueries: [All_Track_Action],
   });
@@ -63,7 +61,9 @@ const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
       loading={loading}
       onBackPress={onBackPress}
       onNextPress={onNextPress}
-      buttonText={LanguageTranslation("EWASTE_ONBOARDING_NO_CTA", language) || "Continue"}
+      buttonText={
+        LanguageTranslation("EWASTE_ONBOARDING_NO_CTA", language) || "Continue"
+      }
       headerProgress={Progress.fifthStep}
       bodyText1={LanguageTranslation("EWASTE_ONBOARDING_NO_BODY_1", language)}
       bodyText2={LanguageTranslation("EWASTE_ONBOARDING_NO_BODY_2", language)}
@@ -72,4 +72,4 @@ const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
   );
 };
 
-export default EWasteNoOnbarding;
+export default EWasteNoOnboarding;

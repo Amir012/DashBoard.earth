@@ -17,3 +17,11 @@ export const GET_USER_PROGRESS_DETAIL = gql`
     }
   }
 `;
+
+export const GET_PROGRESS_IMAGE = gql`
+  query GetUserProgressImage {
+    getUserProgressDetail {
+      progressImage
+    }
+  }
+`;

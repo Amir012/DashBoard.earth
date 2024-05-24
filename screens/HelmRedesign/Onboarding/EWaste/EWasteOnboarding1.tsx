@@ -1,16 +1,17 @@
-import { useNavigation } from "@react-navigation/native";
+import { useRecoilValue } from "recoil";
+import { StackScreenProps } from "@react-navigation/stack";
+
 import { Progress } from "../Components/HeaderComponent";
 import Fork from "../Components/Fork";
 import { analyticsService } from "services/analytics";
-import { LoggedInUserId } from "services/state";
-import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { EWasteNavigatorParamList } from "navigation/HelmRedesign/types";
+import { LanguageTranslation } from "utils/LanguageData";
 
-interface Props {
-  route: any;
-}
+type Props = StackScreenProps<EWasteNavigatorParamList, "EWasteOnboarding1">;
 
-const EWasteOnbarding1: React.FC<Props> = ({ route }) => {
-  const navigation = useNavigation<any>();
+const EWasteOnboarding1: React.FC<Props> = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const onBackPress = () => {
     navigation.goBack();
@@ -21,7 +22,7 @@ const EWasteOnbarding1: React.FC<Props> = ({ route }) => {
       event: "clicked_ewaste_fork_yes",
       userId: loggedInUserId,
     });
-    navigation.navigate("EWasteNoOnboarding", route?.params);
+    navigation.navigate("EWasteYesOnboarding", {});
   };
 
   const onNoPress = () => {
@@ -29,7 +30,7 @@ const EWasteOnbarding1: React.FC<Props> = ({ route }) => {
       event: "clicked_ewaste_fork_no",
       userId: loggedInUserId,
     });
-    navigation.navigate("EWasteYesOnboarding", route?.params);
+    navigation.navigate("EWasteNoOnboarding");
   };
 
   return (
@@ -40,13 +41,16 @@ const EWasteOnbarding1: React.FC<Props> = ({ route }) => {
       titleText={LanguageTranslation("EWASTE_ONBOARDING_FORK_HEADER", language)}
       bodyText={LanguageTranslation("EWASTE_ONBOARDING_FORK_BODY", language)}
       noButtonText={LanguageTranslation("EWASTE_ONBOARDING_FORK_NO", language)}
-      yesButtonText={LanguageTranslation("EWASTE_ONBOARDING_FORK_YES", language)}
+      yesButtonText={LanguageTranslation(
+        "EWASTE_ONBOARDING_FORK_YES",
+        language
+      )}
       headerProgress={Progress.firstStep}
-      PlantBasedOnboarding={true}
       onYesPress={onYesPress}
       onNoButtonPress={onNoPress}
+      secondaryNoButton
     />
   );
 };
 
-export default EWasteOnbarding1;
+export default EWasteOnboarding1;

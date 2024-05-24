@@ -42,6 +42,8 @@ export type RootStackParamList = {
   EWasteActionNavigation: {
     id: string;
     trackId: string;
+    screen?: keyof EWasteNavigatorParamList;
+    userActionItemId?: string;
   };
 
   OHMActionNavigation: {
@@ -62,6 +64,7 @@ export type RootStackParamList = {
     prizeCardTitle: string;
     prizeCardDescription: string;
     buttonText: string;
+    imageUrl?: string;
   };
 };
 
@@ -113,17 +116,19 @@ export type CompostNavigatorParamList = {
 };
 
 export type EWasteNavigatorParamList = {
-  EWasteOnboarding1: {
-    id: string;
-    trackId: string;
-  };
-  EWasteNoOnboarding: {
-    id: string;
-    trackId: string;
-  };
+  EWasteOnboarding1: undefined;
+  EWasteNoOnboarding: undefined;
   EWasteYesOnboarding: {
-    id: string;
-    trackId: string;
+    id?: string;
+    trackId?: string;
+  };
+  EWasteActionScreen: {
+    userActionItemId: string;
+  };
+  EWasteWebViewScreen: undefined;
+  EWasteMapScreen: undefined;
+  EWasteImageUploadScreen: {
+    userActionItemId: string;
   };
 };
 

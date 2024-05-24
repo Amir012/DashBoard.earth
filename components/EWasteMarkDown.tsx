@@ -11,7 +11,7 @@ const MarkDown = ({
 }: {
   description: string;
   onLinkPress?: (url: string) => boolean;
-  CustomStyle:any;
+  CustomStyle?: any;
 }) => {
   const dynamicStyles = {
     paragraph: {
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   paragraph: {
-    marginTop:15,
+    marginTop: 15,
   },
   strong: {
     ...Typography.giloryBold_20_line26,

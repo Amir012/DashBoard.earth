@@ -25,6 +25,7 @@ const documents = {
     "\n  mutation forgotPasswordMutation($email: String!) {\n    forgotPassword(email: $email)\n  }\n": types.ForgotPasswordMutationDocument,
     "\n  mutation CreateNewBackendUser(\n    $displayName: String!\n    $userId: String!\n    $userSettingId: String!\n    $lastName: String!\n    $firstName: String!\n    $zip: Int!\n  ) {\n    createUpdateUserDetails(\n      userInput: { id: $userId, displayName: $displayName }\n      userSettingInput: {\n        id: $userSettingId\n        userId: $userId\n        firstName: $firstName\n        lastName: $lastName\n        zip: $zip\n      }\n    ) {\n      id\n      username\n      displayName\n      profilePicture\n      searchTsv\n      type\n      createdAt\n      updatedAt\n      dataTags\n      isAnonymousUser\n      createdAt\n      updatedAt\n      userSetting {\n        zip\n      }\n    }\n  }\n": types.CreateNewBackendUserDocument,
     "\n  query GetUserProgressDetail {\n    getUserProgressDetail {\n      description\n      displayName\n      sproutCount\n      socialProof {\n        detail\n        profilePicture\n        userName\n      }\n      progressImage\n      progressPercentage\n      streakCount\n    }\n  }\n": types.GetUserProgressDetailDocument,
+    "\n  query GetUserProgressImage {\n    getUserProgressDetail {\n      progressImage\n    }\n  }\n": types.GetUserProgressImageDocument,
     "\n  query GetUserActionCount {\n    getUserActionCount\n  }\n": types.GetUserActionCountDocument,
     "\n  query getTotalActionWeeks($neighbourhood: String!) {\n    getTotalActionWeeks(neighbourhood: $neighbourhood)\n  }\n": types.GetTotalActionWeeksDocument,
     "\n  query getUserActionWeekImpact {\n    getUserActionWeekImpact {\n      id\n      userId\n      actionWeeks\n      lastActionCompletionWeek\n      impacts {\n        id\n        name\n        dataTags\n        image\n        richDescription\n        pureImage\n      }\n    }\n  }\n": types.GetUserActionWeekImpactDocument,
@@ -92,6 +93,10 @@ export function gql(source: "\n  mutation CreateNewBackendUser(\n    $displayNam
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function gql(source: "\n  query GetUserProgressDetail {\n    getUserProgressDetail {\n      description\n      displayName\n      sproutCount\n      socialProof {\n        detail\n        profilePicture\n        userName\n      }\n      progressImage\n      progressPercentage\n      streakCount\n    }\n  }\n"): (typeof documents)["\n  query GetUserProgressDetail {\n    getUserProgressDetail {\n      description\n      displayName\n      sproutCount\n      socialProof {\n        detail\n        profilePicture\n        userName\n      }\n      progressImage\n      progressPercentage\n      streakCount\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  query GetUserProgressImage {\n    getUserProgressDetail {\n      progressImage\n    }\n  }\n"): (typeof documents)["\n  query GetUserProgressImage {\n    getUserProgressDetail {\n      progressImage\n    }\n  }\n"];
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

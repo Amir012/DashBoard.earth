@@ -10,8 +10,14 @@ import { NiceWork } from "./components/NiceWork";
 type Props = StackScreenProps<RootStackParamList, "NiceWorkModal">;
 
 export function NiceWorkModal({ route, navigation }: Props) {
-  const { heading, count, prizeCardTitle, prizeCardDescription, buttonText } =
-    route.params;
+  const {
+    heading,
+    count,
+    prizeCardTitle,
+    prizeCardDescription,
+    buttonText,
+    imageUrl,
+  } = route.params;
 
   const avatar = useRecoilValue(AvatarData);
 
@@ -24,7 +30,7 @@ export function NiceWorkModal({ route, navigation }: Props) {
         prizeCardDescription={prizeCardDescription}
         buttonText={buttonText}
         onPress={() => navigation.goBack()}
-        imageUrl={avatar.url}
+        imageUrl={imageUrl ?? avatar.url}
       />
     </SafeAreaView>
   );

@@ -1,28 +1,26 @@
 import React from "react";
 
 import { useMutation } from "@apollo/client";
-import { useNavigation } from "@react-navigation/native";
+import { StackScreenProps } from "@react-navigation/stack";
 import { useRecoilValue } from "recoil";
 
 import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
+import { EWasteNavigatorParamList } from "navigation/HelmRedesign/types";
+import { analyticsService } from "services/analytics";
 import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
-import { LanguageTranslation } from "utils/LanguageData";
-import { analyticsService } from "services/analytics";
 
-interface Props {
-  route: any;
-}
+type Props = StackScreenProps<EWasteNavigatorParamList, "EWasteYesOnboarding">;
 
-const EWasteYesOnbarding: React.FC<Props> = ({ route }) => {
+const EWasteYesOnboarding: React.FC<Props> = ({ route, navigation }) => {
   const [loading, setLoading] = React.useState(false);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
     refetchQueries: [All_Track_Action],
   });
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const navigation = useNavigation<any>();
   const language = useRecoilValue(LanguageData);
 
   const onBackPress = () => {
@@ -64,7 +62,9 @@ const EWasteYesOnbarding: React.FC<Props> = ({ route }) => {
       loading={loading}
       onBackPress={onBackPress}
       onNextPress={onNextPress}
-      buttonText={LanguageTranslation("EWASTE_ONBOARDING_YES_CTA", language) || "Continue"}
+      buttonText={
+        LanguageTranslation("EWASTE_ONBOARDING_YES_CTA", language) || "Continue"
+      }
       headerProgress={Progress.fourthStep}
       bodyText1={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_1", language)}
       bodyText2={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_2", language)}
@@ -73,4 +73,4 @@ const EWasteYesOnbarding: React.FC<Props> = ({ route }) => {
   );
 };
 
-export default EWasteYesOnbarding;
+export default EWasteYesOnboarding;

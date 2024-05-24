@@ -13,7 +13,9 @@ export function AvatarPortrait({
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
-        {src && <SvgUri uri={src} style={[styles.image, style]} />}
+        {src != null && src != "" && (
+          <SvgUri uri={src} style={[styles.image, style]} />
+        )}
         {!src && (
           <View style={styles.defaultImage}>
             <SmallCabbyVector />

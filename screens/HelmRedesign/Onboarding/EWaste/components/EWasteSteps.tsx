@@ -1,10 +1,11 @@
 import React from "react";
-import { View,StyleSheet,ScrollView } from "react-native";
-import StepCard from "./StepCard";
+import { View, StyleSheet, ScrollView } from "react-native";
+import StepCard from "../../../components/StepCard";
 import Colors from "constants/Colors";
 import CustomHeader from "../../Components/HeaderComponent";
-import PrimaryButton  from "../../../components/PrimaryButton";
+import PrimaryButton from "../../../components/PrimaryButton";
 import Typography from "constants/Typography";
+
 interface Props {
   onBackPress: any;
   headerText: string;
@@ -18,10 +19,10 @@ interface Props {
   buttonText?: string;
   ButtonOnpress?: any;
   headerstyle?: any;
-  mapHeading?:string;
+  mapHeading?: string;
   OnMapPress?: () => void;
-  OnLinkPress?: (url: string) => void;
-  urlheading?:any;
+  onLinkPress?: (url: string) => boolean;
+  urlheading?: any;
 }
 
 const EWasteSteps = ({
@@ -39,56 +40,56 @@ const EWasteSteps = ({
   buttonText,
   ButtonOnpress,
   OnMapPress,
-  OnLinkPress,
+  onLinkPress,
   mapHeading,
 }: Props) => {
   return (
     <View style={styles.container}>
-      <>
-        <CustomHeader headerStyle={headerstyle} HeadingStyle={styles.HeadingStyle} HeadingText={headerText} onBackPress={onBackPress} />
-        <ScrollView
-          style={{ flexGrow: 1, paddingHorizontal: 18 }}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-        >
-          <View style={styles.step1}>
+      <CustomHeader
+        headerStyle={headerstyle}
+        HeadingStyle={styles.HeadingStyle}
+        HeadingText={headerText}
+        onBackPress={onBackPress}
+      />
+      <ScrollView
+        style={{ flexGrow: 1, paddingHorizontal: 18 }}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.step1}>
+          <StepCard
+            cardTitle={step1Title}
+            headerTitle={step1HeaderTitle}
+            MarkDownText={step1Body}
+            onLinkPress={onLinkPress}
+            url={urlheading}
+          />
+          <View style={{ paddingTop: 10 }}>
             <StepCard
-              cardTitle={step1Title}
-              headerTitle={step1HeaderTitle}
-              MarkDownText={step1Body}
-              OnLinkPress={OnLinkPress}
-              url={urlheading}
-            />
-           <View style={{paddingTop:10}}>
-           <StepCard
-             cardTitle={step2Title}
+              cardTitle={step2Title}
               headerTitle={mapHeading}
               OnMapPress={OnMapPress}
               map={true}
             />
-            </View>
           </View>
-          <View style={styles.step2}>
-            <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
-          </View>
-          <View style={styles.step3}>
-            <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
-          </View>
-        </ScrollView>
-        <View style={{ paddingHorizontal: 18, bottom: 0 }}>
-        <PrimaryButton
-            titleText={buttonText}
-            onPress={ButtonOnpress}
-          />
+        </View>
+        <View style={styles.step2}>
+          <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
+        </View>
+        <View style={styles.step3}>
+          <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
+        </View>
+      </ScrollView>
+      <View style={{ paddingHorizontal: 18, bottom: 0 }}>
+        <PrimaryButton titleText={buttonText} onPress={ButtonOnpress} />
       </View>
-      </>
-  </View>  
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   step3: {
-    marginBottom:30,
+    marginBottom: 30,
   },
   step2: {
     paddingTop: 14,
@@ -100,13 +101,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.fff_white,
   },
-  HeadingStyle:{
-    alignSelf:'center',
-    paddingLeft:16,
-    color:Colors.black,
+  HeadingStyle: {
+    alignSelf: "center",
+    paddingLeft: 16,
+    color: Colors.black,
     ...Typography.giloryExtraBold_16_line16,
-    letterSpacing:-0.16,
-  }
+    letterSpacing: -0.16,
+  },
 });
 
 export default EWasteSteps;

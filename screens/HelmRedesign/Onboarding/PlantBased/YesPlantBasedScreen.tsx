@@ -50,12 +50,12 @@ const YesPlantBasedScreen: React.FC<Props> = ({ route }) => {
         event: "clicked_continue_plantbased_onboarding_screen_2a",
         userId: loggedInUserId,
       });
-
-      const rootNavigation = navigation.getParent();
-      rootNavigation?.navigate("BottomNavigation");
     } catch (error) {
       setLoading(false);
     }
+
+    const rootNavigation = navigation.getParent();
+    rootNavigation?.navigate("BottomNavigation");
   };
 
   let imageIs = ImageTranslation("PLANTBASED_ONOARDING_IMAGE", language)

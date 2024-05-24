@@ -1,30 +1,33 @@
-import Colors from "constants/Colors";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+
+import BottomSheet, {
+  BottomSheetBackdrop,
+  BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
+import { BottomSheetDefaultBackdropProps } from "@gorhom/bottom-sheet/lib/typescript/components/bottomSheetBackdrop/types";
 import {
+  Alert,
   Dimensions,
-  View,
+  Linking,
+  Platform,
+  Pressable,
   StyleSheet,
   Text,
-  Platform,
-  Linking,
-  Alert,
-  Pressable,
+  View,
 } from "react-native";
-import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from "react-native-maps";
-import MapPin from "../../../../../assets/svg/MapPin.svg";
-import MapPinSelect from '../../../../../assets/svg/MapPinLine.svg'
-import CustomHeader from "../../Components/HeaderComponent";
-import CloseIcon from "../../../../../assets/svg/Close.svg";
-import MaplocationIcon from '../../../../../assets/svg/MaplocationIcon.svg';
-import SelectedLocation from "../../../../../assets/svg/SelectedLocation.svg"
-import BottomSheet, {
-  BottomSheetScrollView,
-  BottomSheetBackdrop,
-} from "@gorhom/bottom-sheet";
-import useScreenHeight from "components/UserscreenHeight";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import MapView, { Marker, PROVIDER_DEFAULT } from "react-native-maps";
+
+import CloseIcon from "assets/svg/Close.svg";
+import MapPin from "assets/svg/MapPin.svg";
+import MapPinSelect from "assets/svg/MapPinLine.svg";
+import MaplocationIcon from "assets/svg/MaplocationIcon.svg";
+import SelectedLocation from "assets/svg/SelectedLocation.svg";
+import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import {markers} from './MarkerData';
+import CustomHeader from "../../Components/HeaderComponent";
+import { markers } from "./MarkerData";
+
 interface MarkerInterface {
   latitude: number;
   longitude: number;
@@ -40,7 +43,6 @@ export interface MapRegion {
   latitudeDelta: number;
   longitudeDelta: number;
 }
-
 
 const { width, height } = Dimensions.get("window");
 
@@ -61,9 +63,9 @@ const EWasteMap = () => {
   const [region, setRegion] = useState<MapRegion>(initalRegion);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [buttomSheetIndex, setButtomSheetIndex] = useState(-1);
-  const isScreenHeightLessThan700 = useScreenHeight();
+
   const renderBackdrop = useCallback(
-    (props) => (
+    (props: BottomSheetDefaultBackdropProps) => (
       <BottomSheetBackdrop
         {...props}
         disappearsOnIndex={1}
@@ -72,13 +74,14 @@ const EWasteMap = () => {
     ),
     []
   );
-  const snapPoints = useMemo(() => {
-    return ["35%", "40%", "50%"];
-  }, [isScreenHeightLessThan700]);
+
+  const snapPoints = ["35%", "40%", "50%"];
+
   const openButtomSheet = useCallback(() => {
     setButtomSheetIndex(2);
     bottomSheetRef.current?.expand();
   }, []);
+
   const [selectedMarker, setSelectedMarker] =
     useState<MarkerInterface | null>();
   const onMarkerPress = (marker: MarkerInterface) => {
@@ -148,13 +151,16 @@ const EWasteMap = () => {
                         ? "#0000000"
                         : Colors.grey
                     }
-                    onPress={(event) => {
+                    onPress={() => {
                       onMarkerPress(marker);
                       openButtomSheet();
                     }}
-                    
                   >
-                    {selectedMarker?.id === marker?.id ? ( <SelectedLocation/>) : ( <MaplocationIcon/>)}
+                    {selectedMarker?.id === marker?.id ? (
+                      <SelectedLocation />
+                    ) : (
+                      <MaplocationIcon />
+                    )}
                   </Marker>
                 );
               })
@@ -162,16 +168,10 @@ const EWasteMap = () => {
         </MapView>
       </View>
       <View style={styles.BottomTextContainer}>
-        <Text
-          style={styles.BottomText}
-        >
-          LA County e-waste sites
-        </Text>
+        <Text style={styles.BottomText}>LA County e-waste sites</Text>
       </View>
       {selectedMarker && (
-        <GestureHandlerRootView
-          style={styles.gestureView}
-        >
+        <GestureHandlerRootView style={styles.gestureView}>
           <BottomSheet
             index={buttomSheetIndex}
             ref={bottomSheetRef}
@@ -189,27 +189,34 @@ const EWasteMap = () => {
             >
               {markers && markers.length > 0
                 ? markers.map((marker: MarkerInterface) => {
-                  return (
-                    <Pressable
-                    key={marker.id}
-                      style={styles.BottomSheetContainer}
-                      onPress={() =>
-                        openGoogleMaps(selectedMarker.address || "")
-                      }
-                    >
-                      <View style={styles.subContainer}>
-                    {selectedMarker?.id===marker?.id ?<MapPinSelect/>:<MapPin />}
-                    <View style={{ width:"80%",paddingLeft:8}}>
-                          <Text style={styles.locationName}>{marker?.title}</Text>
-                          <Text style={styles.Date}>{marker?.hours}</Text>
+                    return (
+                      <Pressable
+                        key={marker.id}
+                        style={styles.BottomSheetContainer}
+                        onPress={() =>
+                          openGoogleMaps(selectedMarker.address || "")
+                        }
+                      >
+                        <View style={styles.subContainer}>
+                          {selectedMarker?.id === marker?.id ? (
+                            <MapPinSelect />
+                          ) : (
+                            <MapPin />
+                          )}
+                          <View style={{ width: "80%", paddingLeft: 8 }}>
+                            <Text style={styles.locationName}>
+                              {marker?.title}
+                            </Text>
+                          </View>
                         </View>
-                      </View>
-                      <View style={styles.mins}>
-                        <Text style={styles.locationName} numberOfLines={1}>4 mi</Text>
-                      </View>
-                    </Pressable>
-                  );
-                })
+                        <View style={styles.mins}>
+                          <Text style={styles.locationName} numberOfLines={1}>
+                            4 mi
+                          </Text>
+                        </View>
+                      </Pressable>
+                    );
+                  })
                 : null}
             </BottomSheetScrollView>
           </BottomSheet>
@@ -221,7 +228,7 @@ const EWasteMap = () => {
 
 export default EWasteMap;
 const styles = StyleSheet.create({
-  gestureView:{
+  gestureView: {
     position: "absolute",
     height: "100%",
     bottom: 0,
@@ -230,15 +237,15 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8,
   },
-  BottomSheetScrollView:{
+  BottomSheetScrollView: {
     flex: 1,
     paddingHorizontal: 20,
   },
-  BottomText:{
+  BottomText: {
     fontFamily: "gilroy-semibold",
     fontSize: 16,
   },
-  Indicator:{
+  Indicator: {
     backgroundColor: Colors.cream,
     height: 7,
     width: 54,
@@ -249,35 +256,34 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 50,
   },
-  BottomSheetContainer:{
-    flex:1,
+  BottomSheetContainer: {
+    flex: 1,
     paddingHorizontal: 5,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical:20,
-    borderBottomWidth:1,
-    borderBottomColor:Colors.cream
+    paddingVertical: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.cream,
   },
-  subContainer:{ 
-    flex:1,
+  subContainer: {
+    flex: 1,
     flexDirection: "row",
-     alignItems: "center"
+    alignItems: "center",
   },
-  locationName:{
+  locationName: {
     ...Typography.gilroysemibold_16_line17,
-    color:Colors.black,
+    color: Colors.black,
   },
-  Date:{
-    paddingTop:5,
+  Date: {
+    paddingTop: 5,
     ...Typography.gilorylight_14_line_12,
-    color:Colors.black
+    color: Colors.black,
   },
-  mins:{
+  mins: {
     backgroundColor: Colors.cream,
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 15,
   },
-
 });

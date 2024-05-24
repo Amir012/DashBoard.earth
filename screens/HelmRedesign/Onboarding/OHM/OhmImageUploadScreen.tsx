@@ -1,6 +1,6 @@
 import React from "react";
 
-import { useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import { StackScreenProps } from "@react-navigation/stack";
 import moment from "moment";
@@ -9,6 +9,13 @@ import ImagePicker, { Image } from "react-native-image-crop-picker";
 import { useRecoilValue } from "recoil";
 
 import Colors from "constants/Colors";
+import {
+  CompleteUserActionItemMutation,
+  CompleteUserActionItemMutationVariables,
+  GetUserProgressDetailQuery,
+  UpdateUserActionCompostMutation,
+  UpdateUserActionCompostMutationVariables,
+} from "graphql/__generated__/apiClient2/graphql";
 import {
   All_Track_Action,
   COMPLETE_USER_ACTION,
@@ -27,12 +34,6 @@ import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { ImageUpload } from "../../components/ImageUpload";
-import {
-  CompleteUserActionItemMutation,
-  CompleteUserActionItemMutationVariables,
-  UpdateUserActionCompostMutation,
-  UpdateUserActionCompostMutationVariables,
-} from "graphql/__generated__/apiClient2/graphql";
 
 type Props = StackScreenProps<OHMNavigatorParamList, "OhmImageUploadScreen">;
 
@@ -42,7 +43,7 @@ const LIBRARY = 0;
 const CAMERA = 1;
 const CANCEL = 2;
 
-export const OhmImageUploadScreen = ({ route, navigation }: Props) => {
+export function OhmImageUploadScreen({ route, navigation }: Props) {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = React.useState(false);
@@ -55,6 +56,12 @@ export const OhmImageUploadScreen = ({ route, navigation }: Props) => {
     UpdateUserActionCompostMutation,
     UpdateUserActionCompostMutationVariables
   >(UPDATE_COMPOST_USER_ACTION);
+  const [getUserProgressImage] = useLazyQuery<GetUserProgressDetailQuery>(
+    GET_USER_PROGRESS_DETAIL,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
 
   const [image, setImage] = React.useState<ReactNativeFile>();
   const { showActionSheetWithOptions } = useActionSheet();
@@ -117,17 +124,27 @@ export const OhmImageUploadScreen = ({ route, navigation }: Props) => {
       user_sprout_count: REWARD,
     });
 
-    analyticsService.track({
-      event: "MVP_nice_work_modal_left",
-      userId: loggedInUserId,
-      eventProperties: {
-        action_name: "Ohm connect",
-      },
-    });
-
     setLoading(false);
+
+    const { data } = await getUserProgressImage({
+      client: apiClient2,
+    });
+    const imageUrl = data?.getUserProgressDetail?.progressImage?.url ?? null;
+
     const rootNavigation = navigation.getParent();
-    rootNavigation?.navigate("BottomNavigation");
+    rootNavigation?.navigate("NiceWorkModal", {
+      heading: "Nice work!",
+      count: REWARD,
+      prizeCardTitle:
+        LanguageTranslation("PRIZE_BOX_HEADER", language) ??
+        "This Week's PRIZE",
+      prizeCardDescription: LanguageTranslation(
+        "PRIZE_BOX_DESCRIPTION",
+        language
+      ),
+      buttonText: "Continue",
+      imageUrl,
+    });
   };
 
   const setDataForImage = async (
@@ -137,8 +154,6 @@ export const OhmImageUploadScreen = ({ route, navigation }: Props) => {
     const manip = await resizeImage(result, 1080, 720, comingFrom);
 
     const files = generateRNFile(manip?.uri, `picture-${Date.now()}`);
-    console.log("files", files);
-
     setImage(files);
   };
 
@@ -240,4 +255,4 @@ export const OhmImageUploadScreen = ({ route, navigation }: Props) => {
       </View>
     </View>
   );
-};
+}

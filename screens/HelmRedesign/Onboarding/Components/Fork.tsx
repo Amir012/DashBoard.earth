@@ -1,18 +1,21 @@
-import Typography from "constants/Typography";
-import Colors from "constants/Colors";
 import React from "react";
+
 import {
-  ScrollView,
-  View,
   Image,
-  Text,
-  StyleSheet,
   ImageSourcePropType,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
-import CustomHeader, { Progress } from "../Components/HeaderComponent";
-import CloseIcon from "../../../../assets/svg/X.svg";
-import PrimaryButton from "../../../../screens/HelmRedesign/components/PrimaryButton";
+
+import CloseIcon from "assets/svg/X.svg";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import PrimaryButton from "screens/HelmRedesign/components/PrimaryButton";
 import SecondaryButton from "../../components/SecondaryButton";
+import CustomHeader, { Progress } from "../Components/HeaderComponent";
+
 interface Props {
   onBackPress?: () => void;
   titleText?: string;
@@ -25,10 +28,46 @@ interface Props {
   PlantStyle?: any;
   ImageStyle?: any;
   onYesPress?: () => void;
+  secondaryYesButton?: boolean;
   onNoButtonPress?: () => void;
+  secondaryNoButton?: boolean;
   onNoSurePress?: () => void;
-  PlantBasedOnboarding?: Boolean;
   bodystyle?: any;
+}
+
+function Buttons({
+  secondaryYesButton,
+  onYesPress,
+  yesButtonText,
+  secondaryNoButton,
+  onNoButtonPress,
+  noButtonText,
+}: {
+  secondaryYesButton?: boolean;
+  onYesPress?: () => void;
+  yesButtonText?: string;
+  secondaryNoButton?: boolean;
+  onNoButtonPress?: () => void;
+  noButtonText?: string;
+}) {
+  return (
+    <View style={styles.buttonsContainer}>
+      <View style={{ paddingBottom: 8 }}>
+        {secondaryYesButton ? (
+          <SecondaryButton onPress={onYesPress} titleText={yesButtonText} />
+        ) : (
+          <PrimaryButton onPress={onYesPress} titleText={yesButtonText} />
+        )}
+      </View>
+      <View style={{ paddingBottom: 8 }}>
+        {secondaryNoButton ? (
+          <SecondaryButton onPress={onNoButtonPress} titleText={noButtonText} />
+        ) : (
+          <PrimaryButton onPress={onNoButtonPress} titleText={noButtonText} />
+        )}
+      </View>
+    </View>
+  );
 }
 
 const Fork: React.FC<Props> = ({
@@ -41,27 +80,13 @@ const Fork: React.FC<Props> = ({
   notSureButtonText,
   headerProgress,
   ImageStyle,
-  PlantBasedOnboarding,
+  secondaryYesButton,
+  secondaryNoButton,
   bodystyle,
   onYesPress,
   onNoButtonPress,
   onNoSurePress,
 }) => {
-  const Button = () => (
-    <View style={styles.buttonsContainer}>
-      <View style={{ paddingBottom: 8 }}>
-        {PlantBasedOnboarding ? (
-          <SecondaryButton onPress={onYesPress} titleText={yesButtonText} />
-        ) : (
-          <PrimaryButton onPress={onYesPress} titleText={yesButtonText} />
-        )}
-      </View>
-      <View style={{ paddingBottom: 8 }}>
-        <PrimaryButton onPress={onNoButtonPress} titleText={noButtonText} />
-      </View>
-    </View>
-  );
-
   return (
     <View style={styles.container}>
       <CustomHeader
@@ -85,7 +110,14 @@ const Fork: React.FC<Props> = ({
         </View>
       </ScrollView>
       <View style={{ paddingHorizontal: 16 }}>
-        <Button />
+        <Buttons
+          secondaryYesButton={secondaryYesButton}
+          secondaryNoButton={secondaryNoButton}
+          noButtonText={noButtonText}
+          yesButtonText={yesButtonText}
+          onYesPress={onYesPress}
+          onNoButtonPress={onNoButtonPress}
+        />
         {notSureButtonText && (
           <PrimaryButton
             onPress={onNoSurePress}

@@ -72,6 +72,7 @@ const PlantBasedOnboarding: React.FC<Props> = ({ route }) => {
       )}
       onYesPress={onYesPress}
       onNoButtonPress={onNoPress}
+      secondaryYesButton
     />
   );
 };

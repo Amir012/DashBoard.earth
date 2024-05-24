@@ -6,9 +6,9 @@ import { OHMNavigatorParamList } from "navigation/HelmRedesign/types";
 type Props = StackScreenProps<OHMNavigatorParamList, "OHMActionScreen">;
 
 export function OHMActionScreen({ navigation, route }: Props) {
-  console.log(route);
   const onStep1ActionPress = () => {
     navigation.navigate("OhmConnectWebviewScreen");
+    return true;
   };
 
   const onStep3ActionPress = () => {

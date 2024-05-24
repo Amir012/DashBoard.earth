@@ -1,7 +1,9 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
-import MarkDown from "../../../../../components/EWasteMarkDown";
+
+import MarkDown from "../../../components/EWasteMarkDown";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
+
 interface Props {
   cardTitle: string;
   headerTitle?: string;
@@ -9,7 +11,7 @@ interface Props {
   MarkDownText?: any;
   url?: string;
   OnMapPress?: () => void;
-  OnLinkPress?: (url: string) => void;
+  onLinkPress?: (url: string) => boolean;
 }
 
 const StepCard = ({
@@ -18,30 +20,32 @@ const StepCard = ({
   map,
   OnMapPress,
   MarkDownText,
-  OnLinkPress,
+  onLinkPress,
   url,
 }: Props) => {
   return (
     <View style={styles.container}>
       <View>
         <Text style={styles.title}>{cardTitle}</Text>
-      {headerTitle &&  <View
-          style={MarkDownText ? styles.header : styles.withoutmarkdownheading}
-        >
-          <Text style={styles.headerTitleText}>{headerTitle}</Text>
-        </View>}
+        {headerTitle && (
+          <View
+            style={MarkDownText ? styles.header : styles.withoutmarkdownheading}
+          >
+            <Text style={styles.headerTitleText}>{headerTitle}</Text>
+          </View>
+        )}
         {MarkDownText && (
           <View style={{ paddingHorizontal: 2 }}>
             <MarkDown
               description={MarkDownText}
-              onLinkPress={(url) => OnLinkPress && OnLinkPress(url)}
+              onLinkPress={(url) => (onLinkPress ? onLinkPress(url) : false)}
             />
           </View>
         )}
       </View>
-      {url && (
+      {url && onLinkPress && (
         <View style={styles.url}>
-          <TouchableOpacity onPress={() => OnLinkPress && OnLinkPress(url)}>
+          <TouchableOpacity onPress={() => onLinkPress(url)}>
             <Text style={styles.urlText}>{url}</Text>
           </TouchableOpacity>
         </View>
@@ -49,7 +53,7 @@ const StepCard = ({
       {map && (
         <TouchableOpacity style={{ height: 140 }} onPress={OnMapPress}>
           <Image
-            source={require("../../../../../assets/images/MapImage.png")}
+            source={require("assets/images/MapImage.png")}
             style={styles.mapImage}
             resizeMode="stretch"
           />
@@ -67,7 +71,7 @@ const styles = StyleSheet.create({
   },
   headerTitleText: {
     color: Colors.black,
-    paddingTop:6,
+    paddingTop: 6,
     ...Typography.giloryExtraBold_20_line22,
   },
   header: {
@@ -90,7 +94,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   url: {
-    paddingTop:15,
+    paddingTop: 15,
     width: "100%",
     justifyContent: "center",
     paddingHorizontal: 2,

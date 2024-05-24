@@ -1,6 +1,6 @@
 import React from "react";
 
-import { useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import { NavigationProp } from "@react-navigation/native";
 import moment from "moment";
 import { StyleSheet, Text, View } from "react-native";
@@ -11,9 +11,10 @@ import {
   ActionDetailsQuery,
   CreateUserActionMutation,
   CreateUserActionMutationVariables,
+  GetUserProgressImageQuery,
 } from "graphql/__generated__/apiClient2/graphql";
 import { All_Track_Action, CREATE_USER_ACTION } from "modules2/Actions";
-import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
+import { GET_PROGRESS_IMAGE, GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
 import { RootStackParamList } from "navigation/HelmRedesign/types";
 import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
@@ -33,10 +34,15 @@ export function TrackActionSection({
   const [createUserAction] = useMutation<
     CreateUserActionMutation,
     CreateUserActionMutationVariables
-  >(CREATE_USER_ACTION, {
-    refetchQueries: [All_Track_Action, GET_USER_PROGRESS_DETAIL],
-  });
+  >(CREATE_USER_ACTION);
   const language = useRecoilValue(LanguageData);
+
+  const [getUserProgressImage] = useLazyQuery<GetUserProgressImageQuery>(
+    GET_PROGRESS_IMAGE,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
 
   const handleCreateUserAction = async (
     item: ActionDetailsQuery["getActionDetails"][number]
@@ -51,8 +57,14 @@ export function TrackActionSection({
         actionCompleteDate: dateIs,
         complete: true,
       },
+      refetchQueries: [All_Track_Action, GET_USER_PROGRESS_DETAIL],
       client: apiClient2,
     });
+
+    const { data } = await getUserProgressImage({
+      client: apiClient2,
+    });
+    const imageUrl = data?.getUserProgressDetail?.progressImage?.url ?? null;
 
     navigation.navigate("NiceWorkModal", {
       heading: "Nice work!",
@@ -65,12 +77,12 @@ export function TrackActionSection({
         language
       ),
       buttonText: "Continue",
+      imageUrl,
     });
   };
 
   const handleAction = React.useCallback(
     (item: ActionDetailsQuery["getActionDetails"][number]) => {
-      console.log(item);
       match(item)
         .with(
           {
@@ -130,7 +142,13 @@ export function TrackActionSection({
             onBoardingCompleted: true,
             actionCompleted: false,
           },
-          async () => await handleCreateUserAction(item)
+          async () =>
+            navigation.navigate("EWasteActionNavigation", {
+              userActionItemId: item.userActions?.[0]?.userActionItems?.[0]?.id,
+              screen: "EWasteActionScreen",
+              id: item.id,
+              trackId: item.trackId ?? "",
+            })
         )
         .with(
           {

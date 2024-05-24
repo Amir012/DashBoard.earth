@@ -1,7 +1,6 @@
 import React from "react";
 
 import { BottomTabNavigationOptions } from "@react-navigation/bottom-tabs";
-import { useTheme } from "@react-navigation/native";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import NativeWebView from "react-native-webview";
@@ -25,7 +24,6 @@ export function WebView({
   share?: Share;
   setOptions(options: Partial<BottomTabNavigationOptions>): void;
 }) {
-  const theme = useTheme();
   const webViewRef = React.useRef<NativeWebView>(null);
   const [currentUrl, setCurrentUrl] = React.useState(url);
   const [hasGoBack, setHasGoBack] = React.useState(false);
@@ -64,7 +62,7 @@ export function WebView({
       <View style={styles.container}>
         {navigating && <WebViewLoader />}
         <NativeWebView
-          style={[styles.webView, { backgroundColor: theme.colors.background }]}
+          style={[styles.webView]}
           ref={webViewRef}
           source={{
             uri: url,
