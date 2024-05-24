@@ -10,6 +10,7 @@ import { All_Track_Action, CREATE_COMPOST_USER_ACTION } from "modules2/Actions";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { apiClient2 } from "services/api";
 import { LanguageTranslation } from "utils/LanguageData";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   route: any;
@@ -29,7 +30,10 @@ const EWasteNoOnbarding: React.FC<Props> = ({ route }) => {
   };
 
   const onNextPress = async () => {
-    setLoading(true);
+    analyticsService.track({
+      event: "clicked_next_ewaste_LAonboarding",
+      userId: loggedInUserId,
+    });
     const { trackId, id } = route.params;
 
     await createUserAction(trackId, id);

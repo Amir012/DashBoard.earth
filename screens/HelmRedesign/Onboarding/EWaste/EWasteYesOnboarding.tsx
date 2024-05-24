@@ -10,6 +10,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { Progress } from "../Components/HeaderComponent";
 import ForkNext from "../Components/NextFork";
 import { LanguageTranslation } from "utils/LanguageData";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   route: any;
@@ -36,6 +37,10 @@ const EWasteYesOnbarding: React.FC<Props> = ({ route }) => {
   };
 
   const createUserAction = async (trackId: any, actionId: any) => {
+    analyticsService.track({
+      event: "clicked_next_ewaste_LAonboarding",
+      userId: loggedInUserId,
+    });
     try {
       await createCompostUserAction({
         variables: {
