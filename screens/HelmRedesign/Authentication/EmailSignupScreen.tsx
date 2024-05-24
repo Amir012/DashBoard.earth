@@ -128,7 +128,6 @@ const EmailAuthenticationScreen = () => {
         if (userId) {
           const localStoreLanguage = await AsyncStorage.getItem("Language");
           analytics.identify(userId);
-          analytics.alias("create_alias", userId);
           analyticsService.setCioUserProfile(userId, {
             language_code: localStoreLanguage ?? "",
             first_name: inputFirstName,

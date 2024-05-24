@@ -453,7 +453,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         $email: email,
         date: new Date().toDateString(),
       });
-      analytics.alias("create_alias", userData?.getCurrentUser?.id);
       availablePath({
         variables: {
           location: {
@@ -638,7 +637,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
-              analytics.alias("create_alias", userId);
               analytics.getPeople().set({
                 first_name: firstName,
                 last_name: lastName,
@@ -722,7 +720,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analytics.identify(userId);
-        analytics.alias("create_alias", userId);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,

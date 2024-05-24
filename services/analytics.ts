@@ -58,7 +58,6 @@ class AnalyticsService {
   };
   setMixpanelUserId = async (userId: string) => {   
     analytics.identify(userId);
-    analytics.alias("create_alias", userId); 
   };
   setMixpanelUserProfile = async (userProperties: any) => {   
     analytics.getPeople().set({
