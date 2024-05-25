@@ -129,6 +129,10 @@ class StorageService {
     return (await AsyncStorage.getItem("SignUp")) === "true";
   }
 
+  async getUserInfo() {
+    return await AsyncStorage.getItem("UserInfo");
+  }
+
   async clear() {
     await AsyncStorage.clear();
   }

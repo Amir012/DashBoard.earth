@@ -16,10 +16,14 @@ import { PrizeCardBottomSheet } from "../components/PrizeCardBottomSheet";
 import { TrackActionSheet } from "../components/TrackActionSheet";
 import { AvatarLevel } from "./components/AvatarLevel";
 import { AvatarPortrait } from "./components/AvatarPortrait";
+import { storageService } from "services/storage";
+import { useNotifications } from "context/NotificationsProvider";
+import { useDelayedMountHook } from "utils/hooks";
 
 export function HomeScreen() {
   const language = useRecoilValue(LanguageData);
   const [, setAvatar] = useRecoilState(AvatarData);
+  const { initCustomerIO, checkPushPermission } = useNotifications();
 
   const {
     ref: trackSheetRef,
@@ -44,6 +48,21 @@ export function HomeScreen() {
       },
     }
   );
+
+  // we need to delay requesting push permission a bit
+  // otherwise it will freeze the screen transition
+  useDelayedMountHook(() => {
+    handleNotificationPermissions();
+  });
+
+  const handleNotificationPermissions = async () => {
+    const userInfo = await storageService.getUserInfo();
+    if (userInfo === "defaultUser" && userInfo) {
+      return;
+    } else {
+      await checkPushPermission();
+    }
+  };
 
   if (loading) {
     return (
@@ -75,7 +94,9 @@ export function HomeScreen() {
                 LanguageTranslation("PRIZE_BOX_TICKET_COUNT", language) ??
                 "My Tickets"
               }
-              onPress={()=>prizeOpenSheet("home_tab_contest_details_clicked",false)}
+              onPress={() =>
+                prizeOpenSheet("home_tab_contest_details_clicked", false)
+              }
               count={
                 data?.getUserProgressDetail?.sproutCount?.toString() ?? "0"
               }
@@ -105,7 +126,7 @@ export function HomeScreen() {
                   null,
                 userName: getUserProgressDetail?.socialProof?.userName ?? "",
               }}
-              trackOnPress={()=>trackOpenSheet("home_track_action",true)}
+              trackOnPress={() => trackOpenSheet("home_track_action", true)}
               buttonText={LanguageTranslation("HOME_TAKE_ACTION_CTA", language)}
             />
           </View>
