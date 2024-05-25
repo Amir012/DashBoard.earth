@@ -1,7 +1,6 @@
 import Colors from "constants/Colors";
 import { SafeAreaView, StatusBar, StyleSheet, Text, View } from "react-native";
 import SmallCabbyVector from "../images/SmallCabbyVector.svg";
-import StarIcon from "assets/svg/StarIcon.svg";
 import Typography from "constants/Typography";
 import PrimaryButton from "../components/PrimaryButton";
 import RewardContainer from "./components/RewardContainer";
@@ -11,21 +10,21 @@ interface Props {
   BodyText?: string;
 }
 
-const WelcomeScreen: React.FC<Props> = ({
-  Heading,
-  count,
-  BodyText,
-}) => {
+const WelcomeScreen: React.FC<Props> = ({ Heading, count, BodyText }) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.cream }}>
-       <StatusBar backgroundColor={Colors.cream} barStyle="dark-content" />
+      <StatusBar backgroundColor={Colors.cream} />
       <View style={styles.container}>
         <SmallCabbyVector style={{ alignSelf: "center" }} />
       </View>
       <View style={{ flex: 1, paddingHorizontal: 28 }}>
-        <Text style={styles.heading} numberOfLines={1}>{Heading}</Text>
-       <RewardContainer count={count}/>
-        <Text style={styles.bodyText} numberOfLines={4}>{BodyText}</Text>
+        <Text style={styles.heading} numberOfLines={1}>
+          {Heading}
+        </Text>
+        <RewardContainer count={count} />
+        <Text style={styles.bodyText} numberOfLines={4}>
+          {BodyText}
+        </Text>
       </View>
       <View style={styles.action}>
         <PrimaryButton titleText="Open" onPress={() => {}} loading={false} />
