@@ -10,8 +10,9 @@ import { ProfileNavigatorParamList } from "./types";
 import { ScreenWrapper } from "screens/HelmRedesign/ScreenWrapper";
 import { ProfileScreen } from "screens/HelmRedesign/Profile/ProfileScreen";
 import ResetPasswordScreen from "screens/userSettingScreen/ResetPasswordScreen";
-import AccountDeletionScreen from "screens/Profile/AccountDeletion/AccountDeleteScreen";
-import DeleteQueryScreen from "screens/Profile/AccountDeletion/DeleteQueryScreen";
+import AccountDeletionScreen from "screens/HelmRedesign/Profile/AccountDeleteScreen";
+import DeleteQueryScreen from "screens/HelmRedesign/Profile/DeleteQueryScreen";
+import DeleteConfirmationScreen from "screens/HelmRedesign/Profile/ConfirmationScreen";
 import UserAvatarScreen from "screens/UserAvatarScreen";
 
 const Stack = createStackNavigator<ProfileNavigatorParamList>();
@@ -53,6 +54,13 @@ export function ProfileNavigator() {
       <Stack.Screen
         name="DeleteQueryScreen"
         component={DeleteQueryScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="DeleteConfirmationScreen"
+        component={DeleteConfirmationScreen}
         options={{
           headerShown: false,
         }}

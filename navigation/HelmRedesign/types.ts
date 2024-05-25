@@ -81,6 +81,7 @@ export type ProfileNavigatorParamList = {
   ResetPasswordScreen: undefined;
   AccountDeletionScreen: undefined;
   DeleteQueryScreen: undefined;
+  DeleteConfirmationScreen: undefined;
   userAvatarScreen: {
     userImpactData?: GetCurrentUserQuery;
     loggedInUserId?: string;
