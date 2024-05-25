@@ -124,7 +124,6 @@ const EmailAuthentication = ({
                 onChangeText={(text) => {
                   setEmail(text);
                   setEmailError(false);
-                  console.log("text", text);
                 }}
                 onValidate={(text) => {
                   setEmailError(!isEmailValid(text));
