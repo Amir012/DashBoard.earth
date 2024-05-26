@@ -1,10 +1,39 @@
-import { TouchableOpacity, StyleSheet, View } from "react-native";
+import { TouchableOpacity, StyleSheet, View, Image } from "react-native";
 import { ActivityIndicator } from "react-native-paper";
-import { default as ProgressImage } from "react-native-image-progress";
 
 import Colors from "constants/Colors";
 import { Initials } from "../../components/Initials";
 import { PlusVector } from "../../images/PlusVector";
+import { useState } from "react";
+
+interface ImageWithProgressProps {
+  imageUrl: string;
+}
+
+const ImageWithProgress = ({imageUrl}: ImageWithProgressProps) => {
+  const [loading, setLoading] = useState(true);
+
+  return <View style={styles.container}>
+    {loading && <ActivityIndicator color={Colors.boldGreenGround} />}
+    <Image
+      resizeMode="cover"
+      borderRadius={100}
+      style={{ width: 90, height: 90, borderRadius: 100 }}
+      onLoadEnd={() => {
+        setLoading(false);
+      }}
+      onLoad={() => {
+        setLoading(false);
+      }}
+      onError={() => {
+        setLoading(false);
+      }}
+      source={{
+        uri: imageUrl,
+      }}
+    />
+  </View>;
+};
 
 export function ProfileImage({
   imageUrl,
@@ -15,20 +44,12 @@ export function ProfileImage({
   displayName: string;
   handleProfilePicture: () => void;
 }) {
+
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={handleProfilePicture} style={styles.button}>
         {imageUrl ? (
-          <ProgressImage
-            renderIndicator={() => (
-              <ActivityIndicator color={Colors.boldGreenGround} />
-            )}
-            resizeMode="cover"
-            borderRadius={100}
-            source={{
-              uri: imageUrl,
-            }}
-          />
+          <ImageWithProgress imageUrl={imageUrl} />
         ) : (
           <Initials name={displayName} />
         )}
