@@ -135,18 +135,27 @@ export function EWasteImageUploadScreen({ route, navigation }: Props) {
     const imageUrl = data?.getUserProgressDetail?.progressImage;
 
     const rootNavigation = navigation.getParent();
-    rootNavigation?.navigate("NiceWorkModal", {
-      heading: "Nice work!",
-      count: REWARD,
-      prizeCardTitle:
-        LanguageTranslation("PRIZE_BOX_HEADER", language) ??
-        "This Week's PRIZE",
-      prizeCardDescription: LanguageTranslation(
-        "PRIZE_BOX_DESCRIPTION",
-        language
-      ),
-      buttonText: "Continue",
-      imageUrl,
+    rootNavigation?.reset({
+      index: 1,
+      routes: [
+        { name: 'BottomNavigation' },
+        {
+          name: 'NiceWorkModal',
+          params:{
+            heading: "Nice work!",
+            count: REWARD,
+            prizeCardTitle:
+              LanguageTranslation("PRIZE_BOX_HEADER", language) ??
+              "This Week's PRIZE",
+            prizeCardDescription: LanguageTranslation(
+              "PRIZE_BOX_DESCRIPTION",
+              language
+            ),
+            buttonText: "Continue",
+            imageUrl,
+          },
+        },
+      ],
     });
   };
 
