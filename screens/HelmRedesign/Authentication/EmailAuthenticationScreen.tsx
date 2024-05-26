@@ -1,4 +1,4 @@
-import { Platform, SafeAreaView } from "react-native";
+import { Platform, SafeAreaView, StatusBar } from "react-native";
 import EmailAuthentication from "./components/EmailAuthentication";
 import { useLinkTo, useNavigation } from "@react-navigation/native";
 import { storageService } from "services/storage";
@@ -85,8 +85,7 @@ const EmailAuthenticationScreen = () => {
   const linkTo = useLinkTo();
 
   GoogleSignin.configure({
-    webClientId:
-      Config.GOOGLE_CLIENT_ID,
+    webClientId: Config.GOOGLE_CLIENT_ID,
   });
 
   const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
@@ -814,7 +813,7 @@ const EmailAuthenticationScreen = () => {
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
 
-    login({ variables: { email:inputEmail, password: inputPassword } });
+    login({ variables: { email: inputEmail, password: inputPassword } });
     AppsFlyer("af_signed_in_successfully", {
       authentication_source: "Email",
       user_id: await storageService.getUserId(),
@@ -826,19 +825,35 @@ const EmailAuthenticationScreen = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+      }}
+    >
       <EmailAuthentication
         appleLoginText={LanguageTranslation("LOGIN_APPLE", language)}
-        emailInputPlaceholder={LanguageTranslation("LOGIN_ENTER_EMAIL", language)}
+        emailInputPlaceholder={LanguageTranslation(
+          "LOGIN_ENTER_EMAIL",
+          language
+        )}
         facebookLoginText={LanguageTranslation("LOGIN_FACEBOOK", language)}
-        forgotYourPasswordText={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
-        getStartedText={LanguageTranslation("LOGIN_CTA", language) || "Get Started"}
+        forgotYourPasswordText={LanguageTranslation(
+          "LOGIN_ENTER_PASSWORD",
+          language
+        )}
+        getStartedText={
+          LanguageTranslation("LOGIN_CTA", language) || "Get Started"
+        }
         googleLoginText={LanguageTranslation("LOGIN_GOOGLE", language)}
         onGetStartedPress={handleNext}
         onSelectAppleLogin={appleLogin}
         onSelectFacebookLogin={facebookLogin}
         onSelectGoogleLogin={googleLogin}
-        passwordInputPlaceholder={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
+        passwordInputPlaceholder={LanguageTranslation(
+          "LOGIN_ENTER_PASSWORD",
+          language
+        )}
         subTitleText={LanguageTranslation("LOGIN_SUBHEADER", language)}
         titleText={LanguageTranslation("LOGIN_HEADER", language)}
         appleLoading={appleLoading}

@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   footer2: {
     flexDirection: "row",
-    paddingVertical: 10,
+    paddingVertical: 15,
   },
   footer1: {
     flexDirection: "row",
@@ -168,6 +168,7 @@ const styles = StyleSheet.create({
   footer: {
     justifyContent: "center",
     alignItems: "center",
+    paddingHorizontal: 20,
   },
   actions: {
     width: "100%",
