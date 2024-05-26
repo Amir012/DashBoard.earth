@@ -1,4 +1,4 @@
-import { Alert, SafeAreaView } from "react-native";
+import { Alert, Platform, SafeAreaView, StatusBar } from "react-native";
 import EmailSignup from "./components/EmailSignup";
 import { useLinkTo, useNavigation } from "@react-navigation/native";
 import { useEffect, useState } from "react";
@@ -59,7 +59,7 @@ const EmailAuthenticationScreen = () => {
     inputEmail: string,
     inputPassword: string,
     inputFirstName: string,
-    inputLastName: string,
+    inputLastName: string
   ) => {
     setFirstName("");
     setLastName("");
@@ -229,7 +229,12 @@ const EmailAuthenticationScreen = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+      }}
+    >
       <EmailSignup
         titleText={LanguageTranslation("SIGN_UP_EMAIL", language)}
         emailInputPlaceholder={

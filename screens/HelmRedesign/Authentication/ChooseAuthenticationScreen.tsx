@@ -1,4 +1,4 @@
-import { Platform, SafeAreaView } from "react-native";
+import { Platform, SafeAreaView, StatusBar } from "react-native";
 import ChooseAuthentication from "./components/ChooseAuthentication";
 import { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -65,8 +65,7 @@ interface Props {
 
 const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   GoogleSignin.configure({
-    webClientId:
-      Config.GOOGLE_CLIENT_ID,
+    webClientId: Config.GOOGLE_CLIENT_ID,
   });
 
   const data = route?.params?.data;
@@ -768,7 +767,12 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+      }}
+    >
       <ChooseAuthentication
         appleLoginText={LanguageTranslation(
           "CREATE_AN_ACCOUNT_APPLE",
