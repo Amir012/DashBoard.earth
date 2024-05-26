@@ -281,7 +281,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           getCompostTrackFun(userId);
         }
         analytics.identify(userId);
-        analytics.alias("create_alias", userId);
         await storageService.setAccessToken(accessToken);
         await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", email);

@@ -1,4 +1,4 @@
-MIXPANEL_API_KEY="0e580d73c59e60a34506725ffb87c93c"
+MIXPANEL_API_KEY="80468dc1d63ea03d54dc69473c08ca90"
 BACKEND_URL=https://api-stage.dbe.la/pg/graphql
 BACKEND_URL_1=https://stage-dbe.dbe.la/graphql
 ENVIRONMENT=staging

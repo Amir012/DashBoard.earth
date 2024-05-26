@@ -348,7 +348,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             variables: dataObj,
           }).then(async (res: any) => {
             analytics.identify(userId);
-            analytics.alias("create_alias", userId);
             analytics.getPeople().set({
               first_name: firstName,
               last_name: lastName,

@@ -400,7 +400,6 @@ const EmailAuthenticationScreen = () => {
         $email: email,
         date: new Date().toDateString(),
       });
-      analytics.alias("create_alias", userData?.getCurrentUser?.id);
       availablePath({
         variables: {
           location: {
@@ -508,7 +507,7 @@ const EmailAuthenticationScreen = () => {
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_onboarding_account_created";
         const eventValues = { authentication_source: sourceLogin };
-        AppsFlyer(`af_${eventName}`, eventValues);
+        AppsFlyer(`${eventName}`, eventValues);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
@@ -589,7 +588,6 @@ const EmailAuthenticationScreen = () => {
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
-              analytics.alias("create_alias", userId);
               analytics.getPeople().set({
                 first_name: firstName,
                 last_name: lastName,
@@ -673,7 +671,6 @@ const EmailAuthenticationScreen = () => {
         }
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analytics.identify(userId);
-        analytics.alias("create_alias", userId);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
