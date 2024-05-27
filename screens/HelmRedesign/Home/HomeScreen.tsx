@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import { useQuery } from "@apollo/client";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
@@ -48,6 +48,10 @@ export function HomeScreen() {
       },
     }
   );
+
+  useEffect(() => {
+    initCustomerIO();
+  }, []);
 
   // we need to delay requesting push permission a bit
   // otherwise it will freeze the screen transition
