@@ -89,6 +89,7 @@ export const CREATE_USER_ACTION = gql`
       actionId
       complete
       actionCompleteDate
+      progressImage
       userActionItems {
         id
         userActionId

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { useLazyQuery, useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client";
 import { NavigationProp } from "@react-navigation/native";
 import moment from "moment";
 import { StyleSheet, Text, View } from "react-native";
@@ -11,10 +11,9 @@ import {
   ActionDetailsQuery,
   CreateUserActionMutation,
   CreateUserActionMutationVariables,
-  GetUserProgressImageQuery,
 } from "graphql/__generated__/apiClient2/graphql";
 import { All_Track_Action, CREATE_USER_ACTION } from "modules2/Actions";
-import { GET_PROGRESS_IMAGE, GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
+import { GET_USER_PROGRESS_DETAIL } from "modules2/Avatar";
 import { RootStackParamList } from "navigation/HelmRedesign/types";
 import { apiClient2 } from "services/api";
 import { LanguageData, LoggedInUserId } from "services/state";
@@ -37,19 +36,12 @@ export function TrackActionSection({
   >(CREATE_USER_ACTION);
   const language = useRecoilValue(LanguageData);
 
-  const [getUserProgressImage] = useLazyQuery<GetUserProgressImageQuery>(
-    GET_PROGRESS_IMAGE,
-    {
-      fetchPolicy: "no-cache",
-    }
-  );
-
   const handleCreateUserAction = async (
     item: ActionDetailsQuery["getActionDetails"][number]
   ) => {
     const dateIs = moment(new Date()).format("MM/DD/YYYY");
 
-    await createUserAction({
+    const { data } = await createUserAction({
       variables: {
         trackId: item?.trackId,
         userId: loggedInUserId,
@@ -61,10 +53,8 @@ export function TrackActionSection({
       client: apiClient2,
     });
 
-    const { data } = await getUserProgressImage({
-      client: apiClient2,
-    });
-    const imageUrl = data?.getUserProgressDetail?.progressImage?.url ?? null;
+    const imageUrl =
+      data?.upsertUserActionAndActionItem?.progressImage?.url ?? null;
 
     navigation.navigate("NiceWorkModal", {
       heading: "Nice work!",
