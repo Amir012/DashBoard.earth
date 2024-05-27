@@ -2,6 +2,7 @@ import { GetCurrentUserQuery } from "graphql/__generated__/apiClient1/graphql";
 
 export type RootStackParamList = {
   AppUpdateScreen: undefined;
+  OTAUpdateScreen: undefined;
   LoadingScreen: undefined;
   BottomNavigation: {
     homeLabel: string;

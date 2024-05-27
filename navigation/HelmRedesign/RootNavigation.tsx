@@ -4,7 +4,7 @@ import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
-import { AppUpdateScreen } from "screens/HelmRedesign/AppUpdateScreen";
+import { OTAUpdateScreen } from "screens/HelmRedesign/OTAUpdateScreen";
 import { LoadingScreen } from "screens/HelmRedesign/LoadingScreen";
 import { NiceWorkModal } from "screens/HelmRedesign/NiceWorkModal";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
@@ -30,6 +30,7 @@ import WebViewScreen from "screens/WebViewScreen";
 import { PlantBasedNavigator } from "./actions/PlantBasedNavigator";
 import { EWasteNavigator } from "./actions/EWasteNavigator";
 import { OHMNavigator } from "./actions/OHMNavigator";
+import AppUpdateScreen from "screens/HelmRedesign/AppUpdateScreen";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -37,12 +38,13 @@ function Navigator() {
   return (
     <Stack.Navigator
       id="RootNavigator"
-      initialRouteName="AppUpdateScreen"
+      initialRouteName="OTAUpdateScreen"
       screenOptions={{
         headerShown: false,
       }}
     >
       {/* Start up and main Screens */}
+      <Stack.Screen name="OTAUpdateScreen" component={OTAUpdateScreen} />
       <Stack.Screen name="AppUpdateScreen" component={AppUpdateScreen} />
       <Stack.Screen name="LoadingScreen" component={LoadingScreen} />
       <Stack.Screen
