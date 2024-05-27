@@ -83,18 +83,20 @@ export function TrackActionSection({
 
   const handleAction = React.useCallback(
     (item: ActionDetailsQuery["getActionDetails"][number]) => {
-      match(item)
+      return match(item)
         .with(
           {
             dataTags: ["transit-action"],
             onBoardingCompleted: false,
             actionCompleted: false,
           },
-          () =>
+          () => {
             navigation.navigate("TransitActionNavigation", {
               id: item.id,
               trackId: item.trackId ?? "",
-            })
+            });
+            return Promise.resolve();
+          }
         )
         .with(
           {
@@ -110,11 +112,13 @@ export function TrackActionSection({
             onBoardingCompleted: false,
             actionCompleted: false,
           },
-          () =>
+          () => {
             navigation.navigate("PlantBasedNavigation", {
               id: item.id,
               trackId: item.trackId ?? "",
-            })
+            });
+            return Promise.resolve();
+          }
         )
         .with(
           {
@@ -130,11 +134,13 @@ export function TrackActionSection({
             onBoardingCompleted: false,
             actionCompleted: false,
           },
-          () =>
+          () => {
             navigation.navigate("EWasteActionNavigation", {
               id: item.id,
               trackId: item.trackId ?? "",
-            })
+            });
+            return Promise.resolve();
+          }
         )
         .with(
           {
@@ -142,13 +148,15 @@ export function TrackActionSection({
             onBoardingCompleted: true,
             actionCompleted: false,
           },
-          async () =>
+          async () => {
             navigation.navigate("EWasteActionNavigation", {
               userActionItemId: item.userActions?.[0]?.userActionItems?.[0]?.id,
               screen: "EWasteActionScreen",
               id: item.id,
               trackId: item.trackId ?? "",
-            })
+            });
+            return Promise.resolve();
+          }
         )
         .with(
           {
@@ -156,11 +164,13 @@ export function TrackActionSection({
             onBoardingCompleted: false,
             actionCompleted: false,
           },
-          () =>
+          () => {
             navigation.navigate("CompostActionNavigation", {
               id: item.id,
               trackId: item.trackId ?? "",
-            })
+            });
+            return Promise.resolve();
+          }
         )
         .with(
           {
@@ -176,11 +186,13 @@ export function TrackActionSection({
             onBoardingCompleted: false,
             actionCompleted: false,
           },
-          () =>
+          () => {
             navigation.navigate("OHMActionNavigation", {
               id: item.id,
               trackId: item.trackId ?? "",
-            })
+            });
+            return Promise.resolve();
+          }
         )
         .with(
           {
@@ -195,9 +207,13 @@ export function TrackActionSection({
               id: item.id,
               trackId: item.trackId ?? "",
             });
+            return Promise.resolve();
           }
         )
-        .otherwise(() => console.log(item));
+        .otherwise(() => {
+          console.log(item);
+          return Promise.reject();
+        });
     },
     []
   );
@@ -212,7 +228,7 @@ export function TrackActionSection({
           key={item.id}
           title={item.title ?? ""}
           tickets={item.rewardAmount ?? 0}
-          onPress={() => handleAction(item)}
+          onPress={async () => await handleAction(item)}
         />
       ))}
     </View>

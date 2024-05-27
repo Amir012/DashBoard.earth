@@ -40,15 +40,15 @@ export function TrackActionItem({
 }: {
   title: string;
   tickets: number;
-  onPress: () => void;
+  onPress: () => Promise<void>;
   actionCompleted: boolean;
   onBoardingCompleted: boolean;
 }) {
   const [loading, setLoading] = React.useState(false);
 
-  const handleOnPress = () => {
+  const handleOnPress = async () => {
     setLoading(true);
-    onPress();
+    await onPress();
     setLoading(false);
   };
 
