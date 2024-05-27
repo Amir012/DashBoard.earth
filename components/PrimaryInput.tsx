@@ -4,6 +4,7 @@ import { TextInput, StyleSheet } from "react-native";
 
 interface Props {
   onChangeText: (text: string) => void;
+  value: string;
   placeholderText: string;
   isError: boolean;
   textContentType?: any;
@@ -15,13 +16,14 @@ interface Props {
 
 const PrimaryInput = ({
   onChangeText,
+  value,
   placeholderText,
   isError,
   textContentType,
   secureTextEntry,
   keyboardType,
   autoCapitalize,
-  onValidate
+  onValidate,
 }: Props) => {
   const [inputSelected, setInputSelected] = useState(false);
 
@@ -39,9 +41,10 @@ const PrimaryInput = ({
       returnKeyType="next"
       secureTextEntry={secureTextEntry}
       keyboardType={keyboardType}
-      onBlur={(e) => {
+      value={value}
+      onBlur={() => {
          setInputSelected(false);
-         onValidate?.(e.nativeEvent.text);
+         onValidate?.(value);
       }}
       onFocus={() => setInputSelected(true)}
       onChangeText={onChangeText}

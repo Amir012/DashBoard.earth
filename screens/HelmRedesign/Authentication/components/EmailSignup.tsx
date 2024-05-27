@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  TextInput,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -13,8 +12,11 @@ import BackArrow from "../../../../assets/svg/BackArrow.svg";
 import { useState } from "react";
 import PrimaryInput from "components/PrimaryInput";
 import Colors from "constants/Colors";
-import { isEmailValid, isNameValid, isPasswordValid } from "screens/Auth/helpers";
-import { set } from "ts-pattern/dist/patterns";
+import {
+  isEmailValid,
+  isNameValid,
+  isPasswordValid,
+} from "screens/Auth/helpers";
 
 interface Props {
   titleText: string;
@@ -79,6 +81,7 @@ const EmailSignup = ({
             </View>
             <View style={styles.topInput}>
               <PrimaryInput
+                value={email}
                 autoCapitalize="none"
                 keyboardType="email-address"
                 onChangeText={(text) => {
@@ -94,6 +97,7 @@ const EmailSignup = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
+                value={firstName}
                 onChangeText={(text) => {
                   setFirstName(text);
                   setFirstNameError(false);
@@ -107,6 +111,7 @@ const EmailSignup = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
+                value={lastName}
                 onChangeText={(text) => {
                   setLastName(text);
                   setLastNameError(false);
@@ -120,6 +125,7 @@ const EmailSignup = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
+                value={password}
                 textContentType="password"
                 secureTextEntry={true}
                 onChangeText={(text) => {
@@ -127,7 +133,10 @@ const EmailSignup = ({
                   setPasswordError(false);
                 }}
                 onValidate={(text) => {
-                  setPasswordError(!isPasswordValid(text));
+                  setPasswordError(
+                    !isPasswordValid(text) ||
+                      (text !== confrimPassword && confrimPassword !== "")
+                  );
                 }}
                 placeholderText={passwordInputPlaceholder}
                 isError={passwordError}
@@ -135,10 +144,13 @@ const EmailSignup = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
+                value={confrimPassword}
                 textContentType="password"
                 secureTextEntry={true}
                 onValidate={(text) => {
-                  setPasswordConfirmError(!isPasswordValid(text));
+                  setPasswordConfirmError(
+                    !isPasswordValid(text) || text !== password
+                  );
                 }}
                 onChangeText={(text) => {
                   setConfirmPassword(text);
@@ -148,41 +160,29 @@ const EmailSignup = ({
                 isError={passwordConfirmError}
               />
             </View>
-            <View
-              style={styles.errors}
-            >
+            <View style={styles.errors}>
               <View>
-                <Text
-                  style={styles.error}
-                >
+                <Text style={styles.error}>
                   {emailError ? "Email is invalid" : ""}
                 </Text>
               </View>
               <View>
-                <Text
-                  style={styles.error}
-                >
+                <Text style={styles.error}>
                   {passwordError ? "Password is invalid" : ""}
                 </Text>
               </View>
               <View>
-                <Text
-                  style={styles.error}
-                >
+                <Text style={styles.error}>
                   {passwordConfirmError ? "Password does not match" : ""}
                 </Text>
               </View>
               <View>
-                <Text
-                  style={styles.error}
-                >
+                <Text style={styles.error}>
                   {firstNameError ? "First Name is invalid" : ""}
                 </Text>
               </View>
               <View>
-                <Text
-                  style={styles.error}
-                >
+                <Text style={styles.error}>
                   {lastNameError ? "Last Name is invalid" : ""}
                 </Text>
               </View>

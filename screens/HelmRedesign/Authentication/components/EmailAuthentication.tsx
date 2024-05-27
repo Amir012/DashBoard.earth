@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  TextInput,
   KeyboardAvoidingView,
   TouchableOpacity,
   Platform,
@@ -121,6 +120,7 @@ const EmailAuthentication = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
+                value={email}
                 onChangeText={(text) => {
                   setEmail(text);
                   setEmailError(false);
@@ -136,6 +136,7 @@ const EmailAuthentication = ({
             </View>
             <View style={styles.input}>
               <PrimaryInput
+                value={password}
                 onChangeText={setPassword}
                 placeholderText={passwordInputPlaceholder}
                 isError={false}
