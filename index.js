@@ -17,8 +17,6 @@ Text.defaultProps.allowFontScaling = false;
 
 let AppEntryPoint = App;
 
-console.log(JSON.stringify(Config))
-
 
 if (Constants?.expoConfig?.extra?.storybookEnabled === "true") {
   AppEntryPoint = require("./.storybook").default;
