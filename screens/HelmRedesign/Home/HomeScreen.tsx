@@ -144,7 +144,13 @@ export function HomeScreen() {
           "This Week's PRIZE"
         }
         description={LanguageTranslation("PRIZE_BOX_DESCRIPTION", language)}
-        listHeading="How It Works"
+        listHeading={LanguageTranslation("REWARDS_SUBHEADER", language)}
+        listItems={[
+          LanguageTranslation("REWARDS_BODY_1", language),
+          LanguageTranslation("REWARDS_BODY_2", language),
+          LanguageTranslation("REWARDS_BODY_3", language),
+          LanguageTranslation("REWARDS_BODY_4", language),
+        ]}
       />
       <TrackActionSheet
         index={trackSheetIndex}

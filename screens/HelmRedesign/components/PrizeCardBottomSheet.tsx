@@ -8,17 +8,11 @@ import Typography from "constants/Typography";
 import { BottomSheet } from "./BottomSheet";
 import { BottomSheetProps } from "./types";
 
-const listItems = [
-  "Log your climate actions every day to earn tickets.",
-  "The more tickets you have, the greater your chances of winning.",
-  "Each week, the lucky winner will receive an email to verify their action and claim their prize.",
-  "Your prize entries will reset each Monday, but your overall progress will be saved!",
-];
-
 type Props = {
   headingText: string;
   description: string;
   listHeading: string;
+  listItems: string[];
 };
 
 /**
@@ -30,6 +24,7 @@ export function PrizeCardBottomSheet({
   headingText,
   description,
   listHeading,
+  listItems,
 }: BottomSheetProps & Props) {
   return (
     <BottomSheet
