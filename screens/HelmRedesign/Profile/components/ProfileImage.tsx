@@ -1,38 +1,41 @@
-import { TouchableOpacity, StyleSheet, View, Image } from "react-native";
+import { useState } from "react";
+
+import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import { ActivityIndicator } from "react-native-paper";
 
 import Colors from "constants/Colors";
-import { Initials } from "../../components/Initials";
+import { userNameToAvatarImage } from "screens/HelmRedesign/utils/userNameToAvatarImage";
 import { PlusVector } from "../../images/PlusVector";
-import { useState } from "react";
 
 interface ImageWithProgressProps {
   imageUrl: string;
 }
 
-const ImageWithProgress = ({imageUrl}: ImageWithProgressProps) => {
+const ImageWithProgress = ({ imageUrl }: ImageWithProgressProps) => {
   const [loading, setLoading] = useState(true);
 
-  return <View style={styles.container}>
-    {loading && <ActivityIndicator color={Colors.boldGreenGround} />}
-    <Image
-      resizeMode="cover"
-      borderRadius={100}
-      style={{ width: 90, height: 90, borderRadius: 100 }}
-      onLoadEnd={() => {
-        setLoading(false);
-      }}
-      onLoad={() => {
-        setLoading(false);
-      }}
-      onError={() => {
-        setLoading(false);
-      }}
-      source={{
-        uri: imageUrl,
-      }}
-    />
-  </View>;
+  return (
+    <View style={styles.container}>
+      {loading && <ActivityIndicator color={Colors.boldGreenGround} />}
+      <Image
+        resizeMode="cover"
+        borderRadius={100}
+        style={{ width: 90, height: 90, borderRadius: 100 }}
+        onLoadEnd={() => {
+          setLoading(false);
+        }}
+        onLoad={() => {
+          setLoading(false);
+        }}
+        onError={() => {
+          setLoading(false);
+        }}
+        source={{
+          uri: imageUrl,
+        }}
+      />
+    </View>
+  );
 };
 
 export function ProfileImage({
@@ -44,6 +47,7 @@ export function ProfileImage({
   displayName: string;
   handleProfilePicture: () => void;
 }) {
+  const PlaceholderProfile = userNameToAvatarImage(displayName, "big");
 
   return (
     <View style={styles.container}>
@@ -51,7 +55,7 @@ export function ProfileImage({
         {imageUrl ? (
           <ImageWithProgress imageUrl={imageUrl} />
         ) : (
-          <Initials name={displayName} />
+          <PlaceholderProfile style={{ transform: [{ rotateX: "180deg" }] }} />
         )}
         <View style={styles.editProfileImage}>
           <PlusVector color={Colors.impactGreen} size="small" />

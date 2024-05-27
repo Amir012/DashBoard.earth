@@ -1,6 +1,7 @@
 import { Image, View, Text, StyleSheet } from "react-native";
 
 import Colors from "constants/Colors";
+import { userNameToAvatarImage } from "screens/HelmRedesign/utils/userNameToAvatarImage";
 
 export type SocialProofProps = {
   detail: string;
@@ -13,10 +14,12 @@ export function SocialProof({
   profilePicture,
   userName,
 }: SocialProofProps) {
+  const PlaceholderProfile = userNameToAvatarImage(userName, "small");
+
   return (
     <View style={styles.container}>
       {profilePicture == null || profilePicture == "" ? (
-        <View style={[styles.image, styles.noAvatar]} />
+        <PlaceholderProfile style={{ transform: [{ rotateX: "180deg" }] }} />
       ) : (
         <Image resizeMode="cover" style={styles.image} src={profilePicture} />
       )}
