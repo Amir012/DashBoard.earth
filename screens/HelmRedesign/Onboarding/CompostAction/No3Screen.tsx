@@ -131,6 +131,9 @@ export function No3({ navigation, route }: Props) {
       onText1Press={onText1Press}
       onText2Press={onText2Press}
       onText3Press={onText3Press}
+      buttonText={
+        LanguageTranslation("COMPOST_ONBOARDING_3_CTA", language) || "Continue"
+      }
     />
   );
 }

@@ -88,7 +88,9 @@ export function Yes2({ navigation, route }: Props) {
       bodyText1={LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)}
       bodyText2={LanguageTranslation("ONBOARDING_YES_2_BODY_P2", language)}
       headerImageSource={require("assets/images/Fork_Image3.png")}
-      buttonText={LanguageTranslation("", language) || "Continue"}
+      buttonText={
+        LanguageTranslation("COMPOST_ONBOARDING_2_CTA", language) || "Continue"
+      }
       headerProgress={Progress.thirdStep}
     />
   );

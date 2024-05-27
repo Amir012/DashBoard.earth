@@ -32,7 +32,9 @@ export function No1({ navigation }: Props) {
     <ForkNext
       onBackPress={onBackPress}
       onNextPress={onNavigateNext}
-      buttonText={LanguageTranslation("", language) || "Continue"}
+      buttonText={
+        LanguageTranslation("COMPOST_ONBOARDING_1_CTA", language) || "Continue"
+      }
       titleText={LanguageTranslation("ONBOARDING_NO_1_HEADER", language)}
       bodyText1={LanguageTranslation("ONBOARDING_NO_1_BODY", language)}
       headerImageSource={require("assets/images/Fork_Image5.png")}

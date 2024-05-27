@@ -10,9 +10,7 @@ import {
   TouchableOpacity,
   Animated,
 } from "react-native";
-import CustomHeader, {
-  Progress,
-} from "../Components/HeaderComponent";
+import CustomHeader, { Progress } from "../Components/HeaderComponent";
 import Plus from "../../../../assets/svg/Plus.svg";
 import Minus from "../../../../assets/svg/Minus.svg";
 import MarkDown from "components/MarkDown";
@@ -32,10 +30,11 @@ interface Props {
   answerText2?: string;
   list3Text: string;
   answer3Text?: string;
-  titleText?:string;
+  titleText?: string;
   onText1Press?: (text1: boolean) => void;
   onText2Press?: (text2: boolean) => void;
   onText3Press?: (text3: boolean) => void;
+  buttonText?: string;
 }
 
 const ForkLast: React.FC<Props> = ({
@@ -55,6 +54,7 @@ const ForkLast: React.FC<Props> = ({
   onText1Press,
   onText2Press,
   onText3Press,
+  buttonText,
 }) => {
   const opacity1 = useRef(new Animated.Value(0)).current;
   const opacity2 = useRef(new Animated.Value(0)).current;
@@ -110,7 +110,9 @@ const ForkLast: React.FC<Props> = ({
           />
         </View>
         <View style={{ flex: 1, marginTop: 10 }}>
-        {titleText ? <Text style={localStyle.titleText}>{titleText}</Text> : null}
+          {titleText ? (
+            <Text style={localStyle.titleText}>{titleText}</Text>
+          ) : null}
           <Text style={[styles.fork_body_3, styles.main_text_fork2]}>
             {headerText1}
           </Text>
@@ -171,7 +173,7 @@ const ForkLast: React.FC<Props> = ({
               </View>
             </Animated.View>
           ) : null}
-           <View style={styles.bottomLine}></View>
+          <View style={styles.bottomLine}></View>
         </View>
         <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
       </ScrollView>
@@ -179,7 +181,7 @@ const ForkLast: React.FC<Props> = ({
         <PrimaryButton
           onPress={onNextPress}
           loading={loading}
-          titleText={"Continue"}
+          titleText={buttonText ?? "Continue"}
         />
       </View>
     </View>
@@ -193,7 +195,7 @@ const localStyle = StyleSheet.create({
     paddingTop: 30,
   },
   nextAction: {
-    paddingHorizontal:16,
+    paddingHorizontal: 16,
   },
   title: {
     paddingTop: 30,
@@ -216,9 +218,9 @@ const localStyle = StyleSheet.create({
   titleText: {
     color: Colors.DeepGreen,
     ...Typography.giloryExtraBold_18_line25,
-    textTransform: 'capitalize',
+    textTransform: "capitalize",
     height: 20,
-    marginTop:14,
+    marginTop: 14,
     marginBottom: 20,
   },
 });

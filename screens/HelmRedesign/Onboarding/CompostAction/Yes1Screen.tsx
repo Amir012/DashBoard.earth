@@ -23,7 +23,7 @@ export function Yes1({ navigation }: Props) {
       event: "compost_yes_flow_arrow_1_clicked",
       userId: loggedInUserId,
     });
-    
+
     navigation.navigate("Yes2", {});
   };
 
@@ -34,7 +34,9 @@ export function Yes1({ navigation }: Props) {
       titleText={LanguageTranslation("ONBOARDING_YES_1_HEADER", language)}
       bodyText1={LanguageTranslation("ONBOARDING_YES_1_BODY", language)}
       headerImageSource={require("assets/images/Fork_Image5.png")}
-      buttonText={LanguageTranslation("", language) || "Continue"}
+      buttonText={
+        LanguageTranslation("COMPOST_ONBOARDING_1_CTA", language) || "Continue"
+      }
       headerProgress={Progress.secondStep}
     />
   );
