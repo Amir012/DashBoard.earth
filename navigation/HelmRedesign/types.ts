@@ -118,7 +118,10 @@ export type CompostNavigatorParamList = {
 
 export type EWasteNavigatorParamList = {
   EWasteOnboarding1: undefined;
-  EWasteNoOnboarding: undefined;
+  EWasteNoOnboarding: {
+    id?: string;
+    trackId?: string;
+  };
   EWasteYesOnboarding: {
     id?: string;
     trackId?: string;

@@ -110,6 +110,7 @@ export function EWasteNavigator({
       />
       <Stack.Screen
         name="EWasteNoOnboarding"
+        initialParams={{ trackId: route.params.trackId, id: route.params.id }}
         component={EWasteNoOnboardingScreen}
       />
       <Stack.Screen

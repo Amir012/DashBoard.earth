@@ -28,16 +28,17 @@ const EWasteNoOnboarding: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const onNextPress = async () => {
-    analyticsService.track({
-      event: "clicked_next_ewaste_LAonboarding",
-      userId: loggedInUserId,
-    });
     const { trackId, id } = route.params;
 
     await createUserAction(trackId, id);
   };
 
   const createUserAction = async (trackId: any, actionId: any) => {
+    analyticsService.track({
+      event: "clicked_next_ewaste_LAonboarding",
+      userId: loggedInUserId,
+    });
+
     try {
       await createCompostUserAction({
         variables: {
