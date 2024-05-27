@@ -30,7 +30,7 @@ const EWasteOnboarding1: React.FC<Props> = ({ navigation }) => {
       event: "clicked_ewaste_fork_no",
       userId: loggedInUserId,
     });
-    navigation.navigate("EWasteNoOnboarding");
+    navigation.navigate("EWasteNoOnboarding", {});
   };
 
   return (
