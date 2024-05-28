@@ -151,6 +151,15 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   const { syncTimezone } = useUserSettings();
   const linkTo = useLinkTo();
 
+  const getCompostTrackFun = (userId: any) => {
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
+  };
+
   useEffect(() => {
     if (
       socialLoginError?.toString() ===
@@ -217,8 +226,6 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   }, [availAblePartnerTrack]);
 
   useEffect(() => {
-    if (locationError) {
-    }
     if (locationData && !locationLoading) {
       setUserSavedLocationWithBound(locationData);
     }
@@ -239,85 +246,98 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
     }
   }, [locationError, locationData, locationLoading, userData]);
 
+  const handleLoginResponse = async () => {
+    let loginResponse: any = SocialResponse;
+    if (loginResponse && !SocialResponse?.socialSignon?.result?.isNewUser) {
+      if (!loginResponse?.loginSocial?.apiToken && socialLoginResponse) {
+        setLoading(false);
+        alert("Error" + " Invalid email or password");
+        return;
+      } else if (!loginResponse?.socialSignon?.result?.apitoken) {
+        setLoading(false);
+        alert("Error" + " Invalid email or password");
+        return;
+      }
+      const { userId, accessToken } =
+        loginResponse?.login?.apiToken ||
+        loginResponse?.loginSocial?.apiToken ||
+        loginResponse?.socialSignon?.result?.apitoken;
+      if (socialLoginResponse) {
+        getCompostTrackFun(userId);
+      }
+      analytics.identify(userId);
+      await storageService.setAccessToken(accessToken);
+      await storageService.setUserId(userId);
+      await AsyncStorage.setItem("USER_EMAIL", email);
+
+      syncTimezone();
+
+      client.writeQuery({
+        query: USER_ID,
+        data: { getCurrentUserId: userId },
+      });
+      client.writeQuery({
+        query: IS_LOGGED_IN,
+        data: {
+          isLoggedIn: await storageService.getAccessToken(),
+        },
+      });
+      setUserId(userId);
+      setUserIdRecoil(userId);
+      setUserEmail(email);
+      await getUserDisplayName();
+    }
+    if (
+      loginResponse &&
+      SocialResponse?.socialSignon?.result?.isNewUser === true
+    ) {
+      const { userId } =
+        loginResponse?.login?.apiToken ||
+        loginResponse?.loginSocial?.apiToken ||
+        loginResponse?.socialSignon?.result?.apitoken;
+
+      const localStoreLanguage = await AsyncStorage.getItem("Language");
+
+      analyticsService.setCioUserProfile(userId, {
+        language_code: localStoreLanguage ?? "",
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
+      });
+
+      analyticsService.setMixpanelUserId(userId);
+      analyticsService.setMixpanelUserProfile({
+        first_name: firstName,
+        last_name: lastName,
+        language_code: localStoreLanguage,
+        $email: email,
+        date: new Date().toDateString(),
+      });
+
+      analyticsService.track({
+        event: "onboarding_account_created",
+        eventProperties: {
+          authentication_source: socialLoginPlatform,
+        },
+        userId,
+      });
+    }
+  };
+
   useEffect(() => {
-    (async () => {
-      let loginResponse: any = SocialResponse;
-      if (loginResponse && !SocialResponse?.socialSignon?.result?.isNewUser) {
-        if (!loginResponse?.loginSocial?.apiToken && socialLoginResponse) {
-          setLoading(false);
-          alert("Error" + " Invalid email or password");
-          return;
-        } else if (!loginResponse?.socialSignon?.result?.apitoken) {
-          setLoading(false);
-          alert("Error" + " Invalid email or password");
-          return;
-        }
-        const { userId, accessToken } =
-          loginResponse?.login?.apiToken ||
-          loginResponse?.loginSocial?.apiToken ||
-          loginResponse?.socialSignon?.result?.apitoken;
-        if (socialLoginResponse) {
-          getCompostTrackFun(userId);
-        }
-        analytics.identify(userId);
-        await storageService.setAccessToken(accessToken);
-        await storageService.setUserId(userId);
-        await AsyncStorage.setItem("USER_EMAIL", email);
-
-        syncTimezone();
-
-        client.writeQuery({
-          query: USER_ID,
-          data: { getCurrentUserId: userId },
-        });
-        client.writeQuery({
-          query: IS_LOGGED_IN,
-          data: {
-            isLoggedIn: await storageService.getAccessToken(),
-          },
-        });
-        setUserId(userId);
-        setUserIdRecoil(userId);
-        setUserEmail(email);
-        await getUserDisplayName();
-      }
-      if (
-        loginResponse &&
-        SocialResponse?.socialSignon?.result?.isNewUser === true
-      ) {
-        const { userId } =
-          loginResponse?.login?.apiToken ||
-          loginResponse?.loginSocial?.apiToken ||
-          loginResponse?.socialSignon?.result?.apitoken;
-
-        const localStoreLanguage = await AsyncStorage.getItem("Language");
-
-        analyticsService.setCioUserProfile(userId, {
-          language_code: localStoreLanguage ?? "",
-          first_name: firstName,
-          last_name: lastName,
-          email: email,
-        });
-
-        analyticsService.setMixpanelUserId(userId);
-        analyticsService.setMixpanelUserProfile({
-          first_name: firstName,
-          last_name: lastName,
-          language_code: localStoreLanguage,
-          $email: email,
-          date: new Date().toDateString(),
-        });
-
-        analyticsService.track({
-          event: "onboarding_account_created",
-          eventProperties: {
-            authentication_source: socialLoginPlatform,
-          },
-          userId,
-        });
-      }
-    })();
+    handleLoginResponse();
   }, [socialLoginResponse, SocialResponse]);
+
+  const setAsyncIds = async (response: any) => {
+    await storageService.setAccessToken(
+      response?.data?.socialSignon?.result?.apitoken?.accessToken
+    );
+    await storageService.setUserId(
+      response?.data?.socialSignon?.result?.apitoken?.userId
+    );
+
+    syncTimezone();
+  };
 
   const callLoginMutaion = () => {
     if (socialLoginPlatform === "Google") {
@@ -356,107 +376,87 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
 
   const signIn = async () => {
     try {
-      await GoogleSignin.hasPlayServices();
+      let hasServices = await GoogleSignin.hasPlayServices();
+      if (!hasServices) {
+        return;
+      }
+
       let userInfo = await GoogleSignin.signIn();
+      if (!userInfo) {
+        return;
+      }
+
       setSocialPlatformData(userInfo?.user);
       setFirstName(userInfo?.user?.givenName || "");
       setLastName(userInfo?.user?.familyName || "");
       setEmail(userInfo?.user?.email || "");
 
-      socialRegister({
+      const response = await socialRegister({
         variables: {
           email: userInfo?.user?.email,
           socialid: userInfo?.user?.id,
           socialType: "GOOGLE",
         },
-      })
-        .then(async (response: any) => {
-          setAsyncIds(response);
-        })
-        .catch(() => {
-          reloadingFalse();
-        });
-    } catch (error: any) {
+      });
+
+      await setAsyncIds(response);
+    } catch (error) {
+      console.log("Error", error);
       reloadingFalse();
     }
   };
 
-  const setAsyncIds = async (response: any) => {
-    await storageService.setAccessToken(
-      response?.data?.socialSignon?.result?.apitoken?.accessToken
-    );
-    await storageService.setUserId(
-      response?.data?.socialSignon?.result?.apitoken?.userId
-    );
-
-    syncTimezone();
-  };
-
-  const getCompostTrackFun = (userId: any) => {
-    getCompostAndJoinedTrack({
-      variables: {
-        userId: userId,
-        datatag: ["compost-mvp"],
-      },
-    });
+  const handleSocialResponse = async () => {
+    if (SocialResponse) {
+      let response = SocialResponse;
+      let userID =
+        response?.socialSignon?.result?.apitoken?.userId ||
+        response?.registerSocial?.apiToken?.userId;
+      if (socialLoginResponse) {
+        getCompostTrackFun(userID);
+      }
+      await userAddress({
+        variables: {
+          userId: userID,
+        },
+      });
+      await getUserEmail({
+        variables: {
+          userId: userID,
+        },
+      });
+    }
   };
 
   useEffect(() => {
-    (async () => {
-      if (SocialResponse) {
-        let response = SocialResponse;
-        let userID =
-          response?.socialSignon?.result?.apitoken?.userId ||
-          response?.registerSocial?.apiToken?.userId;
-        if (socialLoginResponse) {
-          getCompostTrackFun(userID);
-        }
-        await userAddress({
-          variables: {
-            userId: userID,
-          },
-        });
-        await getUserEmail({
-          variables: {
-            userId: userID,
-          },
-        });
-      }
-    })();
+    handleSocialResponse();
   }, [SocialResponse]);
 
-  useEffect(() => {
-    (async () => {
-      if (compostTrack?.tracks?.nodes?.length > 0) {
-        setCompostTrackData(compostTrack);
-        const idExist = compostTrack?.userTracks?.nodes.find(
-          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-        );
-        await storageService.setCompostMVP("true");
-        if (!idExist) {
-          if (
-            ParamsList?.link &&
-            ParamsList?.link?.indexOf("dashboard-earth://") > -1
-          ) {
-            const path = extractPathFromURL(
-              [LinkingExpo.createURL("/")],
-              ParamsList?.link
-            );
-            if (path) {
-              if (path === "compost_mvp") {
-                navigation.reset({
-                  index: 0,
-                  routes: [{ name: "BottomNavigation" }],
-                });
-              } else {
-                const pathWithSlash = path.startsWith("/") ? path : "/" + path;
-                linkTo(pathWithSlash);
-              }
-            } else {
+  const handdleCompostTrack = async () => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      setCompostTrackData(compostTrack);
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      await storageService.setCompostMVP("true");
+      if (!idExist) {
+        if (
+          ParamsList?.link &&
+          ParamsList?.link?.indexOf("dashboard-earth://") > -1
+        ) {
+          const path = extractPathFromURL(
+            [LinkingExpo.createURL("/")],
+            ParamsList?.link
+          );
+          if (path) {
+            if (path === "compost_mvp") {
               navigation.reset({
                 index: 0,
                 routes: [{ name: "BottomNavigation" }],
               });
+            } else {
+              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
+              linkTo(pathWithSlash);
             }
           } else {
             navigation.reset({
@@ -470,9 +470,18 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
             routes: [{ name: "BottomNavigation" }],
           });
         }
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "BottomNavigation" }],
+        });
       }
-      reloadingFalse();
-    })();
+    }
+    reloadingFalse();
+  };
+
+  useEffect(() => {
+    handdleCompostTrack();
   }, [compostTrack]);
 
   useEffect(() => {
@@ -599,6 +608,7 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   };
 
   const appleLogin = async () => {
+    setLoading(true);
     let neighborhood = data?.neighbourhood_name;
     let credential: any;
     try {
@@ -675,52 +685,51 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
     })();
   };
 
+  const handleFacebookResponse = async () => {
+    let User: any;
+    try {
+      if (Platform.OS === "android") {
+        let token = await AccessToken.getCurrentAccessToken();
+        const response = await fetch(
+          "https://graph.facebook.com/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
+            token?.accessToken
+        );
+        const JSON = await response.json();
+        User = JSON;
+      }
+      const currentProfile = await Profile.getCurrentProfile();
+      if (currentProfile) {
+        setFirstName(currentProfile?.firstName || User?.first_name);
+        setLastName(currentProfile?.lastName || User?.last_name);
+        setEmail(currentProfile?.email || User?.email);
+        setSocialPlatformData(currentProfile || User);
+        const response = await socialRegister({
+          variables: {
+            email: currentProfile?.email || User?.email,
+            socialid: currentProfile?.userID || User?.id,
+            socialType: "FACEBOOK",
+          },
+        });
+        if (response) {
+          setAsyncIds(response);
+        }
+        setFaceBookLoginSuccess(false);
+      } else {
+        setFaceBookLoading(false);
+      }
+    } catch (e) {
+      console.log(JSON.stringify(e));
+    }
+  };
+
   useEffect(() => {
     if (faceBookLoginSuccess) {
-      (async () => {
-        let User: any;
-        try {
-          if (Platform.OS === "android") {
-            let token = await AccessToken.getCurrentAccessToken();
-            const response = await fetch(
-              "https://graph.facebook.com/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
-                token?.accessToken
-            );
-            const JSON = await response.json();
-            User = JSON;
-          }
-          await Profile.getCurrentProfile().then(function (currentProfile) {
-            if (currentProfile) {
-              setFirstName(currentProfile?.firstName || User?.first_name);
-              setLastName(currentProfile?.lastName || User?.last_name);
-              setEmail(currentProfile?.email || User?.email);
-              setSocialPlatformData(currentProfile || User);
-              socialRegister({
-                variables: {
-                  email: currentProfile?.email || User?.email,
-                  socialid: currentProfile?.userID || User?.id,
-                  socialType: "FACEBOOK",
-                },
-              })
-                .then(async (response: any) => {
-                  setAsyncIds(response);
-                })
-                .catch(() => {
-                  reloadingFalse();
-                });
-              setFaceBookLoginSuccess(false);
-            } else {
-              setFaceBookLoading(false);
-            }
-          });
-        } catch (e) {
-          console.log(JSON.stringify(e));
-        }
-      })();
+      handleFacebookResponse();
     }
   }, [faceBookLoginSuccess]);
 
   const facebookLogin = async () => {
+    setLoading(true);
     try {
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
@@ -750,6 +759,7 @@ const ChooseAuthenticationScreen = ({ navigation, route }: Props) => {
   };
 
   const googleLogin = async () => {
+    setLoading(true);
     setGoogleLoading(true);
     setSocialLoginPlatform("Google");
     await signIn();
