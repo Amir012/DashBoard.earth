@@ -193,6 +193,7 @@ const EmailAuthenticationScreen = () => {
   }, [faceBookLoginSuccess]);
 
   const facebookLogin = async () => {
+    setLoading(true);
     try {
       signUpEvent("sign_in_with_clicked", "Facebook");
       setFaceBookLoading(true);
@@ -264,6 +265,7 @@ const EmailAuthenticationScreen = () => {
   };
 
   const appleLogin = async () => {
+    setLoading(true);
     let credential: any;
     try {
       setAppleLoading(true);
@@ -355,6 +357,7 @@ const EmailAuthenticationScreen = () => {
   };
 
   const googleLogin = async () => {
+    setLoading(true);
     setGoogleLoading(true);
     signUpEvent("sign_in_with_clicked", "Google");
     signIn();

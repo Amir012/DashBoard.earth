@@ -75,7 +75,7 @@
     "@react-native-firebase/auth": "^18.8.0",
     "@react-native-firebase/app": "^18.8.0",
     "@react-native-firebase/remote-config": "^18.8.0",
-    "@react-native-google-signin/google-signin": "^11.0.0",
+    "@react-native-google-signin/google-signin": "^12.1.0",
     "@react-navigation/bottom-tabs": "^6.5.20",
     "@react-navigation/native": "^6.1.17",
     "@react-navigation/stack": "^6.3.29",
