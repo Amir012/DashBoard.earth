@@ -165,7 +165,7 @@ const EWasteMap = () => {
                 );
               })
             : null}
-        </MapView>
+        </MapView> 
       </View>
       <View style={styles.BottomTextContainer}>
         <Text style={styles.BottomText}>LA County e-waste sites</Text>
